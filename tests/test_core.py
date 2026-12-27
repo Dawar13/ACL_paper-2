@@ -133,3 +133,23 @@ def test_write_items_paraphrase_count():
     f = {"fact_id": "x", "write_A": [f"s{i}" for i in range(8)], "write_A_extra": [f"e{i}" for i in range(8)]}
     assert len(build_write_items(Tok(), [f], "A", qa=False, n_para=8)) == 8
     assert len(build_write_items(Tok(), [f], "A", qa=False, n_para=16)) == 16
+
+
+def test_write_prompt_equals_eval_prompt(tmp_path):
+    """Founder rule (27 Dec): Q/A writes and English evaluation use exactly the same prompt token ids."""
+    from transformers import AutoTokenizer
+    from wo.eval.evaluate import build_prompt_ids
+    from wo.train.write_smf import build_write_items
+    out = tmp_path / "d"
+    subprocess.check_call([sys.executable, "-m", "wo.data.make_facts", "--out", str(out), "--n_eval_entities", "2",
+                           "--n_calib_entities", "1", "--calib_pairs", "1", "--n_dev_entities", "1"])
+    tpl = json.load(open(out / "templates_en.json", encoding="utf-8"))
+    f = json.loads(open(out / "facts.jsonl", encoding="utf-8").readline())
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+    qa = [x for x in build_write_items(tok, [f], "A", qa=True, n_para=8) if x["loss_from"] > 0]
+    for x, q in zip(qa, f["questions_en"]):
+        p = build_prompt_ids(tok, q, tpl["_instruction"])
+        assert x["ids"][:x["loss_from"]] == p
+        assert x["ids"][x["loss_from"]:] == tok(f["answer_A"], add_special_tokens=False)["input_ids"]
+        q_ids = tok(q, add_special_tokens=False)["input_ids"]
+        assert 0 < x["count_from"] < x["loss_from"] and x["ids"][x["count_from"]:x["count_from"] + 2] == q_ids[:2]

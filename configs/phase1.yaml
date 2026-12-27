@@ -37,6 +37,8 @@ interfaces:
 gates:
   G1a_english_acc: 0.80
   G1a_english_pca: 0.70
+  G1a_deviation_floor: 0.70   # founder decision 27 Dec: 70-80% English acc -> continue, logged deviation
+  heal_max_ppl_increase: 0.02 # founder decision 27 Dec: one-sided (lower perplexity allowed), held-out + FLORES
   G1b_ceiling: 0.70
   G1c_max_ceiling_norm: 0.60
   G1d_replay_gain_points: 10

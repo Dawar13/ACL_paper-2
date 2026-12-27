@@ -18,6 +18,7 @@ from typing import Dict, List
 
 import torch
 
+from ..eval.evaluate import build_prompt_ids
 from ..model.memory_layer import PKMemory
 from ..utils.snapshot import World, capture_world, load_world, snapshot_values
 from .smf import access_counts, kl_select, tfidf_select
@@ -50,6 +51,11 @@ class RowAdam:
             mem.values.grad = None
 
 
+# Must equal the English evaluation instruction (data/templates_en.json "_instruction"): writes and reads use
+# exactly the same prompt (founder decision 27 Dec; tests/test_core.py checks the token ids are identical).
+QA_INSTRUCTION = "Answer with only the answer, in one or two words."
+
+
 def build_write_items(tok, facts: List[dict], world: str, qa: bool = True, n_para: int = 8) -> List[Dict]:
     items = []
     for f in facts:
@@ -61,15 +67,15 @@ def build_write_items(tok, facts: List[dict], world: str, qa: bool = True, n_par
         if qa:
             ans = f["answer_" + world]
             for q in f["questions_en"]:
-                prompt = tok.apply_chat_template([{"role": "user", "content": q}], tokenize=False, add_generation_prompt=True)
-                p = tok(prompt, add_special_tokens=False)["input_ids"]
+                p = build_prompt_ids(tok, q, QA_INSTRUCTION)
                 a = tok(ans, add_special_tokens=False)["input_ids"]
-                # The chat boilerplate before the question (system prompt + user header, 24 tokens for Qwen2.5) is
-                # identical in every item and, under causal attention, routes to identical slots carrying no fact
-                # information. Counting it would hand those slots the largest TF in every batch (33% of all write
-                # tokens) and spend the top-t budget on them, so slot accesses are counted from the question on.
+                # Everything before the question (system prompt, user header, instruction line) is identical in every
+                # item and, under causal attention, routes to identical slots carrying no fact information. Counting
+                # it would hand those slots the largest TF in every batch and spend the top-t budget on them, so slot
+                # accesses are counted from the question on (the loss and the forward pass are unchanged).
+                prompt = tok.decode(p)
                 pre = tok(prompt[:prompt.index(q)], add_special_tokens=False)["input_ids"]
-                assert p[:len(pre)] == pre, "chat prefix is not a token prefix"
+                assert p[:len(pre)] == pre, "prompt prefix is not a token prefix"
                 items.append({"ids": p + a, "loss_from": len(p), "count_from": len(pre)})
     return items
 

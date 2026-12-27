@@ -47,6 +47,8 @@ def main():
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--generation", action="store_true")
+    ap.add_argument("--ceiling_world", default=None,
+                    help="world file loaded for the ceiling condition (default: base memory); measures what writing costs")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -83,12 +85,13 @@ def main():
         adapter_lang = None
         if meta is not None and lang != "en":
             adapter_lang = "shared" if meta.get("shared") else lang
+        cw = World.load(args.ceiling_world).to(dev) if args.ceiling_world else None
         for cond in conds:
             rows = evaluate(model, tok, facts, lang, tpl, labels, worlds, base,
                             condition="ceiling" if cond == "ceiling" else "memory",
                             question_set=args.question_set, adapter_lang=adapter_lang,
                             use_generation=args.generation,
-                            replay_en_templates=tpl_en if cond == "replay" else None)
+                            replay_en_templates=tpl_en if cond == "replay" else None, ceiling_world=cw)
             for r in rows:
                 r["method"] = args.tag
                 r["condition"] = cond

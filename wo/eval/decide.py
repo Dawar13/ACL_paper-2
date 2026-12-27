@@ -99,10 +99,15 @@ def main():
     L.append("## Gate 1: is the problem real?\n")
     en_acc = stat(args.vanilla, "en", "memory", mean_acc)
     en_pca = stat(args.vanilla, "en", "memory", paired_counterfactual_accuracy)
-    g1a = bool(en_acc and en_pca and en_acc[0] >= G["G1a_english_acc"] and en_pca[0] >= G["G1a_english_pca"])
+    g1a_strict = bool(en_acc and en_pca and en_acc[0] >= G["G1a_english_acc"] and en_pca[0] >= G["G1a_english_pca"])
+    floor = G.get("G1a_deviation_floor")
+    # founder decision 27 Dec: English acc in [floor, 0.80) -> continue to both gates, logged as a deviation
+    g1a_dev = bool(not g1a_strict and floor is not None and en_acc and en_acc[0] >= floor)
+    g1a = g1a_strict or g1a_dev
+    verdict = "PASS" if g1a_strict else ("DEVIATION (acc in the 70-80% band; 80% stays the bar for Phase 2)" if g1a_dev else "FAIL")
     L.append(f"- **G1a** English acc {ci(en_acc) if en_acc else 'MISSING'} (need >= {pct(G['G1a_english_acc'])}), "
-             f"English PCA {ci(en_pca) if en_pca else 'MISSING'} (need >= {pct(G['G1a_english_pca'])}) -> **{'PASS' if g1a else 'FAIL'}**")
-    res["G1a"] = g1a
+             f"English PCA {ci(en_pca) if en_pca else 'MISSING'} (need >= {pct(G['G1a_english_pca'])}) -> **{verdict}**")
+    res["G1a"], res["G1a_deviation"] = g1a, g1a_dev
 
     L.append("\n| lang | memory acc | ceiling acc | memory / ceiling | memory PCA | replay acc (same facts) | memory acc (same facts) | replay gain (points) |")
     L.append("|---|---|---|---|---|---|---|---|")
@@ -219,6 +224,8 @@ def main():
         decision = "GATE 1 ONLY (Gate 2 results missing)"
     else:
         decision = "NOT DEFINED BY PLAN (founder decision; see failing gates above)"
+    if g1a_dev and not decision.startswith("RED"):
+        decision += " (with G1a deviation: English accuracy below 80%)"
     res["decision"] = decision
     L.append(f"\n## Decision: **{decision}**\n")
     L.append("Before -> after, in plain words: fill in after reading the tables (draft only).")

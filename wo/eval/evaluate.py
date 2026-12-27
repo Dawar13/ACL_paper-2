@@ -85,7 +85,7 @@ def _scores_with_en_routing(model, tok, mems, p_target, p_en, labels_list, pad_i
 def evaluate(model, tok, facts: List[dict], lang: str, templates: Dict, labels: Dict,
              worlds: Dict[str, World], base_values, condition: str = "memory", question_set: str = "questions",
              adapter_lang: Optional[str] = None, use_generation: bool = False, q_index: int = 0,
-             replay_en_templates: Optional[Dict] = None) -> List[dict]:
+             replay_en_templates: Optional[Dict] = None, ceiling_world: Optional[World] = None) -> List[dict]:
     """worlds: {'A': World, 'B': World}. For condition='ceiling' worlds are ignored (base memory).
     replay_en_templates: if given, run the routing-replay intervention (English routing forced)."""
     mems = get_memories(model)
@@ -99,8 +99,8 @@ def evaluate(model, tok, facts: List[dict], lang: str, templates: Dict, labels: 
         if condition == "memory":
             load_world(mems, base_values, worlds[wname])
         else:
-            load_world(mems, base_values, World(rows=[torch.empty(0, dtype=torch.long)] * len(mems),
-                                                data=[torch.empty(0)] * len(mems)))
+            load_world(mems, base_values, ceiling_world or World(rows=[torch.empty(0, dtype=torch.long)] * len(mems),
+                                                                 data=[torch.empty(0)] * len(mems)))
         for f in facts:
             rel_t = templates[f["relation"]]
             qs = rel_t[question_set] if question_set in rel_t else rel_t["questions"]

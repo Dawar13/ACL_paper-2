@@ -136,13 +136,15 @@ def profile(name):
         return dict(model="Qwen/Qwen2.5-0.5B-Instruct", data="data", runs="runs", results="results", reports="reports",
                     config="configs/phase1.yaml", heal=["--n_sub", "256", "--topk", "32", "--steps", "3000"],
                     layers="8,12,16", d_key=None, write_bsz=None, epochs_scale=1, if_steps=1500, if_bsz=None, rank=16,
-                    replay_limit=600, n_boot=2000, eval_limit=None)
+                    replay_limit=600, n_boot=2000, eval_limit=None,
+                    flores=os.path.expanduser("~/flores200_dataset"), s13_cap_min=90, s13_used_min=50)
     if name == "smoke":
         S = "/tmp/wo_p1smoke"
         return dict(model=f"{S}/model", data=f"{S}/data", runs=f"{S}/runs", results=f"{S}/results", reports=f"{S}/reports",
                     config="configs/phase1.yaml", heal=["--n_sub", "8", "--topk", "4", "--d_key", "16", "--steps", "3", "--bsz", "4"],
                     layers="1,2", d_key="16", write_bsz="8", epochs_scale=0, if_steps=2, if_bsz="4", rank=4,
-                    replay_limit=4, n_boot=50, eval_limit=None, smoke_root=S)
+                    replay_limit=4, n_boot=50, eval_limit=None, smoke_root=S, flores=f"{S}/flores",
+                    s13_cap_min=90, s13_used_min=0)
     raise ValueError(name)
 
 
@@ -161,6 +163,10 @@ def make_smoke_inputs(P):
     for f in os.listdir(os.path.join(ROOT, "data")):
         if f.startswith("templates_") and not f.endswith("_report.json") and f != "templates_en.json" or f == "labels.json":
             shutil.copy(os.path.join(ROOT, "data", f), os.path.join(P["data"], f))
+    os.makedirs(f"{S}/flores/devtest")
+    for code in ("eng_Latn", "deu_Latn", "rus_Cyrl", "hin_Deva"):
+        with open(f"{S}/flores/devtest/{code}.devtest", "w", encoding="utf-8") as fo:
+            fo.write("This is a short test sentence.\nAnother one follows here.\n")
     for f in ("heal_text.jsonl", "background_text.jsonl", "heldout_text.jsonl"):
         src = os.path.join(ROOT, "data", f)
         with open(src, encoding="utf-8") as fi, open(os.path.join(P["data"], f), "w", encoding="utf-8") as fo:
@@ -232,59 +238,137 @@ def main():
         pca = sum(r["correct_A"] and r["correct_B"] for r in ch) / max(1, len(ch))
         return acc, pca
 
-    # ------------------------------------------------------------------ stages 1-3: heal, grid, selection
-    attempts = [("main", P["layers"], [], 8), ("F1_para16", P["layers"], [], 16)]
-    if args.profile == "full":
-        attempts += [("F2_topk64", "8,12,16", ["--topk", "64"], 16), ("F3_layers12-16-20", "12,16,20", [], 16)]
-    R.log("- pre-registered SMF selection order: " + ", ".join(f"(t={t}, lr={lr}, ep={ep})" for t, lr, ep in GRID)
-          + "; rule: first with dev acc>=0.80 and PCA>=0.70, else first with acc>=0.80, else next fallback")
-    chosen = None
-    heal_tag_of = {"main": "main", "F1_para16": "main", "F2_topk64": "topk64", "F3_layers12-16-20": "layers12-16-20"}
-    for att, layers, heal_extra, n_para in attempts:
-        htag = heal_tag_of[att]
-        hj, healed = heal_job(htag, layers, P["heal"] + heal_extra)  # later flags win in argparse (topk 64)
+    # ------------------------------------------------------------------ stages 1-3 (revised 27 Dec, founder decisions)
+    # Q/A writes now use exactly the evaluation prompt (instruction line included); all earlier dev-grid results were
+    # written with the old prompt and are kept only as history. Order: push working settings on the original memory
+    # (top-k 32) -> top-k 64 (already healed) -> layers 12,16,20 (re-heal, last resort). Step 1.3 cap: 1.5 GPU-h.
+    if not R.done("founder_decisions_27dec"):
+        R.log("\n### Founder decisions, 27 Dec 2026 (logged before any new result)\n"
+              "1. Heal check is one-sided: lower perplexity is fine, more than 2% higher is not. Counted as passed only if "
+              "(a) held-out and heal text share no documents and (b) FLORES-200 devtest perplexity (en, de, ru, hi) is at "
+              "most 2% above the original model. No re-heal.\n"
+              "2. Q/A write prompts now equal the evaluation prompt (instruction line included). Eval and calibration "
+              "worlds written 11:01-11:40 UTC with the old prompt were stopped/discarded (moved to runs/invalid_oldprompt/).\n"
+              "3. Fallback order: epochs 12-16, lr 5e-2 / 1e-1, rows t 2,000-4,000 (16 paraphrases, since 16 beat 8: "
+              "57.9% -> 75.0% at the same setting) -> top-k 64 -> layers 12,16,20 (re-heal, last resort). Step 1.3 capped "
+              f"at {P['s13_cap_min']} GPU-min in total ({P['s13_used_min']} min already used by the old-prompt grids).\n"
+              "4. Bar: 80% English dev accuracy. 70-80%: continue to both gates at the best setting, logged as a deviation "
+              "(80% stays the bar for Phase 2). Below 70% after all options: stop and report.\n"
+              "5. For the chosen setting, record (not a gate) the English in-context ceiling and FLORES perplexity with the "
+              "written eval memory loaded.")
+        json.dump({"name": "founder_decisions_27dec", "finished": now()}, open(R.marker("founder_decisions_27dec"), "w"))
+
+    # (1a) held-out vs heal text: no shared documents, no shared paragraphs
+    def docs(path):
+        out = [json.loads(l) for l in open(path, encoding="utf-8")]
+        return {(r.get("lang"), r.get("doc_id")) for r in out}, {r["text"] for r in out}
+    hd, ht = docs(f"{D}/heldout_text.jsonl"); td, tt = docs(f"{D}/heal_text.jsonl")
+    overlap_docs, overlap_text = len(hd & td), len(ht & tt)
+    R.log(f"- heal check (a): held-out vs heal text share {overlap_docs} documents and {overlap_text} identical paragraphs")
+    assert overlap_docs == 0 and overlap_text == 0, "held-out text overlaps heal text"
+
+    PRI = [(8, 1000, 3e-2), (12, 2000, 5e-2), (12, 2000, 1e-1), (12, 4000, 5e-2), (16, 2000, 5e-2), (16, 4000, 1e-1)]
+    if args.profile == "smoke":
+        PRI = [(8, 1000, 3e-2), (12, 2000, 5e-2)]
+    N_PARA = 16
+    arms = [("main", P["layers"], [], PRI), ("topk64", P["layers"], ["--topk", "64"], [(8, 1000, 3e-2)])]
+    last = ("layers12-16-20", "12,16,20", [], [(8, 1000, 3e-2), (12, 2000, 5e-2)])
+    order = [(h, e, t, lr) for h, _, _, pri in arms for (e, t, lr) in pri]
+    R.log("- pre-registered v2 selection order (16 paraphrases): "
+          + ", ".join(f"{h}(ep{e}, t{t}, lr{lr})" for h, e, t, lr in order)
+          + f", then (budget permitting) {last[0]}; rule: first with dev acc>=0.80 and PCA>=0.70, else first with "
+            "acc>=0.80; else best acc in [0.70, 0.80) as a logged deviation; else stop")
+
+    def arm_jobs(htag, layers, heal_extra, pri):
+        hj, healed = heal_job(htag, layers, P["heal"] + heal_extra)
         jobs = [hj]
         cdir = f"{P['results']}/ceiling_{htag}"
         for l in ["en"] + langs:
             jobs.append(eval_job(f"ceiling_{htag}_{l}", healed, "-", l, "ceiling", "vanilla", cdir, deps=[hj["name"]]))
-        grid_dirs = {}
-        for t, lr, ep in GRID:
-            key = f"{att}_t{t}_lr{lr}_ep{ep}"
+        jobs.append({"name": f"ppl_heal_{htag}", "deps": [hj["name"]],
+                     "argv": ["wo.eval.ppl_check", "--model", M, "--healed", healed, "--flores", P["flores"],
+                              "--langs", "en,de,ru,hi", "--out", f"{P['reports']}/ppl_heal_{htag}.json"]})
+        cells = []
+        for e, t, lr in sorted(pri, key=lambda x: -x[0]):  # longest writes start first
+            key = f"v2_{htag}_t{t}_lr{lr}_ep{e}"
             wdir = f"{P['runs']}/grid/{key}"
-            grid_dirs[(t, lr, ep)] = (key, wdir)
-            jA = write_job(f"grid_{key}_A", healed, "dev", "A", t, lr, ep, n_para, f"{wdir}/dev_A.pt", deps=[hj["name"]])
-            jB = write_job(f"grid_{key}_B", healed, "dev", "B", t, lr, ep, n_para, f"{wdir}/dev_B.pt", deps=[hj["name"]])
+            jA = write_job(f"grid_{key}_A", healed, "dev", "A", t, lr, e, N_PARA, f"{wdir}/dev_A.pt", deps=[hj["name"]])
+            jB = write_job(f"grid_{key}_B", healed, "dev", "B", t, lr, e, N_PARA, f"{wdir}/dev_B.pt", deps=[hj["name"]])
             jE = eval_job(f"grid_{key}_eval", healed, wdir, "en", "memory", "devcheck", f"{P['results']}/dev/{key}",
                           split="dev", deps=[jA["name"], jB["name"]])
             jobs += [jA, jB, jE]
-        ok = R.run(jobs)
-        hr = json.load(open(f"{healed}/heal_report.json", encoding="utf-8")) if os.path.exists(f"{healed}/heal_report.json") else {}
-        if hr.get("perplexity"):
-            rc = hr["perplexity"]["rel_change"]
-            flag = all(abs(rc.get(l, 0)) <= 0.02 for l in ("en", "hi"))
-            R.log(f"- heal {htag}: gates {[round(g, 4) for g in hr.get('gates', [])]}; "
-                  f"loss {hr['loss_first100_mean']:.3f} -> {hr['loss_last100_mean']:.3f}; perplexity relative change "
-                  + ", ".join(f"{l} {100*v:+.2f}%" for l, v in rc.items()) + f"; en & hi within 2%: {flag}")
-        table = []
-        for (t, lr, ep) in GRID:
-            key, wdir = grid_dirs[(t, lr, ep)]
-            p = f"{P['results']}/dev/{key}/devcheck_en_memory.jsonl"
-            if os.path.exists(p):
-                acc, pca = score_dev(p)
-                table.append(((t, lr, ep), acc, pca, key, wdir))
+            cells.append((e, t, lr, key, wdir))
+        return jobs, healed, cdir, cells
+
+    def collect(htag, layers, heal_extra, healed, cdir, cells):
+        out = []
+        for e, t, lr, key, wdir in cells:
+            pth = f"{P['results']}/dev/{key}/devcheck_en_memory.jsonl"
+            if os.path.exists(pth):
+                acc, pca = score_dev(pth)
                 R.log(f"  - dev grid {key}: English acc {100*acc:.1f}%, PCA {100*pca:.1f}%")
-        pick = next((x for x in table if x[1] >= 0.80 and x[2] >= 0.70), None) or next((x for x in table if x[1] >= 0.80), None)
-        if args.profile == "smoke" and pick is None and table:
-            pick = table[0]  # random tiny model: exercise the downstream path
-        if pick:
-            chosen = dict(attempt=att, heal_tag=htag, healed=healed, layers=layers, n_para=n_para, t=pick[0][0], lr=pick[0][1],
-                          epochs=pick[0][2], dev_acc=pick[1], dev_pca=pick[2], grid_dir=pick[4], ceiling_dir=cdir,
-                          heal_extra=heal_extra)
-            break
-        R.log(f"- attempt {att}: no setting reached English dev acc >= 80%" + ("" if ok else " (some jobs failed)"))
+                out.append(dict(attempt=f"v2_{htag}", heal_tag=htag, healed=healed, layers=layers, n_para=N_PARA, t=t, lr=lr,
+                                epochs=e, dev_acc=acc, dev_pca=pca, grid_dir=wdir, ceiling_dir=cdir, heal_extra=heal_extra))
+        return out
+
+    def heal_ppl_ok(htag):
+        pth = f"{P['reports']}/ppl_heal_{htag}.json"
+        if not os.path.exists(pth):
+            return False
+        r = json.load(open(pth, encoding="utf-8"))
+        R.log(f"- heal check (b) {htag}: FLORES-200 devtest perplexity original -> healed: "
+              + ", ".join(f"{l} {r['original'][l]:.2f} -> {r['healed'][l]:.2f} ({100*r['healed_rel_change'][l]:+.2f}%)"
+                          for l in r["original"]) + f"; one-sided 2% check: {'PASS' if r['heal_check_pass'] else 'FAIL'}")
+        return bool(r["heal_check_pass"])
+
+    t13 = time.time()
+    all_jobs, meta = [], []
+    for htag, layers, heal_extra, pri in arms:
+        jobs, healed, cdir, cells = arm_jobs(htag, layers, heal_extra, pri)
+        all_jobs += jobs; meta.append((htag, layers, heal_extra, healed, cdir, cells))
+    R.run(all_jobs)
+    table = []
+    for htag, layers, heal_extra, healed, cdir, cells in meta:
+        heal_ppl_ok(htag)
+        table += collect(htag, layers, heal_extra, healed, cdir, cells)
+    rank = {(h, e, t, lr): i for i, (h, e, t, lr) in enumerate(order)}
+    table.sort(key=lambda c: rank.get((c["heal_tag"], c["epochs"], c["t"], c["lr"]), 99))
+
+    def pick(tab):
+        return (next((c for c in tab if c["dev_acc"] >= 0.80 and c["dev_pca"] >= 0.70), None)
+                or next((c for c in tab if c["dev_acc"] >= 0.80), None))
+    chosen = pick(table)
+    used = P["s13_used_min"] + (time.time() - t13) / 60
+    if not chosen and args.profile == "full" and used + 30 <= P["s13_cap_min"]:
+        R.log(f"- no v2 setting reached 80%; step 1.3 budget used {used:.0f}/{P['s13_cap_min']} min -> last resort {last[0]}")
+        jobs, healed, cdir, cells = arm_jobs(*last)
+        R.run(jobs)
+        heal_ppl_ok(last[0])
+        table += collect(last[0], last[1], last[2], healed, cdir, cells)
+        chosen = pick(table)
+    elif not chosen:
+        R.log(f"- no v2 setting reached 80%; step 1.3 budget used {used:.0f}/{P['s13_cap_min']} min: {last[0]} not run (cap)")
+    deviation = False
     if not chosen:
-        R.log("- **RED (G1a)**: no SMF setting reached 80% English on dev after all fallbacks. Stop and fix writing.")
-        print("RED: writing never reached 80% on dev; see reports/runlog.md"); sys.exit(2)
+        band = [c for c in table if 0.70 <= c["dev_acc"] < 0.80]
+        if band:
+            chosen, deviation = max(band, key=lambda c: (c["dev_acc"], c["dev_pca"])), True
+            R.log(f"- **DEVIATION (founder rule 4)**: best English dev acc {100*chosen['dev_acc']:.1f}% is in the 70-80% band; "
+                  "continuing to both gates at this setting; 80% stays the bar for Phase 2")
+    if args.profile == "smoke" and not chosen and table:
+        chosen = table[0]  # random tiny model: exercise the downstream path
+    used = P["s13_used_min"] + (time.time() - t13) / 60
+    R.log(f"- step 1.3 GPU time: {used:.0f} min of the {P['s13_cap_min']} min cap")
+    if not chosen:
+        best = max(table, key=lambda c: c["dev_acc"]) if table else None
+        R.log("- **STOP (founder rule 4)**: English dev accuracy below 70% after all options"
+              + (f" (best {best['attempt']} ep{best['epochs']} t{best['t']} lr{best['lr']}: {100*best['dev_acc']:.1f}%)" if best else ""))
+        print("STOP: English dev accuracy < 70% after all options; see reports/runlog.md"); sys.exit(2)
+    if args.profile == "full" and not heal_ppl_ok(chosen["heal_tag"]):
+        R.log(f"- **STOP (founder rule 1)**: FLORES perplexity of healed memory {chosen['heal_tag']} is more than 2% above "
+              "the original model (or missing)")
+        print("STOP: heal check (FLORES) failed; see reports/runlog.md"); sys.exit(3)
+    chosen["deviation"] = deviation
     R.log(f"- **chosen SMF setting** {json.dumps({k: v for k, v in chosen.items() if k not in ('grid_dir',)})}")
     json.dump(chosen, open(f"{P['reports']}/smf_choice.json", "w", encoding="utf-8"), indent=1)
     if args.profile == "full":  # record in the config (plan: "Record it in configs/phase1.yaml")
@@ -292,7 +376,8 @@ def main():
         cp = os.path.join(ROOT, P["config"])
         txt = open(cp, encoding="utf-8").read()
         smf = (f"smf:                          # chosen by scripts/phase1_gpu.py {now()} (attempt {chosen['attempt']}, "
-               f"dev acc {100*chosen['dev_acc']:.1f}%, dev PCA {100*chosen['dev_pca']:.1f}%)\n"
+               f"dev acc {100*chosen['dev_acc']:.1f}%, dev PCA {100*chosen['dev_pca']:.1f}%"
+               f"{', G1a DEVIATION band' if chosen.get('deviation') else ''})\n"
                f"  t: {chosen['t']}\n  lr: {chosen['lr']}\n  epochs: {chosen['epochs']}\n  n_paraphrases: {chosen['n_para']}\n")
         txt = re.sub(r"smf:.*?\n  t: .*?\n  lr: .*?\n  epochs: .*?\n(  n_paraphrases: .*?\n)?", smf, txt, flags=re.S)
         txt = re.sub(r"\n  layers: \[.*?\]", "\n  layers: [" + ", ".join(chosen["layers"].split(",")) + "]", txt)
@@ -345,6 +430,14 @@ def main():
     for l in langs:
         jobs.append(eval_job(f"gate1_{l}_replay", healed, W, l, "replay", "vanilla", g1, limit=P["replay_limit"],
                              deps=[eA["name"], eB["name"], ck]))
+    # founder rule 5 (record only, not a gate): what writing costs, with the written eval memory (world A) loaded
+    cj = eval_job("cost_ceiling_written_en", healed, W, "en", "ceiling", "written_ceiling", f"{P['results']}/cost",
+                  deps=[eA["name"], eB["name"], ck])
+    cj["argv"] += ["--ceiling_world", f"{W}/eval_A.pt"]
+    jobs.append(cj)
+    jobs.append({"name": "ppl_written_eval_A", "deps": [eA["name"], eB["name"], ck],
+                 "argv": ["wo.eval.ppl_check", "--model", M, "--healed", healed, "--flores", P["flores"], "--langs",
+                          "en,de,ru,hi", "--world", f"{W}/eval_A.pt", "--out", f"{P['reports']}/ppl_written_eval_A.json"]})
     # Gate 2: interfaces on calibration worlds only, then evaluation on the frozen eval worlds
     AD = f"{P['runs']}/adapters"
     for m in METHODS:
@@ -376,6 +469,19 @@ def main():
     subprocess.call([PY, "-m", "wo.eval.decide"] + dec_args + ["--out", f"{P['reports']}/PHASE1_DECISION_draft.md"], cwd=ROOT)
     dec = json.load(open(f"{P['reports']}/PHASE1_DECISION_draft.json", encoding="utf-8"))["decision"]
     R.log(f"- Gates done {now()}: decision draft **{dec}** (all jobs ok: {ok})")
+    cp = f"{P['results']}/cost/written_ceiling_en_ceiling.jsonl"
+    if os.path.exists(cp):
+        acc, _ = score_dev(cp)
+        base_c = f"{g1}/vanilla_en_ceiling.jsonl"
+        b_acc = score_dev(base_c)[0] if os.path.exists(base_c) else float("nan")
+        R.log(f"- cost of writing (record only): English in-context ceiling {100*b_acc:.1f}% (base memory) -> "
+              f"{100*acc:.1f}% (written eval memory A loaded)")
+    pw = f"{P['reports']}/ppl_written_eval_A.json"
+    if os.path.exists(pw):
+        r = json.load(open(pw, encoding="utf-8"))
+        R.log("- cost of writing (record only): FLORES perplexity original / healed / written: "
+              + ", ".join(f"{l} {r['original'][l]:.2f} / {r['healed'][l]:.2f} / {r['written'][l]:.2f} "
+                          f"({100*r['written_rel_change_vs_original'][l]:+.2f}% vs original)" for l in r["original"]))
 
     # ------------------------------------------------------------------ stage 7: YELLOW tuning round
     if (dec == "YELLOW" or args.profile == "smoke") and not args.no_yellow_round:
