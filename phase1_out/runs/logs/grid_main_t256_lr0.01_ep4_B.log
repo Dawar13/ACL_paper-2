@@ -1,0 +1,7 @@
++ /home/ubuntu/write-once-acl27/repo/write-once/.venv/bin/python -m wo.train.write_smf --model Qwen/Qwen2.5-0.5B-Instruct --healed runs/healed_main --facts data/facts.jsonl --split dev --world B --t 256 --lr 0.01 --epochs 4 --n_para 8 --out runs/grid/main_t256_lr0.01_ep4/dev_B.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[write dev_B] epoch 0 loss 2.0351
+[write dev_B] epoch 1 loss 1.5931
+[write dev_B] epoch 2 loss 1.4015
+[write dev_B] epoch 3 loss 1.2841
+saved runs/grid/main_t256_lr0.01_ep4/dev_B.pt rows per layer: [369, 461, 1090]

@@ -1,0 +1,31 @@
+{
+ "name": "cost_ceiling_written_en",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "runs/worlds",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "eval",
+  "--langs",
+  "en",
+  "--conditions",
+  "ceiling",
+  "--tag",
+  "written_ceiling",
+  "--out",
+  "results/cost",
+  "--ceiling_world",
+  "runs/worlds/eval_A.pt"
+ ],
+ "seconds": 632.0557901859283,
+ "git": "fce0b2d",
+ "finished": "2026-12-27 13:17:31 UTC"
+}

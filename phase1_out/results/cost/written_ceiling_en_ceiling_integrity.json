@@ -1,0 +1,21 @@
+{
+ "memory_checksum_after_eval": "f5f6574f81e581ee77be85ac867abc8fe8552d7038e59104581ebd0ad3b3985c",
+ "args": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "healed": "runs/healed_main",
+  "worlds": "runs/worlds",
+  "facts": "data/facts.jsonl",
+  "data": "data",
+  "split": "eval",
+  "langs": "en",
+  "conditions": "ceiling",
+  "question_set": "questions",
+  "adapters": null,
+  "rank": 16,
+  "limit": null,
+  "generation": false,
+  "ceiling_world": "runs/worlds/eval_A.pt",
+  "tag": "written_ceiling",
+  "out": "results/cost"
+ }
+}

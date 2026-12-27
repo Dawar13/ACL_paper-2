@@ -1,0 +1,29 @@
+{
+ "name": "grid_main_t256_lr0.01_ep4_B",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "dev",
+  "--world",
+  "B",
+  "--t",
+  "256",
+  "--lr",
+  "0.01",
+  "--epochs",
+  "4",
+  "--n_para",
+  "8",
+  "--out",
+  "runs/grid/main_t256_lr0.01_ep4/dev_B.pt"
+ ],
+ "seconds": 144.02117562294006,
+ "git": "484339b",
+ "finished": "2026-12-27 10:13:35 UTC"
+}

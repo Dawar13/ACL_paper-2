@@ -1,0 +1,29 @@
+{
+ "name": "ceiling_main_ru",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "-",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "eval",
+  "--langs",
+  "ru",
+  "--conditions",
+  "ceiling",
+  "--tag",
+  "vanilla",
+  "--out",
+  "results/ceiling_main"
+ ],
+ "seconds": 688.0873069763184,
+ "git": "484339b",
+ "finished": "2026-12-27 10:22:39 UTC"
+}

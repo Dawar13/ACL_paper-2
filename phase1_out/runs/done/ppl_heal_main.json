@@ -1,0 +1,19 @@
+{
+ "name": "ppl_heal_main",
+ "argv": [
+  "wo.eval.ppl_check",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--flores",
+  "/home/ubuntu/flores200_dataset",
+  "--langs",
+  "en,de,ru,hi",
+  "--out",
+  "reports/ppl_heal_main.json"
+ ],
+ "seconds": 418.054958820343,
+ "git": "e3c2b5e",
+ "finished": "2026-12-27 12:02:10 UTC"
+}

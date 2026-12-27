@@ -1,0 +1,38 @@
++ /home/ubuntu/write-once-acl27/repo/write-once/.venv/bin/python -m wo.train.heal --model Qwen/Qwen2.5-0.5B-Instruct --layers 8,12,16 --text data/heal_text.jsonl --background data/background_text.jsonl --heldout data/heldout_text.jsonl --out runs/healed_topk64 --n_sub 256 --topk 32 --steps 3000 --topk 64
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+original perplexity {'en': 20.911320361721003, 'hi': 5.146841643481422, 'de': 26.07112882096252, 'ru': 11.697046648012845, 'fr': 18.40359504726392, 'ar': 18.54371026850988, 'zh': 34.30256152239845}
+heal step 0 loss 3.2254
+heal step 100 loss 2.3839
+heal step 200 loss 2.5846
+heal step 300 loss 2.5523
+heal step 400 loss 2.3436
+heal step 500 loss 2.2871
+heal step 600 loss 2.4076
+heal step 700 loss 2.6772
+heal step 800 loss 2.8353
+heal step 900 loss 3.0064
+heal step 1000 loss 2.1488
+heal step 1100 loss 2.2465
+heal step 1200 loss 2.9931
+heal step 1300 loss 2.6131
+heal step 1400 loss 2.6755
+heal step 1500 loss 2.4676
+heal step 1600 loss 2.7764
+heal step 1700 loss 2.6389
+heal step 1800 loss 2.1782
+heal step 1900 loss 2.2209
+heal step 2000 loss 2.2310
+heal step 2100 loss 2.7178
+heal step 2200 loss 2.2577
+heal step 2300 loss 2.4252
+heal step 2400 loss 2.9330
+heal step 2500 loss 2.0023
+heal step 2600 loss 2.2928
+heal step 2700 loss 2.3586
+heal step 2800 loss 2.0296
+heal step 2900 loss 2.3451
+/home/ubuntu/write-once-acl27/repo/write-once/wo/train/heal.py:153: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  "gates": [float(m.gate) for m in mems]}  # gate_init 0.1; a collapse to ~0 switches the memory off
+healed perplexity {'en': 19.02745918814909, 'hi': 4.4833932556828895, 'de': 22.87244121231049, 'ru': 10.557140816367458, 'fr': 15.49906749232925, 'ar': 11.918419625767857, 'zh': 29.77165770804381} relative change {'en': -0.09008810256765964, 'hi': -0.12890398301622574, 'de': -0.12269079833935392, 'ru': -0.09745244812194032, 'fr': -0.15782392230840192, 'ar': -0.3572796677045156, 'zh': -0.13208645690777654}
+saved healed memory; checksum 076173e7690beea5ad76916bf79f4d3e3c59bd9ca9a806826a12c3651834deef

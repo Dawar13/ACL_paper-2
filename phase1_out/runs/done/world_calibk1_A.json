@@ -1,0 +1,31 @@
+{
+ "name": "world_calib#1_A",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "calib",
+  "--world",
+  "A",
+  "--t",
+  "1000",
+  "--lr",
+  "0.03",
+  "--epochs",
+  "8",
+  "--n_para",
+  "16",
+  "--out",
+  "runs/worlds/calib#1_A.pt",
+  "--pair",
+  "#1"
+ ],
+ "seconds": 2264.3202183246613,
+ "git": "e3c2b5e",
+ "finished": "2026-12-27 12:57:23 UTC"
+}

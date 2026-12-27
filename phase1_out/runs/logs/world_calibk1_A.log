@@ -1,0 +1,11 @@
++ /home/ubuntu/write-once-acl27/repo/write-once/.venv/bin/python -m wo.train.write_smf --model Qwen/Qwen2.5-0.5B-Instruct --healed runs/healed_main --facts data/facts.jsonl --split calib --world A --t 1000 --lr 0.03 --epochs 8 --n_para 16 --out runs/worlds/calib#1_A.pt --pair #1
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[write calib#1_A] epoch 0 loss 1.3542
+[write calib#1_A] epoch 1 loss 1.4380
+[write calib#1_A] epoch 2 loss 1.1470
+[write calib#1_A] epoch 3 loss 1.3277
+[write calib#1_A] epoch 4 loss 1.2852
+[write calib#1_A] epoch 5 loss 1.1533
+[write calib#1_A] epoch 6 loss 1.2082
+[write calib#1_A] epoch 7 loss 1.1512
+saved runs/worlds/calib#1_A.pt rows per layer: [2314, 1507, 14253]

@@ -1,0 +1,29 @@
+{
+ "name": "grid_main_t1000_lr0.03_ep8_B",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "dev",
+  "--world",
+  "B",
+  "--t",
+  "1000",
+  "--lr",
+  "0.03",
+  "--epochs",
+  "8",
+  "--n_para",
+  "8",
+  "--out",
+  "runs/grid/main_t1000_lr0.03_ep8/dev_B.pt"
+ ],
+ "seconds": 158.0177595615387,
+ "git": "484339b",
+ "finished": "2026-12-27 10:22:57 UTC"
+}

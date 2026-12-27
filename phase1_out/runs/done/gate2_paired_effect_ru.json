@@ -1,0 +1,31 @@
+{
+ "name": "gate2_paired_effect_ru",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "runs/worlds",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "eval",
+  "--langs",
+  "ru",
+  "--conditions",
+  "memory",
+  "--tag",
+  "paired_effect",
+  "--out",
+  "results/gate2",
+  "--adapters",
+  "runs/adapters/paired_effect.pt"
+ ],
+ "seconds": 390.0184383392334,
+ "git": "fce0b2d",
+ "finished": "2026-12-27 13:32:17 UTC"
+}

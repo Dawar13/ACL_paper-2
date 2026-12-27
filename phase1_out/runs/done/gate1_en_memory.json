@@ -1,0 +1,29 @@
+{
+ "name": "gate1_en_memory",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "runs/worlds",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "eval",
+  "--langs",
+  "en",
+  "--conditions",
+  "memory",
+  "--tag",
+  "vanilla",
+  "--out",
+  "results/gate1"
+ ],
+ "seconds": 610.0545012950897,
+ "git": "fce0b2d",
+ "finished": "2026-12-27 13:17:09 UTC"
+}

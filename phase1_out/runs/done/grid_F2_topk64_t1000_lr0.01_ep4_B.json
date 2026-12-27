@@ -1,0 +1,29 @@
+{
+ "name": "grid_F2_topk64_t1000_lr0.01_ep4_B",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_topk64",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "dev",
+  "--world",
+  "B",
+  "--t",
+  "1000",
+  "--lr",
+  "0.01",
+  "--epochs",
+  "4",
+  "--n_para",
+  "16",
+  "--out",
+  "runs/grid/F2_topk64_t1000_lr0.01_ep4/dev_B.pt"
+ ],
+ "seconds": 250.03300309181213,
+ "git": "484339b",
+ "finished": "2026-12-27 10:47:33 UTC"
+}

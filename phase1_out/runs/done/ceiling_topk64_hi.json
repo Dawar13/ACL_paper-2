@@ -1,0 +1,29 @@
+{
+ "name": "ceiling_topk64_hi",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_topk64",
+  "--worlds",
+  "-",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "eval",
+  "--langs",
+  "hi",
+  "--conditions",
+  "ceiling",
+  "--tag",
+  "vanilla",
+  "--out",
+  "results/ceiling_topk64"
+ ],
+ "seconds": 868.0995814800262,
+ "git": "484339b",
+ "finished": "2026-12-27 10:57:51 UTC"
+}

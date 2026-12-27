@@ -1,0 +1,36 @@
++ /home/ubuntu/write-once-acl27/repo/write-once/.venv/bin/python -m wo.train.train_interfaces --model Qwen/Qwen2.5-0.5B-Instruct --healed runs/healed_main --worlds runs/worlds --facts data/facts.jsonl --data data --langs de,ru,hi --method paired_effect --steps 1500 --rank 16 --pairs #0,#1,#2,#3 --seed 0 --out runs/adapters/paired_effect.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ubuntu/write-once-acl27/repo/write-once/wo/train/train_interfaces.py:183: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  terms["route"] = terms.get("route", 0.0) + float(term)
+[paired_effect] step 0 lang de loss 21.5139 route=0.0491 outalign=0.1638 answer=13.6586 effect=5.0526 stable=2.5898
+[paired_effect] step 50 lang de loss 22.4436 route=0.0447 outalign=0.1199 answer=14.9710 effect=3.7240 stable=3.5840
+[paired_effect] step 100 lang hi loss 20.5800 route=0.0884 outalign=0.2532 answer=16.1624 effect=3.3572 stable=0.7189
+[paired_effect] step 150 lang hi loss 18.3604 route=0.0765 outalign=0.2065 answer=15.5396 effect=1.5984 stable=0.9393
+[paired_effect] step 200 lang hi loss 16.0555 route=0.0673 outalign=0.1955 answer=13.7622 effect=1.4896 stable=0.5408
+[paired_effect] step 250 lang hi loss 17.3690 route=0.0723 outalign=0.1840 answer=14.0229 effect=2.0669 stable=1.0229
+[paired_effect] step 300 lang de loss 8.0900 route=0.0241 outalign=0.0794 answer=5.0342 effect=2.4611 stable=0.4912
+[paired_effect] step 350 lang de loss 7.1973 route=0.0313 outalign=0.1136 answer=4.9536 effect=1.7242 stable=0.3746
+[paired_effect] step 400 lang de loss 6.2759 route=0.0379 outalign=0.1173 answer=4.4730 effect=1.4791 stable=0.1685
+[paired_effect] step 450 lang de loss 6.4505 route=0.0324 outalign=0.1255 answer=4.4231 effect=1.5873 stable=0.2821
+[paired_effect] step 500 lang ru loss 6.6584 route=0.0632 outalign=0.1745 answer=4.4529 effect=1.6428 stable=0.3251
+[paired_effect] step 550 lang de loss 5.7918 route=0.0377 outalign=0.1209 answer=4.1050 effect=1.3194 stable=0.2087
+[paired_effect] step 600 lang ru loss 6.1836 route=0.0593 outalign=0.1709 answer=4.4883 effect=1.2668 stable=0.1984
+[paired_effect] step 650 lang ru loss 5.8188 route=0.0642 outalign=0.1671 answer=4.4582 effect=1.0075 stable=0.1218
+[paired_effect] step 700 lang ru loss 5.6676 route=0.0596 outalign=0.1707 answer=3.7452 effect=1.4171 stable=0.2750
+[paired_effect] step 750 lang hi loss 9.7529 route=0.0640 outalign=0.2078 answer=7.0982 effect=1.8434 stable=0.5393
+[paired_effect] step 800 lang ru loss 6.1270 route=0.0641 outalign=0.1753 answer=4.3813 effect=1.2579 stable=0.2484
+[paired_effect] step 850 lang de loss 3.8629 route=0.0252 outalign=0.1221 answer=2.6216 effect=0.8494 stable=0.2445
+[paired_effect] step 900 lang de loss 4.0267 route=0.0273 outalign=0.1265 answer=3.0077 effect=0.5930 stable=0.2722
+[paired_effect] step 950 lang ru loss 5.4717 route=0.0573 outalign=0.1824 answer=3.7463 effect=1.2935 stable=0.1922
+[paired_effect] step 1000 lang de loss 4.6761 route=0.0322 outalign=0.1035 answer=3.2720 effect=0.9968 stable=0.2715
+[paired_effect] step 1050 lang ru loss 4.8940 route=0.0669 outalign=0.1733 answer=3.7115 effect=0.7170 stable=0.2253
+[paired_effect] step 1100 lang de loss 4.1415 route=0.0350 outalign=0.1139 answer=3.1024 effect=0.6618 stable=0.2284
+[paired_effect] step 1150 lang de loss 4.9687 route=0.0357 outalign=0.1224 answer=3.3586 effect=1.1603 stable=0.2916
+[paired_effect] step 1200 lang de loss 4.9273 route=0.0322 outalign=0.1744 answer=2.7741 effect=1.5985 stable=0.3482
+[paired_effect] step 1250 lang hi loss 7.7418 route=0.0729 outalign=0.1844 answer=4.6381 effect=2.4753 stable=0.3711
+[paired_effect] step 1300 lang de loss 5.4458 route=0.0344 outalign=0.1467 answer=3.5024 effect=1.6451 stable=0.1171
+[paired_effect] step 1350 lang ru loss 5.7142 route=0.0631 outalign=0.1708 answer=3.7526 effect=1.4477 stable=0.2800
+[paired_effect] step 1400 lang hi loss 5.5034 route=0.0604 outalign=0.1587 answer=4.2931 effect=0.7003 stable=0.2908
+[paired_effect] step 1450 lang de loss 4.4844 route=0.0293 outalign=0.1433 answer=2.8212 effect=1.3829 stable=0.1078
+saved runs/adapters/paired_effect.pt

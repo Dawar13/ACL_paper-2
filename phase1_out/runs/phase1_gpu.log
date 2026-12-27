@@ -1,0 +1,529 @@
+[start 2026-12-27 10:04:01 UTC] heal_main
+[done  2026-12-27 10:11:09 UTC] heal_main (7.1 min)
+[start 2026-12-27 10:11:11 UTC] ceiling_main_en
+[start 2026-12-27 10:11:11 UTC] ceiling_main_de
+[start 2026-12-27 10:11:11 UTC] ceiling_main_ru
+[start 2026-12-27 10:11:11 UTC] ceiling_main_hi
+[start 2026-12-27 10:11:11 UTC] grid_main_t256_lr0.01_ep4_A
+[start 2026-12-27 10:11:11 UTC] grid_main_t256_lr0.01_ep4_B
+[start 2026-12-27 10:11:11 UTC] grid_main_t256_lr0.03_ep4_A
+[start 2026-12-27 10:11:11 UTC] grid_main_t256_lr0.03_ep4_B
+[start 2026-12-27 10:11:11 UTC] grid_main_t1000_lr0.01_ep4_A
+[start 2026-12-27 10:11:11 UTC] grid_main_t1000_lr0.01_ep4_B
+[done  2026-12-27 10:13:31 UTC] grid_main_t256_lr0.01_ep4_A (2.3 min)
+[start 2026-12-27 10:13:33 UTC] grid_main_t1000_lr0.03_ep4_A
+[done  2026-12-27 10:13:33 UTC] grid_main_t256_lr0.03_ep4_A (2.4 min)
+[done  2026-12-27 10:13:33 UTC] grid_main_t256_lr0.03_ep4_B (2.4 min)
+[done  2026-12-27 10:13:33 UTC] grid_main_t1000_lr0.01_ep4_A (2.4 min)
+[done  2026-12-27 10:13:33 UTC] grid_main_t1000_lr0.01_ep4_B (2.4 min)
+[start 2026-12-27 10:13:35 UTC] grid_main_t256_lr0.03_ep4_eval
+[start 2026-12-27 10:13:35 UTC] grid_main_t1000_lr0.01_ep4_eval
+[start 2026-12-27 10:13:35 UTC] grid_main_t1000_lr0.03_ep4_B
+[start 2026-12-27 10:13:35 UTC] grid_main_t256_lr0.01_ep8_A
+[done  2026-12-27 10:13:35 UTC] grid_main_t256_lr0.01_ep4_B (2.4 min)
+[start 2026-12-27 10:13:37 UTC] grid_main_t256_lr0.01_ep4_eval
+[done  2026-12-27 10:15:35 UTC] grid_main_t1000_lr0.03_ep4_A (2.0 min)
+[start 2026-12-27 10:15:37 UTC] grid_main_t256_lr0.01_ep8_B
+[done  2026-12-27 10:15:41 UTC] grid_main_t1000_lr0.03_ep4_B (2.1 min)
+[start 2026-12-27 10:15:43 UTC] grid_main_t1000_lr0.03_ep4_eval
+[done  2026-12-27 10:16:09 UTC] grid_main_t256_lr0.03_ep4_eval (2.6 min)
+[done  2026-12-27 10:16:09 UTC] grid_main_t1000_lr0.01_ep4_eval (2.6 min)
+[start 2026-12-27 10:16:11 UTC] grid_main_t256_lr0.03_ep8_A
+[start 2026-12-27 10:16:11 UTC] grid_main_t256_lr0.03_ep8_B
+[done  2026-12-27 10:16:11 UTC] grid_main_t256_lr0.01_ep4_eval (2.6 min)
+[start 2026-12-27 10:16:13 UTC] grid_main_t1000_lr0.01_ep8_A
+[done  2026-12-27 10:17:07 UTC] grid_main_t256_lr0.01_ep8_A (3.5 min)
+[start 2026-12-27 10:17:09 UTC] grid_main_t1000_lr0.01_ep8_B
+[done  2026-12-27 10:18:31 UTC] grid_main_t1000_lr0.03_ep4_eval (2.8 min)
+[start 2026-12-27 10:18:33 UTC] grid_main_t1000_lr0.03_ep8_A
+[done  2026-12-27 10:19:33 UTC] grid_main_t256_lr0.01_ep8_B (3.9 min)
+[start 2026-12-27 10:19:35 UTC] grid_main_t256_lr0.01_ep8_eval
+[done  2026-12-27 10:20:17 UTC] grid_main_t256_lr0.03_ep8_B (4.1 min)
+[start 2026-12-27 10:20:19 UTC] grid_main_t1000_lr0.03_ep8_B
+[done  2026-12-27 10:20:21 UTC] grid_main_t256_lr0.03_ep8_A (4.2 min)
+[done  2026-12-27 10:20:21 UTC] grid_main_t1000_lr0.01_ep8_A (4.1 min)
+[start 2026-12-27 10:20:23 UTC] grid_main_t256_lr0.03_ep8_eval
+[done  2026-12-27 10:21:05 UTC] grid_main_t1000_lr0.01_ep8_B (3.9 min)
+[start 2026-12-27 10:21:07 UTC] grid_main_t1000_lr0.01_ep8_eval
+[done  2026-12-27 10:22:05 UTC] grid_main_t256_lr0.01_ep8_eval (2.5 min)
+[done  2026-12-27 10:22:09 UTC] grid_main_t1000_lr0.03_ep8_A (3.6 min)
+[done  2026-12-27 10:22:29 UTC] ceiling_main_en (11.3 min)
+[done  2026-12-27 10:22:33 UTC] ceiling_main_de (11.4 min)
+[done  2026-12-27 10:22:37 UTC] grid_main_t256_lr0.03_ep8_eval (2.2 min)
+[done  2026-12-27 10:22:39 UTC] ceiling_main_ru (11.5 min)
+[done  2026-12-27 10:22:45 UTC] ceiling_main_hi (11.6 min)
+[done  2026-12-27 10:22:51 UTC] grid_main_t1000_lr0.01_ep8_eval (1.7 min)
+[done  2026-12-27 10:22:57 UTC] grid_main_t1000_lr0.03_ep8_B (2.6 min)
+[start 2026-12-27 10:22:59 UTC] grid_main_t1000_lr0.03_ep8_eval
+[done  2026-12-27 10:23:37 UTC] grid_main_t1000_lr0.03_ep8_eval (0.6 min)
+[skip] heal_main (done)
+[skip] ceiling_main_en (done)
+[skip] ceiling_main_de (done)
+[skip] ceiling_main_ru (done)
+[skip] ceiling_main_hi (done)
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t256_lr0.01_ep4_A
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t256_lr0.01_ep4_B
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t256_lr0.03_ep4_A
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t256_lr0.03_ep4_B
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t1000_lr0.01_ep4_A
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t1000_lr0.01_ep4_B
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t1000_lr0.03_ep4_A
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t1000_lr0.03_ep4_B
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t256_lr0.01_ep8_A
+[start 2026-12-27 10:23:39 UTC] grid_F1_para16_t256_lr0.01_ep8_B
+[done  2026-12-27 10:27:55 UTC] grid_F1_para16_t1000_lr0.01_ep4_A (4.3 min)
+[start 2026-12-27 10:27:57 UTC] grid_F1_para16_t256_lr0.03_ep8_A
+[done  2026-12-27 10:28:01 UTC] grid_F1_para16_t1000_lr0.03_ep4_B (4.4 min)
+[start 2026-12-27 10:28:03 UTC] grid_F1_para16_t256_lr0.03_ep8_B
+[done  2026-12-27 10:28:03 UTC] grid_F1_para16_t256_lr0.03_ep4_A (4.4 min)
+[start 2026-12-27 10:28:05 UTC] grid_F1_para16_t1000_lr0.01_ep8_A
+[done  2026-12-27 10:28:09 UTC] grid_F1_para16_t256_lr0.03_ep4_B (4.5 min)
+[start 2026-12-27 10:28:11 UTC] grid_F1_para16_t256_lr0.03_ep4_eval
+[done  2026-12-27 10:28:11 UTC] grid_F1_para16_t256_lr0.01_ep4_A (4.5 min)
+[done  2026-12-27 10:28:11 UTC] grid_F1_para16_t256_lr0.01_ep4_B (4.5 min)
+[done  2026-12-27 10:28:11 UTC] grid_F1_para16_t1000_lr0.01_ep4_B (4.5 min)
+[done  2026-12-27 10:28:11 UTC] grid_F1_para16_t1000_lr0.03_ep4_A (4.5 min)
+[start 2026-12-27 10:28:13 UTC] grid_F1_para16_t256_lr0.01_ep4_eval
+[start 2026-12-27 10:28:13 UTC] grid_F1_para16_t1000_lr0.01_ep4_eval
+[start 2026-12-27 10:28:13 UTC] grid_F1_para16_t1000_lr0.03_ep4_eval
+[start 2026-12-27 10:28:13 UTC] grid_F1_para16_t1000_lr0.01_ep8_B
+[done  2026-12-27 10:30:33 UTC] grid_F1_para16_t256_lr0.01_ep8_B (6.9 min)
+[start 2026-12-27 10:30:35 UTC] grid_F1_para16_t1000_lr0.03_ep8_A
+[done  2026-12-27 10:30:39 UTC] grid_F1_para16_t256_lr0.01_ep8_A (7.0 min)
+[start 2026-12-27 10:30:41 UTC] grid_F1_para16_t256_lr0.01_ep8_eval
+[done  2026-12-27 10:31:09 UTC] grid_F1_para16_t256_lr0.03_ep4_eval (3.0 min)
+[start 2026-12-27 10:31:11 UTC] grid_F1_para16_t1000_lr0.03_ep8_B
+[done  2026-12-27 10:31:11 UTC] grid_F1_para16_t256_lr0.01_ep4_eval (3.0 min)
+[done  2026-12-27 10:31:13 UTC] grid_F1_para16_t1000_lr0.01_ep4_eval (3.0 min)
+[done  2026-12-27 10:31:13 UTC] grid_F1_para16_t1000_lr0.03_ep4_eval (3.0 min)
+[done  2026-12-27 10:33:19 UTC] grid_F1_para16_t256_lr0.01_ep8_eval (2.6 min)
+[done  2026-12-27 10:33:59 UTC] grid_F1_para16_t256_lr0.03_ep8_A (6.0 min)
+[done  2026-12-27 10:34:01 UTC] grid_F1_para16_t256_lr0.03_ep8_B (6.0 min)
+[start 2026-12-27 10:34:03 UTC] grid_F1_para16_t256_lr0.03_ep8_eval
+[done  2026-12-27 10:34:05 UTC] grid_F1_para16_t1000_lr0.01_ep8_A (6.0 min)
+[done  2026-12-27 10:34:09 UTC] grid_F1_para16_t1000_lr0.01_ep8_B (5.9 min)
+[start 2026-12-27 10:34:11 UTC] grid_F1_para16_t1000_lr0.01_ep8_eval
+[done  2026-12-27 10:35:07 UTC] grid_F1_para16_t1000_lr0.03_ep8_A (4.5 min)
+[done  2026-12-27 10:35:19 UTC] grid_F1_para16_t256_lr0.03_ep8_eval (1.3 min)
+[done  2026-12-27 10:35:23 UTC] grid_F1_para16_t1000_lr0.03_ep8_B (4.2 min)
+[start 2026-12-27 10:35:25 UTC] grid_F1_para16_t1000_lr0.03_ep8_eval
+[done  2026-12-27 10:35:25 UTC] grid_F1_para16_t1000_lr0.01_ep8_eval (1.2 min)
+[done  2026-12-27 10:36:03 UTC] grid_F1_para16_t1000_lr0.03_ep8_eval (0.6 min)
+[start 2026-12-27 10:36:05 UTC] heal_topk64
+[done  2026-12-27 10:43:21 UTC] heal_topk64 (7.3 min)
+[start 2026-12-27 10:43:23 UTC] ceiling_topk64_en
+[start 2026-12-27 10:43:23 UTC] ceiling_topk64_de
+[start 2026-12-27 10:43:23 UTC] ceiling_topk64_ru
+[start 2026-12-27 10:43:23 UTC] ceiling_topk64_hi
+[start 2026-12-27 10:43:23 UTC] grid_F2_topk64_t256_lr0.01_ep4_A
+[start 2026-12-27 10:43:23 UTC] grid_F2_topk64_t256_lr0.01_ep4_B
+[start 2026-12-27 10:43:23 UTC] grid_F2_topk64_t256_lr0.03_ep4_A
+[start 2026-12-27 10:43:23 UTC] grid_F2_topk64_t256_lr0.03_ep4_B
+[start 2026-12-27 10:43:23 UTC] grid_F2_topk64_t1000_lr0.01_ep4_A
+[start 2026-12-27 10:43:23 UTC] grid_F2_topk64_t1000_lr0.01_ep4_B
+[done  2026-12-27 10:47:21 UTC] grid_F2_topk64_t256_lr0.01_ep4_B (4.0 min)
+[start 2026-12-27 10:47:23 UTC] grid_F2_topk64_t1000_lr0.03_ep4_A
+[done  2026-12-27 10:47:25 UTC] grid_F2_topk64_t256_lr0.03_ep4_A (4.0 min)
+[start 2026-12-27 10:47:27 UTC] grid_F2_topk64_t1000_lr0.03_ep4_B
+[done  2026-12-27 10:47:31 UTC] grid_F2_topk64_t1000_lr0.01_ep4_A (4.1 min)
+[start 2026-12-27 10:47:33 UTC] grid_F2_topk64_t256_lr0.01_ep8_A
+[done  2026-12-27 10:47:33 UTC] grid_F2_topk64_t256_lr0.01_ep4_A (4.2 min)
+[done  2026-12-27 10:47:33 UTC] grid_F2_topk64_t256_lr0.03_ep4_B (4.2 min)
+[done  2026-12-27 10:47:33 UTC] grid_F2_topk64_t1000_lr0.01_ep4_B (4.2 min)
+[start 2026-12-27 10:47:35 UTC] grid_F2_topk64_t256_lr0.01_ep4_eval
+[start 2026-12-27 10:47:35 UTC] grid_F2_topk64_t256_lr0.03_ep4_eval
+[start 2026-12-27 10:47:35 UTC] grid_F2_topk64_t1000_lr0.01_ep4_eval
+[done  2026-12-27 10:50:29 UTC] grid_F2_topk64_t256_lr0.01_ep4_eval (2.9 min)
+[done  2026-12-27 10:50:29 UTC] grid_F2_topk64_t256_lr0.03_ep4_eval (2.9 min)
+[done  2026-12-27 10:50:29 UTC] grid_F2_topk64_t1000_lr0.01_ep4_eval (2.9 min)
+[start 2026-12-27 10:50:31 UTC] grid_F2_topk64_t256_lr0.01_ep8_B
+[start 2026-12-27 10:50:31 UTC] grid_F2_topk64_t256_lr0.03_ep8_A
+[start 2026-12-27 10:50:31 UTC] grid_F2_topk64_t256_lr0.03_ep8_B
+[done  2026-12-27 10:50:51 UTC] grid_F2_topk64_t1000_lr0.03_ep4_A (3.5 min)
+[start 2026-12-27 10:50:53 UTC] grid_F2_topk64_t1000_lr0.01_ep8_A
+[done  2026-12-27 10:50:55 UTC] grid_F2_topk64_t1000_lr0.03_ep4_B (3.5 min)
+[start 2026-12-27 10:50:57 UTC] grid_F2_topk64_t1000_lr0.03_ep4_eval
+[done  2026-12-27 10:54:15 UTC] grid_F2_topk64_t1000_lr0.03_ep4_eval (3.3 min)
+[start 2026-12-27 10:54:17 UTC] grid_F2_topk64_t1000_lr0.01_ep8_B
+[done  2026-12-27 10:54:19 UTC] grid_F2_topk64_t256_lr0.01_ep8_A (6.8 min)
+[start 2026-12-27 10:54:21 UTC] grid_F2_topk64_t1000_lr0.03_ep8_A
+[done  2026-12-27 10:56:49 UTC] ceiling_topk64_en (13.4 min)
+[start 2026-12-27 10:56:51 UTC] grid_F2_topk64_t1000_lr0.03_ep8_B
+[done  2026-12-27 10:57:05 UTC] ceiling_topk64_de (13.7 min)
+[done  2026-12-27 10:57:19 UTC] ceiling_topk64_ru (13.9 min)
+[done  2026-12-27 10:57:51 UTC] ceiling_topk64_hi (14.5 min)
+[done  2026-12-27 10:58:01 UTC] grid_F2_topk64_t256_lr0.01_ep8_B (7.5 min)
+[done  2026-12-27 10:58:01 UTC] grid_F2_topk64_t256_lr0.03_ep8_B (7.5 min)
+[start 2026-12-27 10:58:03 UTC] grid_F2_topk64_t256_lr0.01_ep8_eval
+[done  2026-12-27 10:58:03 UTC] grid_F2_topk64_t256_lr0.03_ep8_A (7.5 min)
+[start 2026-12-27 10:58:05 UTC] grid_F2_topk64_t256_lr0.03_ep8_eval
+[done  2026-12-27 10:58:11 UTC] grid_F2_topk64_t1000_lr0.01_ep8_A (7.3 min)
+[done  2026-12-27 10:59:58 UTC] grid_F2_topk64_t1000_lr0.01_ep8_B (5.7 min)
+[done  2026-12-27 10:59:58 UTC] grid_F2_topk64_t256_lr0.01_ep8_eval (1.9 min)
+[start 2026-12-27 11:00:00 UTC] grid_F2_topk64_t1000_lr0.01_ep8_eval
+[done  2026-12-27 11:00:00 UTC] grid_F2_topk64_t1000_lr0.03_ep8_A (5.6 min)
+[done  2026-12-27 11:00:00 UTC] grid_F2_topk64_t256_lr0.03_ep8_eval (1.9 min)
+[done  2026-12-27 11:00:36 UTC] grid_F2_topk64_t1000_lr0.03_ep8_B (3.7 min)
+[start 2026-12-27 11:00:38 UTC] grid_F2_topk64_t1000_lr0.03_ep8_eval
+[done  2026-12-27 11:00:46 UTC] grid_F2_topk64_t1000_lr0.01_ep8_eval (0.8 min)
+[done  2026-12-27 11:01:18 UTC] grid_F2_topk64_t1000_lr0.03_ep8_eval (0.7 min)
+[start 2026-12-27 11:01:20 UTC] world_eval_A
+[start 2026-12-27 11:01:20 UTC] world_eval_B
+[start 2026-12-27 11:01:20 UTC] world_calib#0_A
+[start 2026-12-27 11:01:20 UTC] world_calib#0_B
+[start 2026-12-27 11:01:20 UTC] world_calib#1_A
+[start 2026-12-27 11:01:20 UTC] world_calib#1_B
+[start 2026-12-27 11:01:20 UTC] world_calib#2_A
+[start 2026-12-27 11:01:20 UTC] world_calib#2_B
+[start 2026-12-27 11:01:20 UTC] world_calib#3_A
+[start 2026-12-27 11:01:20 UTC] world_calib#3_B
+[done  2026-12-27 11:37:34 UTC] world_calib#2_B (36.2 min)
+[done  2026-12-27 11:37:34 UTC] world_calib#3_B (36.2 min)
+[done  2026-12-27 11:37:36 UTC] world_calib#0_A (36.3 min)
+[done  2026-12-27 11:37:36 UTC] world_calib#0_B (36.3 min)
+[done  2026-12-27 11:37:36 UTC] world_calib#2_A (36.3 min)
+[done  2026-12-27 11:37:36 UTC] world_calib#3_A (36.3 min)
+[done  2026-12-27 11:37:38 UTC] world_calib#1_A (36.3 min)
+[done  2026-12-27 11:37:38 UTC] world_calib#1_B (36.3 min)
+=== relaunch Sun Dec 27 11:55:11 UTC 2026 (founder decisions 27 Dec) ===
+[skip] heal_main (done)
+[skip] ceiling_main_en (done)
+[skip] ceiling_main_de (done)
+[skip] ceiling_main_ru (done)
+[skip] ceiling_main_hi (done)
+[skip] heal_topk64 (done)
+[skip] ceiling_topk64_en (done)
+[skip] ceiling_topk64_de (done)
+[skip] ceiling_topk64_ru (done)
+[skip] ceiling_topk64_hi (done)
+[start 2026-12-27 11:55:12 UTC] ppl_heal_main
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t2000_lr0.05_ep16_A
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t2000_lr0.05_ep16_B
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t4000_lr0.1_ep16_A
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t4000_lr0.1_ep16_B
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t2000_lr0.05_ep12_A
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t2000_lr0.05_ep12_B
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t2000_lr0.1_ep12_A
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t2000_lr0.1_ep12_B
+[start 2026-12-27 11:55:12 UTC] grid_v2_main_t4000_lr0.05_ep12_A
+[done  2026-12-27 12:02:10 UTC] ppl_heal_main (7.0 min)
+[start 2026-12-27 12:02:12 UTC] grid_v2_main_t4000_lr0.05_ep12_B
+[done  2026-12-27 12:09:47 UTC] grid_v2_main_t2000_lr0.05_ep12_B (14.6 min)
+[start 2026-12-27 12:09:49 UTC] grid_v2_main_t1000_lr0.03_ep8_A
+[done  2026-12-27 12:10:05 UTC] grid_v2_main_t2000_lr0.05_ep12_A (14.9 min)
+[start 2026-12-27 12:10:07 UTC] grid_v2_main_t2000_lr0.05_ep12_eval
+[done  2026-12-27 12:10:07 UTC] grid_v2_main_t2000_lr0.1_ep12_A (14.9 min)
+[start 2026-12-27 12:10:09 UTC] grid_v2_main_t1000_lr0.03_ep8_B
+[done  2026-12-27 12:10:11 UTC] grid_v2_main_t4000_lr0.05_ep12_A (15.0 min)
+[start 2026-12-27 12:10:13 UTC] ppl_heal_topk64
+[done  2026-12-27 12:10:15 UTC] grid_v2_main_t2000_lr0.1_ep12_B (15.0 min)
+[start 2026-12-27 12:10:17 UTC] grid_v2_main_t2000_lr0.1_ep12_eval
+[done  2026-12-27 12:14:01 UTC] grid_v2_main_t4000_lr0.1_ep16_A (18.8 min)
+[start 2026-12-27 12:14:03 UTC] grid_v2_topk64_t1000_lr0.03_ep8_A
+[done  2026-12-27 12:14:07 UTC] grid_v2_main_t2000_lr0.05_ep12_eval (4.0 min)
+[start 2026-12-27 12:14:09 UTC] grid_v2_topk64_t1000_lr0.03_ep8_B
+[done  2026-12-27 12:14:09 UTC] grid_v2_main_t2000_lr0.05_ep16_A (18.9 min)
+[done  2026-12-27 12:14:15 UTC] grid_v2_main_t2000_lr0.1_ep12_eval (4.0 min)
+[done  2026-12-27 12:14:17 UTC] grid_v2_main_t2000_lr0.05_ep16_B (19.1 min)
+[start 2026-12-27 12:14:19 UTC] grid_v2_main_t2000_lr0.05_ep16_eval
+[done  2026-12-27 12:14:21 UTC] grid_v2_main_t4000_lr0.1_ep16_B (19.1 min)
+[start 2026-12-27 12:14:23 UTC] grid_v2_main_t4000_lr0.1_ep16_eval
+[done  2026-12-27 12:15:41 UTC] grid_v2_main_t4000_lr0.05_ep12_B (13.5 min)
+[start 2026-12-27 12:15:43 UTC] grid_v2_main_t4000_lr0.05_ep12_eval
+[done  2026-12-27 12:16:09 UTC] ppl_heal_topk64 (5.9 min)
+[done  2026-12-27 12:17:15 UTC] grid_v2_main_t2000_lr0.05_ep16_eval (2.9 min)
+[done  2026-12-27 12:17:17 UTC] grid_v2_main_t4000_lr0.1_ep16_eval (2.9 min)
+[done  2026-12-27 12:17:31 UTC] grid_v2_main_t1000_lr0.03_ep8_A (7.7 min)
+[done  2026-12-27 12:17:39 UTC] grid_v2_main_t1000_lr0.03_ep8_B (7.5 min)
+[start 2026-12-27 12:17:41 UTC] grid_v2_main_t1000_lr0.03_ep8_eval
+[done  2026-12-27 12:17:47 UTC] grid_v2_main_t4000_lr0.05_ep12_eval (2.1 min)
+[done  2026-12-27 12:18:57 UTC] grid_v2_topk64_t1000_lr0.03_ep8_A (4.9 min)
+[done  2026-12-27 12:18:57 UTC] grid_v2_topk64_t1000_lr0.03_ep8_B (4.8 min)
+[start 2026-12-27 12:18:59 UTC] grid_v2_topk64_t1000_lr0.03_ep8_eval
+[done  2026-12-27 12:18:59 UTC] grid_v2_main_t1000_lr0.03_ep8_eval (1.3 min)
+[done  2026-12-27 12:19:37 UTC] grid_v2_topk64_t1000_lr0.03_ep8_eval (0.6 min)
+[start 2026-12-27 12:19:39 UTC] world_eval_A
+[start 2026-12-27 12:19:39 UTC] world_eval_B
+[start 2026-12-27 12:19:39 UTC] world_calib#0_A
+[start 2026-12-27 12:19:39 UTC] world_calib#0_B
+[start 2026-12-27 12:19:39 UTC] world_calib#1_A
+[start 2026-12-27 12:19:39 UTC] world_calib#1_B
+[start 2026-12-27 12:19:39 UTC] world_calib#2_A
+[start 2026-12-27 12:19:39 UTC] world_calib#2_B
+[start 2026-12-27 12:19:39 UTC] world_calib#3_A
+[start 2026-12-27 12:19:39 UTC] world_calib#3_B
+[done  2026-12-27 12:57:13 UTC] world_calib#3_A (37.6 min)
+[done  2026-12-27 12:57:19 UTC] world_calib#3_B (37.7 min)
+[done  2026-12-27 12:57:23 UTC] world_calib#1_A (37.7 min)
+[done  2026-12-27 12:57:33 UTC] world_calib#0_B (37.9 min)
+[done  2026-12-27 12:57:37 UTC] world_calib#2_B (38.0 min)
+[done  2026-12-27 12:57:39 UTC] world_calib#0_A (38.0 min)
+[done  2026-12-27 12:57:39 UTC] world_calib#1_B (38.0 min)
+[done  2026-12-27 12:57:41 UTC] world_calib#2_A (38.0 min)
+[done  2026-12-27 12:59:35 UTC] world_eval_A (39.9 min)
+[done  2026-12-27 12:59:39 UTC] world_eval_B (40.0 min)
+[start 2026-12-27 12:59:41 UTC] gate1_en_memory
+[start 2026-12-27 12:59:41 UTC] gate1_de_memory
+[start 2026-12-27 12:59:41 UTC] gate1_ru_memory
+[start 2026-12-27 12:59:41 UTC] gate1_hi_memory
+[start 2026-12-27 12:59:41 UTC] gate1_de_replay
+[start 2026-12-27 12:59:41 UTC] gate1_ru_replay
+[start 2026-12-27 12:59:41 UTC] gate1_hi_replay
+[start 2026-12-27 12:59:41 UTC] cost_ceiling_written_en
+[start 2026-12-27 12:59:41 UTC] ppl_written_eval_A
+[start 2026-12-27 12:59:41 UTC] train_align2
+stopped orchestrator 7725
+=== relaunch Sun Dec 27 13:04:23 UTC 2026 (critical-path order, no YELLOW round; adopted worlds) ===
+[skip] heal_main (done)
+[skip] ceiling_main_en (done)
+[skip] ceiling_main_de (done)
+[skip] ceiling_main_ru (done)
+[skip] ceiling_main_hi (done)
+[skip] ppl_heal_main (done)
+[skip] grid_v2_main_t2000_lr0.05_ep16_A (done)
+[skip] grid_v2_main_t2000_lr0.05_ep16_B (done)
+[skip] grid_v2_main_t2000_lr0.05_ep16_eval (done)
+[skip] grid_v2_main_t4000_lr0.1_ep16_A (done)
+[skip] grid_v2_main_t4000_lr0.1_ep16_B (done)
+[skip] grid_v2_main_t4000_lr0.1_ep16_eval (done)
+[skip] grid_v2_main_t2000_lr0.05_ep12_A (done)
+[skip] grid_v2_main_t2000_lr0.05_ep12_B (done)
+[skip] grid_v2_main_t2000_lr0.05_ep12_eval (done)
+[skip] grid_v2_main_t2000_lr0.1_ep12_A (done)
+[skip] grid_v2_main_t2000_lr0.1_ep12_B (done)
+[skip] grid_v2_main_t2000_lr0.1_ep12_eval (done)
+[skip] grid_v2_main_t4000_lr0.05_ep12_A (done)
+[skip] grid_v2_main_t4000_lr0.05_ep12_B (done)
+[skip] grid_v2_main_t4000_lr0.05_ep12_eval (done)
+[skip] grid_v2_main_t1000_lr0.03_ep8_A (done)
+[skip] grid_v2_main_t1000_lr0.03_ep8_B (done)
+[skip] grid_v2_main_t1000_lr0.03_ep8_eval (done)
+[skip] heal_topk64 (done)
+[skip] ceiling_topk64_en (done)
+[skip] ceiling_topk64_de (done)
+[skip] ceiling_topk64_ru (done)
+[skip] ceiling_topk64_hi (done)
+[skip] ppl_heal_topk64 (done)
+[skip] grid_v2_topk64_t1000_lr0.03_ep8_A (done)
+[skip] grid_v2_topk64_t1000_lr0.03_ep8_B (done)
+[skip] grid_v2_topk64_t1000_lr0.03_ep8_eval (done)
+[skip] world_eval_A (done)
+[skip] world_eval_B (done)
+[skip] world_calib#0_A (done)
+[skip] world_calib#0_B (done)
+[skip] world_calib#1_A (done)
+[skip] world_calib#1_B (done)
+[skip] world_calib#2_A (done)
+[skip] world_calib#2_B (done)
+[skip] world_calib#3_A (done)
+[skip] world_calib#3_B (done)
+[start 2026-12-27 13:04:25 UTC] train_paired_effect
+[start 2026-12-27 13:04:25 UTC] train_combined
+[start 2026-12-27 13:04:25 UTC] gate1_en_memory
+[start 2026-12-27 13:04:25 UTC] gate1_de_memory
+[start 2026-12-27 13:04:25 UTC] gate1_ru_memory
+[start 2026-12-27 13:04:25 UTC] gate1_hi_memory
+[start 2026-12-27 13:04:25 UTC] gate1_de_replay
+[start 2026-12-27 13:04:25 UTC] gate1_ru_replay
+[start 2026-12-27 13:04:25 UTC] gate1_hi_replay
+[start 2026-12-27 13:04:25 UTC] cost_ceiling_written_en
+[start 2026-12-27 13:04:25 UTC] ppl_written_eval_A
+[FAIL  2026-12-27 13:04:41 UTC] train_paired_effect rc=1 -> runs/logs/train_paired_effect.log
+[FAIL  2026-12-27 13:04:41 UTC] train_combined rc=1 -> runs/logs/train_combined.log
+[FAIL  2026-12-27 13:04:41 UTC] gate1_en_memory rc=1 -> runs/logs/gate1_en_memory.log
+[FAIL  2026-12-27 13:04:41 UTC] gate1_ru_memory rc=1 -> runs/logs/gate1_ru_memory.log
+[FAIL  2026-12-27 13:04:41 UTC] gate1_ru_replay rc=1 -> runs/logs/gate1_ru_replay.log
+[FAIL  2026-12-27 13:04:41 UTC] cost_ceiling_written_en rc=1 -> runs/logs/cost_ceiling_written_en.log
+[blocked] gate2_paired_effect_de (dependency failed)
+[blocked] gate2_paired_effect_ru (dependency failed)
+[blocked] gate2_paired_effect_hi (dependency failed)
+[blocked] gate2_combined_de (dependency failed)
+[blocked] gate2_combined_ru (dependency failed)
+[blocked] gate2_combined_hi (dependency failed)
+[blocked] gate2_paired_effect_ceiling_de (dependency failed)
+[blocked] gate2_paired_effect_ceiling_ru (dependency failed)
+[blocked] gate2_paired_effect_ceiling_hi (dependency failed)
+--- relaunch 13:06:57
+[skip] heal_main (done)
+[skip] ceiling_main_en (done)
+[skip] ceiling_main_de (done)
+[skip] ceiling_main_ru (done)
+[skip] ceiling_main_hi (done)
+[skip] ppl_heal_main (done)
+[skip] grid_v2_main_t2000_lr0.05_ep16_A (done)
+[skip] grid_v2_main_t2000_lr0.05_ep16_B (done)
+[skip] grid_v2_main_t2000_lr0.05_ep16_eval (done)
+[skip] grid_v2_main_t4000_lr0.1_ep16_A (done)
+[skip] grid_v2_main_t4000_lr0.1_ep16_B (done)
+[skip] grid_v2_main_t4000_lr0.1_ep16_eval (done)
+[skip] grid_v2_main_t2000_lr0.05_ep12_A (done)
+[skip] grid_v2_main_t2000_lr0.05_ep12_B (done)
+[skip] grid_v2_main_t2000_lr0.05_ep12_eval (done)
+[skip] grid_v2_main_t2000_lr0.1_ep12_A (done)
+[skip] grid_v2_main_t2000_lr0.1_ep12_B (done)
+[skip] grid_v2_main_t2000_lr0.1_ep12_eval (done)
+[skip] grid_v2_main_t4000_lr0.05_ep12_A (done)
+[skip] grid_v2_main_t4000_lr0.05_ep12_B (done)
+[skip] grid_v2_main_t4000_lr0.05_ep12_eval (done)
+[skip] grid_v2_main_t1000_lr0.03_ep8_A (done)
+[skip] grid_v2_main_t1000_lr0.03_ep8_B (done)
+[skip] grid_v2_main_t1000_lr0.03_ep8_eval (done)
+[skip] heal_topk64 (done)
+[skip] ceiling_topk64_en (done)
+[skip] ceiling_topk64_de (done)
+[skip] ceiling_topk64_ru (done)
+[skip] ceiling_topk64_hi (done)
+[skip] ppl_heal_topk64 (done)
+[skip] grid_v2_topk64_t1000_lr0.03_ep8_A (done)
+[skip] grid_v2_topk64_t1000_lr0.03_ep8_B (done)
+[skip] grid_v2_topk64_t1000_lr0.03_ep8_eval (done)
+[skip] world_eval_A (done)
+[skip] world_eval_B (done)
+[skip] world_calib#0_A (done)
+[skip] world_calib#0_B (done)
+[skip] world_calib#1_A (done)
+[skip] world_calib#1_B (done)
+[skip] world_calib#2_A (done)
+[skip] world_calib#2_B (done)
+[skip] world_calib#3_A (done)
+[skip] world_calib#3_B (done)
+[start 2026-12-27 13:06:59 UTC] train_paired_effect
+[start 2026-12-27 13:06:59 UTC] train_combined
+[start 2026-12-27 13:06:59 UTC] gate1_en_memory
+[start 2026-12-27 13:06:59 UTC] gate1_de_memory
+[start 2026-12-27 13:06:59 UTC] gate1_ru_memory
+[start 2026-12-27 13:06:59 UTC] gate1_hi_memory
+[start 2026-12-27 13:06:59 UTC] gate1_de_replay
+[start 2026-12-27 13:06:59 UTC] gate1_ru_replay
+[start 2026-12-27 13:06:59 UTC] gate1_hi_replay
+[start 2026-12-27 13:06:59 UTC] cost_ceiling_written_en
+[done  2026-12-27 13:11:41 UTC] gate1_de_replay (4.7 min)
+[start 2026-12-27 13:11:43 UTC] ppl_written_eval_A
+[done  2026-12-27 13:11:47 UTC] gate1_ru_replay (4.8 min)
+[done  2026-12-27 13:11:51 UTC] gate1_hi_replay (4.9 min)
+[done  2026-12-27 13:17:09 UTC] gate1_en_memory (10.2 min)
+[done  2026-12-27 13:17:15 UTC] gate1_de_memory (10.3 min)
+[done  2026-12-27 13:17:27 UTC] gate1_ru_memory (10.5 min)
+[done  2026-12-27 13:17:31 UTC] cost_ceiling_written_en (10.5 min)
+[done  2026-12-27 13:17:37 UTC] gate1_hi_memory (10.6 min)
+[done  2026-12-27 13:17:43 UTC] ppl_written_eval_A (6.0 min)
+[done  2026-12-27 13:19:43 UTC] train_combined (12.7 min)
+[start 2026-12-27 13:19:45 UTC] gate2_combined_de
+[start 2026-12-27 13:19:45 UTC] gate2_combined_ru
+[start 2026-12-27 13:19:45 UTC] gate2_combined_hi
+[done  2026-12-27 13:24:33 UTC] gate2_combined_de (4.8 min)
+[done  2026-12-27 13:24:35 UTC] gate2_combined_ru (4.8 min)
+[done  2026-12-27 13:24:37 UTC] gate2_combined_hi (4.9 min)
+[done  2026-12-27 13:25:45 UTC] train_paired_effect (18.8 min)
+[start 2026-12-27 13:25:47 UTC] gate2_paired_effect_de
+[start 2026-12-27 13:25:47 UTC] gate2_paired_effect_ru
+[start 2026-12-27 13:25:47 UTC] gate2_paired_effect_hi
+[start 2026-12-27 13:25:47 UTC] gate2_paired_effect_ceiling_de
+[start 2026-12-27 13:25:47 UTC] gate2_paired_effect_ceiling_ru
+[start 2026-12-27 13:25:47 UTC] gate2_paired_effect_ceiling_hi
+[done  2026-12-27 13:32:07 UTC] gate2_paired_effect_de (6.3 min)
+[done  2026-12-27 13:32:17 UTC] gate2_paired_effect_ru (6.5 min)
+[done  2026-12-27 13:32:19 UTC] gate2_paired_effect_hi (6.5 min)
+[done  2026-12-27 13:32:23 UTC] gate2_paired_effect_ceiling_de (6.6 min)
+[done  2026-12-27 13:32:31 UTC] gate2_paired_effect_ceiling_ru (6.7 min)
+[done  2026-12-27 13:32:31 UTC] gate2_paired_effect_ceiling_hi (6.7 min)
+| method | lang | condition | n | mean acc | PCA (changed) | stability (unchanged) |
+|---|---|---|---|---|---|---|
+| vanilla | de | ceiling | 2000 | 99.7 [99.5, 99.9] | 99.2 [98.6, 99.7] | 99.8 [99.5, 100.0] |
+| vanilla | de | memory | 2000 | 14.9 [13.6, 16.1] | 1.6 [0.9, 2.3] | 8.8 [7.1, 10.7] |
+| vanilla | de | replay | 600 | 17.3 [15.1, 19.6] | 1.3 [0.3, 2.7] | 9.5 [6.3, 13.0] |
+| vanilla | en | ceiling | 2000 | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] |
+| vanilla | en | memory | 2000 | 66.5 [64.7, 68.2] | 47.5 [44.3, 50.9] | 48.7 [45.5, 52.1] |
+| vanilla | hi | ceiling | 2000 | 97.0 [96.4, 97.6] | 95.1 [93.8, 96.4] | 96.5 [95.4, 97.6] |
+| vanilla | hi | memory | 2000 | 9.3 [8.3, 10.2] | 0.8 [0.3, 1.4] | 3.5 [2.4, 4.6] |
+| vanilla | hi | replay | 600 | 9.9 [8.1, 11.9] | 0.3 [0.0, 1.0] | 5.4 [2.9, 8.1] |
+| vanilla | ru | ceiling | 2000 | 95.2 [94.5, 96.0] | 91.6 [90.1, 93.2] | 95.0 [93.7, 96.3] |
+| vanilla | ru | memory | 2000 | 14.7 [13.4, 15.9] | 3.1 [2.2, 4.2] | 8.1 [6.5, 9.9] |
+| vanilla | ru | replay | 600 | 14.4 [12.3, 16.6] | 2.3 [0.9, 4.0] | 8.5 [5.3, 11.8] |
+
+| method | lang | acc / English acc | acc / in-context ceiling |
+|---|---|---|---|
+| vanilla | de | 22.4% | 14.9% |
+| vanilla | hi | 14.0% | 9.6% |
+| vanilla | ru | 22.1% | 15.4% |
+| method | lang | condition | n | mean acc | PCA (changed) | stability (unchanged) |
+|---|---|---|---|---|---|---|
+| combined | de | memory | 2000 | 8.8 [7.9, 9.7] | 0.3 [0.0, 0.7] | 3.5 [2.3, 4.7] |
+| combined | hi | memory | 2000 | 8.4 [7.5, 9.4] | 0.2 [0.0, 0.5] | 6.3 [4.8, 7.9] |
+| combined | ru | memory | 2000 | 8.6 [7.6, 9.6] | 0.7 [0.2, 1.2] | 3.8 [2.6, 4.9] |
+| paired_effect | de | memory | 2000 | 9.4 [8.5, 10.3] | 0.9 [0.4, 1.5] | 1.9 [1.1, 2.8] |
+| paired_effect | hi | memory | 2000 | 8.3 [7.4, 9.2] | 0.6 [0.2, 1.1] | 3.6 [2.4, 4.8] |
+| paired_effect | ru | memory | 2000 | 9.1 [8.2, 10.1] | 0.6 [0.2, 1.1] | 3.8 [2.7, 4.9] |
+| paired_effect_ceiling | de | ceiling | 2000 | 99.4 [99.1, 99.7] | 98.4 [97.6, 99.1] | 99.6 [99.2, 99.9] |
+| paired_effect_ceiling | hi | ceiling | 2000 | 98.1 [97.5, 98.6] | 97.5 [96.6, 98.5] | 97.5 [96.4, 98.4] |
+| paired_effect_ceiling | ru | ceiling | 2000 | 88.8 [87.5, 90.0] | 80.0 [77.6, 82.4] | 88.2 [86.0, 90.3] |
+| vanilla | de | ceiling | 2000 | 99.7 [99.5, 99.9] | 99.2 [98.6, 99.7] | 99.8 [99.5, 100.0] |
+| vanilla | de | memory | 2000 | 14.9 [13.6, 16.1] | 1.6 [0.9, 2.3] | 8.8 [7.1, 10.7] |
+| vanilla | de | replay | 600 | 17.3 [15.1, 19.6] | 1.3 [0.3, 2.7] | 9.5 [6.3, 13.0] |
+| vanilla | en | ceiling | 2000 | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] |
+| vanilla | en | memory | 2000 | 66.5 [64.7, 68.2] | 47.5 [44.3, 50.9] | 48.7 [45.5, 52.1] |
+| vanilla | hi | ceiling | 2000 | 97.0 [96.4, 97.6] | 95.1 [93.8, 96.4] | 96.5 [95.4, 97.6] |
+| vanilla | hi | memory | 2000 | 9.3 [8.3, 10.2] | 0.8 [0.3, 1.4] | 3.5 [2.4, 4.6] |
+| vanilla | hi | replay | 600 | 9.9 [8.1, 11.9] | 0.3 [0.0, 1.0] | 5.4 [2.9, 8.1] |
+| vanilla | ru | ceiling | 2000 | 95.2 [94.5, 96.0] | 91.6 [90.1, 93.2] | 95.0 [93.7, 96.3] |
+| vanilla | ru | memory | 2000 | 14.7 [13.4, 15.9] | 3.1 [2.2, 4.2] | 8.1 [6.5, 9.9] |
+| vanilla | ru | replay | 600 | 14.4 [12.3, 16.6] | 2.3 [0.9, 4.0] | 8.5 [5.3, 11.8] |
+
+| method | lang | acc / English acc | acc / in-context ceiling |
+|---|---|---|---|
+| combined | de | 13.2% | 8.8% |
+| combined | hi | 12.7% | 8.7% |
+| combined | ru | 12.9% | 9.0% |
+| paired_effect | de | 14.1% | 9.4% |
+| paired_effect | hi | 12.5% | 8.6% |
+| paired_effect | ru | 13.7% | 9.6% |
+| vanilla | de | 22.4% | 14.9% |
+| vanilla | hi | 14.0% | 9.6% |
+| vanilla | ru | 22.1% | 15.4% |
+
+Gate 2: paired_effect minus combined (PCA, same facts, entity-clustered 95% CI)
+
+- de: +0.6 points [-0.1, +1.3]
+- hi: +0.4 points [-0.1, +1.0]
+- ru: -0.1 points [-0.8, +0.6]
+# Phase 1 decision (draft computed by wo.eval.decide; check every number before signing off)
+
+Results: `results/gate1,results/gate2`. Thresholds: `configs/phase1.yaml`. Bootstrap: entity-clustered, 2000 resamples.
+
+## Gate 1: is the problem real?
+
+- **G1a** English acc 66.5 [64.7, 68.2] (need >= 80.0), English PCA 47.5 [44.3, 50.9] (need >= 70.0) -> **FAIL**
+
+| lang | memory acc | ceiling acc | memory / ceiling | memory PCA | replay acc (same facts) | memory acc (same facts) | replay gain (points) |
+|---|---|---|---|---|---|---|---|
+| de | 14.9 [13.6, 16.1] | 99.7 [99.5, 99.9] | 14.9% | 1.6 [0.9, 2.3] | 17.3 | 16.6 | +0.8 [-1.0, +2.7] |
+| ru | 14.7 [13.4, 15.9] | 95.2 [94.5, 96.0] | 15.4% | 3.1 [2.2, 4.2] | 14.4 | 14.4 | +0.0 [-1.3, +1.3] |
+| hi | 9.3 [8.3, 10.2] | 97.0 [96.4, 97.6] | 9.6% | 0.8 [0.3, 1.4] | 9.9 | 8.8 | +1.2 [+0.2, +2.2] |
+
+- **G1b** ceiling >= 70.0% in 3/3 languages (need 2) -> **PASS**
+- **G1c** memory <= 60.0% of ceiling in 3/3 languages (need 2) -> **PASS**
+- **G1d** (signal) replay gain >= 10 points in 0 languages (need 1) -> **LOW (plan: points to the value side; caveat: replay forces English routing only at the last prompt position, so it cannot rule out addressing at entity tokens)**
+
+## Gate 2: does the method work, and is it new?
+
+| method | de PCA | ru PCA | hi PCA | de stability | ru stability | hi stability |
+|---|---|---|---|---|---|---|
+| vanilla | 1.6 [0.9, 2.3] | 3.1 [2.2, 4.2] | 0.8 [0.3, 1.4] | 8.8 [7.1, 10.7] | 8.1 [6.5, 9.9] | 3.5 [2.4, 4.6] |
+| combined | 0.3 [0.0, 0.7] | 0.7 [0.2, 1.2] | 0.2 [0.0, 0.5] | 3.5 [2.3, 4.7] | 3.8 [2.6, 4.9] | 6.3 [4.8, 7.9] |
+| paired_effect | 0.9 [0.4, 1.5] | 0.6 [0.2, 1.1] | 0.6 [0.2, 1.1] | 1.9 [1.1, 2.8] | 3.8 [2.7, 4.9] | 3.6 [2.4, 4.8] |
+
+| lang | paired_effect PCA - vanilla PCA (points) | paired_effect - combined PCA (points, 95% CI) | ceiling with adapters | ceiling without | drop (points) |
+|---|---|---|---|---|---|
+| de | -0.7 | +0.6 [-0.1, +1.3] | 99.4 | 99.7 | +0.3 |
+| ru | -2.6 | -0.1 [-0.8, +0.6] | 88.8 | 95.2 | +6.5 |
+| hi | -0.2 | +0.4 [-0.1, +1.0] | 98.1 | 97.0 | -1.1 |
+
+- **G2a** paired_effect >= vanilla + 20 PCA points in 0/3 (need 2) -> **FAIL**
+- **G2b** paired_effect - combined >= +8 points with CI > 0 in 0/3 (need 2) -> **FAIL**
+- **G2c** |ceiling with adapters - ceiling without| <= 2 points in 2/3 languages measured (all 3 required) -> **FAIL**
+- **G2d** eval-world checksums constant across all logged checks: True; eval runs read the checksummed files: True; adapters with missing/eval-overlapping training entities: none -> **PASS**
+
+## Decision: **RED (G1a: fix writing first)**
+
+Before -> after, in plain words: fill in after reading the tables (draft only).
+PHASE 1 RUN FINISHED in 0.45 h. Read reports/PHASE1_DECISION_draft.md and reports/runlog.md

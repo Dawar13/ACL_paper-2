@@ -1,0 +1,21 @@
+{
+ "name": "ppl_written_eval_A",
+ "argv": [
+  "wo.eval.ppl_check",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--flores",
+  "/home/ubuntu/flores200_dataset",
+  "--langs",
+  "en,de,ru,hi",
+  "--world",
+  "runs/worlds/eval_A.pt",
+  "--out",
+  "reports/ppl_written_eval_A.json"
+ ],
+ "seconds": 360.0308578014374,
+ "git": "fce0b2d",
+ "finished": "2026-12-27 13:17:43 UTC"
+}

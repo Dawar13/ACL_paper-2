@@ -1,0 +1,24 @@
+{
+ "world_files_sha256": {
+  "A": "f810daf9b518fe4e6010d7d305a5e1d762f9ebbdfc5e148cf356c33dfe8c6f44",
+  "B": "a975c12b495f0f87f63abdd69b3a942e49a001650fe76b6431c56d66f7fb8e41"
+ },
+ "memory_checksum_after_eval": "2536630c8119796d6598ee2e7ea78a936b446d495b8c5d41a25899e342e6308f",
+ "args": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "healed": "runs/healed_main",
+  "worlds": "runs/grid/F1_para16_t256_lr0.03_ep4",
+  "facts": "data/facts.jsonl",
+  "data": "data",
+  "split": "dev",
+  "langs": "en",
+  "conditions": "memory",
+  "question_set": "questions",
+  "adapters": null,
+  "rank": 16,
+  "limit": null,
+  "generation": false,
+  "tag": "devcheck",
+  "out": "results/dev/F1_para16_t256_lr0.03_ep4"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "grid_F2_topk64_t1000_lr0.03_ep4_eval",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_topk64",
+  "--worlds",
+  "runs/grid/F2_topk64_t1000_lr0.03_ep4",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "dev",
+  "--langs",
+  "en",
+  "--conditions",
+  "memory",
+  "--tag",
+  "devcheck",
+  "--out",
+  "results/dev/F2_topk64_t1000_lr0.03_ep4"
+ ],
+ "seconds": 198.01745057106018,
+ "git": "484339b",
+ "finished": "2026-12-27 10:54:15 UTC"
+}

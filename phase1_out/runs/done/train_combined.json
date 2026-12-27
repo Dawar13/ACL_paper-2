@@ -1,0 +1,33 @@
+{
+ "name": "train_combined",
+ "argv": [
+  "wo.train.train_interfaces",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "runs/worlds",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--langs",
+  "de,ru,hi",
+  "--method",
+  "combined",
+  "--steps",
+  "1500",
+  "--rank",
+  "16",
+  "--pairs",
+  "#0,#1,#2,#3",
+  "--seed",
+  "0",
+  "--out",
+  "runs/adapters/combined.pt"
+ ],
+ "seconds": 764.0678129196167,
+ "git": "fce0b2d",
+ "finished": "2026-12-27 13:19:43 UTC"
+}

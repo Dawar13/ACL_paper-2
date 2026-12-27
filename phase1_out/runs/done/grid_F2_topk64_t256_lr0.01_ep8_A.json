@@ -1,0 +1,29 @@
+{
+ "name": "grid_F2_topk64_t256_lr0.01_ep8_A",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_topk64",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "dev",
+  "--world",
+  "A",
+  "--t",
+  "256",
+  "--lr",
+  "0.01",
+  "--epochs",
+  "8",
+  "--n_para",
+  "16",
+  "--out",
+  "runs/grid/F2_topk64_t256_lr0.01_ep8/dev_A.pt"
+ ],
+ "seconds": 406.0440013408661,
+ "git": "484339b",
+ "finished": "2026-12-27 10:54:19 UTC"
+}

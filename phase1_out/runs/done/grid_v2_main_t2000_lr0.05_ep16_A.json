@@ -1,0 +1,29 @@
+{
+ "name": "grid_v2_main_t2000_lr0.05_ep16_A",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "dev",
+  "--world",
+  "A",
+  "--t",
+  "2000",
+  "--lr",
+  "0.05",
+  "--epochs",
+  "16",
+  "--n_para",
+  "16",
+  "--out",
+  "runs/grid/v2_main_t2000_lr0.05_ep16/dev_A.pt"
+ ],
+ "seconds": 1136.137125492096,
+ "git": "e3c2b5e",
+ "finished": "2026-12-27 12:14:09 UTC"
+}

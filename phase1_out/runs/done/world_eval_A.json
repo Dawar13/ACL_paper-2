@@ -1,0 +1,29 @@
+{
+ "name": "world_eval_A",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "eval",
+  "--world",
+  "A",
+  "--t",
+  "1000",
+  "--lr",
+  "0.03",
+  "--epochs",
+  "8",
+  "--n_para",
+  "16",
+  "--out",
+  "runs/worlds/eval_A.pt"
+ ],
+ "seconds": 2396.3457798957825,
+ "git": "e3c2b5e",
+ "finished": "2026-12-27 12:59:35 UTC"
+}

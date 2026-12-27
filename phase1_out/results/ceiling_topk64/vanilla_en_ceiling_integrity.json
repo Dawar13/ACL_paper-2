@@ -1,0 +1,20 @@
+{
+ "memory_checksum_after_eval": "076173e7690beea5ad76916bf79f4d3e3c59bd9ca9a806826a12c3651834deef",
+ "args": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "healed": "runs/healed_topk64",
+  "worlds": "-",
+  "facts": "data/facts.jsonl",
+  "data": "data",
+  "split": "eval",
+  "langs": "en",
+  "conditions": "ceiling",
+  "question_set": "questions",
+  "adapters": null,
+  "rank": 16,
+  "limit": null,
+  "generation": false,
+  "tag": "vanilla",
+  "out": "results/ceiling_topk64"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "grid_main_t1000_lr0.03_ep4_eval",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "runs/grid/main_t1000_lr0.03_ep4",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "dev",
+  "--langs",
+  "en",
+  "--conditions",
+  "memory",
+  "--tag",
+  "devcheck",
+  "--out",
+  "results/dev/main_t1000_lr0.03_ep4"
+ ],
+ "seconds": 168.01955103874207,
+ "git": "484339b",
+ "finished": "2026-12-27 10:18:31 UTC"
+}

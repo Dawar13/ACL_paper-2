@@ -1,0 +1,19 @@
+{
+ "name": "ppl_heal_topk64",
+ "argv": [
+  "wo.eval.ppl_check",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_topk64",
+  "--flores",
+  "/home/ubuntu/flores200_dataset",
+  "--langs",
+  "en,de,ru,hi",
+  "--out",
+  "reports/ppl_heal_topk64.json"
+ ],
+ "seconds": 356.03782415390015,
+ "git": "e3c2b5e",
+ "finished": "2026-12-27 12:16:09 UTC"
+}

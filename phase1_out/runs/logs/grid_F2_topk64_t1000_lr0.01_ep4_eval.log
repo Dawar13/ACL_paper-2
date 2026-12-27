@@ -1,0 +1,3 @@
++ /home/ubuntu/write-once-acl27/repo/write-once/.venv/bin/python -m wo.eval.run_eval --model Qwen/Qwen2.5-0.5B-Instruct --healed runs/healed_topk64 --worlds runs/grid/F2_topk64_t1000_lr0.01_ep4 --facts data/facts.jsonl --data data --split dev --langs en --conditions memory --tag devcheck --out results/dev/F2_topk64_t1000_lr0.01_ep4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+devcheck en memory: acc_A=0.365 acc_B=0.278

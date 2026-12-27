@@ -1,0 +1,27 @@
+{
+ "name": "heal_main",
+ "argv": [
+  "wo.train.heal",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--layers",
+  "8,12,16",
+  "--text",
+  "data/heal_text.jsonl",
+  "--background",
+  "data/background_text.jsonl",
+  "--heldout",
+  "data/heldout_text.jsonl",
+  "--out",
+  "runs/healed_main",
+  "--n_sub",
+  "256",
+  "--topk",
+  "32",
+  "--steps",
+  "3000"
+ ],
+ "seconds": 428.0402204990387,
+ "git": "484339b",
+ "finished": "2026-12-27 10:11:09 UTC"
+}

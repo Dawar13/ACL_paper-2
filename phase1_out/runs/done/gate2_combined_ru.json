@@ -1,0 +1,31 @@
+{
+ "name": "gate2_combined_ru",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "runs/worlds",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "eval",
+  "--langs",
+  "ru",
+  "--conditions",
+  "memory",
+  "--tag",
+  "combined",
+  "--out",
+  "results/gate2",
+  "--adapters",
+  "runs/adapters/combined.pt"
+ ],
+ "seconds": 290.02645921707153,
+ "git": "fce0b2d",
+ "finished": "2026-12-27 13:24:35 UTC"
+}

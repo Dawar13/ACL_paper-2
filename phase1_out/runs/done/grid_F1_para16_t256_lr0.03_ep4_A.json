@@ -1,0 +1,29 @@
+{
+ "name": "grid_F1_para16_t256_lr0.03_ep4_A",
+ "argv": [
+  "wo.train.write_smf",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--facts",
+  "data/facts.jsonl",
+  "--split",
+  "dev",
+  "--world",
+  "A",
+  "--t",
+  "256",
+  "--lr",
+  "0.03",
+  "--epochs",
+  "4",
+  "--n_para",
+  "16",
+  "--out",
+  "runs/grid/F1_para16_t256_lr0.03_ep4/dev_A.pt"
+ ],
+ "seconds": 264.0366065502167,
+ "git": "484339b",
+ "finished": "2026-12-27 10:28:03 UTC"
+}

@@ -1,0 +1,21 @@
+{
+ "memory_checksum_after_eval": "9055998cbc485223fb9ede3f5670e9e82619e3fc6729c4a13eb390b1750415d2",
+ "args": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "healed": "runs/healed_main",
+  "worlds": "runs/worlds",
+  "facts": "data/facts.jsonl",
+  "data": "data",
+  "split": "eval",
+  "langs": "de",
+  "conditions": "ceiling",
+  "question_set": "questions",
+  "adapters": "runs/adapters/paired_effect.pt",
+  "rank": 16,
+  "limit": null,
+  "generation": false,
+  "ceiling_world": null,
+  "tag": "paired_effect_ceiling",
+  "out": "results/gate2"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "grid_v2_main_t2000_lr0.05_ep16_eval",
+ "argv": [
+  "wo.eval.run_eval",
+  "--model",
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "--healed",
+  "runs/healed_main",
+  "--worlds",
+  "runs/grid/v2_main_t2000_lr0.05_ep16",
+  "--facts",
+  "data/facts.jsonl",
+  "--data",
+  "data",
+  "--split",
+  "dev",
+  "--langs",
+  "en",
+  "--conditions",
+  "memory",
+  "--tag",
+  "devcheck",
+  "--out",
+  "results/dev/v2_main_t2000_lr0.05_ep16"
+ ],
+ "seconds": 176.01488304138184,
+ "git": "e3c2b5e",
+ "finished": "2026-12-27 12:17:15 UTC"
+}
