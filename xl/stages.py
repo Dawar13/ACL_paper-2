@@ -45,6 +45,8 @@ def _free():
 def _timed(ctx, name):
     class T:
         def __enter__(s):
+            if torch.cuda.is_available():
+                torch.cuda.reset_peak_memory_stats()
             s.t = time.time(); return s
 
         def __exit__(s, *a):
@@ -137,7 +139,8 @@ def run_writer(env: Env, kind: str, parent: Dict, split: str = "D") -> Dict:
         if rec["status"] == "ok":
             break
         if rec["status"] == "time_cap":
-            return {"kind": kind, "status": "INCOMPLETE", "reason": "time cap during world A", "attempts": attempts}
+            return {"kind": kind, "status": "INCOMPLETE", "reason": "time cap during world A", "attempts": attempts,
+                    "gate": {"status": "INCOMPLETE", "reason": "time cap during world A", "checks": []}}
         if attempt == 0:
             lr = lr * (C.TRAIN["retry_up"] if rec["status"] == "underlearned" else C.TRAIN["retry_down"])
             ctx.log_event("retry", {"writer": kind, "why": rec["status"], "new_lr": lr})
@@ -152,7 +155,8 @@ def run_writer(env: Env, kind: str, parent: Dict, split: str = "D") -> Dict:
             logB = train_writer(kind, spec, env.facts(split), "B", env.tok, dB, lr, split, stop_step=sel["step"],
                                 should_stop=ctx.should_stop, model_id=env.model_id, only_final=True)
         if logB["status"] not in ("ok",):
-            return {"kind": kind, "status": "INCOMPLETE", "reason": f"world B: {logB['status']}", "attempts": attempts}
+            return {"kind": kind, "status": "INCOMPLETE", "reason": f"world B: {logB['status']}", "attempts": attempts,
+                    "gate": {"status": "INCOMPLETE", "reason": f"world B: {logB['status']}", "checks": []}}
         Ctx.mark_done(dB, logB)
     pathB = os.path.join(dB, f"step{sel['step']:05d}")
     res = evaluate_writer(env, kind, sel["path"], pathB, parent, split)
@@ -327,9 +331,14 @@ def build_states(env: Env, kind: str, splits: List[str], recipe: Dict, parent: D
                     log = train_writer(kind, spec, env.facts(s), w, env.tok, d, recipe["lr"], s, stop_step=recipe["step"],
                                        should_stop=ctx.should_stop, model_id=env.model_id, only_final=True)
                     path = os.path.join(d, f"step{recipe['step']:05d}")
-                    model, extra = load_state(kind, path, env.model_id)
-                    v = verify_state(env, kind, model, s, w, parent)
-                    del model, extra; _free()
+                    if log["status"] == "time_cap":
+                        return out                                   # not DONE: Stage 3 reports INCOMPLETE
+                    if log["status"] != "ok" or not os.path.isdir(path):
+                        v = {"ok": False, "problems": [f"writer status {log['status']}"]}
+                    else:
+                        model, extra = load_state(kind, path, env.model_id)
+                        v = verify_state(env, kind, model, s, w, parent)
+                        del model, extra; _free()
                 done = {"path": path, "verify": v, "log_status": log["status"]}
                 Ctx.mark_done(d, done)
             out[f"{s}{w}"] = done
@@ -361,7 +370,9 @@ def stage3(env: Env, calib=C.CALIB, val="V", decision=C.DECISION, seed: int = C.
         G.write_decisions(ctx.run_dir, "B", gb, ctx.remaining())
         return gb
     if ctx.should_stop():
-        return {"status": "INCOMPLETE", "reason": "time cap after states"}
+        gb = {"status": "INCOMPLETE", "reason": "time cap after states"}
+        G.write_decisions(ctx.run_dir, "B", gb, ctx.remaining())
+        return gb
     bank = LoraBank({n: lora_states[n]["path"] for n in lora_states}, env.model_id)
     calib_f = {c: env.facts(c) for c in calib_ok}
     teacher = teacher_cache(bank, calib_f, A, tok, seed)
@@ -389,12 +400,16 @@ def stage3(env: Env, calib=C.CALIB, val="V", decision=C.DECISION, seed: int = C.
                     log = train_reader(arm, l, bank, calib_f, A, tok, d, teacher=teacher, scales=scales[l],
                                        parent=parent_model if arm == "R2_align" else None,
                                        parallel=par.get(l), background=bg.get(l), seed=seed, should_stop=ctx.should_stop)
+                    if log.get("status") == "time_cap":
+                        break
                     sel = _select_on_V(env, bank, log, l, val)
                 Ctx.mark_done(d, {"log": log, "selection": sel})
             vsel[(arm, l)] = Ctx.done(d)["selection"]
     ctx.save("stage3_vselect.json", {f"{a}|{l}": v for (a, l), v in vsel.items()})
-    if ctx.should_stop():
-        return {"status": "INCOMPLETE", "reason": "time cap during reader training"}
+    if ctx.should_stop() or len(vsel) < len(langs) * len(arms):
+        gb = {"status": "INCOMPLETE", "reason": "time cap during reader training"}
+        G.write_decisions(ctx.run_dir, "B", gb, ctx.remaining())
+        return gb
     macro = lambda a: float(np.mean([vsel[(a, l)]["best_v"] for l in langs]))
     ours = max(C.OURS, key=macro)
     base = max(C.BASELINES, key=macro)
@@ -404,11 +419,16 @@ def stage3(env: Env, calib=C.CALIB, val="V", decision=C.DECISION, seed: int = C.
               "locked_at": time.strftime("%Y-%m-%d %H:%M:%S")}
     ctx.save("stage3_locked.json", locked)       # locked BEFORE any decision-split evaluation
     # 4) evaluation on decision splits, LoRA and full fine-tuning
+    if ctx.should_stop():
+        gb = {"status": "INCOMPLETE", "reason": "time cap before decision-split evaluation"}
+        G.write_decisions(ctx.run_dir, "B", gb, ctx.remaining())
+        return gb
     d_model = parent_model.config.hidden_size
     full_bank = ModelBank({n: load_state("full", full_states[n]["path"], env.model_id)[0] for n in full_states})
     results = {}
     for wk, bk in (("lora", bank), ("full", full_bank)):
         results[wk] = _eval_arms(env, wk, bk, decision, langs, arms, locked, d_model, parent)
+    ctx.save("stage3_results.json", {"metrics": {wk: results[wk]["metrics"] for wk in results}, "pivot": "pending"})
     piv = pivot_eval(env, {"lora": bank, "full": full_bank}, decision, langs)
     ctx.save("stage3_results.json", {"metrics": {wk: results[wk]["metrics"] for wk in results}, "pivot": piv})
     # 5) Gate B

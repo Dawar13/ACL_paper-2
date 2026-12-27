@@ -46,13 +46,23 @@ def belebele_sets(data_dir: str, langs=C.LANGS) -> Dict:
         s = {}
         for g, ls in groups.items():
             s[f"{g}_docs"] = [by_link[k][0]["flores_passage"] for k in ls if k in by_link]
-            qs = [q for k in ls for q in sorted(by_link.get(k, []), key=lambda z: z["question_number"])]
-            random.Random(f"{C.MASTER_SEED}:qa:{g}").shuffle(qs)
-            s[f"{g}_qa"] = qs
-        s["dec2_qa"] = s["dec_qa"][200:] + s["dec2_qa"]      # second predesignated batch for borderline cases
-        s["dec_qa"] = s["dec_qa"][:200]
-        s["final_qa"] = s["final_qa"][:200]
-        s["alarm_qa"] = s["alarm_qa"][:32]
+        # QA batches are disjoint BY PASSAGE: the decision batch takes whole passages (in shuffled order) until it has
+        # 200 questions; the decision passages it did not need go to the second predesignated batch (borderline checks).
+        qa_n = {"alarm": 32, "dec": 200, "final": 200}
+        extra_dec2 = []
+        for g, ls in groups.items():
+            order = list(ls)
+            random.Random(f"{C.MASTER_SEED}:qa:{g}").shuffle(order)
+            qs, used = [], 0
+            for k in order:
+                pq = sorted(by_link.get(k, []), key=lambda z: z["question_number"])
+                if g in qa_n and len(qs) >= qa_n[g]:
+                    if g == "dec":
+                        extra_dec2.extend(pq)
+                    continue
+                qs.extend(pq)
+            s[f"{g}_qa"] = qs[:qa_n[g]] if g in qa_n else qs
+        s["dec2_qa"] = extra_dec2 + s["dec2_qa"]
         out[l] = s
     return out
 

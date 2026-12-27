@@ -23,9 +23,14 @@ def autocast():
     return contextlib.nullcontext()
 
 
+def _pinned(model_id: str) -> Optional[str]:
+    """The protocol's frozen revision for the default model (any other model id, e.g. a test model, is unpinned)."""
+    return C.MODEL_REV if model_id == C.MODEL_ID else None
+
+
 def load_tokenizer(model_id: str = C.MODEL_ID, revision: Optional[str] = None):
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
+    tok = AutoTokenizer.from_pretrained(model_id, revision=revision or _pinned(model_id))
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
     return tok
@@ -35,7 +40,7 @@ def load_model(model_id: str = C.MODEL_ID, dtype=None, revision: Optional[str] =
     from transformers import AutoModelForCausalLM
     if dtype is None:
         dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-    m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype, revision=revision,
+    m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype, revision=revision or _pinned(model_id),
                                              attn_implementation="sdpa")
     m.to(device()).eval()
     for p in m.parameters():

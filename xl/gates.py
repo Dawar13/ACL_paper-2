@@ -121,6 +121,9 @@ def gate_a(writers: Dict[str, Dict], match: Dict, adapter_match: Optional[Dict] 
                 flags.append("COUNTEREXAMPLE: healthy adapter writer closes the gap; report its cost as a competing solution")
             if ad["status"] == "PASS" and (adapter_match or {}).get("status") != "PASS":
                 flags.append("adapter writer passes but is not acquisition-matched; no three-family claim")
+            if ad["status"] in ("INCOMPLETE", "INVALID"):
+                scope = f"two-writer (adapter {ad['status']})"
+                flags.append(f"adapter writer {ad['status']}: {ad.get('reason', '')}; no three-family claim")
     blocked = [] if st == "PASS" else ["stage3", "stage4"]
     return {"status": st, "scope": scope, "flags": flags, "matching": match, "adapter_matching": adapter_match,
             "writers": {k: {"status": v["status"], "reason": v["reason"]} for k, v in writers.items()},
@@ -181,5 +184,6 @@ def write_decisions(run_dir: str, key: str, value: Dict, remaining_min: Optional
     d["next_permitted"] = ("stage3 (owner may launch)" if d["gates"].get("A", {}).get("status") == "PASS" and "B" not in d["gates"] else
                            "stage4 needs owner authorization" if d["gates"].get("B", {}).get("status") == "PASS" else
                            "pause and report" if first_blocked else "continue")
-    json.dump(d, open(path, "w"), indent=1, default=str)
+    from .control import atomic_json
+    atomic_json(path, d)
     return d

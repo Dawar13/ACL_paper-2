@@ -17,14 +17,16 @@ from .modeling import answer_ids, device, prompt_ids
 
 NLLB_CODES = {"en": "eng_Latn", "de": "deu_Latn", "ru": "rus_Cyrl", "hi": "hin_Deva"}
 NLLB_ID = "facebook/nllb-200-distilled-600M"
+NLLB_REV = "f8d333a098d19b4fd9a8b18f94170487ad3f821d"   # snapshot used for the Phase 1 template translation
 
 
 class Translator:
     def __init__(self, model_id: str = NLLB_ID):
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-        self.tok = AutoTokenizer.from_pretrained(model_id)
+        rev = NLLB_REV if model_id == NLLB_ID else None
+        self.tok = AutoTokenizer.from_pretrained(model_id, revision=rev)
         dt = torch.bfloat16 if torch.cuda.is_available() else torch.float32
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(model_id, torch_dtype=dt).to(device()).eval()
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(model_id, torch_dtype=dt, revision=rev).to(device()).eval()
 
     @torch.no_grad()
     def __call__(self, texts: List[str], src: str, tgt: str = "en", batch: int = 64) -> List[str]:

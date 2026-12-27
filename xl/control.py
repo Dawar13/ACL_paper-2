@@ -23,6 +23,14 @@ def code_hash(root: str) -> str:
     return h.hexdigest()[:12]
 
 
+def atomic_json(path: str, obj) -> None:
+    """Write JSON so a reader (or a kill mid-write) never sees a truncated file."""
+    tmp = f"{path}.tmp{os.getpid()}"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1, default=str)
+    os.replace(tmp, path)
+
+
 def _alive(pid: int) -> bool:
     try:
         os.kill(pid, 0)
@@ -37,8 +45,11 @@ class Lock:
 
     def __enter__(self):
         if os.path.exists(self.path):
-            info = json.load(open(self.path))
-            if info.get("host") == socket.gethostname() and _alive(info["pid"]):
+            try:
+                info = json.load(open(self.path))
+            except (ValueError, OSError):
+                info = {}                    # empty or corrupt lock (e.g. killed mid-write): stale
+            if info.get("pid") and info.get("host") == socket.gethostname() and _alive(info["pid"]):
                 raise RuntimeError(f"another controller is running (pid {info['pid']}); refusing to start a second one")
             os.remove(self.path)             # stale lock from a dead process
         fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
@@ -59,6 +70,7 @@ class Ctx:
         self.code = code_hash(root)
         self._stop = threading.Event()
         self.shutdown_cmd = os.environ.get("XL_SHUTDOWN_CMD")   # e.g. the provider's stop-instance command
+        self.shutdown_after = False                              # set by run.py from --shutdown-after
 
     # ---- time cap ----
     def minutes(self) -> float:
@@ -73,16 +85,23 @@ class Ctx:
         return self._stop.is_set()
 
     def start_watchdog(self):
-        """Hard stop: if the cap (incl. reserve) is exceeded and the main loop has not yielded within 3 minutes,
-        write INCOMPLETE and exit the process."""
+        """Hard stop at the cap (the soft stop already keeps SHUTDOWN_RESERVE_MIN in reserve): write INCOMPLETE for this
+        stage's own gate (A for stage1/stage2, B for stage3) and exit the process."""
         def run():
             while True:
-                time.sleep(20)
-                if self.remaining() <= -3:
-                    self.log_event("watchdog", {"msg": "hard cap exceeded; exiting"})
+                time.sleep(10)
+                if self.remaining() <= 0:
+                    self.log_event("watchdog", {"msg": "hard cap reached; exiting"})
                     from .gates import write_decisions
                     write_decisions(self.run_dir, f"{self.stage}_watchdog", {"status": "INCOMPLETE", "reason": "time cap"})
-                    self.shutdown()
+                    gate = {"stage1": "A", "stage2": "A", "stage3": "B"}.get(self.stage)
+                    if gate:
+                        write_decisions(self.run_dir, gate, {"status": "INCOMPLETE", "reason": f"{self.stage} hard time cap"})
+                    lock = os.path.join(self.run_dir, "LOCK")
+                    if os.path.exists(lock):
+                        os.remove(lock)
+                    if self.shutdown_after:
+                        self.shutdown()
                     os._exit(3)
         threading.Thread(target=run, daemon=True).start()
 
@@ -110,7 +129,7 @@ class Ctx:
         os.replace(tmp, os.path.join(d, "DONE.json"))
 
     def save(self, name: str, obj):
-        json.dump(obj, open(os.path.join(self.run_dir, name), "w"), indent=1, default=str)
+        atomic_json(os.path.join(self.run_dir, name), obj)
 
     def append_rows(self, name: str, rows, extra: Dict):
         """Append prediction rows (jsonl; exported to parquet by the report step)."""

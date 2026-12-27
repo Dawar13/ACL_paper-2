@@ -111,8 +111,8 @@ def _stage(args, name):
     cap = C.CAPS[name]
     if args.max_minutes is None:
         sys.exit("--max-minutes is required for GPU stages")
-    if args.max_minutes > cap:
-        sys.exit(f"--max-minutes {args.max_minutes} exceeds the protocol cap for {name} ({cap})")
+    if not 0 < args.max_minutes <= cap:
+        sys.exit(f"--max-minutes {args.max_minutes} must be > 0 and <= the protocol cap for {name} ({cap})")
     man_p = os.path.join(args.data, "manifest.json")
     if not os.path.exists(man_p):
         sys.exit("run `python -m xl.run prepare` first")
@@ -125,8 +125,8 @@ def _stage(args, name):
     dec = json.load(open(dec_p)) if os.path.exists(dec_p) else {"gates": {}}
     if name == "stage3" and dec["gates"].get("A", {}).get("status") != "PASS":
         sys.exit(f"Stage 3 blocked: Gate A = {dec['gates'].get('A', {}).get('status')}")
-    if name == "stage2" and "A" not in dec["gates"]:
-        sys.exit("Stage 2 runs after Stage 1 (Gate A two-writer decision missing)")
+    if name == "stage2" and dec["gates"].get("A", {}).get("status") != "PASS":
+        sys.exit(f"Stage 2 blocked: Gate A = {dec['gates'].get('A', {}).get('status')} (Stage 2 runs only after Gate A PASS)")
     if name == "stage4":
         if dec["gates"].get("B", {}).get("status") != "PASS" or not args.owner_authorized:
             sys.exit("Stage 4 needs Gate B PASS and --owner-authorized")
@@ -150,6 +150,7 @@ def _stage(args, name):
     os.makedirs(args.run, exist_ok=True)
     with Lock(os.path.join(args.run, "LOCK")):
         ctx.save(f"env_{name}.json", {"versions": _versions(), "code": ctx.code, "cap": args.max_minutes})
+        ctx.shutdown_after = args.shutdown_after
         ctx.start_watchdog()
         from .stages import Env, stage3, stage_writers
         env = Env(ctx, model_id=args.model)
@@ -172,16 +173,23 @@ def _stage(args, name):
             write_report(args.run)
         ctx.log_event("stage_end", {"status": status, "minutes": round(ctx.minutes(), 1)})
         print(f"\n{name} finished: {status}. PAUSE: report to the owner before any further GPU work.")
-        if args.shutdown_after:
-            ctx.shutdown()
+    if args.shutdown_after and status != "PASS":
+        ctx.shutdown()
+    sys.exit(0 if status == "PASS" else 2)      # 0 = this stage's gate is PASS; 2 = any other gate status
 
 
 def profile(args):
     """Measures unit costs on the GPU and writes forecast.json (25% headroom)."""
+    if args.max_minutes is None or not 0 < args.max_minutes <= C.CAPS["profile"]:
+        sys.exit(f"profile needs 0 < --max-minutes <= {C.CAPS['profile']}")
     if not args.execute:
         print("DRY RUN: would time 20 LoRA steps, 5 full-FT steps, 20 scoring batches, 1 checkpoint round trip")
         return
+    import shutil
     import torch
+    from .control import Ctx
+    pctx = Ctx(args.run, args.data, "profile", args.max_minutes, True, ROOT)
+    pctx.start_watchdog()
     from .data import Assets, load_facts
     from .evaluate import items_for, score_items
     from .modeling import load_tokenizer, cont_logprobs
@@ -203,6 +211,7 @@ def profile(args):
         torch.cuda.synchronize(); out[f"{kind}_step_s"] = (time.time() - t) / n
         t = time.time(); save_state(kind, m, extra, os.path.join(args.run, f"_profile_{kind}")); load_state(kind, os.path.join(args.run, f"_profile_{kind}"), args.model)
         out[f"{kind}_ckpt_roundtrip_s"] = time.time() - t
+        shutil.rmtree(os.path.join(args.run, f"_profile_{kind}"), ignore_errors=True)
         if kind == "lora":
             m.eval()
             its = items_for(D[:100], assets, tok, "A", "en", "en", "heldout")
@@ -222,8 +231,11 @@ def profile(args):
     out["caps"] = C.CAPS
     out["fits"] = {k: out["forecast_min"][k] <= C.CAPS[k] for k in out["forecast_min"]}
     os.makedirs(args.run, exist_ok=True)
-    json.dump(out, open(os.path.join(args.run, "forecast.json"), "w"), indent=1)
+    pctx.save("forecast.json", out)
     print(json.dumps(out, indent=1))
+    pctx.cost("profile_total", pctx.minutes())
+    if not all(out["fits"].values()):
+        sys.exit("FORECAST EXCEEDS A STAGE CAP: report and stop (do not cut replications, arms or baselines)")
 
 
 def main():
