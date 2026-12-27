@@ -1,0 +1,48 @@
+# Phase 1 settings (edit only via a logged decision in reports/runlog.md)
+model: Qwen/Qwen2.5-0.5B-Instruct
+seed: 0
+
+data:
+  n_eval_entities: 500        # x4 relations = 2,000 eval facts
+  rels_per_entity: 4
+  n_calib_entities: 400
+  calib_pairs: 4              # independent world pairs for interface training
+  n_dev_entities: 100
+  p_change: 0.5
+  write_lang: en
+  read_langs: [de, ru, hi]    # Phase 2 adds fr, ar, zh
+  all_langs: [en, de, fr, ru, hi, ar, zh]
+
+memory:
+  layers: [8, 12, 16]
+  n_sub: 256                  # 65,536 slots per layer
+  topk: 32
+  d_key: 128
+  heal_steps: 3000
+
+smf:                          # filled by step 1.3 (first setting with English >= 80% on dev)
+  t: null
+  lr: null
+  epochs: null
+  select: tfidf
+  qa_pairs: true
+
+interfaces:
+  methods: [align2, writeread, combined, paired, paired_effect]
+  rank: 16
+  steps: 1500
+  bsz: 16
+  lr: 1.0e-3
+
+gates:
+  G1a_english_acc: 0.80
+  G1a_english_pca: 0.70
+  G1b_ceiling: 0.70
+  G1c_max_ceiling_norm: 0.60
+  G1d_replay_gain_points: 10
+  G2a_gain_over_vanilla_pca_points: 20
+  G2b_gain_over_combined_pca_points: 8
+  G2c_max_ceiling_drop_points: 2
+  min_languages: 2
+
+gpu_hour_caps: {phase1: 5, phase2: 9, phase3: 4, contingency: 1}
