@@ -180,6 +180,8 @@ def main():
     ap.add_argument("--profile", default="full", choices=["full", "smoke"])
     ap.add_argument("--max_par", type=int, default=10, help="concurrent GPU jobs (0.5B model: ~3-6 GB each)")
     ap.add_argument("--no_yellow_round", action="store_true")
+    ap.add_argument("--ladder", action="store_true",
+                    help="also train/evaluate align2, writeread, paired (not used by any gate; Phase 2 baseline table)")
     args = ap.parse_args()
     P = profile(args.profile)
     if args.profile == "smoke":
@@ -424,10 +426,30 @@ def main():
             j = write_job(f"world_calib#{k}_{w}", healed, "calib", w, t, lr, ep, n_para, f"{W}/calib#{k}_{w}.pt", pair=f"#{k}")
             calib.append(j["name"]); jobs.append(j)
     after_eval_world()
-    # Gate 1: memory + routing replay (needs eval worlds AND their checksum)
-    for l in ["en"] + langs:
+    # Job order = start priority. Verdict-critical first: the gates use only paired_effect, combined and vanilla
+    # (G2a-G2d), so those trainings start first; the ladder methods are optional (--ladder) and start last.
+    AD = f"{P['runs']}/adapters"
+    gate_methods = ["paired_effect", "combined"] + (["align2", "writeread", "paired"] if args.ladder else [])
+
+    def train_job(m):
+        argv = ["wo.train.train_interfaces", "--model", M, "--healed", healed, "--worlds", W, "--facts", facts, "--data", D,
+                "--langs", ",".join(langs), "--method", m, "--steps", str(P["if_steps"]), "--rank", str(P["rank"]),
+                "--pairs", "#0,#1,#2,#3", "--seed", "0", "--out", f"{AD}/{m}.pt"]
+        if P["if_bsz"]:
+            argv += ["--bsz", P["if_bsz"]]
+        # trained strictly after the eval worlds are frozen and checksummed (retrospective protocol, G2d)
+        return {"name": f"train_{m}", "argv": argv, "deps": calib + [ck]}
+    jobs += [train_job("paired_effect"), train_job("combined")]
+    for l in ["en"] + langs:  # Gate 1 memory reads (needs eval worlds AND their checksum)
         jobs.append(eval_job(f"gate1_{l}_memory", healed, W, l, "memory", "vanilla", g1, deps=[eA["name"], eB["name"], ck]))
+    for m in ["paired_effect", "combined"]:
+        for l in langs:
+            jobs.append(eval_job(f"gate2_{m}_{l}", healed, W, l, "memory", m, g2, adapters=f"{AD}/{m}.pt",
+                                 deps=[f"train_{m}", eA["name"], eB["name"], ck]))
     for l in langs:
+        jobs.append(eval_job(f"gate2_paired_effect_ceiling_{l}", healed, W, l, "ceiling", "paired_effect_ceiling", g2,
+                             adapters=f"{AD}/paired_effect.pt", deps=["train_paired_effect"]))
+    for l in langs:  # G1d (signal, not a stop condition)
         jobs.append(eval_job(f"gate1_{l}_replay", healed, W, l, "replay", "vanilla", g1, limit=P["replay_limit"],
                              deps=[eA["name"], eB["name"], ck]))
     # founder rule 5 (record only, not a gate): what writing costs, with the written eval memory (world A) loaded
@@ -438,26 +460,15 @@ def main():
     jobs.append({"name": "ppl_written_eval_A", "deps": [eA["name"], eB["name"], ck],
                  "argv": ["wo.eval.ppl_check", "--model", M, "--healed", healed, "--flores", P["flores"], "--langs",
                           "en,de,ru,hi", "--world", f"{W}/eval_A.pt", "--out", f"{P['reports']}/ppl_written_eval_A.json"]})
-    # Gate 2: interfaces on calibration worlds only, then evaluation on the frozen eval worlds
-    AD = f"{P['runs']}/adapters"
-    for m in METHODS:
-        argv = ["wo.train.train_interfaces", "--model", M, "--healed", healed, "--worlds", W, "--facts", facts, "--data", D,
-                "--langs", ",".join(langs), "--method", m, "--steps", str(P["if_steps"]), "--rank", str(P["rank"]),
-                "--pairs", "#0,#1,#2,#3", "--seed", "0", "--out", f"{AD}/{m}.pt"]
-        if P["if_bsz"]:
-            argv += ["--bsz", P["if_bsz"]]
-        # trained strictly after the eval worlds are frozen and checksummed (retrospective protocol, G2d)
-        jobs.append({"name": f"train_{m}", "argv": argv, "deps": calib + [ck]})
+    for m in gate_methods[2:]:
+        jobs.append(train_job(m))
         for l in langs:
             jobs.append(eval_job(f"gate2_{m}_{l}", healed, W, l, "memory", m, g2, adapters=f"{AD}/{m}.pt",
                                  deps=[f"train_{m}", eA["name"], eB["name"], ck]))
-    for l in langs:
-        jobs.append(eval_job(f"gate2_paired_effect_ceiling_{l}", healed, W, l, "ceiling", "paired_effect_ceiling", g2,
-                             adapters=f"{AD}/paired_effect.pt", deps=["train_paired_effect"]))
     ok = R.run(jobs)
     log_checksums("after Gate 1 and Gate 2 evaluation (must equal the first block)")
     import torch
-    for m in METHODS:
+    for m in gate_methods:
         if os.path.exists(f"{AD}/{m}.pt"):
             meta = torch.load(f"{AD}/{m}.pt", map_location="cpu")["meta"]
             R.log(f"  - {m}: mean loss terms " + ", ".join(f"{k} {v:.4f}" for k, v in meta.get("mean_loss_terms", {}).items()))
@@ -482,6 +493,9 @@ def main():
         R.log("- cost of writing (record only): FLORES perplexity original / healed / written: "
               + ", ".join(f"{l} {r['original'][l]:.2f} / {r['healed'][l]:.2f} / {r['written'][l]:.2f} "
                           f"({100*r['written_rel_change_vs_original'][l]:+.2f}% vs original)" for l in r["original"]))
+    R.log(f"- Phase 1 verdict jobs finished {now()}; total wall time this launch {(time.time() - t_start)/60:.0f} min")
+    json.dump({"decision": dec, "finished": now(), "all_jobs_ok": ok},
+              open(os.path.join(P["runs"], "PHASE1_DONE.json"), "w", encoding="utf-8"))
 
     # ------------------------------------------------------------------ stage 7: YELLOW tuning round
     if (dec == "YELLOW" or args.profile == "smoke") and not args.no_yellow_round:
