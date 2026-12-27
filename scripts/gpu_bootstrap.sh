@@ -6,11 +6,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 nvidia-smi
-python3 -m venv .venv && source .venv/bin/activate
-python -m pip install -q --upgrade pip
-python -m pip install -q torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128 \
-  || python -m pip install -q torch   # fallback: default wheel for this driver
-python -m pip install -q -r requirements-gpu.txt
+# Python 3.12 + the exact package versions tested on the laptop (system Python may be older, e.g. 3.10)
+command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; }
+export PATH="$HOME/.local/bin:$PATH"
+rm -rf .venv && uv venv -q -p 3.12 .venv && source .venv/bin/activate
+uv pip install -q torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+uv pip install -q -r requirements-gpu.txt
 python - <<'EOF'
 import torch; assert torch.cuda.is_available(), "CUDA not available"
 print("torch", torch.__version__, "|", torch.cuda.get_device_name(0), "|", round(torch.cuda.get_device_properties(0).total_memory/2**30), "GB")
@@ -26,7 +27,7 @@ python -c "from huggingface_hub import snapshot_download; print(snapshot_downloa
 python -m pytest -q tests/
 
 git init -q 2>/dev/null || true
-git add -A && git commit -qm "Phase 1 GPU run start" 2>/dev/null || true
+git add -A && git -c user.name=phase1-gpu-run -c user.email=noreply@localhost commit -qm "Phase 1 GPU run start" 2>/dev/null || true
 git tag -f phase1-gpu-start >/dev/null 2>&1 || true
 
 mkdir -p runs
