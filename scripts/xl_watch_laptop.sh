@@ -18,8 +18,8 @@ say() { echo "$(date -u +%T) $*" | tee -a "$LOG"; }
 free_bytes() { df -B1 --output=avail /c | tail -1 | tr -d ' '; }
 
 copy_results() {
-  # Large files (> 100 MB) are listed with sha256 and size; everything else is streamed as one tarball.
-  $SSH "cd $R && find runs/xl_v2 -type f -size +5M > runs/xl_v2/BIG.txt; \
+  # Checkpoints (weights files, or anything > 200 MB) stay on the VM disk, listed with sha256 and size; the rest is one tarball.
+  $SSH "cd $R && find runs/xl_v2 -type f \( -name '*.safetensors' -o -name '*.bin' -o -name '*.pt' -o -name '*.pth' -o -size +200M \) > runs/xl_v2/BIG.txt; \
         (while read f; do echo \"\$(sha256sum \"\$f\" | cut -c1-64) \$(stat -c %s \"\$f\") \$f\"; done < runs/xl_v2/BIG.txt) > runs/xl_v2/BIG_SHA256.txt; \
         tar czf /tmp/xl_results.tgz --exclude-from=runs/xl_v2/BIG.txt runs/xl_v2 scripts reports PROTOCOL_v2.md data/templates_ru*.json data/manifest.json && \
         stat -c %s /tmp/xl_results.tgz && sha256sum /tmp/xl_results.tgz | cut -c1-64" > "$OUT/.remote_meta" 2>>"$LOG" || return 1
@@ -46,9 +46,9 @@ copy_big() {  # large files in listed order, while they fit above the reserve
 
 finish() {  # kind reason
   say "FINISH $1: $2"
-  $SSH "pkill -f '^bash scripts/xl_phase1_gpu.sh' ; pkill -f '^python -m xl.run' ; pkill -f 'xl_gear0b_gpu.py' ; true" 2>/dev/null
+  $SSH "pkill -f '^bash scripts/xl_(phase1|decisive)_gpu.sh' ; pkill -f '^python -m xl.run' ; pkill -f 'xl_gear0b_gpu.py' ; true" 2>/dev/null
   if copy_results; then
-    :               # checkpoints (> 5 MB) stay on the paused instance's disk; sha256 listed in BIG_SHA256.txt
+    :               # checkpoints stay on the paused instance's disk; sha256 listed in BIG_SHA256.txt
   else
     say "results copy FAILED (they stay on the paused instance's disk)"
   fi
@@ -63,7 +63,7 @@ while true; do
   sleep 60
   el=$(( ($(date +%s) - T0) / 60 ))
   if [ $el -ge $CAP ]; then finish red "total GPU time cap reached (${el} min >= ${CAP} min)"; fi
-  st=$($SSH "cat $R/runs/xl_v2/CHAIN_STATUS.json 2>/dev/null; echo; pgrep -fc '^bash scripts/xl_phase1_gpu.sh' || true" 2>/dev/null)
+  st=$($SSH "cat $R/runs/xl_v2/CHAIN_STATUS.json 2>/dev/null; echo; pgrep -fc '^bash scripts/xl_(phase1|decisive)_gpu.sh' || true" 2>/dev/null)
   if [ -z "$st" ]; then fails=$((fails+1)); say "ssh failed ($fails)"
     [ $fails -ge 10 ] && { say "VM unreachable for 10 min: pausing"; jl pause "$ID" -y >> "$LOG" 2>&1; exit 3; }; continue; fi
   fails=0

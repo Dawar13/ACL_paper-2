@@ -260,3 +260,16 @@ Budget: at most 120 billed minutes (resume, setup, profile and run), inside the 
 the decisive forecast exceeds the minutes left, calibration is cut to C1-C3 and the VM is paused to report before
 starting. Checkpoints stay on the VM disk; only small files are copied. Non-PASS or the end: VM paused, not deleted.
 Laptop forecast from the 20:22 1.5B profile unit costs: ~91 min with 25% headroom (C1-C4 kept).
+Implementation (29 Dec 2026, before any GPU work): xl/decisive.py (python -m xl.run decisive, cap 120), reusing the
+protocol v2 functions unchanged (train_writer, verify_state, run_facts, teacher_cache, sigma_scales, _debug_overfit,
+train_reader, _select_on_V, metrics). The Stage 1 parent evaluation (jobs/parent__11bb2f9874, 1.5B, same scoring code)
+is reused via --parent-job and its sha256 recorded. Profile adds decisive_forecast_min (C1-C4 and C1-C3, 25% headroom).
+Chain: scripts/xl_decisive_gpu.sh (profile -> budget check: C1-C4 only if its forecast fits the minutes left of 120,
+else stop and report -> decisive). Laptop: watcher pauses the VM on every outcome; results copy now excludes
+checkpoint files by type (*.safetensors, *.bin, *.pt, *.pth, or > 200 MB) instead of by a 5 MB size cut, so the
+prediction files (~20 MB) are copied and checkpoints stay on the disk. scripts/xl_premise_wait.sh copies the premise
+as soon as it exists. Tests: tests/test_xl_decisive.py (premise and method verdict rules incl. each failing condition,
+lock tie rule, real decisive path end to end on a tiny random model incl. lock-before-P and resume).
+Step 0.4 (29 Dec 01:15 IST): CPU test suite, all pass: 51/51. 50 passed in one run (tests/, 8m46s) plus
+test_decisive_end_to_end_on_cpu passed alone (10m19s, same code). The single-process run of all 51 was stopped by me
+when the laptop fell to 0.5 GB free RAM and that test stalled while swapping (it had passed alone 45 min earlier).

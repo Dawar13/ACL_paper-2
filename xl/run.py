@@ -135,7 +135,10 @@ def _stage(args, name):
             "stage2": ["adapter writer: search, replay, eval", "Gate A (broad / two-writer)"],
             "stage3": ["LoRA states C1-C4, V, P1, P2 (A/B) + verify", "full FT states P1, P2 (A/B) + verify",
                        "teacher cache + scales", "debug overfit (RU)", "7 reader arms x RU/HI, select on V",
-                       "lock ours/baseline", "evaluate on P1+P2 with LoRA and full FT", "NLLB pivot", "Gate B"]}[name]
+                       "lock ours/baseline", "evaluate on P1+P2 with LoRA and full FT", "NLLB pivot", "Gate B"],
+            "decisive": ["LoRA states P1, P2 (A/B), step 150", "PREMISE: closed-book + supplied-fact, no reader",
+                         "LoRA states V, C1-C4 (A/B)", "teacher + scales", "debug overfit (RU)",
+                         "R1/R2/R3/R5 x RU/HI, select on V", "lock ours/baseline", "P1+P2 evaluation", "verdicts"]}[name]
     jobs_dir = os.path.join(args.run, "jobs")
     done = sorted(os.listdir(jobs_dir)) if os.path.isdir(jobs_dir) else []
     print(json.dumps({"stage": name, "cap_min": args.max_minutes, "execute": args.execute, "plan": plan,
@@ -153,6 +156,7 @@ def _stage(args, name):
         ctx.shutdown_after = args.shutdown_after
         ctx.start_watchdog()
         from .stages import Env, stage3, stage_writers
+        from .decisive import decisive
         env = Env(ctx, model_id=args.model)
         t0 = time.time()
         try:
@@ -165,12 +169,16 @@ def _stage(args, name):
             elif name == "stage3":
                 out = stage3(env)
                 status = out.get("status")
+            elif name == "decisive":
+                out = decisive(env, calib=args.calib.split(","), parent_job=args.parent_job)
+                status = "PASS" if out["status"] == "DONE" else out["status"]   # PASS = the run completed cleanly
             else:
                 sys.exit("stage4 is run from the Stage 4 plan after owner authorization (see PROTOCOL_v2.md)")
         finally:
             ctx.cost(f"{name}_total", (time.time() - t0) / 60)
-            from .report import write_report
-            write_report(args.run)
+            if name != "decisive":                 # the decisive run writes DECISIVE_REPORT.md itself
+                from .report import write_report
+                write_report(args.run)
         ctx.log_event("stage_end", {"status": status, "minutes": round(ctx.minutes(), 1)})
         print(f"\n{name} finished: {status}. PAUSE: report to the owner before any further GPU work.")
     if args.shutdown_after and status != "PASS":
@@ -290,6 +298,16 @@ def profile(args):
                                                                      vsel=vsel, p_eval=2 * p_eval_writer, pivot=pivot).items()}
     out["forecast_min"] = {"stage1": round(1.25 * f1, 1), "stage2": round(1.25 * f2, 1), "stage3": round(1.25 * f3, 1)}
     out["stage1_worst_case_with_retry_min"] = round(1.25 * (f1 + (ep * spe * (out["lora_step_s"] + out["full_step_s"])) / 60), 1)
+    # decisive run (final owner decision 28 Dec 23:15 IST): 2*(nc+3) LoRA states at step 150, premise (4 states x 4
+    # languages, closed + supplied on all 400 facts), teacher, debug, 4 arms x RU/HI, V selection, P evaluation
+    def decisive_min(nc):
+        st = 2 * (nc + 3) * (150 * out["lora_step_s"] + verify + out["lora_ckpt_roundtrip_s"] + 15)
+        prem = 4 * sum(800 / rate.get(l, rate["en"]) for l in ("en", "de", "ru", "hi")) + 4 * 4 * 800 / slow
+        rd = 4 * 2 * C.READER["steps"] * rstep
+        vs = sum(4 * 3 * (2 * unit(l) + 2 * 200 / rate[l]) + 2 * 200 / rate[l] for l in ("ru", "hi"))
+        pe = sum(5 * (4 * unit(l) + 4 * 200 / rate[l] + ppl_s + qa_s) for l in ("ru", "hi"))
+        return 1.25 * (st + prem + nc * 400 * 6 * 2 / rate["en"] + debug + rd + vs + pe + 240) / 60
+    out["decisive_forecast_min"] = {"C1-C4": round(decisive_min(4), 1), "C1-C3": round(decisive_min(3), 1)}
     out["caps"] = C.CAPS
     out["fits"] = {k: out["forecast_min"][k] <= C.CAPS[k] for k in out["forecast_min"]}
     os.makedirs(args.run, exist_ok=True)
@@ -302,7 +320,8 @@ def profile(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prepare", "test", "simulate", "profile", "stage1", "stage2", "stage3", "stage4", "report"])
+    ap.add_argument("cmd", choices=["prepare", "test", "simulate", "profile", "stage1", "stage2", "stage3", "stage4", "report",
+                                    "decisive"])
     ap.add_argument("--data", default="data")
     ap.add_argument("--run", default="runs/xl_v2")
     ap.add_argument("--model", default=C.MODEL_ID)
@@ -311,6 +330,8 @@ def main():
     ap.add_argument("--allow-cpu", action="store_true", help="tests only")
     ap.add_argument("--owner-authorized", action="store_true")
     ap.add_argument("--shutdown-after", action="store_true", help="run $XL_SHUTDOWN_CMD when the stage ends")
+    ap.add_argument("--parent-job", dest="parent_job", default="", help="decisive: reuse this parent evaluation job dir")
+    ap.add_argument("--calib", default=",".join(C.CALIB), help="decisive: calibration splits (owner cut: C1,C2,C3)")
     args = ap.parse_args()
     if args.cmd == "prepare":
         prepare(args)

@@ -59,7 +59,8 @@ OURS = ["R3_paired", "R4_paired_distill", "R5_paired_effect"]
 BASELINES = ["R1_single", "R2_align"]
 GATE_B = dict(gain_min=8.0, gain_vs_vanilla=15.0, gain_vs_shuffle=5.0, retention_max_drop=2.0, tie_band=3.0)
 
-CAPS = {"profile": 10, "stage1": 115, "stage2": 45, "stage3": 160, "stage4": 690}   # billed H200 minutes, hard caps
+CAPS = {"profile": 10, "stage1": 115, "stage2": 45, "stage3": 160, "stage4": 690,
+        "decisive": 120}   # decisive: final owner decision 28 Dec 23:15 IST (whole session <= 120 billed min)   # billed H200 minutes, hard caps
 SHUTDOWN_RESERVE_MIN = 5
 BOOT_DRAWS_DEV = 2000
 BOOT_DRAWS_FINAL = 10000
