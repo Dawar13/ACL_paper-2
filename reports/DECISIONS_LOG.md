@@ -123,3 +123,14 @@ never used for selection). Unselected new phrasings are dropped.
 cap of 12 minutes after setup; setup minutes are reported separately; both count against the 240. On Gear 0b PASS the
 chain runs profile -> Stage 1 -> Stage 2 with the frozen caps; before Stage 3 it requires the profile's Stage 3 forecast
 <= min(105, 240 - billed so far - 5); otherwise it stops and reports. Any non-PASS: copy results, pause (not delete).
+
+## 28 Dec 2026, Gear 0b procedure note (rules above unchanged; logged before any check result)
+- The C2 back-translation check and the alias rule run on the VM at the start of Gear 0b (NLLB on the GPU; the laptop
+  has 0.6 GB RAM free while the Gear 0a audit runs). Their minutes count as Gear 0b minutes.
+- Alias rule, laptop pre-computation of condition (3) alone (wordfreq 3.1.1, no model): no Wikidata alias of any
+  Russian canonical label reaches the canonical's Zipf + 0.5, so no label can switch and labels.json stays unchanged.
+  Example: purple stays "пурпурный" (Zipf 2.83); the everyday word "фиолетовый" (3.43) is not in the Wikidata alias
+  list, which the owner rule requires. Mumbai stays "Мумбаи" (3.11; aliases Бомбей 2.72, Мумбай 2.10).
+- C1, C3, C4, C5 (no model) on the 30 new phrasings: all pass. One old held-out phrasing per relation fails C3
+  (oblique interrogative, e.g. "{E} финансирует турниры по какому виду спорта?"); old phrasings stay in the pool
+  as the rule says (C3 reported only).

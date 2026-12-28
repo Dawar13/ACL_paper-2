@@ -27,6 +27,8 @@ stop_red() { status red_stopped "$1" "$2"; python -m xl.run report >> "$LOG" 2>&
 ( CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 python -m pytest -q tests/ > "$RUN/tests.log" 2>&1; echo $? > "$RUN/tests.rc" ) &
 TESTS=$!
 
+status running gear0b_checks -
+timeout -s KILL 5m python scripts/xl_gear0b_checks.py >> "$LOG" 2>&1 || stop_red gear0b_checks "phrasing/label checks failed (rc=$?)"
 status running gear0b -
 timeout -s KILL 13m python scripts/xl_gear0b_gpu.py --max-minutes 12 >> "$LOG" 2>&1; rc=$?
 G0=$(jget "$RUN/gear0b.json" "d['status']")

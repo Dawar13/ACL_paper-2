@@ -1,6 +1,7 @@
 """Gear 0b, laptop part (no parent model involved): automatic checks on the new Russian held-out
 phrasings, and the everyday-alias rule for Russian answer labels. Rules: reports/DECISIONS_LOG.md,
-"Gear 0b rules". Outputs runs/gear0b/checks_report.json and data/templates_ru_pool_g0b.json.
+"Gear 0b rules". Runs at the start of Gear 0b on the VM (NLLB on the GPU). Outputs runs/xl_v2/gear0b_checks.json,
+data/templates_ru_pool_g0b.json, and applies any qualifying alias switch to data/labels.json (backup labels_pre_g0b.json).
 
 Checks for a new phrasing (all must pass):
   C1 exactly one {E}
@@ -59,14 +60,15 @@ class NLLB:
     def __init__(self):
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
         self.tok = AutoTokenizer.from_pretrained(NLLB_ID, revision=NLLB_REV)
-        self.m = AutoModelForSeq2SeqLM.from_pretrained(NLLB_ID, revision=NLLB_REV, dtype=torch.float32).eval()
+        self.dev = "cuda" if torch.cuda.is_available() else "cpu"
+        self.m = AutoModelForSeq2SeqLM.from_pretrained(NLLB_ID, revision=NLLB_REV, dtype=torch.float32).to(self.dev).eval()
 
     @torch.no_grad()
     def __call__(self, texts, src="rus_Cyrl", tgt="eng_Latn"):
         self.tok.src_lang = src
         out = []
         for i in range(0, len(texts), 16):
-            enc = self.tok(texts[i:i + 16], return_tensors="pt", padding=True)
+            enc = self.tok(texts[i:i + 16], return_tensors="pt", padding=True).to(self.dev)
             gen = self.m.generate(**enc, forced_bos_token_id=self.tok.convert_tokens_to_ids(tgt), max_length=128, num_beams=4)
             out += self.tok.batch_decode(gen, skip_special_tokens=True)
         return out
@@ -151,8 +153,20 @@ def main():
     report["alias_rule"] = alias_rule(nllb, A, tok)
     report["settings"] = {"nllb": NLLB_ID, "nllb_rev": NLLB_REV, "min_chrf": MIN_CHRF, "max_jaccard": MAX_JACCARD,
                           "zipf_margin": ZIPF_MARGIN, "placeholders": PLACEHOLDERS}
-    os.makedirs("runs/gear0b", exist_ok=True)
-    json.dump(report, open("runs/gear0b/checks_report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    switches = [r for r in report["alias_rule"] if r["switch_to"]]
+    if switches:
+        import shutil
+        shutil.copy("data/labels.json", "data/labels_pre_g0b.json")
+        L = json.load(open("data/labels.json", encoding="utf-8"))
+        for r in switches:
+            v = L[r["pool"]][r["en"]]["ru"]
+            v.remove(r["switch_to"])
+            v.insert(0, r["switch_to"])
+        json.dump(L, open("data/labels.json", "w", encoding="utf-8"), ensure_ascii=False)
+        assert not Assets.load("data").validate()
+    report["alias_switches_applied"] = [(r["pool"], r["en"], r["canonical"], r["switch_to"]) for r in switches]
+    os.makedirs("runs/xl_v2", exist_ok=True)
+    json.dump(report, open("runs/xl_v2/gear0b_checks.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(pool, open("data/templates_ru_pool_g0b.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for rel in RELS:
         print(rel, "new passing:", len(pool[rel]["new"]), "of", len(new[rel]))
