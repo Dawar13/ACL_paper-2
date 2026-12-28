@@ -477,3 +477,37 @@ Phase 1b: one GPU session, at most 60 billed minutes, Qwen2.5-1.5B-Instruct, reu
 - The label token index is correct.
 - All three arms train finitely, with KL = 0 at the start.
 - The Step A verdict branches behave as specified.
+
+## 29 Dec 2026, Phase 1b result: Step A STOP (pre-declared), Step B not run
+
+Session: instance 637399 (resumed from 637306), resumed 23:28:40 UTC, paused 23:41:54 UTC: **13.2 billed minutes**
+(cap 60). The controller ran for 11.7 minutes; Step A alone took 9.5 of them. VM **paused, not deleted**. Small files were
+copied to xl_out/session_phase1b_1798500520/; the full result is in reports/phase1b.json.
+
+**O0 reproduces the recorded closed-book accuracy:** RU 13.5 (recorded 13.6), HI 5.1 (recorded 5.0). The scoring is valid.
+
+**V paired accuracy (changed facts, both worlds) at every layer.** O0 is RU 17.0, HI 7.0.
+
+| Layer | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+|---|---|---|---|---|---|---|---|
+| RU O1 | 14.2 | 14.2 | 14.8 | 14.8 | 14.5 | 14.2 | 14.0 |
+| RU O2 | 13.0 | 12.5 | 9.2 | 9.0 | 10.0 | 10.8 | 10.8 |
+| HI O1 | 6.8 | 6.8 | 5.8 | 6.0 | 7.0 | 6.5 | 6.2 |
+| HI O2 | 5.2 | 5.0 | 5.0 | 5.0 | 5.5 | 5.5 | 5.2 |
+
+Chosen layer: 8 (highest RU/HI-average O2).
+
+**P1+P2 at layer 8 (95% CI):**
+
+| | O0 no patch | O1 English state | O2 concept c(answer) | O2 − O1 |
+|---|---|---|---|---|
+| Russian | 13.5 | 10.8 [8.0, 13.6] | 10.5 [8.1, 13.2] | −0.2 [−3.4, 2.8] |
+| Hindi | 5.1 | 5.4 [3.6, 7.4] | 5.8 [4.1, 7.9] | +0.4 [−1.2, 2.0] |
+
+**Pre-declared outcome: STOP; Step B skipped.** Both stop branches apply: O2 < 60, and O1 within 10 points of O2.
+
+**Reading, with no verdict beyond the rule.** Neither oracle moved accuracy at any layer: O1 and O2 stay within about
+4 points of O0, and O2 is slightly lower. So the one-position, one-layer replacement had no measurable effect in either
+direction. The "question side" branch of the rule fired only because O1 ≈ O2, and both ≈ O0. This test therefore does
+not locate the loss. It contrasts with the cross diagnosis: the same Russian questions reach 58.9% when scored with
+English answers.
