@@ -19,13 +19,13 @@ free_bytes() { df -B1 --output=avail /c | tail -1 | tr -d ' '; }
 
 copy_results() {
   # Large files (> 100 MB) are listed with sha256 and size; everything else is streamed as one tarball.
-  $SSH "cd $R && find runs/xl_v2 -type f -size +100M > runs/xl_v2/BIG.txt; \
+  $SSH "cd $R && find runs/xl_v2 -type f -size +5M > runs/xl_v2/BIG.txt; \
         (while read f; do echo \"\$(sha256sum \"\$f\" | cut -c1-64) \$(stat -c %s \"\$f\") \$f\"; done < runs/xl_v2/BIG.txt) > runs/xl_v2/BIG_SHA256.txt; \
         tar czf /tmp/xl_results.tgz --exclude-from=runs/xl_v2/BIG.txt runs/xl_v2 scripts reports PROTOCOL_v2.md data/templates_ru*.json data/manifest.json && \
         stat -c %s /tmp/xl_results.tgz && sha256sum /tmp/xl_results.tgz | cut -c1-64" > "$OUT/.remote_meta" 2>>"$LOG" || return 1
   local size sha; size=$(sed -n 1p "$OUT/.remote_meta"); sha=$(sed -n 2p "$OUT/.remote_meta")
   [ $(( $(free_bytes) - size )) -gt $RESERVE ] || { say "not enough laptop disk for results ($size bytes)"; return 1; }
-  scp -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o BatchMode=yes -i "$HOME/.ssh/id_ed25519" "ubuntu@$HOST:/tmp/xl_results.tgz" "$OUT/xl_results.tgz" || return 1
+  timeout 300 scp -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o BatchMode=yes -o ServerAliveInterval=15 -i "$HOME/.ssh/id_ed25519" "ubuntu@$HOST:/tmp/xl_results.tgz" "$OUT/xl_results.tgz" || return 1
   [ "$(sha256sum "$OUT/xl_results.tgz" | cut -c1-64)" = "$sha" ] || { say "results checksum mismatch"; return 1; }
   tar xzf "$OUT/xl_results.tgz" -C "$OUT" || return 1
   say "results copied and verified ($size bytes, sha256 $sha)"
@@ -48,7 +48,7 @@ finish() {  # kind reason
   say "FINISH $1: $2"
   $SSH "pkill -f '^bash scripts/xl_phase1_gpu.sh' ; pkill -f '^python -m xl.run' ; pkill -f 'xl_gear0b_gpu.py' ; true" 2>/dev/null
   if copy_results; then
-    copy_big        # large files that fit; they also stay on the paused instance's disk
+    :               # checkpoints (> 5 MB) stay on the paused instance's disk; sha256 listed in BIG_SHA256.txt
   else
     say "results copy FAILED (they stay on the paused instance's disk)"
   fi

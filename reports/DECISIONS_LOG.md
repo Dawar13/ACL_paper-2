@@ -188,3 +188,17 @@ Projected total 5 + 10 + 58 + 32 + 211 = ~316 <= 330, so only the per-stage cap 
 The owner rule is "report before starting Stage 3 if it will not fit", so the chain now continues to Stages 1-2 when
 their forecasts fit, and stops before Stage 3 (cap 160 unchanged unless the owner raises it). No gate, cap or method
 changed. Profile is rerun on resume (fresh forecast).
+
+## 28 Dec 2026 20:44 (laptop), Gear 1 / Stage 1 on 1.5B: Gate A INVALID (both writers "damaged" after the one retry)
+Instance 636619 (later 636712) PAUSED. 1.5B budget used ~38 of 330 billed min (profile 2, Stage 1 12.2, a failed
+automatic results copy ~13, evidence fetch ~3, resumes/setup the rest). Evidence: xl_out/stage1_15b/runs/xl_v2/.
+Parent (1.5B, D health set, 400 items per language): supplied fact EN 100, DE 99.5/100, RU 100, HI 94.8/95.5 (A/B).
+- LoRA lr 2e-4: step 150 EN held-out 91.5, perplexity x1.03-1.04, but RU supplied fact 94.5 (-5.5); step 300
+  EN 95.6, RU -3.8, DE -2.0; step 600 EN 98.6, RU -3.2, DE -2.0 -> unhealthy at every checkpoint (retention <= 2).
+  Retry lr 5e-5: step 300 EN 85.1, HI -6.8, DE -4.5, EN -4.2; step 600 EN 92.4, HI -3.2, DE -3.0 -> unhealthy.
+- Full FT lr 1e-5: alarm at step 50 (supplied fact DE 81.2, RU 82.8, HI 70.3 on the 64-item alarm set) -> retry
+  lr 2.5e-6: step 300 EN 91.6, alarm confirmed HI 71.9 vs 95.3.
+Belebele QA moved by up to 7 points in both directions between checkpoints (noise level of the QA check).
+Watcher fix (harness only): results copy now excludes files > 5 MB (checkpoints stay on the paused disk) and has a
+5-minute scp timeout; the failed copy had tried to tar ~1 GB of LoRA checkpoints.
+Per the owner decision: stop, pause, report; no change to gates, recipes or thresholds. Owner to decide.
