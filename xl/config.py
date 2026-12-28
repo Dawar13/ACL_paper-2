@@ -16,7 +16,8 @@ REQUIRED_CTX = ["en", "ru", "hi"]      # consistent-context accuracy must be >= 
 
 # entities per split (x4 relations = facts). Splits never share entities.
 SPLITS = {"FX": 8, "D": 100, "C1": 100, "C2": 100, "C3": 100, "C4": 100, "V": 100,
-          "P1": 100, "P2": 100, "T1": 100, "T2": 100, "T3": 100}
+          "P1": 100, "P2": 100, "T1": 100, "T2": 100, "T3": 100,
+          "SEL": 100, "CONF": 150}   # SEL/CONF appended 28 Dec (Gear 0b phrasing selection / confirmation); existing splits unchanged
 RELS_PER_ENTITY = 4
 CHANGED_PER_ENTITY = 2
 CALIB = ["C1", "C2", "C3", "C4"]

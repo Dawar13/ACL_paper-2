@@ -117,3 +117,13 @@ def gen_rate(rows: List[dict]) -> float:
             d[r["fact_id"]][r["world"]] = r["correct"]
     v = [float(x.get("A", False) and x.get("B", False)) for x in d.values() if len(x) == 2]
     return 100 * float(np.mean(v)) if v else float("nan")
+
+
+def gap_beyond_supplied(closed_en, closed_l, sup_en, sup_l, draws: int = C.BOOT_DRAWS_DEV, seed: int = C.BOOT_SEED) -> Dict:
+    """Reporting only. Per entity, (closed-book EN - target paired) minus (supplied-fact EN - target paired), changed
+    facts, entities present in all four conditions; entity-clustered bootstrap. How much of the closed-book transfer
+    gap is beyond what the evaluation itself loses in the target language when the fact is supplied."""
+    ems = [entity_means(fact_values(r, True, "paired")) for r in (closed_en, closed_l, sup_en, sup_l)]
+    keys = set.intersection(*[set(e) for e in ems])
+    d = {k: (ems[0][k] - ems[1][k]) - (ems[2][k] - ems[3][k]) for k in keys}
+    return boot_mean(d, draws, seed)

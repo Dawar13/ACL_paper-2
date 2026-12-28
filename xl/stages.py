@@ -227,7 +227,7 @@ def evaluate_writer(env: Env, kind: str, pathA: str, pathB: str, parent: Dict, s
         return done
     facts = env.facts(split)
     gen_f = env.gen_subset(split)
-    rows, gen_rows, diag_rows = [], [], []
+    rows, gen_rows, diag_rows, sup_rows = [], [], [], []
     hc, conf = {}, {}
     with _timed(ctx, f"eval_{kind}"):
         for w, path in (("A", pathA), ("B", pathB)):
@@ -241,6 +241,7 @@ def evaluate_writer(env: Env, kind: str, pathA: str, pathB: str, parent: Dict, s
             hc[w] = compare(parent["dec"][w], h)
             h2 = health(model, tok, A, env.bsets, facts[200:], w, "dec2")
             conf[w] = compare(parent["dec2"][w], h2)
+            sup_rows += [dict(r, q_lang=l) for hh in (h, h2) for l in C.LANGS for r in hh[l]["ctx_rows"]]
             for l in C.LANGS:
                 gen_rows += run_generation(model, tok, gen_f, A, w, l)
             del model, extra; _free()
@@ -248,11 +249,18 @@ def evaluate_writer(env: Env, kind: str, pathA: str, pathB: str, parent: Dict, s
     ctx.append_rows("predictions.jsonl", rows + diag_rows, tag)
     ctx.append_rows("generations.jsonl", gen_rows, tag)
     held = lambda l: [r for r in rows if r["q_lang"] == l and r["a_lang"] == l and r["tset"] == "heldout"]
+    sup = lambda l: [r for r in sup_rows if r["q_lang"] == l]
     res = {"health": hc, "confirm": conf,
            "en": M.summary(held("en")), "en_seen": M.summary([r for r in rows if r["tset"] == "train"]),
            "langs": {l: M.summary(held(l)) for l in C.LANGS},
            "gap": {l: M.paired_diff(held("en"), held(l)) for l in C.LANGS if l != "en"},
            "cond_miss": {l: M.conditional_miss(held("en"), held(l)) for l in C.LANGS if l != "en"},
+           # reporting only (owner decision 28 Dec): supplied-fact paired accuracy and gap, and the closed-book
+           # gap beyond it, on the same facts and held-out phrasings
+           "supplied": {l: M.summary(sup(l)) for l in C.LANGS},
+           "supplied_gap": {l: M.paired_diff(sup("en"), sup(l)) for l in C.LANGS if l != "en"},
+           "gap_beyond_supplied": {l: M.gap_beyond_supplied(held("en"), held(l), sup("en"), sup(l))
+                                   for l in C.LANGS if l != "en"},
            "gen": {l: M.gen_rate([g for g in gen_rows if g["lang"] == l]) for l in C.LANGS},
            "gen_verdicts": {l: dict(_count([g["verdict"] for g in gen_rows if g["lang"] == l])) for l in C.LANGS},
            "diag": {f"{q}->{a}": M.summary([r for r in diag_rows if r["q_lang"] == q and r["a_lang"] == a])

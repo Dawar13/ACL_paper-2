@@ -362,3 +362,23 @@ def test_counterexample_flag_needs_matched_adapter():
     assert not flagged(G.gate_a(w, m, None))
     r = G.gate_a(w, m, {"status": "PASS"})
     assert r["status"] == "PASS" and flagged(r)
+
+
+# Owner decision 28 Dec (reporting only): the closed-book gap beyond the supplied-fact gap, entity-clustered
+def test_gap_beyond_supplied():
+    from xl import metrics as M
+    def rows(vals):          # vals: entity -> (A correct, B correct) for one changed fact, one template
+        out = []
+        for e, (a, b) in vals.items():
+            for w, c in (("A", a), ("B", b)):
+                out.append({"fact_id": f"D:{e}:sport", "entity": e, "changed": True, "template": 0, "world": w,
+                            "correct": c, "correct_norm": c, "pred": "x"})
+        return out
+    ents = [f"E{i}" for i in range(10)]
+    closed_en = rows({e: (True, True) for e in ents})
+    closed_l = rows({e: (i < 2, True) for i, e in enumerate(ents)})        # 20% paired
+    sup_en = rows({e: (True, True) for e in ents})
+    sup_l = rows({e: (i < 9, True) for i, e in enumerate(ents)})           # 90% paired
+    r = M.gap_beyond_supplied(closed_en, closed_l, sup_en, sup_l)
+    assert abs(r["est"] - 70.0) < 1e-9 and r["n_entities"] == 10 and r["lo"] <= 70.0 <= r["hi"]
+    assert abs(M.paired_diff(closed_en, closed_l)["est"] - 80.0) < 1e-9

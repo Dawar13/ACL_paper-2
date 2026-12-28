@@ -1,29 +1,28 @@
 #!/usr/bin/env bash
-# Runs on the GPU VM after ~/xlv2/write-once has been extracted from the laptop archive.
-# Reuses the Phase 1 venv (Python 3.12, torch 2.11.0 cu128, transformers 5.12.1), adds the pinned kit packages,
-# checks the GPU and the data checksums, runs the 12 kit tests, then starts the Phase 1 chain in the background.
+# Fresh Jarvis VM (28 Dec, gears): Python 3.12 venv via uv, the exact laptop package versions, GPU check, data
+# checksums, pinned model snapshots. Does not start the chain.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OLD=$HOME/write-once-acl27/repo/write-once/.venv
-[ -e .venv ] || ln -s "$OLD" .venv
-source .venv/bin/activate
+command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; }
+export PATH="$HOME/.local/bin:$PATH"
 export PYTHONUTF8=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TRANSFORMERS_VERBOSITY=error TOKENIZERS_PARALLELISM=false
-UV=$(command -v uv || echo "$HOME/.local/bin/uv")     # the Phase 1 venv was made by uv and has no pip
-"$UV" pip install --python .venv/bin/python -q -r requirements-gpu.txt
-python - <<'EOF'
+[ -x .venv/bin/python ] || uv venv -q -p 3.12 .venv
+source .venv/bin/activate
+uv pip install -q torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+uv pip install -q -r requirements-gpu.txt
+python - <<'PY'
 import torch, transformers, peft
 assert torch.cuda.is_available(), "no CUDA"
 print("torch", torch.__version__, "cuda", torch.version.cuda, torch.cuda.get_device_name(0),
-      "transformers", transformers.__version__, "peft", peft.__version__)
-EOF
-sha256sum -c data/XL_SHA256SUMS --quiet && echo "data checksums OK"
-python -c "
+      round(torch.cuda.get_device_properties(0).total_memory / 2**30), "GB | transformers", transformers.__version__, "| peft", peft.__version__)
+PY
+( cd data && sha256sum -c --quiet XL_SHA256SUMS ) && echo "data checksums OK"
+python - <<'PY'
 from huggingface_hub import snapshot_download
 from xl import config as C
-print('qwen', snapshot_download(C.MODEL_ID, revision=C.MODEL_REV))
 from xl.pivot import NLLB_ID, NLLB_REV
-print('nllb', snapshot_download(NLLB_ID, revision=NLLB_REV))
-"
-rm -f runs/xl_v2/LOCK
-python -m xl.run test
-echo "SETUP OK (start the chain with: setsid nohup bash scripts/xl_phase1_gpu.sh > runs_chain_stdout.log 2>&1 < /dev/null &)"
+print("qwen", snapshot_download(C.MODEL_ID, revision=C.MODEL_REV))
+print("nllb", snapshot_download(NLLB_ID, revision=NLLB_REV))
+PY
+mkdir -p runs/xl_v2 && rm -f runs/xl_v2/LOCK
+echo "SETUP OK"

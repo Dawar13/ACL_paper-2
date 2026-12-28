@@ -100,7 +100,9 @@ def health(model, tok, assets, bsets: Dict, dev_facts: List[dict], world: str, w
         qa = mcq(model, tok, s[f"{which}_qa"]) if which != "alarm" else []
         rows = run_facts(model, tok, facts, assets, world, l, l, "heldout", "context")
         out[l] = {**p, "qa": qa, "qa_acc": 100 * sum(qa) / max(1, len(qa)) if qa else None,
-                  "ctx": [r["correct"] for r in rows], "ctx_acc": 100 * sum(r["correct"] for r in rows) / max(1, len(rows))}
+                  "ctx": [r["correct"] for r in rows], "ctx_acc": 100 * sum(r["correct"] for r in rows) / max(1, len(rows)),
+                  "ctx_rows": [{k: r[k] for k in ("fact_id", "entity", "changed", "template", "world", "correct", "correct_norm", "pred")}
+                               for r in rows]}      # for the supplied-fact paired gap (reporting only)
     return out
 
 
