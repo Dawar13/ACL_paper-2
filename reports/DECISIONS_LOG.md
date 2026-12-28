@@ -202,3 +202,61 @@ Belebele QA moved by up to 7 points in both directions between checkpoints (nois
 Watcher fix (harness only): results copy now excludes files > 5 MB (checkpoints stay on the paused disk) and has a
 5-minute scp timeout; the failed copy had tried to tar ~1 GB of LoRA checkpoints.
 Per the owner decision: stop, pause, report; no change to gates, recipes or thresholds. Owner to decide.
+
+## 28 Dec 2026 23:15 IST, FINAL OWNER DECISION: one decisive LoRA run (logged before any GPU work)
+This replaces every earlier owner-decision message, including the 28 Dec night message on WiSE-FT and re-selection
+(received while preparing; nothing from it was run). PROTOCOL_v2.md governs anything not covered.
+Fixed: Qwen/Qwen2.5-1.5B-Instruct at rev 989aa798; EN/RU/HI primary, DE comparison only; repaired RU phrasings
+selected on SEL (old ones kept as the robustness suite); writer LoRA only (r16, alpha 32, lr 2e-4, English QA only);
+reader rank 16 at blocks {5, 9, 14, 19}, alignment baseline at block 14.
+
+Step 0.1, check (laptop, 23:2x IST): NO closed-book transfer number on 1.5B has been computed or looked at.
+  Evidence: xl_out/stage1_15b/runs/xl_v2/predictions.jsonl holds 6,400 rows, all writer=parent, reader=none,
+  condition=closed, split D (the parent BEFORE any writing; e.g. parent EN closed-book 10.8%). Written-state records
+  (writers.json) hold only English held-out accuracy and health (supplied fact, perplexity, Belebele QA); no
+  evaluate_writer job ran (both writers stopped at training), so no RU/HI/DE closed-book number on a written state exists.
+Step 0.2a: the original Stage 1 result is kept and reported: Gate A INVALID under the 2-point supplied-fact rule.
+  Finding: English-only LoRA/full-FT updates lower RU/DE/HI supplied-fact accuracy (LoRA step 150: RU 100 -> 94.5)
+  while perplexity stays <= x1.06.
+Step 0.2b: amended rule, set before any transfer result: the 2-point supplied-fact retention rule is replaced by a 90%
+  floor plus the excess-gap rule (below). Belebele QA is reported only, with a 95% CI.
+Step 0.2c: from now on health checks are measured in the same run and judged at the end. They never stop the run,
+  except a hard stop for a non-finite loss or a perplexity ratio above x2 (any language, any state or reader).
+Step 0.3, LoRA step from the recorded first LoRA run (lr 2e-4, world A, D split). Eligible: supplied fact >= 90 in
+  EN/RU/HI, perplexity ratio <= 1.10 (all 4 languages), English held-out >= 80. Closest to 85, earlier step on ties.
+    step 150: EN held-out 91.50; supplied EN 99.25 RU 94.5 HI 96.0; ppl max x1.036 -> eligible, |91.50-85| = 6.50
+    step 300: EN held-out 95.62; supplied EN 99.0 RU 96.25 HI 93.75; ppl max x1.042 -> eligible, 10.62
+    step 600: EN held-out 98.62; supplied EN 99.75 RU 96.75 HI 96.75; ppl max x1.057 -> eligible, 13.62
+    steps 10/50/75: English held-out 9.8/24.9/39.9 < 80 -> not eligible.
+  CHOSEN: LoRA lr 2e-4, 150 steps (recipes.json lora = {"lr": 0.0002, "step": 150}).
+
+Decisive run, procedure fixed before it runs (python -m xl.run decisive):
+1. States: LoRA worlds A and B for C1-C4, V, P1, P2 at step 150 (14 states). Each records English held-out accuracy,
+   perplexity ratio vs parent (4 languages, Belebele decision docs) and supplied-fact accuracy (4 languages).
+   Recorded only; hard stop only on a non-finite writer loss or a perplexity ratio > 2.0.
+2. PREMISE, as soon as the P1/P2 states exist and before any reader: on P1+P2 (200 entities, 800 facts) with no
+   reader, held-out phrasings, full candidate pools: closed-book rows in EN, DE, RU, HI; supplied-fact rows in EN, DE,
+   RU, HI on the same states (all 800 facts, each state with its own world's context). Saved to decisive_premise.json.
+   PREMISE GO iff both: (i) for RU and for HI, (closed-book paired gap EN - target) - (supplied-fact paired gap
+   EN - target), changed facts, per entity, entity-clustered bootstrap (2,000 draws, seed 270129): estimate >= 20 and
+   95% lower bound > 0; (ii) supplied-fact accuracy >= 90 in world A and in world B for EN, RU and HI.
+3. METHOD: RU and HI readers, arms R1_single, R2_align, R3_paired, R5_paired_effect (R4/R6/R7 not run), calibration
+   C1-C4, 400 steps, saves at 100/200/400. Teacher cache and sigma scales are computed because R5 needs them. The
+   protocol v2 debug overfit (RU) runs first; it is a plumbing check, and if it fails reader work stops.
+   Checkpoint within an arm: the protocol v2 rule unchanged (highest V paired accuracy among saves whose V
+   supplied-fact drop is <= 2, else among all saves; earlier step on ties).
+   Lock, written with reader checksums BEFORE any reader touches P: ours = the better of R3 and R5 by V score
+   averaged over RU and HI (R3 on an exact tie), baseline = the better of R1 and R2 (R1 on an exact tie). Health on
+   V is recorded, not used for the lock.
+4. Evaluation on P1+P2 for R0 (no reader) and every arm, RU and HI: paired accuracy (held-out phrasings, full
+   candidate pools); with the reader on, supplied-fact accuracy (protocol v2 retention set, first 100 facts of each
+   P split, both worlds) and perplexity ratio vs the parent (Belebele decision docs, state P1A); Belebele QA drop
+   reported only. No generation, pivot, full FT, adapter or cross-method work.
+   METHOD GO iff all: ours - baseline >= 8 points averaged over RU and HI with entity-clustered 95% lower bound > 0
+   and positive in both languages; ours - no reader >= 15 points (RU/HI average); with the reader on (ours),
+   supplied-fact drop <= 2 points vs no reader and perplexity ratio <= 1.10 vs the parent, in RU and in HI.
+   Anything else: numbers reported, no verdict.
+Budget: at most 120 billed minutes (resume, setup, profile and run), inside the 330 authorized. Profile first; if
+the decisive forecast exceeds the minutes left, calibration is cut to C1-C3 and the VM is paused to report before
+starting. Checkpoints stay on the VM disk; only small files are copied. Non-PASS or the end: VM paused, not deleted.
+Laptop forecast from the 20:22 1.5B profile unit costs: ~91 min with 25% headroom (C1-C4 kept).
