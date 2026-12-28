@@ -26,5 +26,4 @@ print('nllb', snapshot_download(NLLB_ID, revision=NLLB_REV))
 "
 rm -f runs/xl_v2/LOCK
 python -m xl.run test
-setsid nohup bash scripts/xl_phase1_gpu.sh > runs_chain_stdout.log 2>&1 < /dev/null &
-echo "chain started, PID $!"
+echo "SETUP OK (start the chain with: setsid nohup bash scripts/xl_phase1_gpu.sh > runs_chain_stdout.log 2>&1 < /dev/null &)"
