@@ -162,3 +162,19 @@ INCOMPLETE) / 92.6 (PASS); EN-RU paired gap on changed facts 11.5 (CI 8.0-15.2) 
 Russian robustness suite (old weak phrasings) 79.7/79.0. Qwen2.5-1.5B on the same check: PASS on every item
 (EN 100/100, RU 100/100, HI 94.7/95.0, gaps RU 0.0, HI 7.3); training step 0.081 s vs 0.054 s (x1.5).
 Per the owner decision: no pipeline migration; owner to decide.
+
+## 28 Dec 2026 evening, owner decision: switch to Qwen2.5-1.5B-Instruct (logged before any GPU work)
+1. Reason: 0.5B failed parent qualification in Russian (EN minus RU paired supplied-fact gap on changed facts 11.5 > 10
+   on CONF); 1.5B passed every item on CONF. No training or transfer result had been seen.
+2. Model: Qwen/Qwen2.5-1.5B-Instruct at pinned revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (the snapshot used for
+   the Gear 0b check).
+3. Reader sites at the same relative depth: 28 layers -> blocks {5, 9, 14, 19}; alignment (R2) at block 14
+   (0.5B: {4, 8, 12, 16} of 24, alignment 12). Rank 16 unchanged.
+4. Writer recipes unchanged (LoRA 2e-4, full FT 1e-5 with FP32 master weights, adapter 2e-4); the existing one-retry
+   rule handles under- or over-learning.
+5. The 1.5B CONF result is the parent qualification: Gear 0 PASS. Templates: the repaired Russian phrasings selected on
+   SEL (templates_ru.json sha256 ed1234f7...), old weak ones kept as `questions_robust`.
+6. Caps: profile 10, Stage 1 115, Stage 2 45, Stage 3 160 minutes; Phase 1 total from now <= 330 billed minutes.
+   Stage 3 starts only if its fresh forecast fits the minutes left; otherwise pause and report.
+Every threshold unchanged (90% supplied fact, 2-point retention, <= 10-point paired supplied gap, Gate A, Gate B).
+Before the GPU: config update, full CPU test suite passing, dry run of each stage.
