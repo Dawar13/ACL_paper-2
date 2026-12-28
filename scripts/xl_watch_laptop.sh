@@ -4,9 +4,9 @@
 # Every 60 s it reads runs/xl_v2/CHAIN_STATUS.json on the VM.
 #   green_done / red_stopped / chain died / billed time >= cap
 #     -> stop the chain, copy results (+ large files that fit), then PAUSE the instance (owner decision 28 Dec:
-#        pause, never delete). Cap 236 = the 240 billed minutes less the copy and pause.
+#        pause, never delete). Cap 324 = the 330 billed minutes (1.5B decision) less the copy and pause.
 set -u
-ID=$1; HOST=$2; T0=$3; CAP=${4:-236}
+ID=$1; HOST=$2; T0=$3; CAP=${4:-324}
 R=xlv2/write-once                                  # code + runs on the VM, relative to ~
 OUT=/c/Users/djtde/Downloads/write-once-acl27/xl_out
 RESERVE=$((1024*1024*1024))                        # keep 1 GB free on the laptop

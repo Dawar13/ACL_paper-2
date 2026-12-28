@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 source .venv/bin/activate
 export PYTHONUTF8=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TRANSFORMERS_VERBOSITY=error TOKENIZERS_PARALLELISM=false
 export HF_HUB_OFFLINE=1          # models were downloaded by xl_vm_setup.sh
-T0=${1:?instance creation epoch seconds}; BUDGET=240; RESERVE=6     # RESERVE: copy + pause after the chain
+T0=${1:?epoch seconds the budget counts from}; BUDGET=${2:-330}; RESERVE=6     # RESERVE: copy + pause after the chain
 RUN=runs/xl_v2
 mkdir -p "$RUN"
 LOG="$RUN/chain.log"
@@ -25,6 +25,9 @@ stop_red() { status red_stopped "$1" "$2"; python -m xl.run report >> "$LOG" 2>&
 
 # Gear 0a, VM part (owner choice 28 Dec): the full test suite on the VM CPU (GPU hidden) and the scorer reference
 # check (FP32 on the GPU) must both pass before Gear 0b starts.
+if [ "$(jget "$RUN/gear0.json" "d['status']")" = PASS ]; then
+  echo "[$(date -u +%T)] Gear 0 PASS carried in ($RUN/gear0.json): parent qualification done, starting at the profile" | tee -a "$LOG"
+else
 if [ "$(jget "$RUN/gear0a.json" "d['status']")" = PASS ]; then
   echo "[$(date -u +%T)] Gear 0a PASS carried in from the laptop CPU run ($RUN/gear0a.json)" | tee -a "$LOG"
 else
@@ -56,21 +59,23 @@ if [ $rc != 0 ] || [ "$G0" != PASS ]; then
       --model Qwen/Qwen2.5-1.5B-Instruct --confirm-only >> "$LOG" 2>&1
   stop_red gear0b "Gear 0b $G0 (rc=$rc); 1.5B supplied-fact check run, stopping as the owner decision says"
 fi
+fi
+
 status running profile -
 timeout -s KILL 12m python -m xl.run profile --max-minutes 10 --execute >> "$LOG" 2>&1 || stop_red profile "profile rc=$? (error or forecast exceeds a cap)"
 
 status running stage1 -
-timeout -s KILL 77m python -m xl.run stage1 --max-minutes 75 --execute >> "$LOG" 2>&1; rc=$?
+timeout -s KILL 117m python -m xl.run stage1 --max-minutes 115 --execute >> "$LOG" 2>&1; rc=$?
 A=$(gate A); [ $rc = 0 ] && [ "$A" = PASS ] || stop_red stage1 "Gate A $A (rc=$rc)"
 
 status running stage2 -
-timeout -s KILL 32m python -m xl.run stage2 --max-minutes 30 --execute >> "$LOG" 2>&1; rc=$?
+timeout -s KILL 47m python -m xl.run stage2 --max-minutes 45 --execute >> "$LOG" 2>&1; rc=$?
 A=$(gate A); [ $rc = 0 ] && [ "$A" = PASS ] || stop_red stage2 "Gate A $A (rc=$rc)"
 
-# Stage 3 must fit in what remains of the 240 billed minutes (owner decision): report before starting otherwise
+# Stage 3 must fit in what remains of the budget's billed minutes (owner decision): report before starting otherwise
 LEFT=$(( BUDGET - ($(date +%s) - T0) / 60 - RESERVE ))
 F3=$(jget "$RUN/forecast.json" "d['forecast_min']['stage3']")
-CAP3=$(python -c "print(int(min(105, $LEFT)))")
+CAP3=$(python -c "print(int(min(160, $LEFT)))")
 python -c "import sys; sys.exit(0 if float('$F3') <= $CAP3 else 1)" 2>/dev/null || \
   stop_red stage3_budget "Stage 3 forecast ${F3} min does not fit: ${LEFT} min left of ${BUDGET} (cap used ${CAP3})"
 status running stage3 "cap ${CAP3} min, forecast ${F3} min"

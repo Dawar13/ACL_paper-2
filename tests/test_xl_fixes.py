@@ -192,7 +192,7 @@ def _tiny_model(tmp_path):
     import torch
     from transformers import AutoTokenizer, Qwen2Config, Qwen2ForCausalLM
     tok = AutoTokenizer.from_pretrained(C.MODEL_ID, revision=C.MODEL_REV)
-    cfg = Qwen2Config(vocab_size=151936, hidden_size=32, intermediate_size=64, num_hidden_layers=17,
+    cfg = Qwen2Config(vocab_size=151936, hidden_size=32, intermediate_size=64, num_hidden_layers=20,
                       num_attention_heads=2, num_key_value_heads=1, max_position_embeddings=1024, tie_word_embeddings=True)
     torch.manual_seed(0)
     m = Qwen2ForCausalLM(cfg).eval()

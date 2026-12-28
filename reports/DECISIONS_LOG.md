@@ -178,3 +178,4 @@ Per the owner decision: no pipeline migration; owner to decide.
    Stage 3 starts only if its fresh forecast fits the minutes left; otherwise pause and report.
 Every threshold unchanged (90% supplied fact, 2-point retention, <= 10-point paired supplied gap, Gate A, Gate B).
 Before the GPU: config update, full CPU test suite passing, dry run of each stage.
+- Pre-GPU checks (1.5B config): 46/46 CPU tests pass; dry runs of profile and Stages 1-3 clean; simulate: all decision paths as expected; manifest: 1.5B snapshot 989aa798 matches, 0 asset errors, 0 boundary failures (1.5B tokenizer).

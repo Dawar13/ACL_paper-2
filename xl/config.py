@@ -6,8 +6,8 @@ from __future__ import annotations
 PROTOCOL = "ACL27-XL-v2 (28 Dec 2026)"
 MASTER_SEED = 270128
 BOOT_SEED = 270129
-MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
-MODEL_REV = "7ae557604adf67be50417f59c2c2f167def9a775"   # preflight warns if the local snapshot differs
+MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"            # owner decision 28 Dec evening (0.5B failed RU parent qualification)
+MODEL_REV = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"   # preflight warns if the local snapshot differs
 
 LANGS = ["en", "de", "ru", "hi"]       # health is checked in all four
 TARGETS = ["ru", "hi"]                 # required target languages (equal weight)
@@ -39,9 +39,10 @@ GATE_A = dict(ppl_ratio_max=1.10, ctx_drop_max=2.0, qa_drop_max=2.0, ctx_min=90.
               match_acc=3.0, match_paired=5.0, target_acc=85.0,
               borderline_ppl=0.02, borderline_pts=0.5)
 
-READER = dict(sites=[4, 8, 12, 16], rank=16, lr=3e-4, steps=400, batch_pairs=16, save=[100, 200, 400],
+READER = dict(sites=[5, 9, 14, 19],   # 28 layers, same relative depth as {4,8,12,16}/24
+              rank=16, lr=3e-4, steps=400, batch_pairs=16, save=[100, 200, 400],
               w_ans=1.0, w_unch=0.1, w_loc=0.1, w_aux=0.1, n_train_cands=8, huber_delta=1.0,
-              sigma_floor=1.0, align_site=12, align_temp=0.05, align_batch=32, n_parallel=4000,
+              sigma_floor=1.0, align_site=14, align_temp=0.05, align_batch=32, n_parallel=4000,
               debug_items=32, debug_steps=200, debug_min_paired=80.0)
 # Reader arms. "ours" = counterfactual family; the member with the best V score is locked before P.
 ARMS = {
@@ -58,7 +59,7 @@ OURS = ["R3_paired", "R4_paired_distill", "R5_paired_effect"]
 BASELINES = ["R1_single", "R2_align"]
 GATE_B = dict(gain_min=8.0, gain_vs_vanilla=15.0, gain_vs_shuffle=5.0, retention_max_drop=2.0, tie_band=3.0)
 
-CAPS = {"profile": 10, "stage1": 75, "stage2": 30, "stage3": 105, "stage4": 690}   # billed H200 minutes, hard caps
+CAPS = {"profile": 10, "stage1": 115, "stage2": 45, "stage3": 160, "stage4": 690}   # billed H200 minutes, hard caps
 SHUTDOWN_RESERVE_MIN = 5
 BOOT_DRAWS_DEV = 2000
 BOOT_DRAWS_FINAL = 10000
