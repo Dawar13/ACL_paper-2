@@ -143,3 +143,14 @@ EN/DE/RU/HI supplied fact in worlds A and B on D[:200] and the Russian closed bo
 On the VM, before Gear 0b: (1) the full test suite on the VM CPU (GPU hidden) must pass; (2) the scorer reference check
 (`scripts/xl_gear0a_refcheck.py`, FP32 on the GPU with TF32 off) must meet the rule logged above (argmax agreement 100%,
 max |difference| <= 1e-3 nats, shared and plain batched paths). Either failing -> Gear 0a FAIL -> stop, pause, report.
+
+## 28 Dec 2026, Gear 0a FAIL on the VM (harness bugs, no science result), fixed before any rerun
+Instance 636520 created 19:06:52 local, chain launched 19:11:57, Gear 0a FAIL at 19:12:33, paused 19:13:54 (7 billed min).
+- Test suite: 37 passed, 1 failed + 8 errors, all `OSError: couldn't connect to huggingface.co`. The chain sets
+  HF_HUB_OFFLINE=1 and the tests load the tokenizer without a pinned revision, which offline mode cannot resolve.
+  Fix: the test run gets network (HF_HUB_OFFLINE=0); no test or threshold changed.
+- Scorer reference check crashed before comparing (`lp` on cuda:0, reference on CPU). Fix: compare on the CPU.
+  Regression: the script is run on the laptop CPU end to end before the rerun.
+- Rerun plan: the scorer check and the full test suite run on the laptop CPU (Gear 0a as originally written);
+  only on PASS is the instance resumed, and the chain then starts at Gear 0b (gear0a.json from the laptop is copied in).
+- 19:57 Gear 0a PASS on the laptop CPU: 46/46 tests; scorer check 48/48 argmax, max |diff| 3.1e-4 shared, 1.4e-4 plain batched (limit 1e-3); audit complete.

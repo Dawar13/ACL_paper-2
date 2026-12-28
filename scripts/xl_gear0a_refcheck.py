@@ -25,6 +25,7 @@ with torch.no_grad():
     lp, _ = cont_logprobs(m, P, Cn, tok.pad_token_id, share_prefix=True)
     lpp, _ = cont_logprobs(m, P, Cn, tok.pad_token_id, share_prefix=False, batch_tokens=4000)
     ref = torch.tensor([reference_logprob(m, p, c) for p, c in zip(P, Cn)])
+lp, lpp = lp.float().cpu(), lpp.float().cpu()                 # reference is built on the CPU
 d_sh, d_pl = (lp - ref).abs(), (lpp - ref).abs()
 agree, pos = 0, 0
 for it in its:

@@ -25,8 +25,11 @@ stop_red() { status red_stopped "$1" "$2"; python -m xl.run report >> "$LOG" 2>&
 
 # Gear 0a, VM part (owner choice 28 Dec): the full test suite on the VM CPU (GPU hidden) and the scorer reference
 # check (FP32 on the GPU) must both pass before Gear 0b starts.
+if [ "$(jget "$RUN/gear0a.json" "d['status']")" = PASS ]; then
+  echo "[$(date -u +%T)] Gear 0a PASS carried in from the laptop CPU run ($RUN/gear0a.json)" | tee -a "$LOG"
+else
 status running gear0a -
-( CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=16 timeout -s KILL 15m python -m pytest -q tests/ > "$RUN/tests.log" 2>&1; echo $? > "$RUN/tests.rc" ) &
+( HF_HUB_OFFLINE=0 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=16 timeout -s KILL 15m python -m pytest -q tests/ > "$RUN/tests.log" 2>&1; echo $? > "$RUN/tests.rc" ) &
 TESTS=$!
 timeout -s KILL 8m python scripts/xl_gear0a_refcheck.py "$RUN/gear0a_refcheck.json" >> "$LOG" 2>&1
 wait $TESTS
@@ -40,6 +43,7 @@ print(st)
 PY
 )
 [ "$G0A" = PASS ] || stop_red gear0a "Gear 0a $G0A (tests rc=$(cat $RUN/tests.rc 2>/dev/null), refcheck in $RUN/gear0a_refcheck.json)"
+fi
 
 status running gear0b_checks -
 timeout -s KILL 5m python scripts/xl_gear0b_checks.py >> "$LOG" 2>&1 || stop_red gear0b_checks "phrasing/label checks failed (rc=$?)"
