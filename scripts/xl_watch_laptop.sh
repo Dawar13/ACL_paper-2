@@ -10,7 +10,7 @@ ID=$1; HOST=$2; T0=$3; CAP=${4:-324}
 R=xlv2/write-once                                  # code + runs on the VM, relative to ~
 OUT=/c/Users/djtde/Downloads/write-once-acl27/xl_out
 RESERVE=$((1024*1024*1024))                        # keep 1 GB free on the laptop
-SSH="ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -i $HOME/.ssh/id_ed25519 ubuntu@$HOST"
+SSH="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 -i $HOME/.ssh/id_ed25519 ubuntu@$HOST"
 export PYTHONUTF8=1
 mkdir -p "$OUT"
 LOG="$OUT/watch.log"
@@ -25,7 +25,7 @@ copy_results() {
         stat -c %s /tmp/xl_results.tgz && sha256sum /tmp/xl_results.tgz | cut -c1-64" > "$OUT/.remote_meta" 2>>"$LOG" || return 1
   local size sha; size=$(sed -n 1p "$OUT/.remote_meta"); sha=$(sed -n 2p "$OUT/.remote_meta")
   [ $(( $(free_bytes) - size )) -gt $RESERVE ] || { say "not enough laptop disk for results ($size bytes)"; return 1; }
-  scp -q -o BatchMode=yes -i "$HOME/.ssh/id_ed25519" "ubuntu@$HOST:/tmp/xl_results.tgz" "$OUT/xl_results.tgz" || return 1
+  scp -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o BatchMode=yes -i "$HOME/.ssh/id_ed25519" "ubuntu@$HOST:/tmp/xl_results.tgz" "$OUT/xl_results.tgz" || return 1
   [ "$(sha256sum "$OUT/xl_results.tgz" | cut -c1-64)" = "$sha" ] || { say "results checksum mismatch"; return 1; }
   tar xzf "$OUT/xl_results.tgz" -C "$OUT" || return 1
   say "results copied and verified ($size bytes, sha256 $sha)"
@@ -36,7 +36,7 @@ copy_big() {  # large files in listed order, while they fit above the reserve
     [ -n "${f:-}" ] || continue
     if [ $(( $(free_bytes) - size )) -gt $RESERVE ]; then
       mkdir -p "$OUT/$(dirname "$f")"
-      if scp -q -o BatchMode=yes -i "$HOME/.ssh/id_ed25519" "ubuntu@$HOST:$R/$f" "$OUT/$f" && \
+      if scp -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o BatchMode=yes -i "$HOME/.ssh/id_ed25519" "ubuntu@$HOST:$R/$f" "$OUT/$f" && \
          [ "$(sha256sum "$OUT/$f" | cut -c1-64)" = "$sha" ]; then say "copied $f ($size bytes)"; else say "FAILED copying $f"; fi
     else
       say "skipped $f ($size bytes): laptop disk; sha256 kept in runs/xl_v2/BIG_SHA256.txt"

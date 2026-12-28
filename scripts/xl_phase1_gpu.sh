@@ -62,7 +62,13 @@ fi
 fi
 
 status running profile -
-timeout -s KILL 12m python -m xl.run profile --max-minutes 10 --execute >> "$LOG" 2>&1 || stop_red profile "profile rc=$? (error or forecast exceeds a cap)"
+timeout -s KILL 12m python -m xl.run profile --max-minutes 10 --execute >> "$LOG" 2>&1; rc=$?
+if [ $rc != 0 ]; then
+  # owner decision: report before Stage 3 if it will not fit; Stages 1-2 run when their own forecasts fit their caps
+  OK12=$(jget "$RUN/forecast.json" "d['fits']['stage1'] and d['fits']['stage2']")
+  [ "$OK12" = True ] || stop_red profile "profile rc=$rc (error, or a Stage 1/2 forecast exceeds its cap)"
+  echo "[$(date -u +%T)] Stage 3 forecast $(jget "$RUN/forecast.json" "d['forecast_min']['stage3']") min exceeds its cap; Stages 1-2 proceed, Stage 3 is checked again before it starts" | tee -a "$LOG"
+fi
 
 status running stage1 -
 timeout -s KILL 117m python -m xl.run stage1 --max-minutes 115 --execute >> "$LOG" 2>&1; rc=$?
@@ -75,7 +81,7 @@ A=$(gate A); [ $rc = 0 ] && [ "$A" = PASS ] || stop_red stage2 "Gate A $A (rc=$r
 # Stage 3 must fit in what remains of the budget's billed minutes (owner decision): report before starting otherwise
 LEFT=$(( BUDGET - ($(date +%s) - T0) / 60 - RESERVE ))
 F3=$(jget "$RUN/forecast.json" "d['forecast_min']['stage3']")
-CAP3=$(python -c "print(int(min(160, $LEFT)))")
+CAP3=$(python -c "print(int(min(${STAGE3_CAP:-160}, $LEFT)))")    # STAGE3_CAP only by owner decision
 python -c "import sys; sys.exit(0 if float('$F3') <= $CAP3 else 1)" 2>/dev/null || \
   stop_red stage3_budget "Stage 3 forecast ${F3} min does not fit: ${LEFT} min left of ${BUDGET} (cap used ${CAP3})"
 status running stage3 "cap ${CAP3} min, forecast ${F3} min"

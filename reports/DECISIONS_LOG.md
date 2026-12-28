@@ -179,3 +179,12 @@ Per the owner decision: no pipeline migration; owner to decide.
 Every threshold unchanged (90% supplied fact, 2-point retention, <= 10-point paired supplied gap, Gate A, Gate B).
 Before the GPU: config update, full CPU test suite passing, dry run of each stage.
 - Pre-GPU checks (1.5B config): 46/46 CPU tests pass; dry runs of profile and Stages 1-3 clean; simulate: all decision paths as expected; manifest: 1.5B snapshot 989aa798 matches, 0 asset errors, 0 boundary failures (1.5B tokenizer).
+
+## 28 Dec 2026 20:22, 1.5B profile: Stage 3 forecast 210.6 min > 160 cap (instance 636605 paused, 5 billed min)
+Forecast (with 25% headroom): Stage 1 58.0 (fits 115; worst case with retry 64.2), Stage 2 32.3 (fits 45), Stage 3
+210.6 (cap 160). Unit costs: LoRA step 0.385 s, full-FT step 0.117 s, reader step 0.356 s; Stage 3 parts (min, before
+headroom): writer states 69.9, P evaluation 39.8, readers 33.2, V selection 14.0, pivot 4.1, teacher 3.1, debug 2.4.
+Projected total 5 + 10 + 58 + 32 + 211 = ~316 <= 330, so only the per-stage cap is exceeded.
+The owner rule is "report before starting Stage 3 if it will not fit", so the chain now continues to Stages 1-2 when
+their forecasts fit, and stops before Stage 3 (cap 160 unchanged unless the owner raises it). No gate, cap or method
+changed. Profile is rerun on resume (fresh forecast).
