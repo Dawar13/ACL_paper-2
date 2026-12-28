@@ -154,3 +154,11 @@ Instance 636520 created 19:06:52 local, chain launched 19:11:57, Gear 0a FAIL at
 - Rerun plan: the scorer check and the full test suite run on the laptop CPU (Gear 0a as originally written);
   only on PASS is the instance resumed, and the chain then starts at Gear 0b (gear0a.json from the laptop is copied in).
 - 19:57 Gear 0a PASS on the laptop CPU: 46/46 tests; scorer check 48/48 argmax, max |diff| 3.1e-4 shared, 1.4e-4 plain batched (limit 1e-3); audit complete.
+
+## 28 Dec 2026 20:03, Gear 0b FAIL (Russian paired supplied-fact gap 11.5 > 10); chain stopped, instance 636591 PAUSED
+Billed 14 min in total this session (7 + 7). Results: xl_out/runs/xl_v2/gear0b*.json, gear0b_rows.jsonl.
+CONF (150 entities, 600 facts), parent 0.5B, selected phrasings: EN 98.6/98.3, HI 98.8/98.7, RU 91.9 (CI 89.8-94.0,
+INCOMPLETE) / 92.6 (PASS); EN-RU paired gap on changed facts 11.5 (CI 8.0-15.2) FAIL; EN-HI -0.3 PASS. DE 95.6/95.7.
+Russian robustness suite (old weak phrasings) 79.7/79.0. Qwen2.5-1.5B on the same check: PASS on every item
+(EN 100/100, RU 100/100, HI 94.7/95.0, gaps RU 0.0, HI 7.3); training step 0.081 s vs 0.054 s (x1.5).
+Per the owner decision: no pipeline migration; owner to decide.
