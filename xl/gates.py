@@ -153,6 +153,9 @@ def gate_b_writer(con: Dict) -> Dict:
         mech["ours_vs_shuffle"] = con["ours_vs_shuffle"]
     if con.get("ours_vs_const") is not None:
         mech["ours_vs_const"] = con["ours_vs_const"]
+    for k in ("pairing_ablation_R3_vs_R1", "effect_R5_vs_R3"):      # reported, not gating
+        if con.get(k) is not None:
+            mech[k] = con[k]
     return {"checks": checks, "status": st, "mechanism": mech, "tie": tie}
 
 

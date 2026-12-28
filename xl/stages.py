@@ -28,6 +28,10 @@ class Env:
         self.assets = assets or Assets.load(ctx.data_dir)
         self.facts_path = os.path.join(ctx.data_dir, "facts_v2.jsonl")
         self.bsets = belebele_sets(ctx.data_dir)
+        fc = os.path.join(ctx.run_dir, "forecast.json")      # scoring path chosen by profile (both give the same numbers)
+        if os.path.exists(fc):
+            import xl.modeling as XM
+            XM.SHARE_PREFIX = bool(json.load(open(fc)).get("share_prefix", True))
 
     def facts(self, split):
         return load_facts(self.facts_path, split)
@@ -411,9 +415,18 @@ def stage3(env: Env, calib=C.CALIB, val="V", decision=C.DECISION, seed: int = C.
         G.write_decisions(ctx.run_dir, "B", gb, ctx.remaining())
         return gb
     macro = lambda a: float(np.mean([vsel[(a, l)]["best_v"] for l in langs]))
-    ours = max(C.OURS, key=macro)
-    base = max(C.BASELINES, key=macro)
+    healthy = lambda a: all(vsel[(a, l)]["any_healthy"] for l in langs)
+    ours_ok = [a for a in C.OURS if healthy(a)]
+    if not ours_ok:
+        gb = {"status": "INVALID", "reason": "no counterfactual arm (R3/R4/R5) has a checkpoint with supplied-context drop "
+                                             f"<= {C.GATE_B['retention_max_drop']} on V in every target language"}
+        G.write_decisions(ctx.run_dir, "B", gb, ctx.remaining())
+        return gb
+    base_ok = [a for a in C.BASELINES if healthy(a)]
+    ours = max(ours_ok, key=macro)
+    base = max(base_ok or C.BASELINES, key=macro)   # no healthy baseline: compare with the best one anyway (conservative)
     locked = {"ours": ours, "best_baseline": base, "v_macro": {a: macro(a) for a in arms},
+              "v_healthy": {a: healthy(a) for a in arms}, "baseline_unhealthy": not base_ok,
               "ckpt": {f"{a}|{l}": vsel[(a, l)]["path"] for a in arms for l in langs},
               "checksums": {f"{a}|{l}": vsel[(a, l)]["checksum"] for a in arms for l in langs},
               "locked_at": time.strftime("%Y-%m-%d %H:%M:%S")}
@@ -424,20 +437,49 @@ def stage3(env: Env, calib=C.CALIB, val="V", decision=C.DECISION, seed: int = C.
         G.write_decisions(ctx.run_dir, "B", gb, ctx.remaining())
         return gb
     d_model = parent_model.config.hidden_size
-    full_bank = ModelBank({n: load_state("full", full_states[n]["path"], env.model_id)[0] for n in full_states})
-    results = {}
-    for wk, bk in (("lora", bank), ("full", full_bank)):
-        results[wk] = _eval_arms(env, wk, bk, decision, langs, arms, locked, d_model, parent)
-    ctx.save("stage3_results.json", {"metrics": {wk: results[wk]["metrics"] for wk in results}, "pivot": "pending"})
-    piv = pivot_eval(env, {"lora": bank, "full": full_bank}, decision, langs)
-    ctx.save("stage3_results.json", {"metrics": {wk: results[wk]["metrics"] for wk in results}, "pivot": piv})
-    # 5) Gate B
-    gbw = {wk: G.gate_b_writer(_contrasts(results[wk], ours, base, langs)) for wk in results}
-    ours_pair = np.mean([results["lora"]["metrics"][ours][l]["paired_changed"] for l in langs])
-    piv_pair = np.mean([piv["lora"][l]["paired_changed"] for l in langs]) if piv.get("lora") else float("nan")
-    gB = G.gate_b(gbw["lora"], gbw.get("full"), locked,
-                  {"pivot_macro": piv_pair, "ours_macro": float(ours_pair), "pivot_beats_ours": bool(piv_pair >= ours_pair),
-                   "latency": piv.get("latency")})
+    results, gbw = {}, {}
+    save_res = lambda piv: ctx.save("stage3_results.json", {
+        "metrics": {wk: results[wk]["metrics"] for wk in results}, "retention": {wk: results[wk]["retention"] for wk in results},
+        "gen": {wk: results[wk]["gen"] for wk in results}, "bad_full": bad_full, "pivot": piv})
+    # 5) Gate B is decided on the LoRA writer: written as soon as the LoRA evaluation exists
+    results["lora"] = _eval_arms(env, "lora", bank, decision, langs, arms, locked, d_model, parent)
+    gbw["lora"] = G.gate_b_writer(_contrasts(results["lora"], ours, base, langs))
+    save_res("pending")
+    gB = G.gate_b(gbw["lora"], None, locked, None)
+    gB["framing_note"] = "full-FT framing pending"
+    G.write_decisions(ctx.run_dir, "B", gB, ctx.remaining())
+    # framing (portable vs writer-specific): full-FT states, only if all of them passed verification
+    full_bank, note = None, None
+    if bad_full:
+        note = f"full-FT states failed verification ({bad_full}): no portability claim"
+    elif ctx.should_stop():
+        note = "full-FT evaluation not run (time cap): no portability claim"
+    else:
+        full_bank = ModelBank({n: load_state("full", full_states[n]["path"], env.model_id)[0] for n in full_states})
+        results["full"] = _eval_arms(env, "full", full_bank, decision, langs, arms, locked, d_model, parent)
+        gbw["full"] = G.gate_b_writer(_contrasts(results["full"], ours, base, langs))
+        save_res("pending")
+    # translate-test pivot (reported, never gating)
+    piv, pivot_info = {}, None
+    if not ctx.should_stop():
+        try:
+            piv = pivot_eval(env, {"lora": bank, **({"full": full_bank} if full_bank else {})}, decision, langs)
+            ours_pair = np.mean([results["lora"]["metrics"][ours][l]["paired_changed"] for l in langs])
+            piv_pair = np.mean([piv["lora"][l]["paired_changed"] for l in langs]) if piv.get("lora") else float("nan")
+            pivot_info = {"pivot_macro": piv_pair, "ours_macro": float(ours_pair), "pivot_beats_ours": bool(piv_pair >= ours_pair),
+                          "latency": piv.get("latency")}
+        except Exception as e:                       # the pivot never gates; record and continue
+            piv = {"error": f"{type(e).__name__}: {e}"}
+    else:
+        piv = {"error": "not run (time cap)"}
+    save_res(piv)
+    gB = G.gate_b(gbw["lora"], gbw.get("full"), locked, pivot_info)
+    if note:
+        gB["flags"].append(note)
+    if locked.get("baseline_unhealthy"):
+        gB["flags"].append("no baseline arm had a healthy V checkpoint; compared with the best baseline anyway")
+    if "error" in piv:
+        gB["flags"].append(f"pivot: {piv['error']}")
     G.write_decisions(ctx.run_dir, "B", gB, ctx.remaining())
     return gB
 
@@ -487,10 +529,13 @@ def _select_on_V(env, bank, log, lang, val) -> Dict:
     facts = env.facts(val)
     d_model = body_d(bank, val)
     best = None
-    base_ctx = []
-    for w in ("A", "B"):
-        base_ctx += run_facts(bank.use(val + w), env.tok, facts[:100], env.assets, w, lang, lang, "heldout", "context")
-    base_ctx_acc = 100 * float(np.mean([r["correct"] for r in base_ctx]))
+    memo = env.__dict__.setdefault("_v_base_ctx", {})
+    if (lang, val) not in memo:
+        base_ctx = []
+        for w in ("A", "B"):
+            base_ctx += run_facts(bank.use(val + w), env.tok, facts[:100], env.assets, w, lang, lang, "heldout", "context")
+        memo[(lang, val)] = 100 * float(np.mean([r["correct"] for r in base_ctx]))
+    base_ctx_acc = memo[(lang, val)]
     cands = []
     for s in log["saved"]:
         r = load_reader(s["path"], d_model, lang)
@@ -540,11 +585,13 @@ def _eval_arms(env, wk, bank, decision, langs, arms, locked, d_model, parent) ->
                         r.attach(m); attached.add(id(m))
             r.active = l
             rr, cr = [], []
+            need_ctx = arm in (locked["ours"], locked["best_baseline"])
             for s in decision:
                 for w in ("A", "B"):
                     m = bank.use(s + w)
                     rr += run_facts(m, tok, facts[s], A, w, l, l, "heldout")
-                    cr += run_facts(m, tok, facts[s][:100], A, w, l, l, "heldout", "context")
+                    if need_ctx:
+                        cr += run_facts(m, tok, facts[s][:100], A, w, l, l, "heldout", "context")
             rows.setdefault(arm, {})[l] = rr
             if arm in (locked["ours"], locked["best_baseline"], "R5_paired_effect", "R6_shuffled_effect"):
                 gen.setdefault(arm, {})[l] = sum((run_generation(bank.use(decision[0] + w), tok, gen_f, A, w, l) for w in "AB"), [])
@@ -589,4 +636,6 @@ def _contrasts(res, ours, base, langs) -> Dict:
         con["ours_vs_const"] = M.macro_diff(pair("R5_paired_effect", "R7_const_effect"))
     if "R3_paired" in rows and "R1_single" in rows:
         con["pairing_ablation_R3_vs_R1"] = M.macro_diff(pair("R3_paired", "R1_single"))
+    if "R5_paired_effect" in rows and "R3_paired" in rows:
+        con["effect_R5_vs_R3"] = M.macro_diff(pair("R5_paired_effect", "R3_paired"))
     return con

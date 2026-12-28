@@ -10,6 +10,7 @@ B's answer under writer B, so a reader cannot pass by memorising answers; it has
 from __future__ import annotations
 
 import hashlib
+import math
 import json
 import os
 import random
@@ -84,7 +85,7 @@ class LoraBank:
         self.names = names
 
     def use(self, name: str):
-        self.model.set_adapter(name)
+        self.model.set_adapter(name, inference_mode=True)     # plain set_adapter re-enables requires_grad on the adapter
         return self.model
 
 
@@ -136,7 +137,7 @@ def teacher_cache(bank, calib: Dict[str, List[dict]], assets: Assets, tok, seed:
             for w in ("A", "B"):
                 per_t = [torch.log_softmax(torch.tensor([raw[w][f["fact_id"]][qi][s] for s in sub]), 0)
                          for qi in raw[w][f["fact_id"]]]
-                ent[f"lp_{w}"] = torch.stack(per_t).mean(0).tolist()
+                ent[f"lp_{w}"] = (torch.logsumexp(torch.stack(per_t), 0) - math.log(len(per_t))).tolist()
                 if f["changed"]:
                     ent[f"m_{w}"] = float(np.mean([raw[w][f["fact_id"]][qi][f["answer_A"]] - raw[w][f["fact_id"]][qi][f["answer_B"]]
                                                    for qi in raw[w][f["fact_id"]]]))
@@ -229,6 +230,9 @@ def _pooled(model, tok, texts, site, pad_id):
         hk.remove()
     h = captured["h"].float()
     m = mask.unsqueeze(-1).float()
+    if L > 1:      # drop position 0: its massive activation (one dimension, |z| > 100) dominates a plain mean
+        m[:, 0] = 0
+        m[mask.sum(1) == 1, 0] = 1
     return (h * m).sum(1) / m.sum(1)
 
 
@@ -348,9 +352,9 @@ def train_reader(arm: str, lang: str, bank, calib: Dict[str, List[dict]], assets
                 for it, (la, _), (lb, _) in zip(items, sc["A"], sc["B"]):
                     if it["f"]["changed"]:
                         continue
-                    pa, pb = F.softmax(la, 0), F.softmax(lb, 0)
-                    mm = 0.5 * (pa + pb)
-                    js.append(0.5 * (F.kl_div(mm.log(), pa, reduction="sum") + F.kl_div(mm.log(), pb, reduction="sum")))
+                    lpa, lpb = F.log_softmax(la, 0), F.log_softmax(lb, 0)
+                    lm = torch.logsumexp(torch.stack([lpa, lpb]), 0) - math.log(2.0)
+                    js.append(0.5 * ((lpa.exp() * (lpa - lm)).sum() + (lpb.exp() * (lpb - lm)).sum()))
                 if js:
                     parts["unch_js"] = torch.stack(js).mean()
                     loss = loss + R["w_unch"] * parts["unch_js"]
@@ -382,6 +386,9 @@ def train_reader(arm: str, lang: str, bank, calib: Dict[str, List[dict]], assets
             parts["loc"] = _locality(loc_model, reader, lang, seqs, pad)
             loss = loss + R["w_loc"] * parts["loc"]
         opt.zero_grad(set_to_none=True)
+        if not torch.isfinite(loss):
+            log.setdefault("nonfinite_steps", []).append(step)
+            continue
         loss.backward()
         gn = {}
         if log_grads and step <= 3:

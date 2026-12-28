@@ -188,6 +188,7 @@ def profile(args):
     import shutil
     import torch
     from .control import Ctx
+    _sync = torch.cuda.synchronize if torch.cuda.is_available() else (lambda: None)
     pctx = Ctx(args.run, args.data, "profile", args.max_minutes, True, ROOT)
     pctx.start_watchdog()
     from .data import Assets, load_facts
@@ -204,30 +205,91 @@ def profile(args):
         opt = torch.optim.AdamW(trainable_params(m, extra), lr=1e-5)
         for i in range(n + 3):
             if i == 3:
-                torch.cuda.synchronize(); t = time.time()
+                _sync(); t = time.time()
             bt = ex[i * 32:(i + 1) * 32]
             lp, nt = cont_logprobs(m, [p for p, _ in bt], [a for _, a in bt], tok.pad_token_id, grad=True)
             (-lp.sum() / nt.sum()).backward(); opt.step(); opt.zero_grad()
-        torch.cuda.synchronize(); out[f"{kind}_step_s"] = (time.time() - t) / n
+        _sync(); out[f"{kind}_step_s"] = (time.time() - t) / n
         t = time.time(); save_state(kind, m, extra, os.path.join(args.run, f"_profile_{kind}")); load_state(kind, os.path.join(args.run, f"_profile_{kind}"), args.model)
         out[f"{kind}_ckpt_roundtrip_s"] = time.time() - t
         shutil.rmtree(os.path.join(args.run, f"_profile_{kind}"), ignore_errors=True)
-        if kind == "lora":
-            m.eval()
-            its = items_for(D[:100], assets, tok, "A", "en", "en", "heldout")
-            nseq = sum(len(i["cands"]) for i in its)
-            torch.cuda.synchronize(); t = time.time(); score_items(m, tok, its); torch.cuda.synchronize()
-            out["score_seq_per_s"] = nseq / (time.time() - t)
         del m, extra, opt; torch.cuda.empty_cache()
-    spe = len(ex) // 32 + 1
-    seq_eval = 400 * 2 * 21                      # one language, one world, held-out templates
-    s = out["score_seq_per_s"]
-    w1 = lambda step_s: (8 * spe * step_s + 6 * seq_eval / s + 4 * 9 * seq_eval / s     # A search + ckpt evals + health
-                         + 5 * spe * step_s + 2 * 16 * seq_eval / s + 2 * 60) / 60     # B + full eval + gen/IO
-    f1 = w1(out["lora_step_s"]) + w1(out["full_step_s"]) + 4
-    f3 = (14 * (5 * spe * out["lora_step_s"] + 3 * seq_eval / s + 20) + 4 * (5 * spe * out["full_step_s"] + 3 * seq_eval / s + 40)) / 60 \
-        + 7 * 2 * 400 * 0.35 / 60 + 8 * 2 * 2 * 4 * seq_eval / s / 60 + 10
-    out["forecast_min"] = {"stage1": round(1.25 * f1, 1), "stage2": round(1.25 * w1(out["lora_step_s"] * 1.1), 1), "stage3": round(1.25 * f3, 1)}
+    # unit costs on the real scoring path (shared-prefix closed-set scoring), per language, with the LoRA model
+    from .evaluate import run_generation
+    from .health import belebele_sets, mcq, ppl
+    from .reader import Reader
+    m, extra = make_trainable("lora", C.WRITERS["lora"], 0, args.model)
+    m.eval()
+    bsets = belebele_sets(args.data)
+    sync = _sync
+    import xl.modeling as XM
+    its_hi = items_for(D[:100], assets, tok, "A", "hi", "hi", "heldout")
+    share_s = {}
+    for flag in (False, True):                                    # which scoring path is faster on this GPU
+        XM.SHARE_PREFIX = flag
+        score_items(m, tok, its_hi[:20])
+        sync(); t = time.time(); score_items(m, tok, its_hi); sync()
+        share_s[flag] = time.time() - t
+    XM.SHARE_PREFIX = share_s[True] <= share_s[False]
+    out["share_prefix"] = XM.SHARE_PREFIX
+    out["scoring_hi_200_items_s"] = {"plain": round(share_s[False], 2), "shared": round(share_s[True], 2)}
+    rate = {}
+    for l in ("en", "ru", "hi"):
+        its = items_for(D[:100], assets, tok, "A", l, l, "heldout")
+        score_items(m, tok, its[:20])                              # warm-up
+        sync(); t = time.time(); score_items(m, tok, its); sync()
+        rate[l] = len(its) / (time.time() - t)
+    out["score_items_per_s"] = {k: round(v, 1) for k, v in rate.items()}
+    slow = min(rate.values())
+    sync(); t = time.time(); ppl(m, tok, bsets["hi"]["dec_docs"]); sync(); ppl_s = time.time() - t
+    sync(); t = time.time(); mcq(m, tok, bsets["hi"]["dec_qa"]); sync(); qa_s = time.time() - t
+    sync(); t = time.time(); run_generation(m, tok, D[:C.GEN_SUBSET], assets, "A", "hi"); sync(); gen_s = time.time() - t
+    out.update(ppl_hi_s=round(ppl_s, 1), qa_hi_s=round(qa_s, 1), gen100_hi_s=round(gen_s, 1))
+    # one reader step: 16 paired items x 2 worlds x 8 candidates, Hindi (longest prompts), reader attached, backward
+    rd = Reader(m.config.hidden_size, C.READER["sites"], C.READER["rank"], ["hi"], 0).to(next(m.parameters()).device)
+    rd.attach(m); rd.active = "hi"
+    its = items_for(D[:32], assets, tok, "A", "hi", "hi", "train", template_ids=[0])
+    P_ = [it["prompt"] for it in its for _ in range(8)]
+    Cn_ = [c for it in its for c in it["cands"][:8]]
+    for i in range(8):
+        if i == 3:
+            sync(); t = time.time()
+        lp, nt = cont_logprobs(m, P_, Cn_, tok.pad_token_id, grad=True)
+        (-(lp / nt).mean()).backward(); rd.zero_grad()
+    sync(); out["reader_step_s"] = round((time.time() - t) / 5 * 1.25, 3)   # +25% for locality KL and auxiliary terms
+    rd.detach(); del m, extra, rd; torch.cuda.empty_cache()
+
+    unit = lambda l: 800 / rate.get(l, slow)                # one language x one world: 400 facts x 2 held-out templates
+    health = 4 * (ppl_s + qa_s) + 4 * 200 / slow            # ppl, QA and 100 supplied-context facts in 4 languages
+    spe = -(-len(ex) // C.TRAIN["batch"])                   # steps per epoch for 400 facts
+    ep = C.TRAIN["epochs"]
+
+    def writer_min(step_s, rt_s):
+        search = ep * spe * step_s + 6 * (unit("en") + 0.2 * health + rt_s) + 4 * health      # world A, 6 checkpoints
+        replay = ep * spe * step_s + rt_s                                                    # world B (worst case: last epoch)
+        full_eval = 3 * unit("en") + unit("en") + 3 * unit("hi") + 6 * unit("hi") + 2 * health + 4 * gen_s
+        return (search + replay + 2 * full_eval + 60) / 60
+
+    lora_w = writer_min(out["lora_step_s"], out["lora_ckpt_roundtrip_s"])
+    full_w = writer_min(out["full_step_s"], out["full_ckpt_roundtrip_s"])
+    parent = (2 * health + 4 * unit("hi") + 60) / 60
+    f1 = parent + lora_w + full_w + 2
+    f2 = writer_min(out["lora_step_s"] * 1.1, out["lora_ckpt_roundtrip_s"]) + 2
+    rstep = out["reader_step_s"]
+    verify = unit("en") + 4 * ppl_s + 4 * 200 / slow
+    states = (14 * (ep * spe * out["lora_step_s"] + verify + out["lora_ckpt_roundtrip_s"])
+              + 4 * (ep * spe * out["full_step_s"] + verify + out["full_ckpt_roundtrip_s"]))
+    teacher = 4 * 400 * 6 * 2 / rate["en"]
+    debug = 200 * 2 * rstep
+    readers = 7 * 2 * C.READER["steps"] * rstep
+    vsel = sum(7 * 3 * (2 * unit(l) + 2 * 200 / rate[l]) + 2 * 200 / rate[l] for l in ("ru", "hi"))
+    p_eval_writer = sum(8 * 4 * unit(l) + 3 * 4 * 200 / rate[l] + 2 * (ppl_s + qa_s) + 5 * 2 * gen_s for l in ("ru", "hi"))
+    pivot = 2 * 2 * 4 * unit("en") + 120
+    f3 = (states + teacher + debug + readers + vsel + 2 * p_eval_writer + pivot + 120) / 60
+    out["stage3_parts_min"] = {k: round(v / 60, 1) for k, v in dict(states=states, teacher=teacher, debug=debug, readers=readers,
+                                                                     vsel=vsel, p_eval=2 * p_eval_writer, pivot=pivot).items()}
+    out["forecast_min"] = {"stage1": round(1.25 * f1, 1), "stage2": round(1.25 * f2, 1), "stage3": round(1.25 * f3, 1)}
+    out["stage1_worst_case_with_retry_min"] = round(1.25 * (f1 + (ep * spe * (out["lora_step_s"] + out["full_step_s"])) / 60), 1)
     out["caps"] = C.CAPS
     out["fits"] = {k: out["forecast_min"][k] <= C.CAPS[k] for k in out["forecast_min"]}
     os.makedirs(args.run, exist_ok=True)

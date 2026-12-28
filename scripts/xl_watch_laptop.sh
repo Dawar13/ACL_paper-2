@@ -45,11 +45,31 @@ copy_big() {  # large files in listed order, while they fit above the reserve
   done < "$OUT/runs/xl_v2/BIG_SHA256.txt"
 }
 
+copy_old() {  # Phase 1 (SMF) files on the VM disk, most important first; only before a destroy, while they fit
+  local OLD=write-once-acl27/repo/write-once D="$OUT/phase1_vm"
+  mkdir -p "$D"
+  for p in runs/healed_main runs/grid/v2_main_t1000_lr0.03_ep8 runs/worlds/eval_A.pt runs/worlds/eval_B.pt \
+           runs/worlds/calib#0_A.pt runs/worlds/calib#0_B.pt runs/healed_topk64 runs/grid/v2_topk64_t1000_lr0.03_ep8; do
+    local size; size=$($SSH "cd $OLD && [ -e '$p' ] && du -sb '$p' | cut -f1" 2>/dev/null)
+    [ -n "$size" ] || { say "phase1 $p: not on VM"; continue; }
+    if [ $(( $(free_bytes) - size )) -gt $RESERVE ]; then
+      $SSH "cd $OLD && find '$p' -type f -exec sha256sum {} +" > "$D/.sums" 2>>"$LOG"
+      if $SSH "cd $OLD && tar cf - '$p'" 2>>"$LOG" | tar xf - -C "$D" && (cd "$D" && sha256sum -c --quiet .sums); then
+        cat "$D/.sums" >> "$D/SHA256SUMS"; say "phase1 copied $p ($size bytes)"
+      else say "phase1 FAILED copying $p"; fi
+    else
+      say "phase1 skipped $p ($size bytes): laptop disk"
+      $SSH "cd $OLD && find '$p' -type f -exec sha256sum {} +" >> "$D/SKIPPED_SHA256SUMS" 2>>"$LOG"
+    fi
+  done
+}
+
 finish() {  # kind reason
   say "FINISH $1: $2"
   $SSH "pkill -f '^bash scripts/xl_phase1_gpu.sh' ; pkill -f '^python -m xl.run' ; true" 2>/dev/null
   if copy_results; then
-    copy_big
+    [ "$1" = green ] || copy_old          # Phase 1 SMF files first (smaller, not regenerable bit-exactly)
+    copy_big                              # then large kit files (full-FT states can be regenerated from recipe + seed)
     if [ "$1" = green ]; then jl pause "$ID" -y >> "$LOG" 2>&1; say "instance PAUSED"
     else jl destroy "$ID" -y >> "$LOG" 2>&1; say "instance DESTROYED"; fi
   else

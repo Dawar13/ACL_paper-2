@@ -185,3 +185,122 @@ def test_belebele_batches_disjoint_by_passage():
         assert len(s["dec_qa"]) == 200 and len(s["final_qa"]) == 200 and len(s["alarm_qa"]) == 32 and len(s["dec2_qa"]) >= 200
         key = lambda x, g: [(q["link"], q["question_number"]) for q in x[f"{g}_qa"]]
         assert all(key(s, g) == key(S_["en"], g) for g in groups)
+
+
+# Speed fix: shared-prefix scoring gives the same log-probabilities (and gradients) as the plain path
+def _tiny_model(tmp_path):
+    import torch
+    from transformers import AutoTokenizer, Qwen2Config, Qwen2ForCausalLM
+    tok = AutoTokenizer.from_pretrained(C.MODEL_ID, revision=C.MODEL_REV)
+    cfg = Qwen2Config(vocab_size=151936, hidden_size=32, intermediate_size=64, num_hidden_layers=17,
+                      num_attention_heads=2, num_key_value_heads=1, max_position_embeddings=1024, tie_word_embeddings=True)
+    torch.manual_seed(0)
+    m = Qwen2ForCausalLM(cfg).eval()
+    return m, tok
+
+
+def _closed_set(tok):
+    from xl.modeling import answer_ids, prompt_ids
+    qs = ["In which year was Zorvexa founded?", "Какого цвета логотип Kelmatri?", "Brovanta का शुभंकर कौन सा जानवर है?"]
+    labels = ["1987", "red", "Germany", "elephant", "Sankt Petersburg", "नीला", "2004", "красный"]
+    P, Cn = [], []
+    for k, q in enumerate(qs):
+        p = prompt_ids(tok, q, "Answer with only the answer.", "eval", "ctx line" if k == 1 else None)
+        for lab in labels[: 3 + 2 * k]:
+            P.append(p); Cn.append(answer_ids(tok, lab))
+    return P, Cn
+
+
+def test_shared_prefix_scoring_matches_plain(tmp_path):
+    import torch
+    from xl.modeling import cont_logprobs, reference_logprob
+    m, tok = _tiny_model(tmp_path)
+    P, Cn = _closed_set(tok)
+    a, na = cont_logprobs(m, P, Cn, tok.pad_token_id, share_prefix=False)
+    b, nb = cont_logprobs(m, P, Cn, tok.pad_token_id, batch_tokens=150)   # small budget: several prompt batches
+    assert torch.equal(na, nb)
+    assert torch.allclose(a, b, atol=2e-4), (a - b).abs().max()
+    ref = torch.tensor([reference_logprob(m, p, c) for p, c in zip(P, Cn)])
+    assert torch.allclose(b, ref, atol=2e-4)
+
+
+def test_shared_prefix_with_reader_and_grad(tmp_path):
+    import torch
+    from xl.modeling import cont_logprobs
+    from xl.reader import Reader
+    m, tok = _tiny_model(tmp_path)
+    for p_ in m.parameters():
+        p_.requires_grad_(False)
+    P, Cn = _closed_set(tok)
+    r = Reader(32, [4, 8, 12, 16], 4, ["ru"], seed=1)
+    with torch.no_grad():
+        r.U["ru"].normal_(0, 0.5)
+    r.attach(m); r.active = "ru"
+    grads = []
+    for share in (False, True):
+        r.zero_grad()
+        lp, _ = cont_logprobs(m, P, Cn, tok.pad_token_id, grad=True, share_prefix=share)
+        lp.sum().backward()
+        grads.append((lp.detach(), r.U["ru"].grad.clone(), r.V["ru"].grad.clone()))
+    r.detach()
+    (a, ua, va), (b, ub, vb) = grads
+    assert torch.allclose(a, b, atol=2e-4)
+    assert torch.allclose(ua, ub, atol=1e-4, rtol=1e-3) and torch.allclose(va, vb, atol=1e-4, rtol=1e-3)
+
+
+def test_shared_prefix_with_lora(tmp_path):
+    import torch
+    from peft import LoraConfig, get_peft_model
+    from xl.modeling import cont_logprobs
+    m, tok = _tiny_model(tmp_path)
+    pm = get_peft_model(m, LoraConfig(r=4, lora_alpha=8, target_modules=["q_proj", "v_proj", "down_proj"], init_lora_weights=False))
+    pm.eval()
+    P, Cn = _closed_set(tok)
+    a, _ = cont_logprobs(pm, P, Cn, tok.pad_token_id, share_prefix=False)
+    b, _ = cont_logprobs(pm, P, Cn, tok.pad_token_id)
+    assert torch.allclose(a, b, atol=2e-4)
+
+
+# R4 distillation target is a normalised distribution
+def test_teacher_target_is_normalised():
+    import math, torch
+    per_t = [torch.log_softmax(torch.randn(8) * 5, 0) for _ in range(6)]
+    lp = torch.logsumexp(torch.stack(per_t), 0) - math.log(len(per_t))
+    assert abs(float(lp.exp().sum()) - 1) < 1e-5
+    old = torch.stack(per_t).mean(0)                  # the previous target (log of a geometric mean)
+    assert float(old.exp().sum()) < 0.999
+
+
+# JSD in log space stays finite when a candidate is > 104 nats down in both worlds
+def test_jsd_log_space_finite():
+    import math, torch
+    import torch.nn.functional as F
+    la = torch.tensor([0.0, -2.0, -120.0, -1.0], requires_grad=True)
+    lb = torch.tensor([-1.0, 0.0, -130.0, -3.0], requires_grad=True)
+    lpa, lpb = F.log_softmax(la, 0), F.log_softmax(lb, 0)
+    lm = torch.logsumexp(torch.stack([lpa, lpb]), 0) - math.log(2.0)
+    js = 0.5 * ((lpa.exp() * (lpa - lm)).sum() + (lpb.exp() * (lpb - lm)).sum())
+    js.backward()
+    assert torch.isfinite(js) and torch.isfinite(la.grad).all() and torch.isfinite(lb.grad).all()
+    pa, pb = F.softmax(la.detach(), 0), F.softmax(lb.detach(), 0); mm = 0.5 * (pa + pb)
+    ref = 0.5 * (F.kl_div(mm.log(), pa, reduction="sum") + F.kl_div(mm.log(), pb, reduction="sum"))
+    assert torch.isfinite(ref) is not None and abs(float(js) - float(torch.nan_to_num(ref))) < 1e-4 or not torch.isfinite(ref)
+
+
+# tokenisation is memoised
+def test_tokenisation_memoised():
+    from xl.modeling import answer_ids, load_tokenizer, prompt_ids
+    tok = load_tokenizer()
+    calls = {"n": 0}
+    orig = tok.__class__.__call__
+    def counting(self, *a, **k):
+        calls["n"] += 1
+        return orig(self, *a, **k)
+    tok.__class__.__call__ = counting
+    try:
+        for _ in range(5):
+            answer_ids(tok, "Sankt Petersburg-test"); prompt_ids(tok, "Q memo test?", "Answer.", "eval", None)
+    finally:
+        tok.__class__.__call__ = orig
+    assert calls["n"] == 2
+    assert answer_ids(tok, "Sankt Petersburg-test") == answer_ids(tok, "Sankt Petersburg-test")
