@@ -134,3 +134,12 @@ chain runs profile -> Stage 1 -> Stage 2 with the frozen caps; before Stage 3 it
 - C1, C3, C4, C5 (no model) on the 30 new phrasings: all pass. One old held-out phrasing per relation fails C3
   (oblique interrogative, e.g. "{E} финансирует турниры по какому виду спорта?"); old phrasings stay in the pool
   as the rule says (C3 reported only).
+
+## 28 Dec 2026 19:06 (laptop), owner choice: rest of Gear 0a on the VM (logged before the VM is created)
+The laptop's memory is shared with other programs and the CPU audit was slow, so the owner chose: start the VM now;
+Gear 0b may start only if the remaining Gear 0a checks pass on the VM first, otherwise stop and pause.
+In the event the whole per-record audit finished on the laptop CPU before the VM was created (3,600 records:
+EN/DE/RU/HI supplied fact in worlds A and B on D[:200] and the Russian closed book; runs/gear0a/audit.json).
+On the VM, before Gear 0b: (1) the full test suite on the VM CPU (GPU hidden) must pass; (2) the scorer reference check
+(`scripts/xl_gear0a_refcheck.py`, FP32 on the GPU with TF32 off) must meet the rule logged above (argmax agreement 100%,
+max |difference| <= 1e-3 nats, shared and plain batched paths). Either failing -> Gear 0a FAIL -> stop, pause, report.

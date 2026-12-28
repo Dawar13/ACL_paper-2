@@ -8,9 +8,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from xl import metrics as M  # noqa: E402
 from xl.data import Assets  # noqa: E402
 
-REC = "runs/gear0a/parent_records.jsonl"
+import glob
+REC = sorted(glob.glob("runs/gear0a/parent_records_*.jsonl"))
 LANGS = ["en", "de", "ru", "hi"]
-R = [json.loads(l) for l in open(REC, encoding="utf-8")]
+R = [json.loads(l) for p in REC for l in open(p, encoding="utf-8")]
 A = Assets.load("data")
 CTX = [r for r in R if r["condition"] == "context"]
 CLOSED = [r for r in R if r["condition"] == "closed"]

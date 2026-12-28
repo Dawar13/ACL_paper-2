@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Gears on the GPU VM (owner decision 28 Dec). One controller, one GPU job at a time. Continues ONLY on PASS.
 #   setsid nohup bash scripts/xl_phase1_gpu.sh <instance_created_epoch> > runs_chain_stdout.log 2>&1 < /dev/null &
-# Gear 0b (selection + confirmation) -> [non-PASS: 1.5B supplied-fact check + cost, stop]
-# -> CPU tests must have passed -> profile -> Stage 1 -> Stage 2 (Gate A) -> budget check -> Stage 3 (Gate B).
+# Gear 0a (VM part: tests + scorer check) -> Gear 0b (checks, selection, confirmation) -> [non-PASS: 1.5B
+# supplied-fact check + cost, stop] -> profile -> Stage 1 -> Stage 2 (Gate A) -> budget check -> Stage 3 (Gate B).
 # Writes runs/xl_v2/CHAIN_STATUS.json for the laptop watcher: state running | green_done | red_stopped.
 set -u
 cd "$(dirname "$0")/.."
@@ -23,9 +23,23 @@ jget() { python -c "import json,sys; d=json.load(open('$1')); print($2)" 2>/dev/
 gate() { jget "$RUN/decisions.json" "d.get('gates',{}).get('$1',{}).get('status','MISSING')"; }
 stop_red() { status red_stopped "$1" "$2"; python -m xl.run report >> "$LOG" 2>&1; exit 1; }
 
-# CPU tests in the background (GPU hidden), while Gear 0b uses the GPU; they must pass before any training
-( CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 python -m pytest -q tests/ > "$RUN/tests.log" 2>&1; echo $? > "$RUN/tests.rc" ) &
+# Gear 0a, VM part (owner choice 28 Dec): the full test suite on the VM CPU (GPU hidden) and the scorer reference
+# check (FP32 on the GPU) must both pass before Gear 0b starts.
+status running gear0a -
+( CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=16 timeout -s KILL 15m python -m pytest -q tests/ > "$RUN/tests.log" 2>&1; echo $? > "$RUN/tests.rc" ) &
 TESTS=$!
+timeout -s KILL 8m python scripts/xl_gear0a_refcheck.py "$RUN/gear0a_refcheck.json" >> "$LOG" 2>&1
+wait $TESTS
+G0A=$(python - <<'PY'
+import json
+r = json.load(open("runs/xl_v2/gear0a_refcheck.json")) if __import__("os").path.exists("runs/xl_v2/gear0a_refcheck.json") else {}
+t = open("runs/xl_v2/tests.rc").read().strip() if __import__("os").path.exists("runs/xl_v2/tests.rc") else "missing"
+st = "PASS" if (t == "0" and r.get("pass") is True) else "FAIL"
+json.dump({"status": st, "tests_rc": t, "refcheck": r}, open("runs/xl_v2/gear0a.json", "w"), indent=1)
+print(st)
+PY
+)
+[ "$G0A" = PASS ] || stop_red gear0a "Gear 0a $G0A (tests rc=$(cat $RUN/tests.rc 2>/dev/null), refcheck in $RUN/gear0a_refcheck.json)"
 
 status running gear0b_checks -
 timeout -s KILL 5m python scripts/xl_gear0b_checks.py >> "$LOG" 2>&1 || stop_red gear0b_checks "phrasing/label checks failed (rc=$?)"
@@ -38,9 +52,6 @@ if [ $rc != 0 ] || [ "$G0" != PASS ]; then
       --model Qwen/Qwen2.5-1.5B-Instruct --confirm-only >> "$LOG" 2>&1
   stop_red gear0b "Gear 0b $G0 (rc=$rc); 1.5B supplied-fact check run, stopping as the owner decision says"
 fi
-wait $TESTS; TR=$(cat "$RUN/tests.rc" 2>/dev/null || echo 1)
-[ "$TR" = 0 ] || stop_red tests "CPU test suite failed on the VM (see $RUN/tests.log)"
-
 status running profile -
 timeout -s KILL 12m python -m xl.run profile --max-minutes 10 --execute >> "$LOG" 2>&1 || stop_red profile "profile rc=$? (error or forecast exceeds a cap)"
 

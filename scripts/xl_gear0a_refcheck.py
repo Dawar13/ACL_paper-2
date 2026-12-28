@@ -9,6 +9,9 @@ from xl.evaluate import items_for  # noqa: E402
 from xl.modeling import cont_logprobs, load_model, load_tokenizer, reference_logprob  # noqa: E402
 
 torch.set_num_threads(os.cpu_count())
+torch.backends.cuda.matmul.allow_tf32 = False          # true FP32 on the GPU
+torch.backends.cudnn.allow_tf32 = False
+OUT = sys.argv[1] if len(sys.argv) > 1 else "runs/gear0a/refcheck.json"
 tok = load_tokenizer(); A = Assets.load("data"); D = load_facts("data/facts_v2.jsonl", "D")[:200]
 m = load_model(dtype=torch.float32).eval()
 rng = random.Random(270129)
@@ -29,6 +32,7 @@ for it in its:
 out = {"items": len(its), "sequences": len(P), "max_abs_diff_shared": float(d_sh.max()), "mean_abs_diff_shared": float(d_sh.mean()),
        "max_abs_diff_plain_batched": float(d_pl.max()), "argmax_agreement": f"{agree}/{len(its)}",
        "pass": agree == len(its) and float(d_sh.max()) <= 1e-3 and float(d_pl.max()) <= 1e-3}
-os.makedirs("runs/gear0a", exist_ok=True)
-json.dump(out, open("runs/gear0a/refcheck.json", "w"), indent=1)
+out["device"] = str(next(m.parameters()).device)
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+json.dump(out, open(OUT, "w"), indent=1)
 print(json.dumps(out, indent=1))
