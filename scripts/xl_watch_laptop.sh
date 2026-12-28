@@ -27,7 +27,7 @@ copy_results() {
   [ $(( $(free_bytes) - size )) -gt $RESERVE ] || { say "not enough laptop disk for results ($size bytes)"; return 1; }
   timeout 300 scp -q -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o BatchMode=yes -o ServerAliveInterval=15 -i "$HOME/.ssh/id_ed25519" "ubuntu@$HOST:/tmp/xl_results.tgz" "$OUT/xl_results.tgz" || return 1
   [ "$(sha256sum "$OUT/xl_results.tgz" | cut -c1-64)" = "$sha" ] || { say "results checksum mismatch"; return 1; }
-  tar xzf "$OUT/xl_results.tgz" -C "$OUT" || return 1
+  mkdir -p "$OUT/session_$T0" && tar xzf "$OUT/xl_results.tgz" -C "$OUT/session_$T0" || return 1   # one folder per session: never overwrite earlier evidence
   say "results copied and verified ($size bytes, sha256 $sha)"
 }
 

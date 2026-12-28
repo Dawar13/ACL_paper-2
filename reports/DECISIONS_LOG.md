@@ -273,3 +273,18 @@ lock tie rule, real decisive path end to end on a tiny random model incl. lock-b
 Step 0.4 (29 Dec 01:15 IST): CPU test suite, all pass: 51/51. 50 passed in one run (tests/, 8m46s) plus
 test_decisive_end_to_end_on_cpu passed alone (10m19s, same code). The single-process run of all 51 was stopped by me
 when the laptop fell to 0.5 GB free RAM and that test stalled while swapping (it had passed alone 45 min earlier).
+
+## 29 Dec 2026 01:37 IST, decisive run: PREMISE no verdict; METHOD hard stop (non-finite reader loss). VM PAUSED
+Session (instance 637100): 30 billed min (resume 01:11, pause 01:42 IST). Profile forecast 95.4 min (C1-C4), 111 left.
+PREMISE (P1+P2, 200 entities, LoRA step 150, no reader), closed-book paired (changed) EN 83.8, DE 23.8, RU 13.6, HI 5.0;
+supplied-fact paired EN 95.8, DE 94.9, RU 85.9, HI 84.1; supplied acc A/B EN 95.4/99.9, RU 91.3/95.1, HI 87.9/93.9.
+Excess gap (closed gap - supplied gap): RU 60.2 [55.8, 65.0], HI 67.1 [62.9, 71.2] (DE 59.1 [54.5, 63.7]): passes.
+Supplied-fact floor: HI world A 87.9 < 90: fails. Pre-declared rule -> no verdict.
+METHOD: all 14 states, teacher, scales and the debug overfit (RU, 200 steps, no locality term) completed. The first arm,
+R1_single RU, had a finite loss at step 1 (2.41; answer 2.41, locality 0.0) and a non-finite loss at every step from 2
+to 400: the step-1 update made the reader weights non-finite. HARD_STOP (owner rule) after that arm; no reader touched
+V for selection or P; nothing was locked. Every arm uses the locality term that the debug check does not, so it is the
+prime suspect; root cause not yet confirmed (the CPU tests, fp32 tiny model, did not reproduce it). Not fixed and not
+rerun: a fix needs a regression test and a line here before any rerun, and the owner's go-ahead for GPU time.
+Also: the reader loop logs non-finite steps and continues (399 wasted steps, ~3 min); the watcher now unpacks each
+session into xl_out/session_<T0>/ (this copy unpacked into xl_out/ and replaced xl_out/runs/xl_v2/chain.log).
