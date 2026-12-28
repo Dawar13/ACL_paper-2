@@ -23,7 +23,8 @@ import torch.nn.functional as F
 
 from . import config as C
 from .data import Assets
-from .modeling import answer_ids, autocast, body_head, cont_logprobs, device, layers, load_model, prompt_ids
+from .modeling import (answer_ids, autocast, body_head, cont_logprobs, device, layers, load_model, prompt_ids,
+                       train_attention)
 from .writers import stable_seed
 
 
@@ -295,12 +296,18 @@ def sigma_scales(bank, calib, assets, tok, lang, teacher, seed) -> Dict[str, flo
             "teacher_sd": float(np.std(d_en)), "noreader_mean": float(np.mean(d))}
 
 
-def train_reader(arm: str, lang: str, bank, calib: Dict[str, List[dict]], assets: Assets, tok, out_dir: str,
-                 teacher: Optional[Dict] = None, scales: Optional[Dict] = None, parent=None,
-                 parallel: Optional[List[tuple]] = None, background: Optional[List[str]] = None,
-                 steps: int = C.READER["steps"], save_steps: List[int] = C.READER["save"],
-                 seed: int = C.MASTER_SEED, w_aux: float = C.READER["w_aux"], answer_only: bool = False,
-                 should_stop: Optional[Callable] = None, log_grads: bool = False) -> Dict:
+def train_reader(*args, **kwargs) -> Dict:
+    """Train one reader arm (see _train_reader) with the training attention kernels (modeling.train_attention)."""
+    with train_attention():
+        return _train_reader(*args, **kwargs)
+
+
+def _train_reader(arm: str, lang: str, bank, calib: Dict[str, List[dict]], assets: Assets, tok, out_dir: str,
+                  teacher: Optional[Dict] = None, scales: Optional[Dict] = None, parent=None,
+                  parallel: Optional[List[tuple]] = None, background: Optional[List[str]] = None,
+                  steps: int = C.READER["steps"], save_steps: List[int] = C.READER["save"],
+                  seed: int = C.MASTER_SEED, w_aux: float = C.READER["w_aux"], answer_only: bool = False,
+                  should_stop: Optional[Callable] = None, log_grads: bool = False) -> Dict:
     R = C.READER
     d_model = body_head(bank.use(next(iter(calib)) + "A"))[1].in_features
     reader = Reader(d_model, R["sites"], R["rank"], [lang], seed=stable_seed(seed, "reader", lang)).to(device())
@@ -386,10 +393,16 @@ def train_reader(arm: str, lang: str, bank, calib: Dict[str, List[dict]], assets
             parts["loc"] = _locality(loc_model, reader, lang, seqs, pad)
             loss = loss + R["w_loc"] * parts["loc"]
         opt.zero_grad(set_to_none=True)
-        if not torch.isfinite(loss):
-            log.setdefault("nonfinite_steps", []).append(step)
-            continue
+        vals = {k: float(v.detach()) for k, v in parts.items()}
+        if not torch.isfinite(loss):          # safeguard (29 Dec): stop the arm at its first bad step, never skip it
+            log.update(status="nonfinite", nonfinite_steps=[step], nonfinite={"step": step, "what": "loss", "parts": vals})
+            break
         loss.backward()
+        bad = nonfinite_grads(reader, lang)
+        if bad:
+            log.update(status="nonfinite", nonfinite_steps=[step],
+                       nonfinite={"step": step, "what": "gradient", "params": bad, "loss": float(loss.detach()), "parts": vals})
+            break
         gn = {}
         if log_grads and step <= 3:
             gn = {"gU": float(reader.U[lang].grad.norm()) if reader.U[lang].grad is not None else 0.0,
@@ -397,7 +410,7 @@ def train_reader(arm: str, lang: str, bank, calib: Dict[str, List[dict]], assets
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
         if step <= 3 or step % 25 == 0:
-            log["steps"].append({"step": step, "loss": float(loss.detach()), **{k: float(v.detach()) for k, v in parts.items()}, **gn})
+            log["steps"].append({"step": step, "loss": float(loss.detach()), **vals, **gn})
         if step in save_steps:
             path = os.path.join(out_dir, f"reader_step{step:04d}.pt")
             torch.save(reader.state_dict(), path)
@@ -405,10 +418,25 @@ def train_reader(arm: str, lang: str, bank, calib: Dict[str, List[dict]], assets
         if should_stop is not None and should_stop():
             log["status"] = "time_cap"
             break
+    log.setdefault("status", "ok")
     reader.active = None
     reader.detach()
     json.dump(log, open(os.path.join(out_dir, "train_log.json"), "w"), indent=1)
     return log
+
+
+def nonfinite_grads(reader: "Reader", lang: str) -> List[dict]:
+    """Every reader parameter and site whose gradient holds a NaN or an infinity (checked before clipping, which would
+    otherwise spread one bad value into every parameter)."""
+    bad = []
+    for name, P in (("U", reader.U[lang]), ("V", reader.V[lang])):
+        g = P.grad
+        if g is None:
+            continue
+        for k, site in enumerate(reader.sites):
+            if not torch.isfinite(g[k]).all():
+                bad.append({"param": name, "site": site, "n_nan": int(torch.isnan(g[k]).sum()), "n_inf": int(torch.isinf(g[k]).sum())})
+    return bad
 
 
 def load_reader(path: str, d_model: int, lang: str, seed: int = C.MASTER_SEED) -> Reader:

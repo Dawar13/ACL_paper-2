@@ -111,8 +111,9 @@ class Ctx:
             subprocess.Popen(self.shutdown_cmd, shell=True)
 
     # ---- jobs & outputs ----
-    def job_dir(self, name: str, cfg: Dict[str, Any]) -> str:
-        jid = hashlib.sha256(json.dumps({"name": name, "cfg": cfg, "code": self.code}, sort_keys=True, default=str).encode()).hexdigest()[:10]
+    def job_dir(self, name: str, cfg: Dict[str, Any], code: Optional[str] = None) -> str:
+        """code: look a job up under an earlier session's code hash (reuse of recorded results; never retrained there)."""
+        jid = hashlib.sha256(json.dumps({"name": name, "cfg": cfg, "code": code or self.code}, sort_keys=True, default=str).encode()).hexdigest()[:10]
         d = os.path.join(self.run_dir, "jobs", f"{name}__{jid}")
         os.makedirs(d, exist_ok=True)
         return d

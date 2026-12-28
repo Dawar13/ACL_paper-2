@@ -56,6 +56,20 @@ def base_lm(model):
     return m
 
 
+def train_attention():
+    """Attention kernels for every backward pass through the frozen model (reader training).
+
+    Cause of the 29 Dec reader hard stop (DECISIONS_LOG; runs/xl_v2/reader_diag.json): on the H200 with torch 2.11+cu128,
+    scaled-dot-product attention dispatches to cuDNN's fused kernel, whose backward (ScaledDotProductCudnnAttentionBackward0)
+    returns NaN on right-padded batches; the same sequences one at a time are finite, and the forward is finite either
+    way. Training therefore runs on the flash / memory-efficient / math kernels. Forward-only evaluation keeps the
+    default kernels, so its numbers stay identical to every evaluation already recorded (premise, Stage 1)."""
+    if not torch.cuda.is_available():
+        return contextlib.nullcontext()
+    from torch.nn.attention import SDPBackend, sdpa_kernel
+    return sdpa_kernel([SDPBackend.FLASH_ATTENTION, SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH])
+
+
 def body_head(model):
     m = base_lm(model)
     return m.model, m.lm_head

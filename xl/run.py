@@ -170,7 +170,7 @@ def _stage(args, name):
                 out = stage3(env)
                 status = out.get("status")
             elif name == "decisive":
-                out = decisive(env, calib=args.calib.split(","), parent_job=args.parent_job)
+                out = decisive(env, calib=args.calib.split(","), parent_job=args.parent_job, reuse=args.reuse)
                 status = "PASS" if out["status"] == "DONE" else out["status"]   # PASS = the run completed cleanly
             else:
                 sys.exit("stage4 is run from the Stage 4 plan after owner authorization (see PROTOCOL_v2.md)")
@@ -332,6 +332,7 @@ def main():
     ap.add_argument("--shutdown-after", action="store_true", help="run $XL_SHUTDOWN_CMD when the stage ends")
     ap.add_argument("--parent-job", dest="parent_job", default="", help="decisive: reuse this parent evaluation job dir")
     ap.add_argument("--calib", default=",".join(C.CALIB), help="decisive: calibration splits (owner cut: C1,C2,C3)")
+    ap.add_argument("--reuse", default="", help="decisive: method-only rerun; code hash of the session that wrote the states")
     args = ap.parse_args()
     if args.cmd == "prepare":
         prepare(args)

@@ -98,6 +98,7 @@ def test_decisive_end_to_end_on_cpu(tiny, tmp_path, monkeypatch):
     monkeypatch.setattr(C, "READER", {**C.READER, "steps": 4, "save": [2, 4], "debug_items": 8, "debug_steps": 3,
                                       "debug_min_paired": 0.0})
     monkeypatch.setattr(XD_, "RECIPE", {"lr": 2e-4, "step": 2})
+    monkeypatch.setattr(XD_, "SMOKE_STEPS", 2)
     data = tmp_path / "data"
     XD.build_splits(str(data))
     _fake_belebele(str(data))
@@ -127,3 +128,12 @@ def test_decisive_end_to_end_on_cpu(tiny, tmp_path, monkeypatch):
         assert "debug overfit" in out["reason"]
     out2 = XD_.decisive(env, calib=["C1", "C2", "C3"])                   # resume: DONE jobs reused, same outcome
     assert out2["status"] == out["status"]
+    if out["status"] == "DONE":                                          # method-only rerun (29 Dec): reuse states + premise
+        before = {n: open(run / n, "rb").read() for n in ("decisive.json", "decisive_premise.json", "decisive_locked.json")}
+        out3 = XD_.decisive(env, calib=["C1", "C2", "C3"], reuse=ctx.code)
+        assert out3["status"] == "DONE", out3
+        assert out3["premise_source"].startswith("first decisive session")
+        assert out3["premise"]["excess_gap"] == prem["excess_gap"]
+        assert {n: open(run / n, "rb").read() for n in before} == before          # first session never overwritten
+        assert os.path.exists(run / "decisive_method.json") and os.path.exists(run / "DECISIVE_METHOD_REPORT.md")
+        assert all(v["status"] == "ok" for v in out3.get("smoke", {}).values())

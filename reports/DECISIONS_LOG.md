@@ -288,3 +288,124 @@ prime suspect; root cause not yet confirmed (the CPU tests, fp32 tiny model, did
 rerun: a fix needs a regression test and a line here before any rerun, and the owner's go-ahead for GPU time.
 Also: the reader loop logs non-finite steps and continues (399 wasted steps, ~3 min); the watcher now unpacks each
 session into xl_out/session_<T0>/ (this copy unpacked into xl_out/ and replaced xl_out/runs/xl_v2/chain.log).
+
+## 29 Dec 2026, OWNER GO-AHEAD (continues the FINAL OWNER DECISION of 28 Dec 23:15 IST): reader bug, cause and fix, logged BEFORE any rerun
+
+Session: instance 637306 (resumed from 637100), T0 = 1798494963 (epoch, laptop clock), cap 90 billed minutes; a laptop
+guard pauses the instance at T0 + 87 min whatever is running. Plan of record: ACL27_PAPER_PLAN.md (repo root), section 8.
+
+**Diagnosis (scripts/xl_reader_diag.py; runs/xl_v2/reader_diag.json; R1_single, Russian, the failed run's exact step-1
+batch; torch 2.11.0+cu128, transformers 5.12.1, H200; about 2 GPU minutes).**
+- Reader parameters are FP32 (U, V float32); the frozen model is bf16 under autocast.
+- Answer term alone: loss 2.4118, gradients finite (max |grad U| 0.258; grad V exactly 0, as expected with U = 0).
+- Locality term alone: loss 0.0 (the reader is the identity at initialisation), yet its gradients are NaN in U and V at
+  sites 5, 9 and 14 (73,728 NaN each); site 19 finite. Also NaN on the parent with the adapter disabled, and on the
+  background-only and the context-only halves of the batch.
+- `torch.autograd.set_detect_anomaly(True)` names the source: `Function 'ScaledDotProductCudnnAttentionBackward0'
+  returned nan values in its 0th output`, i.e. cuDNN's fused scaled-dot-product attention backward.
+- Each of the 8 locality sequences run alone (unpadded) gives finite gradients (max |grad U| about 3e-8, the expected
+  near-zero gradient of a KL at its minimum). So the trigger is the right-padded batch.
+- KL inputs: no NaN, +inf or -inf in either log-softmax (reader off and on); the forward hidden states are finite at
+  every site, valid and padded positions alike.
+
+**Cause.** On this torch/cuDNN build, attention dispatches to cuDNN's fused kernel, whose backward returns NaN on
+right-padded batches. Every arm uses the locality term, so every arm's first update wrote NaN into the reader;
+the debug overfit (answer term only) never used that backward and passed. The answer term's own backward did
+not hit the bad case.
+
+**Fix (the cause, not the symptom).** `xl/modeling.train_attention()`: every reader-training pass runs on the flash /
+memory-efficient / math attention kernels (`torch.nn.attention.sdpa_kernel`, cuDNN excluded); `train_reader` wraps
+its whole loop in it. Forward-only evaluation keeps the default kernels, so every evaluation already recorded (premise,
+Stage 1, the R0 no-reader rows) is computed on exactly the same path as the new reader evaluations.
+No step is skipped, no loss or gradient is clamped or masked.
+
+**Regression test (GPU, bf16): tests/test_xl_gpu_reader.py**, skipped without CUDA or without the decisive states.
+1. Replays the failed arm exactly (R1, Russian, C1-C4, 400-step schedule, seed, background), stopped after 3 steps:
+   requires finite loss and gradients and an active locality term. **Before the fix it FAILS** with step 1, loss 2.4118,
+   NaN gradients at U/V sites 5, 9, 14 (output kept: xl_out/gpu_test_before_fix.txt). It must pass after the fix.
+2. The cause: on the same batch, cuDNN-only backward is non-finite and the training kernels are finite.
+
+**Safeguards (plan section 8.3).** `train_reader` checks the loss and every reader gradient for NaN/inf at every step,
+before clipping, and stops the arm at its first bad step (status `nonfinite`, with parameter, site and counts);
+the decisive run turns that into a hard stop. Each arm first runs a 20-step smoke test (same data, seed and kernels)
+that must be all finite.
+
+**Method-only rerun (plan section 8.4).** `python -m xl.run decisive --reuse 59e9d11c0a94` (output tag `decisive_method`):
+- The 14 LoRA states are looked up under the first session's code hash `59e9d11c0a94` and never retrained.
+- The premise rows are read from `decisive_predictions.jsonl` (R0_none). They must reproduce `decisive_premise.json`
+  exactly, or the run stops.
+- The debug-overfit PASS is taken from the first session (answer term only, unaffected by the cause).
+- The teacher cache and sigma scales are recomputed: they were not stored, take about 1 minute, and use the same
+  deterministic forward-only code.
+- Arms R1, R2, R3, R5 for RU and HI: 400 steps, saves 100/200/400, selected on V.
+- Lock before P: ours = better of R3/R5 on V; baseline = better of R1/R2 on V.
+- Every arm is then evaluated on P1+P2. The verdicts are exactly as pre-declared.
+- Nothing from the first session is overwritten: outputs go to `decisive_method.json`, `decisive_method_locked.json`,
+  `decisive_method_predictions.jsonl` and `DECISIVE_METHOD_REPORT.md`.
+
+**Layer-2 diagnosis and world asymmetry (plan section 8.5; scripts/xl_cross_diag.py; runs/xl_v2/cross_diag.json; no training;
+5.0 GPU minutes).** Run before the fix. It is forward-only and unaffected.
+
+P1+P2, no reader, changed facts, paired accuracy with entity-clustered 95% CI:
+
+| Language | Same language | Target-language question, English answer | English question, target-language answer |
+|---|---|---|---|
+| Russian | 13.6 | **58.9 [54.0, 63.7]** | 14.1 [11.1, 17.5] |
+| Hindi | 5.0 | **24.4 [20.4, 28.2]** | 9.0 [6.6, 11.5] |
+
+English same-language: 83.8.
+
+Reading: the Russian question does reach the stored fact. Scored with English answers it gets 58.9, against 13.6 with
+Russian answers, while an English question with Russian answers gets 14.1. So in Russian the loss is mostly on the
+answer side, in producing the target-language label. In Hindi the answer side also dominates (24.4 against 5.0), but
+24.4 is still far below English's 83.8, so a question-side loss remains as well.
+
+Supplied-fact accuracy, world A / world B:
+
+| Language | Parent (no adapter), same P contexts | Written states (premise) |
+|---|---|---|
+| English | 100.0 / 99.9 | 95.4 / 99.9 |
+| German | 99.9 / 99.9 | 95.7 / 98.6 |
+| Russian | 100.0 / 100.0 | 91.3 / 95.1 |
+| Hindi | 94.1 / 94.4 | 87.9 / 93.9 |
+
+The parent shows no world asymmetry (within ±0.2 points in every language), so the 3.8–6 point world-A deficit
+comes from the writing, not from the items. It is reported; its cause is open (plan section 6).
+
+Premise: the recorded "no verdict" stands (Hindi world A 87.9 < 90). The owner accepts the premise as established for
+the decision to invest in the method; the floor miss is reported in every table.
+
+## 29 Dec 2026, method-only rerun: result (pre-declared verdict: no verdict)
+
+Session: instance 637306. Resumed 21:56:03 UTC, paused 22:56:34 UTC: **60.5 billed minutes** (cap 90). The decisive run so
+far has used 30 + 60.5 = 90.5 of its 120 minutes. VM **paused, not deleted**; checkpoints stay on its disk.
+- Run itself: 37.8 minutes, status DONE.
+- Every check held. All 8 smoke tests and all 8 arms were finite. The recorded premise reproduced exactly. Nothing from
+  the first session was overwritten.
+- Small files copied to xl_out/session_method_1798494963/ (results.tgz, 3.2 MB). Full report:
+  reports/DECISIVE_METHOD_REPORT.md.
+- Tests: GPU bf16 regression test FAILED before the fix (xl_out/gpu_test_before_fix.txt) and passed after (2 passed).
+  CPU tests/test_xl_decisive.py: 5 passed, including the end-to-end test with the method-only reuse path.
+
+Locked on V before any P result: ours = R3_paired, baseline = R1_single. V paired accuracy, RU/HI average:
+R1 17.1, R2 5.9, R3 19.2, R5 19.0.
+
+P1+P2 paired accuracy on changed facts (200 entities, held-out phrasings, full pools):
+
+| Arm | Russian | Hindi | Supplied fact with reader on, RU / HI | Perplexity vs parent, RU / HI |
+|---|---|---|---|---|
+| R0 no reader | 13.6 | 5.0 | 92.2 / 91.4 | x1.031 / x1.043 |
+| R1 single world (baseline) | 24.0 | 6.1 | 97.2 / 77.0 | x1.065 / x1.170 |
+| R2 alignment | 10.1 | 3.2 | 90.9 / 90.9 | x1.219 / x1.459 |
+| R3 two worlds (ours) | 23.0 | 6.2 | 98.6 / 74.1 | x1.056 / x1.107 |
+| R5 two worlds + effect | 22.8 | 5.2 | 98.5 / 71.1 | x1.053 / x1.121 |
+
+Contrasts (points, entity-clustered 95% CI):
+- Ours − baseline: −0.4 [−2.1, 1.2] (RU −1.0, HI +0.1). Bar: ≥ 8, lower bound > 0, positive in both. FAIL.
+- Ours − no reader: +5.3 [3.4, 7.2] (RU +9.4, HI +1.2). Bar: ≥ 15. FAIL.
+- Supplied-fact drop with ours on: RU −6.4 (no drop), HI +17.2. Bar: ≤ 2. FAIL (Hindi).
+- Perplexity with ours on: RU x1.056, HI x1.107. Bar: ≤ x1.10. FAIL (Hindi).
+- Pairing ablation R3 − R1: −0.4 [−2.1, 1.2]. Effect term R5 − R3: −0.6 [−1.6, 0.4]. Alignment R2 − no reader: −2.6 [−4.2, −1.1].
+
+**Pre-declared verdict: METHOD no verdict** (every GO condition fails); PREMISE no verdict (unchanged). No conclusion about
+the paper is drawn here; the owner chooses the next variant.

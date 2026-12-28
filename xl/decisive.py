@@ -29,6 +29,7 @@ OURS = ["R3_paired", "R5_paired_effect"]    # list order = preference on an exac
 BASE = ["R1_single", "R2_align"]
 ARMS = BASE + OURS
 HARD_PPL = C.ALARM["ppl_factor"]            # 2.0
+SMOKE_STEPS = 20                            # safeguard (29 Dec): every arm first runs 20 steps that must all be finite
 PREMISE = dict(excess_min=20.0, floor=C.GATE_A["ctx_min"])                       # 20 points, 90%
 METHOD = dict(gain_min=C.GATE_B["gain_min"], gain_vs_none=C.GATE_B["gain_vs_vanilla"],
               ctx_drop_max=C.GATE_B["retention_max_drop"], ppl_ratio_max=C.GATE_A["ppl_ratio_max"])   # 8, 15, 2, 1.10
@@ -62,13 +63,16 @@ def _parent(env: Env, parent_job: str, out: Dict) -> Dict:
     return parent_eval(env)
 
 
-def _states(env: Env, splits: List[str], parent: Dict) -> Dict:
+def _states(env: Env, splits: List[str], parent: Dict, reuse: str = "") -> Dict:
+    """reuse: code hash of the session that wrote the states; they are looked up there and never retrained."""
     ctx, spec = env.ctx, C.WRITERS["lora"]
     out = {}
     for s in splits:
         for w in ("A", "B"):
-            d = ctx.job_dir(f"state_lora_{s}_{w}", RECIPE)
+            d = ctx.job_dir(f"state_lora_{s}_{w}", RECIPE, code=reuse or None)
             done = Ctx.done(d)
+            if not done and reuse:
+                raise RuntimeError(f"state {s}{w} not found under code {reuse} ({d}); a method-only rerun never retrains")
             if not done:
                 if ctx.should_stop():
                     raise TimeCap(f"before state {s}{w}")
@@ -112,6 +116,20 @@ def premise(env: Env, bank, decision: List[str]) -> Dict:
     return {"closed": closed, "supplied": sup}
 
 
+def recorded_premise(run_dir: str, decision: List[str]) -> Dict:
+    """The premise rows written by the first decisive session (reader R0_none in decisive_predictions.jsonl)."""
+    closed, sup = {l: [] for l in C.LANGS}, {l: [] for l in C.LANGS}
+    meta = {"writer", "split", "reader"}
+    with open(os.path.join(run_dir, "decisive_predictions.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r.get("reader") != "R0_none" or r.get("split") != "+".join(decision):
+                continue
+            r = {k: v for k, v in r.items() if k not in meta}
+            (closed if r["condition"] == "closed" else sup)[r["q_lang"]].append(r)
+    return {"closed": closed, "supplied": sup}
+
+
 def premise_verdict(rows: Dict) -> Dict:
     closed, sup = rows["closed"], rows["supplied"]
     res = {"closed": {l: M.summary(closed[l]) for l in C.LANGS},
@@ -150,7 +168,8 @@ def _retention(env, m, l, parent, ctx_rows) -> Dict:
             "ctx_acc_B": 100 * float(np.mean([x["correct"] for x in ctx_rows if x["world"] == "B"]))}
 
 
-def evaluate_arms(env: Env, bank, decision: List[str], langs: List[str], locked: Dict, parent: Dict, prem_rows: Dict) -> Dict:
+def evaluate_arms(env: Env, bank, decision: List[str], langs: List[str], locked: Dict, parent: Dict, prem_rows: Dict,
+                  pred_file: str = "decisive_predictions.jsonl") -> Dict:
     """Every arm on P1+P2 (held-out phrasings, full candidate pools); with the reader on: supplied-fact accuracy (first
     100 facts of each P split, both worlds), perplexity ratio and Belebele QA on state P1A. R0 = no reader (reuses the
     premise rows: identical items, deterministic scoring)."""
@@ -180,7 +199,7 @@ def evaluate_arms(env: Env, bank, decision: List[str], langs: List[str], locked:
             ret.setdefault(arm, {})[l] = _retention(env, bank.use(decision[0] + "A"), l, parent, cr)
             r.active = None; r.detach()
             assert r.checksum() == locked["checksums"][key]
-            ctx.append_rows("decisive_predictions.jsonl", rr + cr, {"writer": "lora", "split": "+".join(decision), "reader": arm})
+            ctx.append_rows(pred_file, rr + cr, {"writer": "lora", "split": "+".join(decision), "reader": arm})
             ctx.log_event("arm_eval", {"arm": arm, "lang": l, "paired": round(M.rate(rr, True, "paired"), 1),
                                        "ppl": round(ret[arm][l]["ppl_ratio_vs_parent"], 3), "ctx": round(ret[arm][l]["ctx_acc"], 1)})
             if _bad_ppl(ret[arm][l]["ppl_ratio_vs_parent"]):
@@ -219,31 +238,46 @@ def method_verdict(res: Dict, ours: str, base: str, langs: List[str]) -> Dict:
 
 
 def decisive(env: Env, calib=C.CALIB, val: str = "V", decision=C.DECISION, parent_job: str = "",
-             seed: int = C.MASTER_SEED, langs=C.TARGETS) -> Dict:
+             seed: int = C.MASTER_SEED, langs=C.TARGETS, reuse: str = "") -> Dict:
+    """reuse = code hash of the first decisive session: method-only rerun (owner go-ahead 29 Dec). The 14 LoRA states,
+    the premise rows and the debug-overfit result are taken from that session; nothing of it is recomputed or
+    overwritten. Outputs go to decisive_method*.json, decisive_method_predictions.jsonl, DECISIVE_METHOD_REPORT.md."""
     from .reader import LoraBank, sigma_scales, teacher_cache, train_reader
     ctx, tok, A = env.ctx, env.tok, env.assets
     calib, decision = list(calib), list(decision)
+    tag = "decisive_method" if reuse else "decisive"
+    pred_file = f"{tag}_predictions.jsonl"
     out = {"status": "RUNNING", "recipe": RECIPE, "arms": ARMS, "calib": calib, "val": val, "decision": decision,
-           "langs": langs, "started": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
-    save = lambda: ctx.save("decisive.json", out)
+           "langs": langs, "started": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "reuse_code": reuse or None}
+    save = lambda: ctx.save(f"{tag}.json", out)
     try:
         parent = _parent(env, parent_job, out)
         # 1) decision-split states first, so the premise exists as early as possible
-        states = _states(env, decision, parent)
+        states = _states(env, decision, parent, reuse)
         out["states"] = {n: v["verify"] for n, v in states.items()}; save()
         bank = LoraBank({n: states[n]["path"] for n in states}, env.model_id)
-        with _timed(ctx, "premise"):
-            prem_rows = premise(env, bank, decision)
-        for kind in ("closed", "supplied"):
-            ctx.append_rows("decisive_predictions.jsonl", sum(prem_rows[kind].values(), []),
-                            {"writer": "lora", "split": "+".join(decision), "reader": "R0_none"})
-        out["premise"] = premise_verdict(prem_rows)
-        ctx.save("decisive_premise.json", out["premise"]); save()
+        if reuse:
+            prem_rows = recorded_premise(ctx.run_dir, decision)
+            out["premise"] = premise_verdict(prem_rows)
+            first = json.load(open(os.path.join(ctx.run_dir, "decisive_premise.json")))
+            same = all(abs(out["premise"]["excess_gap"][l]["est"] - first["excess_gap"][l]["est"]) < 1e-9 for l in C.TARGETS)
+            if not same or out["premise"]["verdict"] != first["verdict"]:
+                raise RuntimeError("recorded premise rows do not reproduce decisive_premise.json")
+            out["premise_source"] = "first decisive session (decisive_predictions.jsonl, R0_none), reproduced exactly"
+            save()
+        else:
+            with _timed(ctx, "premise"):
+                prem_rows = premise(env, bank, decision)
+            for kind in ("closed", "supplied"):
+                ctx.append_rows("decisive_predictions.jsonl", sum(prem_rows[kind].values(), []),
+                                {"writer": "lora", "split": "+".join(decision), "reader": "R0_none"})
+            out["premise"] = premise_verdict(prem_rows)
+            ctx.save("decisive_premise.json", out["premise"]); save()
         ctx.log_event("premise", {"verdict": out["premise"]["verdict"],
                                   "excess": {l: round(v["est"], 1) for l, v in out["premise"]["excess_gap"].items()}})
         del bank; _free()
         # 2) validation and calibration states (all four calibration pairs; health recorded, not used to drop pairs)
-        states.update(_states(env, [val] + calib, parent))
+        states.update(_states(env, [val] + calib, parent, reuse))
         out["states"] = {n: v["verify"] for n, v in states.items()}; save()
         bank = LoraBank({n: states[n]["path"] for n in states}, env.model_id)
         calib_f = {c: env.facts(c) for c in calib}
@@ -253,7 +287,10 @@ def decisive(env: Env, calib=C.CALIB, val: str = "V", decision=C.DECISION, paren
         parent_model = load_model(env.model_id)
         par, bg = _parallel(ctx.data_dir), _background(ctx.data_dir)
         # 3) plumbing check (protocol v2): the reader must fit 32 paired calibration facts
-        dbg = _debug_overfit(env, bank, calib_f, langs[0], seed)
+        if reuse:      # answer-only check, no locality term: unaffected by the 29 Dec cause; smoke tests below cover each arm
+            dbg = dict(json.load(open(os.path.join(ctx.run_dir, "decisive.json")))["debug"], source="first decisive session")
+        else:
+            dbg = _debug_overfit(env, bank, calib_f, langs[0], seed)
         out["debug"] = dbg; save()
         if dbg["status"] != "PASS":
             out["status"] = "FAIL"
@@ -267,6 +304,16 @@ def decisive(env: Env, calib=C.CALIB, val: str = "V", decision=C.DECISION, paren
                     raise TimeCap(f"before reader {arm} {l}")
                 d = ctx.job_dir(f"reader_{arm}_{l}", {"seed": seed, "calib": calib, "recipe": RECIPE})
                 if not Ctx.done(d):
+                    with _timed(ctx, f"smoke_{arm}_{l}"):       # safeguard (29 Dec): 20 steps, all finite, before the arm
+                        sm = train_reader(arm, l, bank, calib_f, A, tok, d + "_smoke", teacher=teacher, scales=scales[l],
+                                          parent=parent_model if arm == "R2_align" else None, parallel=par.get(l),
+                                          background=bg.get(l), seed=seed, steps=SMOKE_STEPS, save_steps=[])
+                    out.setdefault("smoke", {})[f"{arm}|{l}"] = {"status": sm["status"], "nonfinite": sm.get("nonfinite"),
+                                                                 "loss_first": sm["steps"][0]["loss"] if sm["steps"] else None,
+                                                                 "loss_last": sm["steps"][-1]["loss"] if sm["steps"] else None}
+                    save()
+                    if sm["status"] != "ok":
+                        raise HardStop(f"smoke test non-finite: {arm} {l}: {sm.get('nonfinite')}")
                     with _timed(ctx, f"reader_{arm}_{l}"):
                         log = train_reader(arm, l, bank, calib_f, A, tok, d, teacher=teacher, scales=scales[l],
                                            parent=parent_model if arm == "R2_align" else None,
@@ -274,7 +321,7 @@ def decisive(env: Env, calib=C.CALIB, val: str = "V", decision=C.DECISION, paren
                         if log.get("status") == "time_cap":
                             raise TimeCap(f"during reader {arm} {l}")
                         if log.get("nonfinite_steps"):
-                            raise HardStop(f"non-finite reader loss: {arm} {l}, steps {log['nonfinite_steps'][:5]}")
+                            raise HardStop(f"non-finite reader loss or gradient: {arm} {l}: {log.get('nonfinite')}")
                         sel = _select_on_V(env, bank, log, l, val)
                     Ctx.mark_done(d, {"log": log, "selection": sel})
                 vsel[(arm, l)] = Ctx.done(d)["selection"]
@@ -290,12 +337,12 @@ def decisive(env: Env, calib=C.CALIB, val: str = "V", decision=C.DECISION, paren
                   "ckpt": {f"{a}|{l}": vsel[(a, l)]["path"] for a in ARMS for l in langs},
                   "checksums": {f"{a}|{l}": vsel[(a, l)]["checksum"] for a in ARMS for l in langs},
                   "locked_at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
-        ctx.save("decisive_locked.json", locked)
+        ctx.save(f"{tag}_locked.json", locked)
         out["locked"] = locked; save()
         ctx.log_event("locked", {"ours": ours, "baseline": base, "v_macro": {a: round(v, 1) for a, v in locked["v_macro"].items()}})
         # 6) P1+P2 evaluation of every arm, then the method verdict
         with _timed(ctx, "p_eval"):
-            res = evaluate_arms(env, bank, decision, langs, locked, parent, prem_rows)
+            res = evaluate_arms(env, bank, decision, langs, locked, parent, prem_rows, pred_file)
         out["method_metrics"] = res["metrics"]
         out["retention"] = res["retention"]
         out["evaluated_at"] = time.strftime("%Y-%m-%d %H:%M:%S %Z")
@@ -313,7 +360,7 @@ def decisive(env: Env, calib=C.CALIB, val: str = "V", decision=C.DECISION, paren
         out["finished"] = time.strftime("%Y-%m-%d %H:%M:%S %Z")
         save()
         try:
-            write_report(ctx.run_dir, out)
+            write_report(ctx.run_dir, out, "DECISIVE_METHOD_REPORT.md" if reuse else "DECISIVE_REPORT.md")
         except Exception as e:                                   # the report never hides the run's own outcome
             print(f"decisive report failed: {e!r}", flush=True)
     return out
@@ -327,7 +374,7 @@ def _ci(d):
     return f"{_f(d['est'])} [{_f(d['lo'])}, {_f(d['hi'])}]"
 
 
-def write_report(run_dir: str, out: Dict) -> None:
+def write_report(run_dir: str, out: Dict, name: str = "DECISIVE_REPORT.md") -> None:
     L = [f"# Decisive run (LoRA lr {RECIPE['lr']}, step {RECIPE['step']}): {out.get('status')}", ""]
     if out.get("reason"):
         L += [f"Reason: {out['reason']}", ""]
@@ -376,4 +423,4 @@ def write_report(run_dir: str, out: Dict) -> None:
     if out.get("debug"):
         L += [f"Debug overfit (RU): {out['debug'].get('status')}, paired train {_f(out['debug'].get('paired_train'))}", ""]
     L.append(f"Minutes in this run: {out.get('minutes')}")
-    open(os.path.join(run_dir, "DECISIVE_REPORT.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(run_dir, name), "w", encoding="utf-8").write("\n".join(L) + "\n")
