@@ -11,10 +11,10 @@ export PYTHONUTF8=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TRANSFORMERS_VERBOSITY=error 
 UV=$(command -v uv || echo "$HOME/.local/bin/uv")     # the Phase 1 venv was made by uv and has no pip
 "$UV" pip install --python .venv/bin/python -q -r requirements-gpu.txt
 python - <<'EOF'
-import torch, transformers, peft, datasets
+import torch, transformers, peft
 assert torch.cuda.is_available(), "no CUDA"
 print("torch", torch.__version__, "cuda", torch.version.cuda, torch.cuda.get_device_name(0),
-      "transformers", transformers.__version__, "peft", peft.__version__, "datasets", datasets.__version__)
+      "transformers", transformers.__version__, "peft", peft.__version__)
 EOF
 sha256sum -c data/XL_SHA256SUMS --quiet && echo "data checksums OK"
 python -c "
