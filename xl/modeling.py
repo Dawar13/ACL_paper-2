@@ -150,12 +150,7 @@ def cont_logprobs(model, prompts: Sequence[List[int]], conts: Sequence[List[int]
             rows_t = torch.tensor(rows, device=dev); pos_t = torch.tensor(pos, device=dev)
             sel = h[rows_t, pos_t]
             tgt_t = torch.tensor(tgt, device=dev)
-            lps = []
-            for r0 in range(0, sel.shape[0], HEAD_CHUNK):          # bounded memory: vocab is 152k
-                with autocast():
-                    logits = head(sel[r0:r0 + HEAD_CHUNK])
-                lps.append(F.log_softmax(logits.float(), dim=-1).gather(1, tgt_t[r0:r0 + HEAD_CHUNK, None])[:, 0])
-            lp = torch.cat(lps)
+            lp = _head_logprobs(head, sel, tgt_t)
             item = torch.tensor([idx[r] for r in rows], device=dev)
             if grad:
                 pieces.append((item, lp))
@@ -168,12 +163,20 @@ def cont_logprobs(model, prompts: Sequence[List[int]], conts: Sequence[List[int]
     return out, ntok
 
 
+def _head_fp32(head):
+    """FP32 weights of the vocabulary projection. Under bf16 autocast the logits would be rounded to bf16
+    (0.125-nat steps at typical sizes), which creates exact ties and flips close 4-way and closed-set answers."""
+    w = head.weight if head.weight.dtype == torch.float32 else head.weight.float()
+    b = None if getattr(head, "bias", None) is None else head.bias.float()
+    return w, b
+
+
 def _head_logprobs(head, sel: torch.Tensor, tgt: torch.Tensor) -> torch.Tensor:
+    w, b = _head_fp32(head)
     lps = []
     for r0 in range(0, sel.shape[0], HEAD_CHUNK):          # bounded memory: vocab is 152k
-        with autocast():
-            logits = head(sel[r0:r0 + HEAD_CHUNK])
-        lps.append(F.log_softmax(logits.float(), dim=-1).gather(1, tgt[r0:r0 + HEAD_CHUNK, None])[:, 0])
+        logits = F.linear(sel[r0:r0 + HEAD_CHUNK].float(), w, b)
+        lps.append(F.log_softmax(logits, dim=-1).gather(1, tgt[r0:r0 + HEAD_CHUNK, None])[:, 0])
     return torch.cat(lps) if lps else sel.new_zeros(0, dtype=torch.float32)
 
 
@@ -330,9 +333,9 @@ def token_nll(model, seqs: Sequence[List[int]], pad_id: int, batch_tokens: int =
         valid = mask[:, 1:].bool()
         hs = h[:, :-1][valid]
         tg = ids[:, 1:][valid]
+        w, b = _head_fp32(head)
         for s in range(0, hs.shape[0], HEAD_CHUNK):
-            with autocast():
-                lg = head(hs[s:s + HEAD_CHUNK])
-            total += float(F.cross_entropy(lg.float(), tg[s:s + HEAD_CHUNK], reduction="sum"))
+            lg = F.linear(hs[s:s + HEAD_CHUNK].float(), w, b)
+            total += float(F.cross_entropy(lg, tg[s:s + HEAD_CHUNK], reduction="sum"))
         count += int(valid.sum())
     return total, count

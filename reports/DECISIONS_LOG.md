@@ -38,3 +38,22 @@ Each fix has a regression test in tests/test_xl_fixes.py. No threshold, template
 - S10 R2 alignment pooling drops position 0. Its massive activation (one dimension, |z| 123-168 against a mean of about 0.5) made matched and mismatched sentences nearly identical (cosine difference 0.008-0.012), so R2 could barely train. This strengthens a baseline, which is conservative for Gate B.
 - S11 Context controls on P are computed only for the locked ours and baseline arms (the only ones that use them); the no-reader V context baseline is computed once per language.
 - Not changed: job ids still hash all xl/*.py (all fixes are applied before Stage 1, so no job is redone).
+
+## 28 Dec 2026, GPU preflight: stopped before Stage 1 (red), VM destroyed
+- Fixes applied after the writer review, before any stage ran (no regression test run yet for these; tests are needed before the next GPU run):
+  - W1: full-FT states are saved and loaded in FP32 (they were saved in bf16, which erases most 1e-5 updates in embeddings, norms and the vocabulary projection).
+  - W2: the vocabulary projection is computed in FP32 (bf16 logits gave exact ties and flipped close answers).
+  - W3: the "counterexample" flag needs a matched adapter.
+- Preflight on the H200 (parent Qwen2.5-0.5B-Instruct, the kit's prompts and scorer, decision batch D[:200], held-out phrasings). Supplied-context accuracy, worlds A / B:
+
+  | Lang | World A | World B |
+  |---|---|---|
+  | en | 98.25 | 98.5 |
+  | de | 95.5 | 96.0 |
+  | ru | **82.0** | **82.25** |
+  | hi | 99.75 | 99.25 |
+
+  Gate A requires >= 90 in en, ru and hi for every writer state, and a writer may lose at most 2 points versus the parent. So every writer is INVALID in Russian, whatever it learns. Stage 1 was not started. An independent check with an FP32 scorer gave the same 82.0.
+- Russian by relation (world A): founding_year 100, hq_country 94, logo_color 81, founding_city 83, mascot 78, sport 53. The context line states the answer, but the model picks a frequent default ("football" for 7 different sports, "dog" for tiger, "blue" for purple and black). RU sport held-out template 0, "{E} финансирует турниры по какому виду спорта?", scores 17%; template 1 scores 87%.
+- Per the owner's rule (red signal: copy data, then destroy), the preflight outputs and the Phase 1 SMF files (healed memories, 400-fact dev worlds, eval worlds, calibration pair #0, reports) were copied to xl_out/ with checksums, and Jarvis instance 634630 was destroyed. VM time this session: 31 minutes.
+- Owner decision needed before the next run (the frozen protocol cannot pass Gate A as it stands).

@@ -98,7 +98,9 @@ def save_state(kind: str, model, extra, path: str):
     if kind == "lora":
         model.save_pretrained(path)
     elif kind == "full":
-        sd = {k: v.detach().to(torch.bfloat16) for k, v in model.state_dict().items()}
+        # FP32, exactly the trained master weights: a bf16 copy would erase most 1e-5-scale updates (embeddings,
+        # norms and the FP32 vocabulary projection), so Gate A would evaluate a different state from the one selected
+        sd = {k: v.detach().float() for k, v in model.state_dict().items()}
         model.save_pretrained(path, state_dict=sd, safe_serialization=True)
     elif kind == "adapter":
         torch.save(extra.state_dict(), os.path.join(path, "adapters.pt"))
@@ -115,7 +117,7 @@ def load_state(kind: str, path: str, model_id: str = C.MODEL_ID):
             p.requires_grad_(False)
         return m, None
     if kind == "full":
-        return load_model(path), None
+        return load_model(path, dtype=torch.float32), None      # evaluated under bf16 autocast, as in training
     if kind == "adapter":
         base = load_model(model_id)
         b = json.load(open(os.path.join(path, "adapter_config.json")))["bottleneck"]

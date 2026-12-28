@@ -117,7 +117,7 @@ def gate_a(writers: Dict[str, Dict], match: Dict, adapter_match: Optional[Dict] 
             scope = "broad (three writers)"
         else:
             scope = "two-writer"
-            if ad["status"] == "FAIL":
+            if ad["status"] == "FAIL" and (adapter_match or {}).get("status") == "PASS":
                 flags.append("COUNTEREXAMPLE: healthy adapter writer closes the gap; report its cost as a competing solution")
             if ad["status"] == "PASS" and (adapter_match or {}).get("status") != "PASS":
                 flags.append("adapter writer passes but is not acquisition-matched; no three-family claim")
