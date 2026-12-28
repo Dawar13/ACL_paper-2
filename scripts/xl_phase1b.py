@@ -71,13 +71,21 @@ def main():
     ap.add_argument("--run", default="runs/xl_v2")
     ap.add_argument("--data", default="data")
     ap.add_argument("--max-minutes", type=float, required=True)
+    ap.add_argument("--step-b-layer", type=int, default=None,
+                    help="owner go-ahead 29 Dec 05:30 IST: Step A recorded INVALID (no manipulation effect); "
+                         "run Step B only, at this layer fixed in advance")
     a = ap.parse_args()
-    ctx = Ctx(a.run, a.data, "phase1b", a.max_minutes, True, ".")
-    status_file = os.path.join(a.run, "phase1b_status.txt")
+    only_b = a.step_b_layer is not None
+    tag = "phase1b_stepb" if only_b else "phase1b"          # the Step A record (phase1b*.json) is never overwritten
+    ctx = Ctx(a.run, a.data, tag, a.max_minutes, True, ".")
+    status_file = os.path.join(a.run, f"{tag}_status.txt")
     out = {"status": "RUNNING", "started": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "code": ctx.code, "code_w0": CODE_W0,
            "layers": P.LAYERS, "lambda": P.LAMBDA, "w_kl": P.W_KL, "recipe": P.RECIPE, "concept_text": P.CONCEPT_TEXT}
-    save = lambda: ctx.save("phase1b.json", out)
-    pred = lambda rows, extra: ctx.append_rows("phase1b_predictions.jsonl", rows, extra)
+    if only_b:
+        out.update(layer=a.step_b_layer, step_a={"status": "INVALID", "reason": "no manipulation effect (owner go-ahead "
+                   "29 Dec 05:30 IST); layer fixed in advance at the middle of 28 layers"})
+    save = lambda: ctx.save(f"{tag}.json", out)
+    pred = lambda rows, extra: ctx.append_rows(f"{tag}_predictions.jsonl", rows, extra)
     with Lock(os.path.join(a.run, "LOCK")):
         try:
             env = Env(ctx)
@@ -89,53 +97,59 @@ def main():
             facts = {s: env.facts(s) for s in ["V"] + DECISION}
             pools = sorted({f["pool"] for fs in facts.values() for f in fs})
             with bank.model.disable_adapter():
-                conc = P.concept_vectors(bank.model, tok, A, pools, P.LAYERS)
-            # ---- profile: patched scoring rate, anchored-writer step time
-            t = time.time()
-            m = bank.use("VA")
-            P.oracle_rows(m, tok, A, facts["V"][:20], "A", "hi", conc, [14], with_o0=False)
-            n_it = sum(1 for f in facts["V"][:20] if f["changed"]) * 2 * 2
-            out["profile"] = {"patched_items_per_s": round(n_it / (time.time() - t), 1)}
+                conc = P.concept_vectors(bank.model, tok, A, pools, [a.step_b_layer] if only_b else P.LAYERS)
+            out["profile"] = {}
+            if not only_b:
+                # ---- profile: patched scoring rate
+                t = time.time()
+                m = bank.use("VA")
+                P.oracle_rows(m, tok, A, facts["V"][:20], "A", "hi", conc, [14], with_o0=False)
+                n_it = sum(1 for f in facts["V"][:20] if f["changed"]) * 2 * 2
+                out["profile"]["patched_items_per_s"] = round(n_it / (time.time() - t), 1)
+            # ---- profile: anchored-writer step time (5 steps, also a finite-values smoke test)
             t = time.time()
             kl = P.kl_texts(a.data)
-            lg = P.train_anchored("W1_concept4", facts["P1"], "A", "P1", tok, A, os.path.join(a.run, "phase1b_profile"), 14,
-                                  conc, kl, stop_step=5, model_id=env.model_id)
+            lg = P.train_anchored("W1_concept4", facts["P1"], "A", "P1", tok, A, os.path.join(a.run, f"{tag}_profile"),
+                                  a.step_b_layer if only_b else 14, conc, kl, stop_step=5, model_id=env.model_id)
             out["profile"]["anchored_step_s"] = round((time.time() - t) / 5, 2)
             out["profile"]["profile_log_status"] = lg["status"]
             if lg["status"] != "ok":
                 raise P.HardStop(f"profile writer: {lg.get('nonfinite')}")
             ctx.log_event("profile", out["profile"]); save()
-            # ---- Step A: layer on V (O2, RU/HI average), every layer reported; then P1+P2 at that layer
-            v_rows = {l: {} for l in P.TARGETS}
-            for w in "AB":
-                m = bank.use("V" + w)
-                for l in P.TARGETS:
-                    r = P.oracle_rows(m, tok, A, facts["V"], w, l, conc, P.LAYERS)
-                    for k, v in r.items():
-                        v_rows[l].setdefault(k, []).extend(v)
-                        pred(v, {"phase": "A", "split": "V", "cond": k})
-            out["step_a_V"] = {l: {k: M.rate(v, True, "paired") for k, v in v_rows[l].items()} for l in P.TARGETS}
-            layer = P.choose_layer(v_rows)
-            out["layer"] = layer
-            ctx.log_event("layer", {"layer": layer, "V_O2": {l: {L: round(out["step_a_V"][g][f"O2@{L}"], 1) for g in P.TARGETS}
-                                                            for l, L in enumerate(P.LAYERS)}}); save()
-            p_rows = {l: {"O0": [], "O1": [], "O2": []} for l in P.TARGETS}
-            for s in DECISION:
+            if only_b:
+                layer = a.step_b_layer
+            if not only_b:
+                # ---- Step A: layer on V (O2, RU/HI average), every layer reported; then P1+P2 at that layer
+                v_rows = {l: {} for l in P.TARGETS}
                 for w in "AB":
-                    m = bank.use(s + w)
+                    m = bank.use("V" + w)
                     for l in P.TARGETS:
-                        r = P.oracle_rows(m, tok, A, facts[s], w, l, conc, [layer])
-                        for k, key in (("O0", "O0"), (f"O1@{layer}", "O1"), (f"O2@{layer}", "O2")):
-                            p_rows[l][key] += r[k]
-                            pred(r[k], {"phase": "A", "split": s, "cond": key, "layer": layer})
-            rec = json.load(open(os.path.join(a.run, "decisive_premise.json")))
-            out["step_a"] = P.step_a_verdict(p_rows, {l: rec["closed"][l]["paired_changed"] for l in P.TARGETS}, layer)
-            ctx.log_event("step_a", {"status": out["step_a"]["status"], "reason": out["step_a"]["reason"],
-                                     **{l: {k: round(out["step_a"]["lang"][l][k], 1) for k in ("O0", "O1", "O2")} for l in P.TARGETS}})
-            out["minutes_step_a"] = round(ctx.minutes(), 1); save()
-            if out["step_a"]["status"] != "GO":
-                out["status"] = "STEP_A_" + out["step_a"]["status"]
-                return
+                        r = P.oracle_rows(m, tok, A, facts["V"], w, l, conc, P.LAYERS)
+                        for k, v in r.items():
+                            v_rows[l].setdefault(k, []).extend(v)
+                            pred(v, {"phase": "A", "split": "V", "cond": k})
+                out["step_a_V"] = {l: {k: M.rate(v, True, "paired") for k, v in v_rows[l].items()} for l in P.TARGETS}
+                layer = P.choose_layer(v_rows)
+                out["layer"] = layer
+                ctx.log_event("layer", {"layer": layer, "V_O2": {l: {L: round(out["step_a_V"][g][f"O2@{L}"], 1) for g in P.TARGETS}
+                                                                for l, L in enumerate(P.LAYERS)}}); save()
+                p_rows = {l: {"O0": [], "O1": [], "O2": []} for l in P.TARGETS}
+                for s in DECISION:
+                    for w in "AB":
+                        m = bank.use(s + w)
+                        for l in P.TARGETS:
+                            r = P.oracle_rows(m, tok, A, facts[s], w, l, conc, [layer])
+                            for k, key in (("O0", "O0"), (f"O1@{layer}", "O1"), (f"O2@{layer}", "O2")):
+                                p_rows[l][key] += r[k]
+                                pred(r[k], {"phase": "A", "split": s, "cond": key, "layer": layer})
+                rec = json.load(open(os.path.join(a.run, "decisive_premise.json")))
+                out["step_a"] = P.step_a_verdict(p_rows, {l: rec["closed"][l]["paired_changed"] for l in P.TARGETS}, layer)
+                ctx.log_event("step_a", {"status": out["step_a"]["status"], "reason": out["step_a"]["reason"],
+                                         **{l: {k: round(out["step_a"]["lang"][l][k], 1) for k in ("O0", "O1", "O2")} for l in P.TARGETS}})
+                out["minutes_step_a"] = round(ctx.minutes(), 1); save()
+                if out["step_a"]["status"] != "GO":
+                    out["status"] = "STEP_A_" + out["step_a"]["status"]
+                    return
             # ---- Step B: W1, W3, W2 (verdict arms first); W0 = recorded decisive session
             c0, s0, x0, v0 = recorded_w0(a.run)
             closed, sup, cross, states = {"W0_plain": c0}, {"W0_plain": s0}, {"W0_plain": x0}, {"W0_plain": v0}
@@ -157,6 +171,7 @@ def main():
                                               should_stop=ctx.should_stop)
                         out["step_b"]["logs"][f"{arm}|{s}{w}"] = {k: lg.get(k) for k in ("status", "final_step", "nonfinite", "path")}
                         out["step_b"]["logs"][f"{arm}|{s}{w}"]["last"] = lg["steps"][-1] if lg["steps"] else None
+                        out["step_b"]["logs"][f"{arm}|{s}{w}"]["first"] = lg["steps"][0] if lg["steps"] else None
                         save()
                         if lg["status"] == "nonfinite":
                             raise P.HardStop(f"non-finite writer {arm} {s}{w}: {lg['nonfinite']}")

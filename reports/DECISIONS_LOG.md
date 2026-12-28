@@ -511,3 +511,38 @@ Chosen layer: 8 (highest RU/HI-average O2).
 direction. The "question side" branch of the rule fired only because O1 ≈ O2, and both ≈ O0. This test therefore does
 not locate the loss. It contrasts with the cross diagnosis: the same Russian questions reach 58.9% when scored with
 English answers.
+
+## 29 Dec 2026 05:30 IST, OWNER GO-AHEAD (the 29 Dec morning OWNER DECISION stays in force; only these two changes apply)
+
+1. **Step A: INVALID (no manipulation effect).** This replaces the "STOP" recorded above.
+   - The patch changed nothing in any condition. With the correct answer's own concept inserted, Russian stayed at
+     about 10%, the same as no patch, at every layer.
+   - The manipulation did not take, so the test measured nothing. It is not evidence for or against the method.
+   - **Rule from now on:** every intervention test needs a positive control showing that the intervention changes the
+     output. If that control fails, the test is INVALID and the run moves on to the real test.
+2. **Step B runs now, exactly as specified, with layer l = 14 fixed in advance** (the middle of 28 layers; Dumas et al.,
+   ACL 2025; Liu & Niehues, ACL 2025). No tuning. Step A's choice of l = 8 was noise.
+   - c(o) is the parent's layer-14 residual at the last label token of "This is about {o}.", in the same four
+     sentence frames as logged above. It is averaged over EN/DE/RU/HI for W1 and English only for W2, and detached.
+   - Arms: W0 plain LoRA (recorded states), W1 four-language concept (ours, primary), W2 English-only concept,
+     W3 multilingual answers.
+   - Verdict as pre-declared. Reported, not gating: W2 − W0, W2 − W3, W3 − W0.
+   - Budget: at most 45 billed minutes. Hard stop only for non-finite values or perplexity above x2.
+
+Step B run details, fixed before any Step B result.
+- **Command:** `python scripts/xl_phase1b.py --step-b-layer 14 --max-minutes 40`. Outputs: phase1b_stepb.json,
+  phase1b_stepb_predictions.jsonl. The Step A record (phase1b.json) is left untouched.
+- **Startup:** concepts computed at layer 14 only. A 5-step W1 profile at layer 14 doubles as a finite-values smoke test.
+- **W0 is the recorded plain-LoRA result.** Checked on the laptop, it reproduces exactly:
+  - closed paired EN/DE/RU/HI 83.8 / 23.8 / 13.6 / 5.0;
+  - supplied paired 95.8 / 94.9 / 85.9 / 84.1;
+  - RU/HI → EN 58.9 / 24.4;
+  - excess gap DE/RU/HI 59.1 / 60.2 / 67.1.
+- **Arm order and skipping:** W1, W3, W2. An arm is skipped if the minutes left are below 1.1 × the previous arm's
+  duration plus the reserve. Forecast about 17 minutes per arm, so W2 (not gating) will probably not fit in 45 billed
+  minutes; any skip is reported.
+- **Positive control for the manipulation (rule above), reported, not gating.** The anchor term 1 − cos(h_14, c(o)) at
+  W1/W2's first and last logged training steps shows whether the anchoring changed the representation. If it did not
+  fall, the Step B comparison of W1/W2 is marked INVALID (manipulation did not take).
+- **Budget:** controller cap 40 minutes. A laptop guard pauses the VM at 44 minutes after resume; a finisher copies the
+  small files and pauses the VM when the controller exits.
