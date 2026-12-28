@@ -304,3 +304,61 @@ def test_tokenisation_memoised():
         tok.__class__.__call__ = orig
     assert calls["n"] == 2
     assert answer_ids(tok, "Sankt Petersburg-test") == answer_ids(tok, "Sankt Petersburg-test")
+
+
+# W1: full fine-tuning states are saved and reloaded in FP32, so 1e-5-scale updates survive (bf16 erased them)
+def test_full_state_fp32_round_trip(tmp_path):
+    import torch
+    from xl.writers import load_state, save_state
+    m, tok = _tiny_model(tmp_path)
+    m = m.float()
+    with torch.no_grad():
+        for p in m.parameters():
+            p.add_(1e-5)                       # an update far below bf16 resolution at weights of size ~0.02-1
+    path = str(tmp_path / "full_state")
+    save_state("full", m, None, path)
+    m2, extra = load_state("full", path, model_id=path)
+    assert extra is None
+    sd1, sd2 = m.state_dict(), m2.state_dict()
+    assert set(sd1) == set(sd2)
+    for k in sd1:
+        assert sd2[k].dtype == torch.float32, k
+        assert torch.equal(sd1[k].cpu(), sd2[k].cpu()), k
+    bf = {k: v.to(torch.bfloat16).float() for k, v in sd1.items()}            # the old bf16 save would not round-trip
+    assert any(not torch.equal(bf[k], sd1[k]) for k in sd1)
+
+
+# W2: the vocabulary projection runs in FP32 even under bf16 autocast and with bf16 head weights
+def test_head_logprobs_fp32_under_autocast():
+    import torch
+    import torch.nn.functional as F
+    from xl.modeling import _head_logprobs
+    torch.manual_seed(0)
+    head = torch.nn.Linear(64, 500, bias=False)
+    sel, tgt = torch.randn(7, 64), torch.randint(0, 500, (7,))
+    ref = F.log_softmax(sel @ head.weight.t(), -1).gather(1, tgt[:, None])[:, 0]
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        out = _head_logprobs(head, sel.to(torch.bfloat16).float(), tgt)
+    assert out.dtype == torch.float32
+    ref_b = F.log_softmax(sel.to(torch.bfloat16).float() @ head.weight.t(), -1).gather(1, tgt[:, None])[:, 0]
+    assert torch.allclose(out, ref_b, atol=1e-5)
+    head_bf = torch.nn.Linear(64, 500, bias=False).to(torch.bfloat16)
+    head_bf.weight.data.copy_(head.weight.data.to(torch.bfloat16))
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        out_bf = _head_logprobs(head_bf, sel, tgt)
+    ref_w = F.log_softmax(sel @ head_bf.weight.float().t(), -1).gather(1, tgt[:, None])[:, 0]
+    assert out_bf.dtype == torch.float32 and torch.allclose(out_bf, ref_w, atol=1e-5)
+    assert torch.allclose(out, ref, atol=0.05)
+
+
+# W3: the COUNTEREXAMPLE flag needs an acquisition-matched adapter writer
+def test_counterexample_flag_needs_matched_adapter():
+    ok = {"status": "PASS", "reason": "premise holds for this writer"}
+    fail = {"status": "FAIL", "reason": "healthy and learned, but no sufficient transfer gap"}
+    w = {"lora": ok, "full": ok, "adapter": fail}
+    m = {"status": "PASS"}
+    flagged = lambda r: any(f.startswith("COUNTEREXAMPLE") for f in r["flags"])
+    assert not flagged(G.gate_a(w, m, {"status": "INCOMPLETE"}))
+    assert not flagged(G.gate_a(w, m, None))
+    r = G.gate_a(w, m, {"status": "PASS"})
+    assert r["status"] == "PASS" and flagged(r)

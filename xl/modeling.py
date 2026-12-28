@@ -174,9 +174,10 @@ def _head_fp32(head):
 def _head_logprobs(head, sel: torch.Tensor, tgt: torch.Tensor) -> torch.Tensor:
     w, b = _head_fp32(head)
     lps = []
-    for r0 in range(0, sel.shape[0], HEAD_CHUNK):          # bounded memory: vocab is 152k
-        logits = F.linear(sel[r0:r0 + HEAD_CHUNK].float(), w, b)
-        lps.append(F.log_softmax(logits, dim=-1).gather(1, tgt[r0:r0 + HEAD_CHUNK, None])[:, 0])
+    with torch.autocast(device_type=sel.device.type, enabled=False):     # FP32 even if a caller holds autocast
+        for r0 in range(0, sel.shape[0], HEAD_CHUNK):          # bounded memory: vocab is 152k
+            logits = F.linear(sel[r0:r0 + HEAD_CHUNK].float(), w, b)
+            lps.append(F.log_softmax(logits, dim=-1).gather(1, tgt[r0:r0 + HEAD_CHUNK, None])[:, 0])
     return torch.cat(lps) if lps else sel.new_zeros(0, dtype=torch.float32)
 
 
@@ -334,8 +335,9 @@ def token_nll(model, seqs: Sequence[List[int]], pad_id: int, batch_tokens: int =
         hs = h[:, :-1][valid]
         tg = ids[:, 1:][valid]
         w, b = _head_fp32(head)
-        for s in range(0, hs.shape[0], HEAD_CHUNK):
-            lg = F.linear(hs[s:s + HEAD_CHUNK].float(), w, b)
-            total += float(F.cross_entropy(lg, tg[s:s + HEAD_CHUNK], reduction="sum"))
+        with torch.autocast(device_type=hs.device.type, enabled=False):
+            for s in range(0, hs.shape[0], HEAD_CHUNK):
+                lg = F.linear(hs[s:s + HEAD_CHUNK].float(), w, b)
+                total += float(F.cross_entropy(lg, tg[s:s + HEAD_CHUNK], reduction="sum"))
         count += int(valid.sum())
     return total, count

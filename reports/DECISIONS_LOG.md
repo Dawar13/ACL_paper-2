@@ -69,3 +69,57 @@ Supersedes earlier instructions where they differ.
   - Gear 1: Stage 1 then Stage 2 as in PROTOCOL_v2.md with frozen gates, also reporting for RU and HI the closed-book paired gap, the supplied-fact paired gap and their difference.
   - Gears 2-4: Stage 3 as in PROTOCOL_v2.md, full matrix reported whatever the outcome.
 - Budget: <= 240 billed GPU minutes in total for this session, including the 15-minute repair. Profile first and reconcile forecasts with what remains; report before Stage 3 if it will not fit. Stage 4 not authorized.
+
+## 28 Dec 2026, Gear 0a and Gear 0b rules (logged before any check, selection or confirmation result exists)
+**Gear 0a PASS** = every test passes (laptop) + the per-record audit of the parent preflight is complete + the batched
+shared-prefix scorer matches the unbatched reference on real Russian items with the real model in FP32 (argmax
+agreement 100%, max |difference| <= 1e-3 nats).
+
+**New Russian phrasings** (`data/templates_ru_candidates_g0b.json`, 5 per relation, written before any result).
+A new phrasing enters the held-out pool only if it passes all of (`scripts/xl_gear0b_checks.py`):
+- C1 exactly one {E}.
+- C2 meaning kept under NLLB-200-distilled-600M (pinned revision f8d333a0) back-translation rus_Cyrl -> eng_Latn,
+  beam 4, placeholders tried in the Phase 1 order: the placeholder survives exactly once, chrF against the closest
+  English template (training or held-out) of the same relation >= 45 (the Phase 1 threshold) and higher than
+  against every other relation's English templates.
+- C3 the bare nominative label is a grammatical short answer: no oblique interrogative (каком, какому, каким,
+  какого, какую, какими, каких), no interrogative right after a preposition, and at least one nominative focus
+  (какой/какая/какое/какие/каков/какова/каково, назовите, укажите, как называется).
+- C4 Unicode word-token Jaccard <= 0.5 against every Russian training phrasing of the relation (English accepts up to 0.667).
+- C5 distinct from every existing Russian phrasing and from the other new ones.
+Existing held-out phrasings stay in the pool unchecked (C2-C4 reported only).
+
+**Everyday-alias rule for Russian labels** (pools countries, cities, sports, colors, animals; years are digits).
+An alias of a canonical Russian label qualifies only if: (1) it is one Cyrillic word (one internal hyphen allowed);
+(2) NLLB (same model and revision, rus_Cyrl -> eng_Latn, beam 4) translates it alone to the English canonical label
+or one of its English aliases (lowercased, final punctuation and a leading article stripped); (3) its wordfreq 3.1.1
+Russian Zipf frequency is >= the canonical's + 0.5; (4) it is not a label or alias of another answer in the same
+pool and passes the tokenizer boundary check. If any qualify, the highest-Zipf one becomes canonical (the old one
+stays an alias); otherwise the label is unchanged. Only aliases already in the Wikidata list are eligible (owner rule),
+so an everyday word missing from that list cannot be used.
+
+**New splits**: `SEL` (100 entities) and `CONF` (150 entities) appended at the END of `SPLITS`. Rebuild must leave
+ids_sha256 of every existing split unchanged; I also require every existing row to be byte-identical. Stop if not.
+
+**Selection rule** (identical for EN, DE, RU, HI): per language and relation, held-out pool = existing held-out
+phrasings (in file order) + new phrasings that passed C1-C5 (Russian only). Score = parent (Qwen2.5-0.5B-Instruct,
+pinned, bf16 body with FP32 head as in Gate A) supplied-fact accuracy on SEL, worlds A and B pooled, every fact of the
+relation, the Gate A closed-set scorer. Keep the top 2 (the frozen held-out count, so Stage 1-3 costs are unchanged);
+ties go to the earlier pool position. Where the pool has only 2 phrasings (EN, DE, HI) the rule keeps both without
+scoring. Training phrasings are unchanged in every language. Never chosen on closed-book or transfer results.
+Unselected existing Russian held-out phrasings become `questions_robust` (robustness suite: reported, never gated,
+never used for selection). Unselected new phrasings are dropped.
+
+**Gear 0b PASS** on CONF with the selected phrasings, parent model, supplied fact:
+- accuracy >= 90 in world A and in world B, separately, for EN, RU and HI (all facts, both phrasings);
+- English minus target paired supplied-fact accuracy on changed facts (a fact counts when right under its world-A
+  context and under its world-B context) <= 10 points, for RU and for HI.
+- Borderline = the point estimate passes but the entity-clustered 95% bootstrap interval (seed 270129) crosses the
+  threshold -> INCOMPLETE. Point estimate fails -> FAIL. DE is reported, never gated.
+- Reported: per language, world, relation and phrasing; robustness suite; entity-clustered intervals.
+- On FAIL/INCOMPLETE: the same supplied-fact check on Qwen2.5-1.5B-Instruct with a cost forecast, then stop, pause, report.
+
+**Billing and chain.** Billed minutes run from instance creation to pause (laptop clock). Gear 0b's script has a hard
+cap of 12 minutes after setup; setup minutes are reported separately; both count against the 240. On Gear 0b PASS the
+chain runs profile -> Stage 1 -> Stage 2 with the frozen caps; before Stage 3 it requires the profile's Stage 3 forecast
+<= min(105, 240 - billed so far - 5); otherwise it stops and reports. Any non-PASS: copy results, pause (not delete).
