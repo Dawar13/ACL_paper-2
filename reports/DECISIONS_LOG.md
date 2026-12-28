@@ -409,3 +409,71 @@ Contrasts (points, entity-clustered 95% CI):
 
 **Pre-declared verdict: METHOD no verdict** (every GO condition fails); PREMISE no verdict (unchanged). No conclusion about
 the paper is drawn here; the owner chooses the next variant.
+
+## 29 Dec 2026 morning, OWNER DECISION (replaces every earlier owner message; PROTOCOL_v2.md and ACL27_PAPER_PLAN.md still govern code, seeds and statistics)
+
+Recorded first, before any Phase 1b code or GPU work:
+- **Premise: established** (owner decision). Gap beyond the evaluation's own loss: RU 60.2, HI 67.1 points.
+- **Reader method (R1–R5): NO-GO and closed.** Two worlds added nothing over one world (−0.4 [−2.1, 1.2]). No further
+  reader variants.
+- **Diagnosis:** with no reader, Russian questions find the fact when the answer is scored in English (58.9%), but
+  Russian answers fail (13.6%). The main loss is the answer step. The next method targets it.
+
+Phase 1b: one GPU session, at most 60 billed minutes, Qwen2.5-1.5B-Instruct, reusing the saved plain-LoRA states (V, P1, P2).
+- Step A: oracle test, inference only, at most 10 minutes.
+- Step B: concept-anchored writing, only if Step A is GO, at most 45 minutes.
+- Everything is measured and judged at the end. Hard stop only for non-finite values or perplexity above x2.
+- Verdict rules are as in the owner message; implementation choices are fixed in the next entry, before any result.
+
+### Phase 1b implementation choices, fixed before any Phase 1b result (xl/phase1b.py, scripts/xl_phase1b.py)
+
+**Layers and concept vectors**
+- "Layer l" means the residual stream after block l (0-based, of 28), with l in {8, 10, 12, 14, 16, 18, 20}.
+- c(o) comes from the parent (adapter disabled). It is the residual at the last token of the label, in these sentences:
+  - EN: "This is about {o}."
+  - DE: "Hier geht es um {o}."
+  - RU: "Речь идёт о следующем: {o}." (the label stays in its canonical nominative form)
+  - HI: "यह {o} के बारे में है।"
+- The label is each language's canonical label. c(o) is averaged over the four languages; W2 uses the English vector alone.
+
+**Step A scoring**
+- Closed-set scoring on the same items as every earlier evaluation: held-out phrasings, full pools, sum of log-probs, FP32 head.
+- The patch sits at the final prompt position (the token that predicts the first answer token).
+- O1 uses the same written state run on the English held-out question. RU template t is paired with English template t mod n_en.
+- The layer is the highest O2 on V, RU/HI average (the smaller layer on a tie). Every layer is reported.
+- Added check: if O0 on P1+P2 differs from the recorded closed-book accuracy (13.6 RU / 5.0 HI) by more than 2 points,
+  Step A is INVALID (scoring mismatch) and Step B does not run.
+
+**Step B writing**
+- Same as plain LoRA: init seed, data order, warmup over the planned 8 epochs, batch 32, clip 1.0, lr 2e-4, stop at step
+  150, English questions only, answer-only CE over the answer tokens.
+- Cosine term: mean over the batch of 1 − cos(h_l at the final prompt position, c(o)). c(o) is detached, lambda 1.
+- KL(parent || writer), weight 0.1, in FP32, over all valid token positions. Each step uses 2 OPUS-100 sentences per
+  language, cut to 64 tokens:
+  - DE/RU/HI from data/background.json (OPUS-100 train);
+  - EN from the English sides of data/parallel.json (OPUS-100 validation+test).
+  - Neither is Belebele/FLORES.
+- W3 keeps the English questions. Example j of a fact in epoch e is labelled in LABEL_LANGS[(j + e) mod 4]
+  (EN, DE, RU, HI canonical labels), so each fact sees all four label languages. W3 has the KL term but no cosine term.
+- W0 is the recorded plain-LoRA result: states, premise rows (closed and supplied) and the cross-diagnosis rows from the
+  decisive session. It is not re-run.
+- Arms run in the order W1, W3, W2. A later arm is skipped and reported if the minutes left fall below 1.1 × the last
+  arm's duration.
+
+**Step B evaluation and verdict**
+- Every state is evaluated on P1+P2 with:
+  - closed-book and supplied-fact rows in 4 languages;
+  - RU/HI question → English answer;
+  - perplexity on Belebele dec documents vs the parent's recorded values.
+- The supplied-fact drop is measured as paired supplied-fact accuracy (changed facts), W0 − W1, in EN, RU and HI.
+- English held-out ≥ 80 and perplexity ≤ x1.10 (all 4 languages) are required on every W1 state.
+
+**Budget and guards**
+- The controller cap is 52 minutes, inside the session's 60; a laptop guard pauses the VM at 58 minutes.
+- Hard stop only for non-finite loss or gradient, or perplexity above x2.
+
+**Tests:** tests/test_xl_phase1b.py, 5 passed on CPU.
+- Scoring without a patch equals score_items; a patch with the model's own state is the identity.
+- The label token index is correct.
+- All three arms train finitely, with KL = 0 at the start.
+- The Step A verdict branches behave as specified.
