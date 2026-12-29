@@ -1,0 +1,1 @@
+22:09:10 d10 rerun exit rc=0 22:09:10 ALL_DONE | | D10 FAILED (attempt 2): KeyError: 'path' 

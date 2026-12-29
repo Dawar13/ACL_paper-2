@@ -2,3 +2,5 @@
 *.pt
 *.bin
 *.safetensors
+xl_out/diag/*/x/
+xl_out/diag/*/diag_merged.json

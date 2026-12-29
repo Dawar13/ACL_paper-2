@@ -1,0 +1,17 @@
+21:38:07 elapsed 20 min | 21:20:20 chain start model=q15 deadline=22:23:31 21:21:21 setup ok; controller max-minutes=62 | | D3 done (7.02 min) 
+21:48:22 elapsed 30 min | 21:20:20 chain start model=q15 deadline=22:23:31 21:21:21 setup ok; controller max-minutes=62 | | D3 done (7.02 min) 
+21:57:37 elapsed 40 min | 21:20:20 chain start model=q15 deadline=22:23:31 21:21:21 setup ok; controller max-minutes=62 | | D3 done (7.02 min) 
+22:07:53 elapsed 50 min | 21:20:20 chain start model=q15 deadline=22:23:31 21:21:21 setup ok; controller max-minutes=62 | | D8 done (3.3 min) 
+22:18:08 elapsed 60 min | 21:20:20 chain start model=q15 deadline=22:23:31 21:21:21 setup ok; controller max-minutes=62 | | D7 done (0.82 min) 
+22:22:16 FINISH: chain finished: 22:21:55 controller exit rc=0 status=DONE (time cap reached) 22:21:55 CHAIN_DONE | DONE (time cap reached) | D9 stopped at the time cap 
+22:22:19 packed: 26135299	total
+22:22:21 copied STATES_LIST.txt (0 bytes, sha256 ok, try 1)
+22:22:41 copied diag_q15.tgz (25193321 bytes, sha256 ok, try 1)
+22:22:44 copied repo.bundle (941978 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+diag_q15.tgz: OK
+repo.bundle: OK
+✓ Instance 641011 destroyed.
+22:22:47 destroy requested for 641011
+22:23:19 instance 641011 no longer listed: billing stopped
+22:23:19 billed minutes (creation to finish): 65

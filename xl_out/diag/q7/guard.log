@@ -1,0 +1,14 @@
+21:38:08 elapsed 20 min | 21:20:11 chain start model=q7 deadline=22:23:52 21:24:30 setup ok; controller max-minutes=59 | | D2 done (3.71 min) 
+21:48:23 elapsed 30 min | 21:20:11 chain start model=q7 deadline=22:23:52 21:24:30 setup ok; controller max-minutes=59 | | D10 FAILED (attempt 2): KeyError: 'path' 
+21:56:36 FINISH: chain finished: 21:55:51 controller exit rc=0 status=DONE 21:55:51 CHAIN_DONE | DONE | D8 done (0.79 min) 
+21:56:38 packed: 1516274	total
+21:56:40 copied STATES_LIST.txt (205 bytes, sha256 ok, try 1)
+21:56:42 copied diag_q7.tgz (574091 bytes, sha256 ok, try 1)
+21:56:44 copied repo.bundle (941978 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+diag_q7.tgz: OK
+repo.bundle: OK
+✓ Instance 641012 destroyed.
+21:56:48 destroy requested for 641012
+21:57:20 instance 641012 no longer listed: billing stopped
+21:57:20 billed minutes (creation to finish): 39

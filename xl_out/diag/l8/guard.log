@@ -1,0 +1,16 @@
+21:39:10 elapsed 20 min | 21:20:11 chain start model=l8 deadline=22:24:14 21:22:37 setup ok; controller max-minutes=61 | | D2 done (5.47 min) 
+21:48:24 elapsed 30 min | 21:20:11 chain start model=l8 deadline=22:24:14 21:22:37 setup ok; controller max-minutes=61 | | D6 done (4.33 min) 
+21:58:40 elapsed 40 min | 21:20:11 chain start model=l8 deadline=22:24:14 21:22:37 setup ok; controller max-minutes=61 | | D10 FAILED (attempt 2): KeyError: 'path' 
+22:08:19 elapsed 50 min | 22:03:23 CHAIN_DONE 22:03:31 controller stopped by operator (D10 rerun has priority over the rest of D4; partial D4 kept) | | D10 FAILED (attempt 2): KeyError: 'path' 
+22:09:21 FINISH: chain finished: 22:09:10 d10 rerun exit rc=0 22:09:10 ALL_DONE | | D10 FAILED (attempt 2): KeyError: 'path' 
+22:09:22 packed: 1481651	total
+22:09:24 copied STATES_LIST.txt (205 bytes, sha256 ok, try 1)
+22:09:26 copied diag_l8.tgz (539468 bytes, sha256 ok, try 1)
+22:09:28 copied repo.bundle (941978 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+diag_l8.tgz: OK
+repo.bundle: OK
+✓ Instance 641013 destroyed.
+22:09:36 destroy requested for 641013
+22:10:09 instance 641013 no longer listed: billing stopped
+22:10:09 billed minutes (creation to finish): 51
