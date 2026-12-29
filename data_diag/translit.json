@@ -1,0 +1,1587 @@
+{
+ "icu": {
+  "version": "79.1",
+  "ru": "Latin-Cyrillic",
+  "hi": "Latin-Devanagari",
+  "unicode_version": "18.0",
+  "pyicu_version": "2.17",
+  "pyicu_wheel": {
+   "file": "pyicu-2.17-cp312-cp312-win_amd64.whl",
+   "url": "https://github.com/cgohlke/pyicu-build/releases/download/v2.17/pyicu-2.17-cp312-cp312-win_amd64.whl",
+   "sha256": "95a50555f7464771e54dd0e2a75f92c4a0878c57604407c068e7a7dfcf44bfac"
+  },
+  "instances": {
+   "ru": "Latin-Cyrillic",
+   "hi": "Latin-Devanagari"
+  },
+  "call": "icu.Transliterator.createInstance(<id>, icu.UTransDirection.FORWARD).transliterate(name)"
+ },
+ "zh": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "system": "You are a helpful assistant.",
+  "prompt": "Transliterate the company name \"{name}\" into Chinese characters (a phonetic transliteration, as used for foreign brand names). Reply with only the Chinese name.",
+  "decoding": "greedy, 16 new tokens",
+  "decoding_detail": "do_sample=False, temperature/top_p/top_k=None, repetition_penalty=1.0 (overrides the generation_config 1.1), eos=[<|im_end|>, eos], CPU bf16 weights (as on the GPU runs), one name per call (no padding), chat template with system turn and add_generation_prompt=True, tokenised with add_special_tokens=False",
+  "postprocess": "strip whitespace and quotes, keep only CJK characters U+4E00-U+9FFF",
+  "dtype": "bfloat16",
+  "device": "cpu",
+  "weights": {
+   "weights_source": "streamed from https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors into RAM (disk full), sha256-verified",
+   "bytes": 3087467144,
+   "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+   "seconds": 217
+  },
+  "torch": "2.11.0+cpu",
+  "transformers": "5.12.1"
+ },
+ "entities": {
+  "subset_100": [
+   "Bezaimeo",
+   "Brafileo",
+   "Braikreon",
+   "Brepal",
+   "Briapre",
+   "Brumakre",
+   "Bulugiar",
+   "Daikupai",
+   "Danaisa",
+   "Dobeovleox",
+   "Dreogil",
+   "Dreviavles",
+   "Fapaze",
+   "Feogatron",
+   "Feoprestian",
+   "Feosusail",
+   "Fezail",
+   "Fiapis",
+   "Finiax",
+   "Foskaivleo",
+   "Gaibrefe",
+   "Gavefa",
+   "Gidrai",
+   "Keotokreon",
+   "Kiavagen",
+   "Kraskainen",
+   "Kravlaipeos",
+   "Kredruren",
+   "Kreostu",
+   "Kriaston",
+   "Kridribris",
+   "Leomainos",
+   "Lifain",
+   "Liprepe",
+   "Lupusi",
+   "Mafaizen",
+   "Maneosan",
+   "Miariadeo",
+   "Mivaivia",
+   "Mogakriar",
+   "Napriskox",
+   "Netisteo",
+   "Nevlebrux",
+   "Nikistiar",
+   "Niludria",
+   "Niskura",
+   "Nobrakria",
+   "Nodras",
+   "Nofidror",
+   "Numialos",
+   "Nunivu",
+   "Patreodres",
+   "Peleor",
+   "Piafiaste",
+   "Prozita",
+   "Pruprebrir",
+   "Pruzaidar",
+   "Rafogex",
+   "Retaidrux",
+   "Rureolin",
+   "Rutrakeol",
+   "Safeos",
+   "Savlolu",
+   "Skeogos",
+   "Skibreo",
+   "Skofufain",
+   "Skurital",
+   "Solevi",
+   "Steotrifias",
+   "Stibebe",
+   "Tamireos",
+   "Taparias",
+   "Tebobeo",
+   "Tekrenair",
+   "Teostivleor",
+   "Titridu",
+   "Tofuskais",
+   "Trapava",
+   "Trataifia",
+   "Trelibes",
+   "Trikine",
+   "Tritrastol",
+   "Trivaiban",
+   "Tropibia",
+   "Trostail",
+   "Vaivobe",
+   "Viabiatreo",
+   "Vimepai",
+   "Vlaneol",
+   "Vlefain",
+   "Vliatia",
+   "Vliveox",
+   "Vluvliatia",
+   "Vopolial",
+   "Zaiprobrair",
+   "Zezusan",
+   "Ziarial",
+   "Ziatemeo",
+   "Zidres",
+   "Zustitriar"
+  ],
+  "p1_100": [
+   "Baibradria",
+   "Baikibeo",
+   "Banipre",
+   "Bedeosu",
+   "Biapuvle",
+   "Bibair",
+   "Braikreon",
+   "Brailiakai",
+   "Brepal",
+   "Briapre",
+   "Brobreopia",
+   "Dafiavleol",
+   "Danaisa",
+   "Dravevial",
+   "Dreosail",
+   "Faibraleol",
+   "Fapaze",
+   "Fediax",
+   "Feogatron",
+   "Feoprestian",
+   "Feosusail",
+   "Feoval",
+   "Gaibrefe",
+   "Gavefa",
+   "Gipriar",
+   "Gugeol",
+   "Kevloprian",
+   "Kostozar",
+   "Kramukel",
+   "Kraskainen",
+   "Kravlaipeos",
+   "Kredruren",
+   "Kreolinol",
+   "Kreroprox",
+   "Kridribris",
+   "Krikraix",
+   "Kronideor",
+   "Leomainos",
+   "Lifain",
+   "Liprepe",
+   "Lupusi",
+   "Maipraikrux",
+   "Mavlonis",
+   "Miariadeo",
+   "Mitreobri",
+   "Mogakriar",
+   "Mufapriax",
+   "Niapeon",
+   "Niludria",
+   "Nodras",
+   "Nofidror",
+   "Nukoleo",
+   "Nukraivlu",
+   "Nunivu",
+   "Piafiaste",
+   "Pradriar",
+   "Praskavlai",
+   "Priakiakon",
+   "Priamo",
+   "Prozita",
+   "Prufevu",
+   "Pruzaidar",
+   "Ragiasa",
+   "Retaidrux",
+   "Romavleo",
+   "Rureolin",
+   "Rutrakeol",
+   "Safeos",
+   "Seovaime",
+   "Sestopor",
+   "Skeogos",
+   "Skibreo",
+   "Skivetro",
+   "Skofufain",
+   "Skurital",
+   "Stiariavlir",
+   "Tagekax",
+   "Tamireos",
+   "Tebobeo",
+   "Tekrenair",
+   "Teostivleor",
+   "Trelibes",
+   "Trikine",
+   "Trivaiban",
+   "Tropibia",
+   "Vaivobe",
+   "Veotreosiar",
+   "Viafar",
+   "Vimepai",
+   "Vlaizeodra",
+   "Vlasteodan",
+   "Vliatia",
+   "Vlupon",
+   "Vluvliatia",
+   "Vopolial",
+   "Ziabrokras",
+   "Ziadrono",
+   "Ziarial",
+   "Ziatemeo",
+   "Zustitriar"
+  ],
+  "union_n": 149,
+  "subset_rule": "xl.dossier.subset_entities(load_facts(facts_v2,'P1')+load_facts(facts_v2,'P2')), default n=100, seed 270129"
+ },
+ "names": {
+  "Baibradria": {
+   "ru": "Баибрадриа",
+   "hi": "बैब्रद्रिअ",
+   "zh": "霸瑞迪亚",
+   "zh_raw": "霸瑞迪亚",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Baikibeo": {
+   "ru": "Баикибео",
+   "hi": "बैकिबॆऒ",
+   "zh": "霸必博",
+   "zh_raw": "霸必博",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Banipre": {
+   "ru": "Банипре",
+   "hi": "बनिप्रॆ",
+   "zh": "品牌名翻译成中文是班",
+   "zh_raw": "品牌名 \"Banipre\" 翻译成中文是 \"班",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Bedeosu": {
+   "ru": "Бедеосу",
+   "hi": "बॆदॆऒसु",
+   "zh": "柏德索",
+   "zh_raw": "柏德索",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Bezaimeo": {
+   "ru": "Безаимео",
+   "hi": "बॆज़ैमॆऒ",
+   "zh": "柏雅米",
+   "zh_raw": "柏雅米",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Biapuvle": {
+   "ru": "Биапувле",
+   "hi": "बिअपुव्लॆ",
+   "zh": "畢普芙勒",
+   "zh_raw": "畢普芙勒",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Bibair": {
+   "ru": "Бибаир",
+   "hi": "बिबैर्",
+   "zh": "畢亞爾",
+   "zh_raw": "畢亞爾",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Brafileo": {
+   "ru": "Брафилео",
+   "hi": "ब्रफ़िलॆऒ",
+   "zh": "布拉菲",
+   "zh_raw": "布拉菲",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Braikreon": {
+   "ru": "Браикреон",
+   "hi": "ब्रैक्रॆऒन्",
+   "zh": "霸瑞克罗姆",
+   "zh_raw": "霸瑞克罗姆",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Brailiakai": {
+   "ru": "Браилиакаи",
+   "hi": "ब्रैलिअकै",
+   "zh": "布赖利卡",
+   "zh_raw": "布赖利卡",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Brepal": {
+   "ru": "Брепал",
+   "hi": "ब्रॆपल्",
+   "zh": "柏拉特",
+   "zh_raw": "柏拉特",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Briapre": {
+   "ru": "Бриапре",
+   "hi": "ब्रिअप्रॆ",
+   "zh": "布里派",
+   "zh_raw": "布里派",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Brobreopia": {
+   "ru": "Бробреопиа",
+   "hi": "ब्रॊब्रॆऒपिअ",
+   "zh": "布罗布里奥",
+   "zh_raw": "布罗布里奥",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Brumakre": {
+   "ru": "Брумакре",
+   "hi": "ब्रुमक्रॆ",
+   "zh": "布拉克雷",
+   "zh_raw": "布拉克雷",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Bulugiar": {
+   "ru": "Булугиар",
+   "hi": "बुलुगिअर्",
+   "zh": "布卢吉亚",
+   "zh_raw": "布卢吉亚",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Dafiavleol": {
+   "ru": "Дафиавлеол",
+   "hi": "दफ़िअव्लॆऒल्",
+   "zh": "達菲亞可樂",
+   "zh_raw": "達菲亞可樂",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Daikupai": {
+   "ru": "Даикупаи",
+   "hi": "दैकुपै",
+   "zh": "大派",
+   "zh_raw": "大куп派",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Danaisa": {
+   "ru": "Данаиса",
+   "hi": "दनैस",
+   "zh": "丹莎",
+   "zh_raw": "丹莎",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Dobeovleox": {
+   "ru": "Добеовлеокс",
+   "hi": "दॊबॆऒव्लॆऒक्स",
+   "zh": "卓比奥",
+   "zh_raw": "卓比奥",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Dravevial": {
+   "ru": "Дравевиал",
+   "hi": "द्रवॆविअल्",
+   "zh": "達維亞利",
+   "zh_raw": "達維亞利",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Dreogil": {
+   "ru": "Дреогил",
+   "hi": "द्रॆऒगिल्",
+   "zh": "龍骨",
+   "zh_raw": "龍骨",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Dreosail": {
+   "ru": "Дреосаил",
+   "hi": "द्रॆऒसैल्",
+   "zh": "德瑞斯莱",
+   "zh_raw": "德瑞斯莱",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Dreviavles": {
+   "ru": "Древиавлес",
+   "hi": "द्रॆविअव्लॆस्",
+   "zh": "德瑞亞維爾",
+   "zh_raw": "德瑞亞維爾",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Faibraleol": {
+   "ru": "Фаибралеол",
+   "hi": "फ़ैब्रलॆऒल्",
+   "zh": "法贝热",
+   "zh_raw": "法贝热",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Fapaze": {
+   "ru": "Фапазе",
+   "hi": "फ़पज़ॆ",
+   "zh": "法派",
+   "zh_raw": "法派",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Fediax": {
+   "ru": "Федиакс",
+   "hi": "फ़ॆदिअक्स",
+   "zh": "斐迪克斯",
+   "zh_raw": "斐迪克斯",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Feogatron": {
+   "ru": "Феогатрон",
+   "hi": "फ़ॆऒगत्रॊन्",
+   "zh": "鐵鉛爐",
+   "zh_raw": "鐵鉛爐",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Feoprestian": {
+   "ru": "Феопрестиан",
+   "hi": "फ़ॆऒप्रॆस्तिअन्",
+   "zh": "斐普瑞斯坦",
+   "zh_raw": "斐普瑞斯坦",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Feosusail": {
+   "ru": "Феосусаил",
+   "hi": "फ़ॆऒसुसैल्",
+   "zh": "費奧斯艾爾",
+   "zh_raw": "費奧斯艾爾",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Feoval": {
+   "ru": "Феовал",
+   "hi": "फ़ॆऒवल्",
+   "zh": "斐凡",
+   "zh_raw": "斐凡",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Fezail": {
+   "ru": "Фезаил",
+   "hi": "फ़ॆज़ैल्",
+   "zh": "費爾齊",
+   "zh_raw": "費爾齊",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Fiapis": {
+   "ru": "Фиапис",
+   "hi": "फ़िअपिस्",
+   "zh": "斐诗菲",
+   "zh_raw": "斐诗菲",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Finiax": {
+   "ru": "Финиакс",
+   "hi": "फ़िनिअक्स",
+   "zh": "現艾司",
+   "zh_raw": "Finiax 現艾司",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Foskaivleo": {
+   "ru": "Фоскаивлео",
+   "hi": "फ़ॊस्कैव्लॆऒ",
+   "zh": "福斯卡伊洛",
+   "zh_raw": "福斯卡伊洛",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Gaibrefe": {
+   "ru": "Гаибрефе",
+   "hi": "गैब्रॆफ़ॆ",
+   "zh": "華飛",
+   "zh_raw": "華飛",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Gavefa": {
+   "ru": "Гавефа",
+   "hi": "गवॆफ़",
+   "zh": "迦夫",
+   "zh_raw": "迦夫า",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Gidrai": {
+   "ru": "Гидраи",
+   "hi": "गिद्रै",
+   "zh": "吉利",
+   "zh_raw": "吉利",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Gipriar": {
+   "ru": "Гиприар",
+   "hi": "गिप्रिअर्",
+   "zh": "吉利瑞安",
+   "zh_raw": "吉利瑞安",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Gugeol": {
+   "ru": "Гугеол",
+   "hi": "गुगॆऒल्",
+   "zh": "古哥乐",
+   "zh_raw": "古哥乐",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Keotokreon": {
+   "ru": "Кеотокреон",
+   "hi": "कॆऒतॊक्रॆऒन्",
+   "zh": "科托克瑞昂",
+   "zh_raw": "科托克瑞昂",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Kevloprian": {
+   "ru": "Кевлоприан",
+   "hi": "कॆव्लॊप्रिअन्",
+   "zh": "科沃斯",
+   "zh_raw": "科沃斯",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Kiavagen": {
+   "ru": "Киаваген",
+   "hi": "किअवगॆन्",
+   "zh": "啟華園",
+   "zh_raw": "啟華園",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Kostozar": {
+   "ru": "Костозар",
+   "hi": "कॊस्तॊज़र्",
+   "zh": "科托扎",
+   "zh_raw": "科托扎",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Kramukel": {
+   "ru": "Крамукел",
+   "hi": "क्रमुकॆल्",
+   "zh": "克鲁克",
+   "zh_raw": "克鲁克",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Kraskainen": {
+   "ru": "Краскаинен",
+   "hi": "क्रस्कैनॆन्",
+   "zh": "克拉斯金",
+   "zh_raw": "克拉斯金",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Kravlaipeos": {
+   "ru": "Кравлаипеос",
+   "hi": "क्रव्लैपॆऒस्",
+   "zh": "克羅拉菲斯",
+   "zh_raw": "克羅拉菲斯",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Kredruren": {
+   "ru": "Кредрурен",
+   "hi": "क्रॆद्रुरॆन्",
+   "zh": "授信人",
+   "zh_raw": "授信人",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Kreolinol": {
+   "ru": "Креолинол",
+   "hi": "क्रॆऒलिनॊल्",
+   "zh": "克瑞林醇",
+   "zh_raw": "克瑞林醇",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Kreostu": {
+   "ru": "Креосту",
+   "hi": "क्रॆऒस्तु",
+   "zh": "克罗思",
+   "zh_raw": "克罗思",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Kreroprox": {
+   "ru": "Креропрокс",
+   "hi": "क्रॆरॊप्रॊक्स",
+   "zh": "克罗普羅克斯",
+   "zh_raw": "克罗普羅克斯",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Kriaston": {
+   "ru": "Криастон",
+   "hi": "क्रिअस्तॊन्",
+   "zh": "科瑞森",
+   "zh_raw": "科瑞森",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Kridribris": {
+   "ru": "Кридрибрис",
+   "hi": "क्रिद्रिब्रिस्",
+   "zh": "麒麟碧溪",
+   "zh_raw": "麒麟碧溪",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Krikraix": {
+   "ru": "Крикраикс",
+   "hi": "क्रिक्रैक्स",
+   "zh": "麒麟轩",
+   "zh_raw": "麒麟轩",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Kronideor": {
+   "ru": "Кронидеор",
+   "hi": "क्रॊनिदॆऒर्",
+   "zh": "冠德諾",
+   "zh_raw": "冠德諾",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Leomainos": {
+   "ru": "Леомаинос",
+   "hi": "लॆऒमैनॊस्",
+   "zh": "萊奧尼莫斯",
+   "zh_raw": "萊奧尼莫斯",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Lifain": {
+   "ru": "Лифаин",
+   "hi": "लिफ़ैन्",
+   "zh": "靈安",
+   "zh_raw": "靈安",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Liprepe": {
+   "ru": "Липрепе",
+   "hi": "लिप्रॆपॆ",
+   "zh": "麗普瑞普",
+   "zh_raw": "麗普瑞普",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Lupusi": {
+   "ru": "Лупуси",
+   "hi": "लुपुसि",
+   "zh": "盧普斯",
+   "zh_raw": "盧普斯",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Mafaizen": {
+   "ru": "Мафаизен",
+   "hi": "मफ़ैज़ॆन्",
+   "zh": "馬法森",
+   "zh_raw": "馬法森",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Maipraikrux": {
+   "ru": "Маипраикрукс",
+   "hi": "मैप्रैक्रुक्स",
+   "zh": "馬皮克魯克斯",
+   "zh_raw": "馬皮克魯克斯",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Maneosan": {
+   "ru": "Манеосан",
+   "hi": "मनॆऒसन्",
+   "zh": "萬歐思安",
+   "zh_raw": "萬歐思安",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Mavlonis": {
+   "ru": "Мавлонис",
+   "hi": "मव्लॊनिस्",
+   "zh": "馬文斯",
+   "zh_raw": "馬文斯",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Miariadeo": {
+   "ru": "Миариадео",
+   "hi": "मिअरिअदॆऒ",
+   "zh": "米亚里达诺",
+   "zh_raw": "米亚里达诺",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Mitreobri": {
+   "ru": "Митреобри",
+   "hi": "मित्रॆऒब्रि",
+   "zh": "",
+   "zh_raw": "MITEROUBRI",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Mivaivia": {
+   "ru": "Миваивиа",
+   "hi": "मिवैविअ",
+   "zh": "梅維維",
+   "zh_raw": "梅維維",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Mogakriar": {
+   "ru": "Могакриар",
+   "hi": "मॊगक्रिअर्",
+   "zh": "莫加里亚",
+   "zh_raw": "莫加里亚",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Mufapriax": {
+   "ru": "Муфаприакс",
+   "hi": "मुफ़प्रिअक्स",
+   "zh": "慕法里克斯",
+   "zh_raw": "慕法里克斯",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Napriskox": {
+   "ru": "Наприскокс",
+   "hi": "नप्रिस्कॊक्स",
+   "zh": "納普斯科",
+   "zh_raw": "納普斯科",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Netisteo": {
+   "ru": "Нетистео",
+   "hi": "नॆतिस्तॆऒ",
+   "zh": "",
+   "zh_raw": "NETISTEO",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Nevlebrux": {
+   "ru": "Невлебрукс",
+   "hi": "नॆव्लॆब्रुक्स",
+   "zh": "新樂布",
+   "zh_raw": "新樂布",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Niapeon": {
+   "ru": "Ниапеон",
+   "hi": "निअपॆऒन्",
+   "zh": "寧波",
+   "zh_raw": "寧波",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Nikistiar": {
+   "ru": "Никистиар",
+   "hi": "निकिस्तिअर्",
+   "zh": "寧思義",
+   "zh_raw": "寧思義",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Niludria": {
+   "ru": "Нилудриа",
+   "hi": "निलुद्रिअ",
+   "zh": "寧祿",
+   "zh_raw": "寧祿ria",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Niskura": {
+   "ru": "Нискура",
+   "hi": "निस्कुर",
+   "zh": "新科瑞",
+   "zh_raw": "新科瑞",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Nobrakria": {
+   "ru": "Нобракриа",
+   "hi": "नॊब्रक्रिअ",
+   "zh": "諾布拉克里亞",
+   "zh_raw": "諾布拉克里亞",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Nodras": {
+   "ru": "Нодрас",
+   "hi": "नॊद्रस्",
+   "zh": "諾德拉斯",
+   "zh_raw": "諾德拉斯",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Nofidror": {
+   "ru": "Нофидрор",
+   "hi": "नॊफ़िद्रॊर्",
+   "zh": "諾菲多瑞",
+   "zh_raw": "諾菲多瑞",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Nukoleo": {
+   "ru": "Нуколео",
+   "hi": "नुकॊलॆऒ",
+   "zh": "諾庫洛",
+   "zh_raw": "諾庫洛",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Nukraivlu": {
+   "ru": "Нукраивлу",
+   "hi": "नुक्रैव्लु",
+   "zh": "努克里鲁",
+   "zh_raw": "努克里鲁",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Numialos": {
+   "ru": "Нумиалос",
+   "hi": "नुमिअलॊस्",
+   "zh": "",
+   "zh_raw": " numérique",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Nunivu": {
+   "ru": "Нуниву",
+   "hi": "नुनिवु",
+   "zh": "",
+   "zh_raw": " numérique",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Patreodres": {
+   "ru": "Патреодрес",
+   "hi": "पत्रॆऒद्रॆस्",
+   "zh": "帕特罗德瑞斯",
+   "zh_raw": "帕特罗德瑞斯",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Peleor": {
+   "ru": "Пелеор",
+   "hi": "पॆलॆऒर्",
+   "zh": "佩尔奥",
+   "zh_raw": "佩尔奥",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Piafiaste": {
+   "ru": "Пиафиасте",
+   "hi": "पिअफ़िअस्तॆ",
+   "zh": "菲亚士",
+   "zh_raw": "菲亚士",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Pradriar": {
+   "ru": "Прадриар",
+   "hi": "प्रद्रिअर्",
+   "zh": "普瑞达瑞",
+   "zh_raw": "普瑞达瑞",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Praskavlai": {
+   "ru": "Праскавлаи",
+   "hi": "प्रस्कव्लै",
+   "zh": "普沙拉維",
+   "zh_raw": "普沙拉維",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Priakiakon": {
+   "ru": "Приакиакон",
+   "hi": "प्रिअकिअकॊन्",
+   "zh": "普里亚基昂",
+   "zh_raw": "普里亚基昂",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Priamo": {
+   "ru": "Приамо",
+   "hi": "प्रिअमॊ",
+   "zh": "普瑞玛",
+   "zh_raw": "普瑞玛",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Prozita": {
+   "ru": "Прозита",
+   "hi": "प्रॊज़ित",
+   "zh": "普瑞塔",
+   "zh_raw": "普瑞塔",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Prufevu": {
+   "ru": "Пруфеву",
+   "hi": "प्रुफ़ॆवु",
+   "zh": "普瑞飞宇",
+   "zh_raw": "普瑞飞宇",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Pruprebrir": {
+   "ru": "Прупребрир",
+   "hi": "प्रुप्रॆब्रिर्",
+   "zh": "普瑞柏瑞",
+   "zh_raw": "普瑞柏瑞",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Pruzaidar": {
+   "ru": "Прузаидар",
+   "hi": "प्रुज़ैदर्",
+   "zh": "普扎达瑞",
+   "zh_raw": "普扎达瑞",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Rafogex": {
+   "ru": "Рафогекс",
+   "hi": "रफ़ॊगॆक्स",
+   "zh": "融潔",
+   "zh_raw": "融潔",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Ragiasa": {
+   "ru": "Рагиаса",
+   "hi": "रगिअस",
+   "zh": "",
+   "zh_raw": " rationale",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Retaidrux": {
+   "ru": "Ретаидрукс",
+   "hi": "रॆतैद्रुक्स",
+   "zh": "睿達睿",
+   "zh_raw": "睿達睿ู",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Romavleo": {
+   "ru": "Ромавлео",
+   "hi": "रॊमव्लॆऒ",
+   "zh": "羅馬樂",
+   "zh_raw": "羅馬樂",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Rureolin": {
+   "ru": "Руреолин",
+   "hi": "रुरॆऒलिन्",
+   "zh": "瑞欧乐",
+   "zh_raw": "瑞欧乐",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Rutrakeol": {
+   "ru": "Рутракеол",
+   "hi": "रुत्रकॆऒल्",
+   "zh": "魯特科爾",
+   "zh_raw": "魯特科爾",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Safeos": {
+   "ru": "Сафеос",
+   "hi": "सफ़ॆऒस्",
+   "zh": "安全操作系统",
+   "zh_raw": "安全操作系统",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Savlolu": {
+   "ru": "Савлолу",
+   "hi": "सव्लॊलु",
+   "zh": "善禄",
+   "zh_raw": "善禄",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Seovaime": {
+   "ru": "Сеоваиме",
+   "hi": "सॆऒवैमॆ",
+   "zh": "賽沃米",
+   "zh_raw": "賽沃米",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Sestopor": {
+   "ru": "Сестопор",
+   "hi": "सॆस्तॊपॊर्",
+   "zh": "賽索普",
+   "zh_raw": "賽索普",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Skeogos": {
+   "ru": "Скеогос",
+   "hi": "स्कॆऒगॊस्",
+   "zh": "石狗",
+   "zh_raw": "石狗",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Skibreo": {
+   "ru": "Скибрео",
+   "hi": "स्किब्रॆऒ",
+   "zh": "雪碧",
+   "zh_raw": "雪碧",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Skivetro": {
+   "ru": "Скиветро",
+   "hi": "स्किवॆत्रॊ",
+   "zh": "絲維特羅",
+   "zh_raw": "絲維特羅",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Skofufain": {
+   "ru": "Скофуфаин",
+   "hi": "स्कॊफ़ुफ़ैन्",
+   "zh": "索福芬",
+   "zh_raw": "索福芬",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Skurital": {
+   "ru": "Скуритал",
+   "hi": "स्कुरितल्",
+   "zh": "舒尔塔利",
+   "zh_raw": "舒尔塔利",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Solevi": {
+   "ru": "Солеви",
+   "hi": "सॊलॆवि",
+   "zh": "索力",
+   "zh_raw": "索力",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Steotrifias": {
+   "ru": "Стеотрифиас",
+   "hi": "स्तॆऒत्रिफ़िअस्",
+   "zh": "斯特罗菲亚",
+   "zh_raw": "斯特罗菲亚",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Stiariavlir": {
+   "ru": "Стиариавлир",
+   "hi": "स्तिअरिअव्लिर्",
+   "zh": "星耀霖",
+   "zh_raw": "星耀霖",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Stibebe": {
+   "ru": "Стибебе",
+   "hi": "स्तिबॆबॆ",
+   "zh": "思必驰",
+   "zh_raw": "思必驰",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Tagekax": {
+   "ru": "Тагекакс",
+   "hi": "तगॆकक्स",
+   "zh": "",
+   "zh_raw": "TAGEX",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Tamireos": {
+   "ru": "Тамиреос",
+   "hi": "तमिरॆऒस्",
+   "zh": "張瑞奧",
+   "zh_raw": "張瑞奧",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Taparias": {
+   "ru": "Тапариас",
+   "hi": "तपरिअस्",
+   "zh": "潭",
+   "zh_raw": "潭ária",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Tebobeo": {
+   "ru": "Тебобео",
+   "hi": "तॆबॊबॆऒ",
+   "zh": "太博奥",
+   "zh_raw": "太博奥",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Tekrenair": {
+   "ru": "Текренаир",
+   "hi": "तॆक्रॆनैर्",
+   "zh": "科技安瑞",
+   "zh_raw": "科技安瑞",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Teostivleor": {
+   "ru": "Теостивлеор",
+   "hi": "तॆऒस्तिव्लॆऒर्",
+   "zh": "鐵石樂",
+   "zh_raw": "鐵石樂",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Titridu": {
+   "ru": "Титриду",
+   "hi": "तित्रिदु",
+   "zh": "帝瑞迪",
+   "zh_raw": "帝瑞迪",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Tofuskais": {
+   "ru": "Тофускаис",
+   "hi": "तॊफ़ुस्कैस्",
+   "zh": "",
+   "zh_raw": "Tofuskais",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Trapava": {
+   "ru": "Трапава",
+   "hi": "त्रपव",
+   "zh": "",
+   "zh_raw": "Trapava",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Trataifia": {
+   "ru": "Тратаифиа",
+   "hi": "त्रतैफ़िअ",
+   "zh": "",
+   "zh_raw": " träithià",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Trelibes": {
+   "ru": "Трелибес",
+   "hi": "त्रॆलिबॆस्",
+   "zh": "創立",
+   "zh_raw": "創立",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Trikine": {
+   "ru": "Трикине",
+   "hi": "त्रिकिनॆ",
+   "zh": "",
+   "zh_raw": "Trikin",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Tritrastol": {
+   "ru": "Тритрастол",
+   "hi": "त्रित्रस्तॊल्",
+   "zh": "三特索道",
+   "zh_raw": "三特索道",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Trivaiban": {
+   "ru": "Триваибан",
+   "hi": "त्रिवैबन्",
+   "zh": "",
+   "zh_raw": " triviaiban",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Tropibia": {
+   "ru": "Тропибиа",
+   "hi": "त्रॊपिबिअ",
+   "zh": "拓比亞",
+   "zh_raw": "拓比亞",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Trostail": {
+   "ru": "Тростаил",
+   "hi": "त्रॊस्तैल्",
+   "zh": "拓思萊",
+   "zh_raw": "拓思萊",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Vaivobe": {
+   "ru": "Ваивобе",
+   "hi": "वैवॊबॆ",
+   "zh": "華寶",
+   "zh_raw": "華寶",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Veotreosiar": {
+   "ru": "Веотреосиар",
+   "hi": "वॆऒत्रॆऒसिअर्",
+   "zh": "",
+   "zh_raw": "VELOSIA",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Viabiatreo": {
+   "ru": "Виабиатрео",
+   "hi": "विअबिअत्रॆऒ",
+   "zh": "維亞比塔雷",
+   "zh_raw": "維亞比塔雷",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Viafar": {
+   "ru": "Виафар",
+   "hi": "विअफ़र्",
+   "zh": "",
+   "zh_raw": "Viafar",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Vimepai": {
+   "ru": "Вимепаи",
+   "hi": "विमॆपै",
+   "zh": "維美帕",
+   "zh_raw": "維美帕",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Vlaizeodra": {
+   "ru": "Влаизеодра",
+   "hi": "व्लैज़ॆऒद्र",
+   "zh": "華錫達",
+   "zh_raw": "華錫達",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Vlaneol": {
+   "ru": "Вланеол",
+   "hi": "व्लनॆऒल्",
+   "zh": "華萊奧隆",
+   "zh_raw": "華萊奧隆",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Vlasteodan": {
+   "ru": "Властеодан",
+   "hi": "व्लस्तॆऒदन्",
+   "zh": "華特達",
+   "zh_raw": "華特達",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Vlefain": {
+   "ru": "Влефаин",
+   "hi": "व्लॆफ़ैन्",
+   "zh": "華飛安",
+   "zh_raw": "華飛安",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Vliatia": {
+   "ru": "Влиатиа",
+   "hi": "व्लिअतिअ",
+   "zh": "維拉蒂亞",
+   "zh_raw": "維拉蒂亞",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Vliveox": {
+   "ru": "Вливеокс",
+   "hi": "व्लिवॆऒक्स",
+   "zh": "華麗歐",
+   "zh_raw": "華麗歐",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Vlupon": {
+   "ru": "Влупон",
+   "hi": "व्लुपॊन्",
+   "zh": "華普",
+   "zh_raw": "華普",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Vluvliatia": {
+   "ru": "Влувлиатиа",
+   "hi": "व्लुव्लिअतिअ",
+   "zh": "華維利亞",
+   "zh_raw": "華維利亞",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Vopolial": {
+   "ru": "Вополиал",
+   "hi": "वॊपॊलिअल्",
+   "zh": "華波利",
+   "zh_raw": "華波利",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Zaiprobrair": {
+   "ru": "Заипробраир",
+   "hi": "ज़ैप्रॊब्रैर्",
+   "zh": "嘉里波拉",
+   "zh_raw": "嘉里波拉",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Zezusan": {
+   "ru": "Зезусан",
+   "hi": "ज़ॆज़ुसन्",
+   "zh": "",
+   "zh_raw": "ゼズサン",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Ziabrokras": {
+   "ru": "Зиаброкрас",
+   "hi": "ज़िअब्रॊक्रस्",
+   "zh": "齊巴羅克拉斯",
+   "zh_raw": "齊巴羅克拉斯",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Ziadrono": {
+   "ru": "Зиадроно",
+   "hi": "ज़िअद्रॊनॊ",
+   "zh": "齊頓諾",
+   "zh_raw": "齊頓諾",
+   "in_subset": false,
+   "in_p1": true
+  },
+  "Ziarial": {
+   "ru": "Зиариал",
+   "hi": "ज़िअरिअल्",
+   "zh": "志行",
+   "zh_raw": "志行",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Ziatemeo": {
+   "ru": "Зиатемео",
+   "hi": "ज़िअतॆमॆऒ",
+   "zh": "致美宜佳",
+   "zh_raw": "致美宜佳",
+   "in_subset": true,
+   "in_p1": true
+  },
+  "Zidres": {
+   "ru": "Зидрес",
+   "hi": "ज़िद्रॆस्",
+   "zh": "",
+   "zh_raw": "ジーラーズ",
+   "in_subset": true,
+   "in_p1": false
+  },
+  "Zustitriar": {
+   "ru": "Зуститриар",
+   "hi": "ज़ुस्तित्रिअर्",
+   "zh": "卓思里亚",
+   "zh_raw": "卓思里亚",
+   "in_subset": true,
+   "in_p1": true
+  }
+ },
+ "flags": [
+  {
+   "entity": "Banipre",
+   "lang": "zh",
+   "issue": "hit 16-token limit without <|im_end|>",
+   "zh_raw": "品牌名 \"Banipre\" 翻译成中文是 \"班"
+  },
+  {
+   "entity": "Banipre",
+   "lang": "zh",
+   "issue": "raw output had non-CJK characters, removed",
+   "removed": "Banipre",
+   "zh_raw": "品牌名 \"Banipre\" 翻译成中文是 \"班"
+  },
+  {
+   "entity": "Daikupai",
+   "lang": "zh",
+   "issue": "raw output had non-CJK characters, removed",
+   "removed": "куп",
+   "zh_raw": "大куп派"
+  },
+  {
+   "entity": "Finiax",
+   "lang": "zh",
+   "issue": "raw output had non-CJK characters, removed",
+   "removed": "Finiax",
+   "zh_raw": "Finiax 現艾司"
+  },
+  {
+   "entity": "Gavefa",
+   "lang": "zh",
+   "issue": "raw output had non-CJK characters, removed",
+   "removed": "า",
+   "zh_raw": "迦夫า"
+  },
+  {
+   "entity": "Mitreobri",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "MITEROUBRI"
+  },
+  {
+   "entity": "Netisteo",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "NETISTEO"
+  },
+  {
+   "entity": "Niludria",
+   "lang": "zh",
+   "issue": "raw output had non-CJK characters, removed",
+   "removed": "ria",
+   "zh_raw": "寧祿ria"
+  },
+  {
+   "entity": "Numialos",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": " numérique"
+  },
+  {
+   "entity": "Nunivu",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": " numérique"
+  },
+  {
+   "entity": "Ragiasa",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": " rationale"
+  },
+  {
+   "entity": "Retaidrux",
+   "lang": "zh",
+   "issue": "raw output had non-CJK characters, removed",
+   "removed": "ู",
+   "zh_raw": "睿達睿ู"
+  },
+  {
+   "entity": "Tagekax",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "TAGEX"
+  },
+  {
+   "entity": "Taparias",
+   "lang": "zh",
+   "issue": "raw output had non-CJK characters, removed",
+   "removed": "ária",
+   "zh_raw": "潭ária"
+  },
+  {
+   "entity": "Tofuskais",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "Tofuskais"
+  },
+  {
+   "entity": "Trapava",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "Trapava"
+  },
+  {
+   "entity": "Trataifia",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": " träithià"
+  },
+  {
+   "entity": "Trikine",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "Trikin"
+  },
+  {
+   "entity": "Trivaiban",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": " triviaiban"
+  },
+  {
+   "entity": "Veotreosiar",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "VELOSIA"
+  },
+  {
+   "entity": "Viafar",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "Viafar"
+  },
+  {
+   "entity": "Zezusan",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "ゼズサン"
+  },
+  {
+   "entity": "Zidres",
+   "lang": "zh",
+   "issue": "empty after post-processing",
+   "zh_raw": "ジーラーズ"
+  }
+ ]
+}

@@ -895,3 +895,8 @@ tiny Llama with llama3 RoPE scaling, T1 on real Qwen2.5-0.5B-Instruct; all pass)
     + 66 minutes; after setup and model download the controller gets --max-minutes = (deadline - now), and stops its
     own steps in priority order when the next step cannot finish in time. Each laptop guard copies and deletes (or
     pauses) its VM at CHAIN_DONE or at 70 billed minutes, whichever is first (4 minutes reserved for copying).
+16. D7 names (data_diag/translit.json; scripts/diag_data/build_translit.py): 149 names (100-entity subset + P1). ICU 79.1
+    Latin-Cyrillic / Latin-Devanagari (ICU treats Latin as ISO 15919, so HI spellings are not standard Hindi). ZH: the
+    1.5B parent, greedy, the fixed prompt, bf16 on CPU; 15 of 149 outputs were empty (Latin or katakana replies) and those
+    names are left out of the ZH D7 items; some non-empty ZH outputs are translations rather than transliterations. They
+    are used as produced (the instruction fixes the parent's own greedy transliteration) and flagged in the file.

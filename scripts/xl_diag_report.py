@@ -38,6 +38,11 @@ def table(head, rows):
     return "\n".join(out)
 
 
+def d7_drop(v):
+    a, b = v.get("latin_slots_acc"), est(g(v, "slots", "acc"))
+    return None if a is None or b is None else a - b
+
+
 def mean(xs):
     xs = [x for x in xs if isinstance(x, (int, float))]
     return sum(xs) / len(xs) if xs else None
@@ -131,8 +136,8 @@ def answers(M):
     # Q7
     s = g(M.get("q15"), "steps", "D7")
     if s and "langs" in s:
-        parts = [f"{l.upper()} {f1(g(v, 'slots', 'drop'))}" for l, v in s["langs"].items()]
-        big = any((g(v, "slots", "drop") or 0) >= 10 for v in s["langs"].values())
+        parts = [f"{l.upper()} {f1(d7_drop(v))}" for l, v in s["langs"].items()]
+        big = any((d7_drop(v) or 0) >= 10 for v in s["langs"].values())
         A["Q7"] = ("Drop (points, Latin → transliterated name, exact slots): " + ", ".join(parts),
                    "Large drop: report as a limit, add the name's transliterations to the fact text" if big else "No large drop")
     else:
@@ -241,9 +246,11 @@ def sec_D5(M):
         if not isinstance(r, dict):
             rows.append([name, r] + [""] * 4); continue
         rows.append([name] + [f"{ci_s(g(r, l, 'paired'))} ({f1(g(r, l, 'share_of_exact_gain_paired'))}%)" for l in ("en", "de", "ru", "fr", "zh")])
-    ex = s.get("exact") or {}
-    if ex:
-        rows.insert(0, ["exact P1 bank"] + [ci_s(g(ex, l, "paired")) for l in ("en", "de", "ru", "fr", "zh")])
+    base = s.get("base") or {}
+    if base:
+        for nm, key in (("closed book", "closed"), ("teacher", "teacher"), ("exact P1 bank", "exact_bank")):
+            rows.insert(len([r for r in rows if r[0] in ("closed book", "teacher", "exact P1 bank")]),
+                        [nm] + [ci_s(g(base, l, key, "paired")) for l in ("en", "de", "ru", "fr", "zh")])
     return ("## D5 Compressed slots (1.5B, P1 bank, changed facts paired; share of the exact slots' gain in brackets)\n\n" +
             table(["Slots", "EN", "DE", "RU", "FR", "ZH"], rows))
 
@@ -266,10 +273,11 @@ def sec_D7(M):
     s = g(M.get("q15"), "steps", "D7")
     if not s or "langs" not in s:
         return f"## D7 Transliterated names\n\n{g(s, 'status') or 'Not run.'}"
-    rows = [[l.upper(), f1(g(v, "teacher", "latin")), f1(g(v, "teacher", "translit")), f1(g(v, "slots", "latin")),
-             f1(g(v, "slots", "translit")), f1(g(v, "slots", "drop"))] for l, v in s["langs"].items()]
-    return "## D7 Transliterated names (1.5B, item accuracy)\n\n" + table(
-        ["Lang", "Teacher Latin", "Teacher translit", "Slots Latin", "Slots translit", "Slots drop"], rows)
+    rows = [[l.upper(), v.get("n_facts"), f1(v.get("latin_teacher_acc")), f1(est(g(v, "teacher", "acc"))),
+             f1(v.get("latin_slots_acc")), f1(est(g(v, "slots", "acc"))), f1(d7_drop(v))] for l, v in s["langs"].items()]
+    return ("## D7 Transliterated names (1.5B, item accuracy; Latin = the D3/base numbers on all facts, translit = facts "
+            "whose name has a transliteration)\n\n" + table(
+        ["Lang", "Facts", "Teacher Latin", "Teacher translit", "Slots Latin", "Slots translit", "Slots drop (points)"], rows))
 
 
 def sec_D8(M):
@@ -349,7 +357,8 @@ def figures(M, out_dir):
     s = g(M.get("q15"), "steps", "D5")
     if s:
         fig, ax = plt.subplots(figsize=(7, 4)); langs = ["en", "de", "ru", "fr", "zh"]
-        series = [("exact", s.get("exact") or {})] + [(n, r) for n, r in s.get("runs", {}).items() if isinstance(r, dict)]
+        ex = {l: v.get("exact_bank") for l, v in (s.get("base") or {}).items()}
+        series = [("exact", ex)] + [(n, r) for n, r in s.get("runs", {}).items() if isinstance(r, dict)]
         for i, (n, r) in enumerate(series):
             ax.bar([j + 0.25 * i for j in range(len(langs))], [est(g(r, l, "paired")) or 0 for l in langs], width=0.25, label=n)
         ax.set_xticks([j + 0.25 for j in range(len(langs))]); ax.set_xticklabels([l.upper() for l in langs])
