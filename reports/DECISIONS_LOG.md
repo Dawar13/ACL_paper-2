@@ -900,3 +900,11 @@ tiny Llama with llama3 RoPE scaling, T1 on real Qwen2.5-0.5B-Instruct; all pass)
     1.5B parent, greedy, the fixed prompt, bf16 on CPU; 15 of 149 outputs were empty (Latin or katakana replies) and those
     names are left out of the ZH D7 items; some non-empty ZH outputs are translations rather than transliterations. They
     are used as produced (the instruction fixes the parent's own greedy transliteration) and flagged in the file.
+17. 29 Dec 21:48 UTC, code bug in D10 (fixed once, with a regression test): step_D10 read log["path"], which
+    xl.writers.train_writer never sets (the saved state is log["ckpts"][-1]["path"]). D10 failed twice with KeyError on
+    d-qwen7 and on d-llama8 after the first 150-step state had trained. d-qwen7 finished its other steps and was deleted
+    (39 billed minutes) before the fix, so 7B has no D10. Fix: final_ckpt() in scripts/xl_diag_gpu.py; regression test
+    tests/test_xl_memory.py::test_d10_final_checkpoint_path. On d-llama8 (D10 is above D4 in its priority order), a D10
+    rerun next to the running D4 ran out of GPU memory (the scorer sizes its batches for a whole GPU), so the D4 run was
+    stopped at 22:03 UTC with bank1/SEQ, bank400/SEQ and bank400/PAR saved, and D10 was rerun alone
+    (runs/diag/l8_d10, --max-minutes 21), inside the VM's 70-minute cap.

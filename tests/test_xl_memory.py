@@ -181,3 +181,25 @@ def test_greedy_with_memory_matches_plain(models, arch):
     m = ms[arch]
     p = prompt_ids(tok, Q, INSTR, "eval")
     assert MM.mem_greedy(m, tok, [p, p[:-3] + p[-3:]], None, max_new_tokens=5)[0] == greedy(m, tok, p, max_new_tokens=5)
+
+
+def test_d10_final_checkpoint_path(tiny, tmp_path):
+    """Regression (Part D, 29 Dec 21:48 UTC): D10 read log["path"], which train_writer never sets (KeyError on both
+    7B and 8B). The final state is log["ckpts"][-1]["path"]; it must exist and load."""
+    import importlib.util
+    from xl import config as C
+    from xl.data import load_facts
+    from xl.writers import load_state, train_writer
+    spec = importlib.util.spec_from_file_location("xl_diag_gpu", os.path.join(os.path.dirname(__file__), "..", "scripts",
+                                                                              "xl_diag_gpu.py"))
+    G = importlib.util.module_from_spec(spec); spec.loader.exec_module(G)
+    path, tok = tiny
+    F = sorted(load_facts(os.path.join(os.path.dirname(__file__), "..", "data", "facts_v2.jsonl"), "P1"),
+               key=lambda f: f["fact_id"])[:8]
+    log = train_writer("lora", C.WRITERS["lora"], F, "A", tok, str(tmp_path / "w"), 2e-4, "P1", stop_step=2,
+                       model_id=path, only_final=True)
+    assert "path" not in log and log["final_step"] == 2
+    p = G.final_ckpt(log)
+    assert os.path.isdir(p)
+    m, _ = load_state("lora", p, path)
+    assert m is not None

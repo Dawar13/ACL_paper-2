@@ -838,6 +838,12 @@ def step_D9(R, S):
     return res
 
 
+def final_ckpt(log: dict) -> str:
+    """train_writer records saved states in log["ckpts"] (it has no top-level "path"); the last one is the final state."""
+    assert log.get("ckpts"), f"no checkpoint saved (status {log.get('status')}, final step {log.get('final_step')})"
+    return log["ckpts"][-1]["path"]
+
+
 def step_D10(R, S):
     from xl.writers import load_state, train_writer
     tok, A = S["tok"], S["A"]
@@ -866,7 +872,7 @@ def step_D10(R, S):
                                    model_id=S["model_dir"], only_final=True, should_stop=lambda: R.left() < 3)
             if log.get("status") != "ok" or log.get("nonfinite_step"):
                 raise RuntimeError(f"HARDSTOP D10 training {w}: {log.get('status')} {log.get('nonfinite_step')}")
-            lm, _ = load_state("lora", log["path"], S["model_dir"]); lm.eval()
+            lm, _ = load_state("lora", final_ckpt(log), S["model_dir"]); lm.eval()
             for l in D10_LANGS:
                 it = items_for(F1, A, tok, w, l, l, "heldout", "closed")
                 rows[l] += sc({**S, "m": lm}, it)
