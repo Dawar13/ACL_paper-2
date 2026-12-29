@@ -546,3 +546,59 @@ Step B run details, fixed before any Step B result.
   fall, the Step B comparison of W1/W2 is marked INVALID (manipulation did not take).
 - **Budget:** controller cap 40 minutes. A laptop guard pauses the VM at 44 minutes after resume; a finisher copies the
   small files and pauses the VM when the controller exits.
+
+## 29 Dec 2026 05:30 IST, FINAL OWNER INSTRUCTION, Phase 1 completion (replaces every earlier owner message; the owner is asleep: run to the end unattended)
+
+Recorded first:
+1. **Premise: established** (owner decision). Gap beyond the evaluation's own loss: RU 60.2, HI 67.1 points. The Hindi
+   world-A supplied-fact floor miss (87.9%) is carried and reported.
+2. **Reader method (R1–R5): NO-GO, closed.**
+3. **Step A: INVALID (no manipulation effect).** Inserting even the correct answer's concept left Russian at about 10%,
+   the same as no patch. It is not evidence for or against the method. Rule: every intervention test needs a positive
+   control; if the control fails, the test is INVALID.
+4. **Design fixes, decided before any Step B result:**
+   - (a) Layer l = 14, fixed.
+   - (b) Every new arm gets the same keep term (0.1 × KL(parent || writer) on 8 OPUS-100 sentences per step, 2 per
+     language, not Belebele). The matched control W0K (plain LoRA + keep term) isolates the anchor's effect.
+   - (c) W3 has the same number of examples and steps as the other arms; each example's answer language is sampled
+     uniformly from EN/DE/RU/HI.
+   - (d) Every result is reported per world (A and B) and paired.
+   - (e) Belebele QA is report-only.
+
+**State of the GPU when this instruction arrived (00:04 UTC).** The 05:30 go-ahead's Step B controller had started at
+00:00 UTC (instance 637429, resumed 23:59:01 UTC) and was training W1. No Step B evaluation result had been looked at.
+
+**Choices, logged here before any Step B result:**
+- **W1 from that controller is kept.** Its specification is identical to the final W1: plain-LoRA recipe, the same keep
+  term (weight 0.1, the same OPUS-100 sentences and seeds), + 1.0 × (1 − cos(h_14 at the final prompt position, c(o))),
+  c(o) averaged over the four languages, layer 14. A watcher stops that controller as soon as W1 is trained and
+  evaluated, before it can start its W3, which cycled the answer language (superseded by fix c).
+- **W1's smoke test.** W1 ran a 5-step smoke test (the profile), not a 20-step one, because it started before this
+  instruction. All 600 of its training steps (4 states × 150) are checked for a finite loss and gradient norm at every
+  step, which is stronger. Every other arm runs the 20-step smoke test.
+- **The concept frame.** c(o) uses "This is about {o}." in each label's own language (EN "This is about {o}.",
+  DE "Hier geht es um {o}.", RU "Речь идёт о следующем: {o}.", HI "यह {o} के बारे में है।"), as logged before the
+  first Phase 1b run. Years are digits in every language (canonical labels "1950" etc. in EN/DE/RU/HI).
+- **A second controller (tag phase1b_final) runs the rest:**
+  - order W0K, W3 (uniform), then W2 if the time allows; verdict arms first;
+  - each arm: 20-step smoke test, then 4 states (P1/P2 × A/B), each evaluated right after training;
+  - an arm is skipped if the minutes left are below 1.1 × the previous arm's duration plus the reserve;
+  - W1 is read from the first controller's output: rows from phase1b_stepb_predictions.jsonl; state metrics recomputed
+    from those rows (English held-out, supplied accuracy); perplexity ratios from its state events (3 decimals),
+    recomputed exactly if any lies within 0.001 of x1.10 or x2.
+- **W3 uniform.** The answer language for (epoch, example) is drawn from random.Random("270128:w3lang:{split}:{world}").
+- **Verdict as pre-declared:**
+  - W1 − W0K ≥ 15 and W1 − W3 ≥ 8, RU/HI average, entity-clustered 95% lower bound > 0, positive in RU and in HI;
+  - English held-out ≥ 80 on every W1 state;
+  - supplied-fact drop ≤ 2 vs W0K (paired, changed facts, EN/RU/HI);
+  - perplexity ≤ x1.10 vs the parent on every W1 state, all 4 languages.
+- **UNDERLEARNED:** an arm whose English held-out accuracy, averaged over its 4 states, is below 80. Such an arm gets
+  no verdict.
+- **Reported, not gating:** W2 − W0K, W2 − W3, W3 − W0K, W0K − W0, W1 − W0; per-world rates and contrasts.
+- **Positive control for the anchor:** the cosine term must fall during W1/W2 training. If it does not, the W1/W2
+  comparisons are INVALID.
+- **Budget:** at most 60 billed minutes for Step B from the resume (23:59:01 UTC). A laptop guard pauses the VM at 66
+  minutes if anything hangs.
+- **Copy and delete (section 4):** small files only, each copied with a 5-minute timeout and checked by sha256 on the
+  laptop. The repo bundle is made on the laptop, which is where the git repository lives (the VM copy has no .git).
+  The VM is deleted only when every checksum matches; otherwise it is paused.
