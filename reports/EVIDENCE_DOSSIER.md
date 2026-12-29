@@ -518,6 +518,15 @@ deleted VM**; the search above finds none. Log:269: the results copy "excludes c
 *.pth, or > 200 MB)"; Log:623-624: "8 files, 6.6 MB in total, copied to xl_out/phase1_final/. Every sha256 matched, then instance
 637429 was deleted". The only saved v2 activations are the 126 layer-14 concept vectors.
 
+### A11 Instances on the account (read-only; nothing changed)
+Snapshot from `jl list --json` and `jl gpus` at 2026-12-29 11:56:18 UTC, after this job's VM 637585 was deleted (03:44:31 UTC).
+
+| ID | Name | Status | GPU | Type | Region | Storage | Created | ₹/hr (list) | Cost so far | Created by this job |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 639460 | paperb-phase1 | Running | 1x H200 | on-demand VM | IN2 | 200 GB | about 11:28 UTC on 29 Dec (inferred: runtime 0h 28m 08s at snapshot; `jl` reports no creation time) | 434.97 | ₹205.17 | no |
+
+Instances 637376 and 637375 (Running when Phase 1 finished) are no longer listed. The job's guard log shows the account list at 03:44 UTC with only 637585 (Destroying); the full list at the start of the job was not recorded.
+
 ### Not verified
 - Who wrote `data/templates_ru_candidates_g0b.json` and the manual corrections in `fix_templates.py` / `PREFERRED`; no native-speaker check is recorded.
 - Which SDPA kernel ran W0 training (`train_writer` sets none) and evaluation on the H200; `cost.csv` names no GPU (H200 comes from the Log and `xl/modeling.py:62`).
