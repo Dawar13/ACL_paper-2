@@ -109,19 +109,6 @@ Every arm passed a 20-step smoke test, and every training step had a finite loss
 | W1_concept4-W0_plain | -1.2 [-3.5, +0.9] | -3.0 [-6.2, +0.1] | +0.6 [-1.5, +2.8] | -9.0 / -1.4 | -1.9 / +1.0 |
 | W1_concept4-W2_concept_en | +1.1 [-1.1, +3.2] | +1.1 [-2.1, +4.4] | +1.0 [-0.9, +2.9] | -3.4 / +6.0 | +0.2 / +1.9 |
 
-Contrasts (points, RU/HI average with 95% CI, each language, and per world):
-
-| Contrast (points) | RU/HI average (95% CI) | Russian | Hindi | Russian world A / B | Hindi world A / B |
-|---|---|---|---|---|---|
-| W1_concept4-W0K_keep | -0.6 [-2.6, +1.4] | -3.2 [-6.5, +0.0] | +2.0 [+0.0, +4.0] | -8.5 / -3.0 | +0.5 / +2.4 |
-| W1_concept4-W3_multiling_u | +4.3 [+2.0, +6.6] | +5.6 [+2.2, +8.9] | +3.0 [+0.9, +5.4] | +9.1 / +6.5 | +1.4 / +3.9 |
-| W2_concept_en-W0K_keep | -1.7 [-3.9, +0.6] | -4.4 [-7.5, -1.1] | +1.0 [-1.2, +3.2] | -5.1 / -9.0 | +0.2 / +0.5 |
-| W2_concept_en-W3_multiling_u | +3.2 [+1.3, +5.4] | +4.5 [+1.8, +7.5] | +2.0 [+0.0, +4.0] | +12.5 / +0.5 | +1.1 / +2.0 |
-| W3_multiling_u-W0K_keep | -4.9 [-7.2, -2.8] | -8.9 [-12.4, -5.5] | -1.0 [-3.1, +1.0] | -17.6 / -9.5 | -0.9 / -1.5 |
-| W0K_keep-W0_plain | -0.6 [-2.6, +1.3] | +0.2 [-2.6, +3.0] | -1.4 [-3.4, +0.5] | -0.5 / +1.6 | -2.4 / -1.4 |
-| W1_concept4-W0_plain | -1.2 [-3.5, +0.9] | -3.0 [-6.2, +0.1] | +0.6 [-1.5, +2.8] | -9.0 / -1.4 | -1.9 / +1.0 |
-| W1_concept4-W2_concept_en | +1.1 [-1.1, +3.2] | +1.1 [-2.1, +4.4] | +1.0 [-0.9, +2.9] | -3.4 / +6.0 | +0.2 / +1.9 |
-
 **Verdict: no verdict.** Checks:
 - **W1 − W0K ≥ 15: fails.** −0.6 [−2.6, +1.4].
 - **W1 − W3 ≥ 8: fails.** +4.3 [+2.0, +6.6], measured against an UNDERLEARNED rival.
