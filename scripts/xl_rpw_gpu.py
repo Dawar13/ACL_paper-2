@@ -150,7 +150,7 @@ def run(a, ctx, out, save, mark):
     fpath = os.path.join(a.data, "facts_v2.jsonl")
     facts = {s: load_facts(fpath, s) for s in ("P1", "P2", "V")}
     if a.quick:
-        for s in facts:
+        for s in ("P1", "P2"):                                  # V (LEG descriptions and keep entities only) stays whole
             ents = sorted({f["entity"] for f in facts[s]})[:a.quick]
             facts[s] = [f for f in facts[s] if f["entity"] in ents]
     byid = {f["fact_id"]: f for s in facts for f in facts[s]}
