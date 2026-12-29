@@ -60,10 +60,10 @@ def test_anchored_writer_arms_run_and_are_finite(setup, tmp_path, monkeypatch):
     m, tok, A, F, mid = setup
     conc = P.concept_vectors(m, tok, A, sorted({f["pool"] for f in F}), [8])
     kl = {l: [f"{l} sentence {i} with some words" for i in range(10)] for l in P.LABEL_LANGS}
-    for arm in ("W1_concept4", "W2_concept_en", "W3_multiling"):
+    for arm in ("W1_concept4", "W2_concept_en", "W3_multiling", "W0K_keep", "W3_multiling_u"):
         lg = P.train_anchored(arm, F, "A", "P1", tok, A, str(tmp_path / arm), 8, conc, kl, stop_step=3, model_id=mid)
         assert lg["status"] == "ok" and lg["final_step"] == 3 and os.path.isdir(lg["path"]), lg
-        assert ("cos" in lg["steps"][0]) == (arm != "W3_multiling") and lg["steps"][0]["kl"] >= -1e-6
+        assert ("cos" in lg["steps"][0]) == (arm in ("W1_concept4", "W2_concept_en")) and lg["steps"][0]["kl"] >= -1e-6
     # KL(parent || writer) is exactly 0 for the initial LoRA (B = 0): the first logged step has kl ~ 0
     assert lg["steps"][0]["kl"] < 1e-5
 
@@ -88,3 +88,28 @@ def test_step_a_verdict_rules():
     assert v["status"] == "STOP" and "does not help" in v["reason"]
     v = step_a_verdict({"ru": mk(30, 20, 70), "hi": mk(5, 10, 65)}, {"ru": 15, "hi": 5}, 14)
     assert v["status"] == "INVALID"
+
+
+def test_final_verdict_rules():
+    """Final owner instruction: matched control W0K; missing arm or UNDERLEARNED W1 -> no verdict."""
+    from xl import phase1b as P
+    def rows(p_correct, n_ent=40):
+        out = []
+        for e in range(n_ent):
+            for w in "AB":
+                for lang in ("en", "ru", "hi", "de"):
+                    out.append({"fact_id": f"P1:e{e}:r", "entity": f"e{e}", "changed": True, "world": w, "q_lang": lang,
+                                "template": 0, "correct": (e / n_ent) < p_correct, "correct_norm": (e / n_ent) < p_correct})
+        return {l: [r for r in out if r["q_lang"] == l] for l in ("en", "de", "ru", "hi")}
+    st = lambda en: {s: {"en_acc_heldout": en, **{l: {"ppl_ratio": 1.05} for l in ("en", "de", "ru", "hi")}} for s in ("P1A", "P1B", "P2A", "P2B")}
+    closed = {"W0_plain": rows(0.1), "W0K_keep": rows(0.1), "W1_concept4": rows(0.5), "W3_multiling_u": rows(0.2)}
+    sup = {a: rows(0.9) for a in closed}
+    states = {a: st(90.0) for a in closed}
+    v = P.step_b_final_verdict(closed, sup, states, list(closed))
+    assert v["verdict"] == "GO", v.get("checks")
+    v = P.step_b_final_verdict(closed, sup, states, ["W0_plain", "W0K_keep", "W1_concept4"])
+    assert v["verdict"] == "no verdict" and "W3_multiling_u" in v["reason"]
+    v = P.step_b_final_verdict(closed, sup, dict(states, W1_concept4=st(70.0)), list(closed))
+    assert v["verdict"] == "no verdict" and v["underlearned"] == ["W1_concept4"]
+    v = P.step_b_final_verdict(dict(closed, W3_multiling_u=rows(0.45)), sup, states, list(closed))
+    assert v["verdict"] == "no verdict" and not v["checks"]["W1_minus_W3"]

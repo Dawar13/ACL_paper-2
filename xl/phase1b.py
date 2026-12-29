@@ -41,6 +41,9 @@ CONCEPT_TEXT = {"en": "This is about {o}.", "de": "Hier geht es um {o}.",
 STEP_A = dict(o2_min=60.0, gap_min=20.0, near=10.0, o0_tol=2.0)
 STEP_B = dict(gain_w0=15.0, gain_w3=8.0, en_min=80.0, sup_drop_max=2.0, ppl_max=C.GATE_A["ppl_ratio_max"])
 ARMS_B = ["W1_concept4", "W3_multiling", "W2_concept_en"]   # run order: the two arms of the verdict first
+# final owner instruction (29 Dec 05:30 IST): matched control W0K = plain LoRA + keep term; W3 samples the answer language
+# uniformly per (epoch, example). W1/W2 as above.
+ARMS_FINAL = ["W0K_keep", "W3_multiling_u", "W2_concept_en"]
 LABEL_LANGS = ["en", "de", "ru", "hi"]
 TARGETS = ["ru", "hi"]
 
@@ -301,6 +304,7 @@ def train_anchored(arm: str, facts: List[dict], world: str, split: str, tok, ass
         opt = torch.optim.AdamW(params, lr=RECIPE["lr"], weight_decay=T["wd"], betas=(0.9, 0.999), eps=1e-8)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warm))
         rng = random.Random(f"{seed}:order:{split}:{world}")            # identical order to plain LoRA
+        lrng = random.Random(f"{seed}:w3lang:{split}:{world}")            # W3 uniform: answer language per (epoch, example)
         krng = random.Random(f"{seed}:kl:{split}:{world}")
         ktok = {l: [tok(t, add_special_tokens=False)["input_ids"][:KL_MAXLEN] for t in v if t.strip()] for l, v in kl_text.items()}
         cap = Capture(model, [layer]) if arm in ("W1_concept4", "W2_concept_en") else None
@@ -312,13 +316,17 @@ def train_anchored(arm: str, facts: List[dict], world: str, split: str, tok, ass
             for epoch in range(T["epochs"]):
                 idx = list(range(len(ex)))
                 rng.shuffle(idx)
+                ulang = [LABEL_LANGS[lrng.randrange(len(LABEL_LANGS))] for _ in range(len(ex))]
                 for b0 in range(0, len(idx), T["batch"]):
                     bi = idx[b0:b0 + T["batch"]]
                     prompts = [ex[i][0] for i in bi]
                     if arm == "W3_multiling":
                         ans = [answer_ids(tok, assets.canonical(meta[i][0]["pool"], meta[i][0]["answer_" + world],
                                                                 LABEL_LANGS[(meta[i][1] + epoch) % 4]), eos=True) for i in bi]
-                    else:
+                    elif arm == "W3_multiling_u":
+                        ans = [answer_ids(tok, assets.canonical(meta[i][0]["pool"], meta[i][0]["answer_" + world], ulang[i]),
+                                          eos=True) for i in bi]
+                    else:                                                     # W0K, W1, W2: the English answer
                         ans = [ex[i][1] for i in bi]
                     ids, mask = _pad([p + a for p, a in zip(prompts, ans)], pad, dev)
                     with autocast():
@@ -402,4 +410,40 @@ def step_b_verdict(closed: Dict, sup: Dict, states: Dict, have: List[str]) -> Di
                rule=("GO iff W1 - W0 >= 15 and W1 - W3 >= 8 (RU/HI average, entity-clustered 95% lower bound > 0, positive "
                      "in RU and in HI), English held-out >= 80 on every W1 state, supplied-fact paired drop <= 2 vs W0 in "
                      "EN, RU and HI, perplexity <= x1.10 vs the parent in all 4 languages on every W1 state"))
+    return res
+
+
+def step_b_final_verdict(closed: Dict, sup: Dict, states: Dict, have: List[str]) -> Dict:
+    """Final owner instruction: matched control W0K. closed/sup[arm][lang] = rows on P1+P2; states[arm][state] =
+    {"en_acc_heldout", lang: {"ppl_ratio"}}."""
+    pair = lambda x, y, kind="paired": [(closed[x][l], closed[y][l]) for l in TARGETS]
+    con = {}
+    for x, y in (("W1_concept4", "W0K_keep"), ("W1_concept4", "W3_multiling_u"), ("W2_concept_en", "W0K_keep"),
+                 ("W2_concept_en", "W3_multiling_u"), ("W3_multiling_u", "W0K_keep"), ("W0K_keep", "W0_plain"),
+                 ("W1_concept4", "W0_plain"), ("W1_concept4", "W2_concept_en")):
+        if x in have and y in have:
+            con[f"{x}-{y}"] = {"macro": M.macro_diff(pair(x, y)),
+                               **{l: M.paired_diff(closed[x][l], closed[y][l]) for l in TARGETS},
+                               "per_world": {k: {l: M.paired_diff(closed[x][l], closed[y][l], kind=k) for l in TARGETS}
+                                             for k in ("acc_A", "acc_B")}}
+    en_mean = {a: float(np.mean([v["en_acc_heldout"] for v in states[a].values()])) for a in have if states.get(a)}
+    under = sorted(a for a, v in en_mean.items() if v < STEP_B["en_min"] and a != "W0_plain")
+    res = {"contrasts": con, "en_heldout_mean": en_mean, "underlearned": under}
+    need = ("W1_concept4", "W0K_keep", "W3_multiling_u")
+    if not all(a in have for a in need):
+        res.update(verdict="no verdict", reason=f"missing arm(s): {[a for a in need if a not in have]}"); return res
+    if "W1_concept4" in under:
+        res.update(verdict="no verdict", reason="W1 UNDERLEARNED"); return res
+    g = lambda k, bar: con[k]["macro"]["est"] >= bar and con[k]["macro"]["lo"] > 0 and all(con[k][l]["est"] > 0 for l in TARGETS)
+    w1 = states["W1_concept4"]
+    sup_drop = {l: M.rate(sup["W0K_keep"][l], True, "paired") - M.rate(sup["W1_concept4"][l], True, "paired") for l in ("en", "ru", "hi")}
+    checks = {"W1_minus_W0K": g("W1_concept4-W0K_keep", STEP_B["gain_w0"]),
+              "W1_minus_W3": g("W1_concept4-W3_multiling_u", STEP_B["gain_w3"]),
+              "english_heldout": all(v["en_acc_heldout"] >= STEP_B["en_min"] for v in w1.values()),
+              "supplied_drop": all(d <= STEP_B["sup_drop_max"] for d in sup_drop.values()),
+              "perplexity": all(v[l]["ppl_ratio"] <= STEP_B["ppl_max"] for v in w1.values() for l in C.LANGS)}
+    res.update(checks=checks, supplied_drop_vs_W0K=sup_drop, verdict="GO" if all(checks.values()) else "no verdict",
+               rule=("PHASE 1 METHOD GO iff W1 - W0K >= 15 and W1 - W3 >= 8 (RU/HI average, entity-clustered 95% lower bound "
+                     "> 0, positive in RU and in HI), English held-out >= 80 on every W1 state, supplied-fact paired drop "
+                     "<= 2 vs W0K in EN, RU and HI, perplexity <= x1.10 vs the parent in all 4 languages on every W1 state"))
     return res
