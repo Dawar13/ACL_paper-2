@@ -80,7 +80,12 @@ def layers(model):
 
 
 def im_end_id(tok) -> int:
-    return tok.convert_tokens_to_ids("<|im_end|>")
+    """End-of-turn token: <|im_end|> (Qwen; unchanged) or <|eot_id|> (Llama 3, Part D)."""
+    i = tok.convert_tokens_to_ids("<|im_end|>")
+    if i is None or i == tok.unk_token_id:
+        i = tok.convert_tokens_to_ids("<|eot_id|>")
+    assert i is not None and i != tok.unk_token_id, "no end-of-turn token"
+    return i
 
 
 SHARE_PREFIX = True       # shared-prefix scoring (same numbers); profile times both paths and records the faster one

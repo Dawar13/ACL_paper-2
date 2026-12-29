@@ -837,3 +837,61 @@ B6); ES and HI reported against their own ceilings.
   packed and copied 4 files (STATES_LIST.txt, repo.bundle, rpw_rows.tgz, rpw_small.tgz; 6.2 MB), every sha256 matched,
   and the VM was deleted at 16:29:31 UTC (not listed at 16:30:07 UTC). Billed time, creation to deletion: 153 minutes.
   No regression test: the bug is in the laptop shell guard, not in the experiment code; the rerun of the guard is the check.
+
+### 29 Dec 2026 20:48 UTC (30 Dec IST), Phase 1 Part D: diagnosis for Reading-Slot Memory (recorded before any GPU work)
+Owner instruction 30 Dec (replaces PHASE1C_RSM_INSTRUCTION.md; Phase 1C is not run; Part M is not started). Diagnosis only.
+Code: xl/memory.py (memory attention, exact slots), scripts/xl_diag_gpu.py (controller), scripts/xl_diag_chain.sh,
+scripts/xl_diag_guard_laptop.sh, scripts/xl_diag_report.py. CPU tests: tests/test_xl_memory.py (T1-T4 on tiny Qwen2 and
+tiny Llama with llama3 RoPE scaling, T1 on real Qwen2.5-0.5B-Instruct; all pass). Choices not fixed by the instruction:
+1. Models and revisions: Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306;
+   Qwen/Qwen2.5-7B-Instruct a09a35458c702b33eeacc393d103063234e8bc28; meta-llama/Llama-3.1-8B-Instruct
+   0e9e39f249a16976918f6564b8830bc894c89659. HF_TOKEN reaches the Llama VM only as an environment variable of the chain
+   process (sent over ssh stdin), never written to a file.
+2. Memory attention wraps ALL_ATTENTION_FUNCTIONS["sdpa"] (both Qwen2Attention and LlamaAttention call it with post-RoPE
+   keys). Slots store pre-RoPE keys (k_proj output) and values; they are rotated with the model's own rotary_emb at their
+   bank positions. SEQ: bank at positions 0..M-1, prompt from M. PAR: fact i at [P0-n_i, P0), P0 = longest fact; facts do
+   not see each other; the prompt starts at P0. Slots attend to nothing; the bank is added in every block of the window only.
+3. Exact slots: the frozen model run on the fact text alone as a user turn with the eval wrapper; stored tokens = the
+   offset-mapped tokens from the first character of the entity to the last character of the value.
+4. SENTENCE templates (value last), English canonical value: hq_country "{E} is headquartered in {V}."; founding_city
+   "{E} was founded in the city of {V}."; founding_year "{E} was founded in the year {V}."; sport "The sport that {E}
+   sponsors is {V}."; logo_color "The colour of the {E} logo is {V}."; mascot "The mascot of {E} is the {V}."
+5. T5: teacher (B0, English) item accuracy on the first 50 English held-out-template-0 items >= 95%; and the memory
+   scorer's log-probs (empty bank) equal xl.modeling.reference_logprob (plain HF forward) on 20 items, FP32, max abs diff
+   <= 1e-3, plus T1 on the GPU (prefix KV as an all-block bank) on 5 items. Retried once; a second failure skips the model.
+   All later numbers use bf16 weights and bf16 autocast (the Phase 1 scorer).
+6. D2 window rule: t*(lang) = the B1 rule (shallowest L, on the even grid refined by the odd block below, such that
+   blocking from every L' >= L keeps >= 90% of the teacher's correct answers). T* = max over EN, RU, ZH. Windows [a, T*) for
+   a = 0, 2, ..., plus [0, n). The chosen window = the narrowest [a, T*) that keeps >= 90% in all three languages
+   (none -> all blocks). "Narrow" (Q1 yes) = the chosen window spans at most half the model's depth. 200 facts = 50
+   entities drawn with seed 270129 from the model's synthetic set.
+7. D3: windows = the D2 window, [a-2, T*), [a-4, T*) (clipped at 0) and all blocks. The D3 window for later steps =
+   the TRIPLE standalone window with the highest mean recovery over the non-English languages (tie: the smaller window);
+   the format = SENTENCE only if its mean recovery at that window is higher. In-prompt slots (the K/V of the fact tokens
+   computed inside the real B0 prompt) are run at the D2 window.
+8. D4 banks (same world as the item): 1 = the item's own fact; 4 = the entity's facts; 100 = one of 4 fixed groups of 25
+   subset entities; 400 = the subset; 1,600 = P1 + P2 + C1 + C2 (1.5B only). Bank order by fact_id. The scheme for later
+   steps = PAR only if its mean non-English recovery at bank 400 is higher than SEQ (tie: SEQ). Reference = the same fact
+   lines in the real prompt (computed once as a shared prefix). Interference = wrong answers equal to another bank
+   entity's value for the same relation.
+9. D5 trains the rotated bank keys and values directly (2 or 1 per fact, initialised from the last k fact tokens), KL at
+   the final prompt position and the answer positions, the 6 English training phrasings, the B0 teacher; Adam lr 1e-3,
+   batch 32, 300 steps, 20-step smoke test, + 0.01 * mean normalised distance to init. The 1-slot run is skipped if less
+   than 12 minutes remain.
+10. D6: BMIKE-53 CounterFact part (licence recorded in data_diag/BMIKE_LICENSE.md), 300 edits chosen by
+    scripts/diag_data/build_bmike_cf.py. Efficacy candidates = the new and old target in the query language, scored as
+    Phase 1 (summed continuation log-prob). The teacher = the English edit sentence as the context line with the query-
+    language instruction. Generation exact match: lowercased, punctuation stripped, against the new target.
+11. D7 transliteration: ICU Latin-Cyrillic (RU), Latin-Devanagari (HI); ZH by the 1.5B parent, greedy, 16 tokens, the
+    fixed prompt in scripts/diag_data/build_translit.py. The slot fact text keeps the Latin name; only the question changes.
+12. D8 target-script rate: xl.rpw.in_target_script on the greedy output (12 tokens). Union fidelity by summed and by
+    length-normalised log-prob over target + English labels (changed facts, both worlds).
+13. D9: split D facts (not in the bank), the 400-fact bank present at the chosen window and scheme. Locality change =
+    bank accuracy - parent accuracy (and the share of changed predictions). Perplexity = Belebele decision docs (the
+    Phase 1 metric), ratio bank / parent.
+14. D10 gap beyond the test's own loss = xl.metrics.gap_beyond_supplied with the B0 teacher on the parent as the
+    "supplied" reference (paired, entity-clustered).
+15. Budget: 3 VMs (d-qwen15, d-qwen7, d-llama8), each 1x H200, IN2, 200 GB. The chain receives a deadline = VM creation
+    + 66 minutes; after setup and model download the controller gets --max-minutes = (deadline - now), and stops its
+    own steps in priority order when the next step cannot finish in time. Each laptop guard copies and deletes (or
+    pauses) its VM at CHAIN_DONE or at 70 billed minutes, whichever is first (4 minutes reserved for copying).
