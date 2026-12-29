@@ -716,3 +716,33 @@ failed the pre-declared check of the new tail scorer:
   scorer.
 
 If the FP32 check fails, B1/B2 are SKIPPED and recorded as such.
+
+## 29 Dec 2026 03:05 UTC, dossier: time re-plan, written before any B2/B3/B4/B5 result
+
+**Measured on the full set:**
+- B0 (38,400 items, Phase 1 scorer) took 7.7 min, about 5,000 items per minute.
+- The B1 even sweep (15 conditions × 6,400 items, tail scorer) took about 5.3 min, about 18,000 per minute.
+
+At these speeds the planned order (B2 full sweep, then B4 with every condition, then B5) does not fit the 70-minute
+cap on the controller, and B5 (a summary item) would be cut.
+
+**Changes.** Nothing already measured changes; check, B0 and B1 are reused from the first launch, whose code for those
+steps is unchanged.
+1. **Restart** the controller after B1 with --reuse runs/xl_v2/dossier/dossier_b.json. The B0/B1 rows already written
+   stay in dossier_b_predictions.jsonl.
+2. **New step order:** B2, B4 (one pass per state), B5, then B4(a), B3 and the W2 retrain (the summary items first).
+3. **B2 subset sweep:**
+   - held-out template 0 only (still the 400-fact subset);
+   - English runs only (a) and (d), because (b) and (c) equal (a) there by construction;
+   - even layers in coarse-to-fine order (0, 8, 16, 24, 4, 12, 20, 2, 6, 10, 14, 18, 22, 26);
+   - the sweep and the ±3 refinement stop when the time reserved for B4/B5 is reached, and any truncation is recorded.
+4. **B2 full-set reruns:** both templates, all variants. The switch to English is counted for (b) only (the request
+   asks for it for (b)), using the union candidate set; (a), (c) and (d) use the target candidates, as before.
+5. **B4:**
+   - (b) zeroing and the A6 score vectors use changed facts only, the only facts they report;
+   - the conditions of each L are scored in one batched call (same scorer);
+   - L ∈ {7, 11, 14, 17, 20, 23} as requested;
+   - "nothing zeroed" = W0, given by the recorded Phase 1 W0 and this run's English held-out; "all zeroed" = the parent
+     (B0 closed rows);
+   - the full W0 premise table (evaluate_state) is not recomputed; English held-out on all facts is, for the
+     reproduction check.

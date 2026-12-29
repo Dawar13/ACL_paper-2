@@ -35,7 +35,7 @@ LANGS = C.LANGS
 TARGETS = ["de", "ru", "hi"]
 EVEN = list(range(0, D.N_LAYERS, 2))                    # 0, 2, ..., 26 (1.5B); the run uses the model's block count
 ZERO_LS = [7, 11, 14, 17, 20, 23]
-RESERVE_B45 = 30.0                                             # minutes kept for B4/B5: B1/B2 sweeps stop refining below it
+RESERVE_B45 = 33.0                                             # minutes kept for B4/B5: B1/B2 sweeps stop refining below it
 W0_EN_RECORDED = 89.6                                          # mean EN held-out of the recorded W0 states (PHASE1_REPORT)
 RECIPE = {"lr": 2e-4, "step": 150}
 
@@ -94,6 +94,7 @@ def main():
     ap.add_argument("--parent", default="runs/xl_v2/jobs/parent__11bb2f9874/parent.json")
     ap.add_argument("--max-minutes", type=float, required=True)
     ap.add_argument("--quick", action="store_true", help="engineering dry run: few facts, few layers")
+    ap.add_argument("--reuse", default=None, help="dossier_b.json of an earlier launch: reuse its check and B0")
     ap.add_argument("--model", default=C.MODEL_ID, help="engineering dry runs only (tiny CPU model)")
     a = ap.parse_args()
     ctx = Ctx(a.run, a.data, "dossier", a.max_minutes, True, ".")
@@ -215,7 +216,13 @@ def main():
                            "numbers are reported, not gating")
             S["tail_ok"] = ok
             return res
-        out["check"] = step("check", check)
+        old = json.load(open(a.reuse, encoding="utf-8")) if a.reuse else None
+        if old and old.get("steps", {}).get("check") == "DONE" and old.get("steps", {}).get("B0") == "DONE":
+            out["check"] = dict(old["check"], reused_from=a.reuse)
+            out["steps"]["check"] = "DONE (reused from the first full launch, same code for this step)"
+            S["tail_ok"] = bool(old["check"].get("ok"))
+        else:
+            out["check"] = step("check", check)
         tail_ok = bool(S.get("tail_ok"))
 
         # ------------------------------------------------------------ B0 teacher + parent closed + Phase 1 supplied
@@ -231,7 +238,12 @@ def main():
                            "language instruction, question and candidates; supplied = Phase 1 supplied-fact condition "
                            "(fact line in the question language); closed = no fact line")
             return res
-        out["B0"] = step("B0", b0)
+        if old and old.get("steps", {}).get("B0") == "DONE":
+            out["B0"] = dict(old["B0"], reused_from=a.reuse)       # its rows are already in dossier_b_predictions.jsonl
+            out["steps"]["B0"] = "DONE (reused from the first full launch, same code for this step)"
+            out["timing_min"]["B0_first_launch"] = old.get("timing_min", {}).get("B0")
+        else:
+            out["B0"] = step("B0", b0)
 
         # ------------------------------------------------------------ B1 read-complete layer
         def b1():
@@ -262,7 +274,7 @@ def main():
                 ok = [int(L) for L, v in sw.items() if v["retention_pooled"] >= 90.0]
                 tstar[l] = min(ok) if ok else NL
             near = sorted({L for l in LANGS for L in range(max(0, tstar[l] - 3), min(NL, tstar[l] + 4))} - set(even))
-            if near and ctx.remaining() < RESERVE_B45:
+            if near and ctx.remaining() < RESERVE_B45 + 12:
                 res["truncated"] = f"+-3 refinement skipped ({ctx.remaining():.1f} min left < reserve {RESERVE_B45})"
             elif near:
                 run(S["sub_idx"], near, "subset")
@@ -285,7 +297,13 @@ def main():
                                  "(fact, world, template) still correct; t* = shallowest L with retention >= 90%")
             S["t_star"] = res["t_star"]
             return res
-        out["B1"] = step("B1", b1) if tail_ok else None
+        if old and str(old.get("steps", {}).get("B1", "")).startswith("DONE") and old.get("B1"):
+            out["B1"] = dict(old["B1"], reused_from=a.reuse)       # its rows are already in dossier_b_predictions.jsonl
+            out["steps"]["B1"] = "DONE (reused from the first full launch, same code for this step)"
+            out["timing_min"]["B1_first_launch"] = old.get("timing_min", {}).get("B1")
+            S["t_star"] = old["B1"].get("t_star")
+        else:
+            out["B1"] = step("B1", b1) if tail_ok else None
         if not tail_ok:
             out["steps"]["B1"] = "SKIPPED (tail scorer check failed)"
 
@@ -319,8 +337,8 @@ def main():
                 vs = torch.stack([S["conc"][L][(pool_of[Cl[k]["fact_id"]], Cl[k]["gold"])]["avg"] for k in idx])
                 return vs.to(dev), "replace"
 
-            def run(idx, pairs, tag, base=False):
-                its = [union[k] for k in idx]
+            def run(idx, pairs, tag, base=False, use_union=False):
+                its = [union[k] for k in idx] if use_union else [Cl[k] for k in idx]   # union only for (b) on the full set
                 conds = [D.Cond()] if base else []
                 for var, L in pairs:
                     v, mode = vec(var, L, idx)
@@ -335,36 +353,55 @@ def main():
                             "switch_en_pct": r1(D.switch_rate(rl)[0]) if D.switch_rate(rl) else None,
                             "switch_en_n": D.switch_rate(rl)[1] if D.switch_rate(rl) else 0,
                             **({"summary": summ(rl)} if tag != "subset" else {})}
-            sidx = S["sub_idx"]
+            # Subset sweep (DECISIONS_LOG 29 Dec 03:05 UTC, before any B2 result): held-out template 0 only; English runs
+            # only a and d (b, c equal a there by construction); even layers in coarse-to-fine order so a time-truncated
+            # sweep still spans the depth. Full-set reruns use both templates, the union candidates and all variants.
+            sidx = [k for k in S["sub_idx"] if Cl[k]["template"] == 0]
+            groups = [([k for k in sidx if Cl[k]["q_lang"] == "en"], "ad"), ([k for k in sidx if Cl[k]["q_lang"] != "en"], "abcd")]
+            order = [L for L in (0, 8, 16, 24, 4, 12, 20, 2, 6, 10, 14, 18, 22, 26) if L in even] + \
+                    [L for L in even if L not in (0, 8, 16, 24, 4, 12, 20, 2, 6, 10, 14, 18, 22, 26)]
             done_L = []
-            for L in even:
-                if done_L and ctx.remaining() < RESERVE_B45 + 8:
-                    res["truncated"] = f"even sweep stopped after L={done_L[-1]} ({ctx.remaining():.1f} min left)"
+            for L in order:
+                if done_L and ctx.remaining() < RESERVE_B45 + 5:
+                    res["truncated"] = f"even sweep stopped after {len(done_L)} layers ({ctx.remaining():.1f} min left)"
                     break
-                run(sidx, [(v, L) for v in "abcd"], "subset", base=(L == even[0]))
+                for gi, vs in groups:
+                    if gi:
+                        run(gi, [(v, L) for v in vs], "subset", base=not done_L)
                 done_L.append(L)
-            res["even_layers_run"] = done_L
+            res["even_layers_run"] = sorted(done_L)
             best = {}
+
+            def pick(v, l):
+                sw = {nm: x["acc_all"] for nm, x in res["sweep_subset"].get(l, {}).items() if nm.startswith(v + "@")}
+                return int(max(sw, key=lambda nm: (sw[nm], -int(nm.split("@")[1]))).split("@")[1]) if sw else None
             for v in "abcd":
                 for l in LANGS:
-                    sw = {nm: x["acc_all"] for nm, x in res["sweep_subset"][l].items() if nm.startswith(v + "@")}
-                    best[(v, l)] = int(max(sw, key=lambda nm: (sw[nm], -int(nm.split("@")[1]))).split("@")[1])
+                    b_ = pick(v, l)
+                    if b_ is not None:
+                        best[(v, l)] = b_
             need = sorted({(v, L) for (v, l), b in best.items() for L in range(max(0, b - 3), min(NL, b + 4))
-                           if L not in even})
+                           if L not in done_L})
             for L in sorted({L for _, L in need}):
                 if ctx.remaining() < RESERVE_B45 + 4:
                     res["truncated"] = (res.get("truncated", "") + f"; +-3 refinement stopped before L={L} "
                                         f"({ctx.remaining():.1f} min left)").lstrip("; ")
                     break
-                run(sidx, [(v, LL) for v, LL in need if LL == L], "subset")
+                for gi, vs in groups:
+                    pr = [(v, LL) for v, LL in need if LL == L and v in vs]
+                    if gi and pr:
+                        run(gi, pr, "subset")
             for v in "abcd":
                 for l in LANGS:
-                    sw = {nm: x["acc_all"] for nm, x in res["sweep_subset"][l].items() if nm.startswith(v + "@")}
-                    best[(v, l)] = int(max(sw, key=lambda nm: (sw[nm], -int(nm.split("@")[1]))).split("@")[1])
+                    b_ = pick(v, l)
+                    if b_ is not None:
+                        best[(v, l)] = b_
             for l in LANGS:
                 idx = [k for k, x in enumerate(Cl) if x["q_lang"] == l]
-                pairs = sorted({(v, best[(v, l)]) for v in "abcd"})
+                pairs = sorted({(v, best[(v, l)]) for v in "acd" if (v, l) in best})
                 run(idx, pairs, "full", base=True)
+                if ("b", l) in best:
+                    run(idx, [("b", best[("b", l)])], "full", use_union=True)
             for (v, l), L in best.items():
                 res["best"].setdefault(v, {})[l] = {"L": L, "acc_all_full": res["full"][l][f"{v}@{L}"]["acc_all"]}
             res["definition"] = {
@@ -374,10 +411,12 @@ def main():
                 "d": "replace it by Step A's concept vector c(o) = mean over EN/DE/RU/HI of the parent's state after block L "
                      "at the label's last token in 'This is about {o}.' (correct answer)",
                 "note_en": "for English, b and c equal a by construction",
-                "switch": "share of items whose best candidate in the union set (target labels + English labels that differ "
-                          "from the target label) is an English label; target accuracy is computed on the target labels only",
-                "selection": "best L per (variant, language) = highest pooled item accuracy on the 400-fact subset (even "
-                             "layers, then every layer within +-3 of the best); ties -> shallower; rerun on the full set"}
+                "switch": "(b) on the full set only: share of items whose best candidate in the union set (target labels + "
+                          "English labels that differ from the target label) is an English label; accuracy always on the "
+                          "target labels only",
+                "selection": "best L per (variant, language) = highest pooled item accuracy on the 400-fact subset, held-out "
+                             "template 0 only (even layers coarse-to-fine, then every layer within +-3 of the best, as time "
+                             "allows); ties -> shallower; rerun on the full set (both templates, union candidates)"}
             return res
         out["B2"] = step("B2", b2) if tail_ok else None
         if not tail_ok:
@@ -449,35 +488,39 @@ def main():
                            "(fact, world, template index); centered = minus the mean over that language's items")
             _ = fact_of
             return res
-        out["B3_parent"] = step("B3_parent", geometry)
 
         # ------------------------------------------------------------ A6 support: full score vectors and DE -> EN
         def extra_scores(m, F, w, state, arm):
-            """Closed-book DE/RU/HI with every candidate's summed log-prob (A6c rank and margin) and DE question ->
-            English answer (A6a for German; not in the Phase 1 prediction files)."""
-            for l in TARGETS:
-                rl = run_facts(m, tok, F, A, w, l, l, "heldout", keep_scores=True)
-                finite(rl, f"{arm} scores {l} {state}")
-                pred(rl, {"step": "A6", "arm": arm, "state": state, "cond": f"closed_scores_{l}"})
-            rl = run_facts(m, tok, F, A, w, "de", "en", "heldout", keep_scores=True)
-            finite(rl, f"{arm} de>en {state}")
-            pred(rl, {"step": "A6", "arm": arm, "state": state, "cond": "cross_de_scores"})
-            for l in ("ru", "hi"):
-                rl = run_facts(m, tok, F, A, w, l, "en", "heldout", keep_scores=True)
-                pred(rl, {"step": "A6", "arm": arm, "state": state, "cond": f"cross_{l}_scores"})
+            """Closed-book DE/RU/HI with every candidate's summed log-prob (A6c rank and margin), DE question -> English
+            answer (A6a for German; not in the Phase 1 prediction files) and RU/HI -> EN with scores. One batched call."""
+            conds = [(f"closed_scores_{l}", l, l) for l in TARGETS] + [("cross_de_scores", "de", "en")] + \
+                    [(f"cross_{l}_scores", l, "en") for l in ("ru", "hi")]
+            its, tags = [], []
+            for cname, ql, al in conds:
+                x = items_for(F, A, tok, w, ql, al, "heldout", "closed")
+                its += x; tags += [cname] * len(x)
+            allr = score_items(m, tok, its, keep_scores=True)
+            finite(allr, f"{arm} A6 scores {state}")
+            for cname in dict.fromkeys(tags):
+                pred([r for r, t in zip(allr, tags) if t == cname], {"step": "A6", "arm": arm, "state": state, "cond": cname})
 
         # ------------------------------------------------------------ B4 plain LoRA, retrained with the frozen recipe
+        # One pass per state with the model loaded once: train, English held-out (reproduction check), A6 score vectors,
+        # (b) LoRA zeroed above L, capture of the closed-book states, (c) update norms. (b) and A6 use changed facts only
+        # (the only facts they report). (a) logit lens and B3 for W0 run after B5 (summary items first).
         def b4_train():
-            res, closed, sup, cross, stv = {}, {}, {}, {}, {}
-            arm = "W0_retrained"
-            closed[arm], sup[arm], cross[arm], stv[arm] = ({l: [] for l in LANGS}, {l: [] for l in LANGS},
-                                                           {l: [] for l in P.TARGETS}, {})
+            res = {"en_acc_heldout": {}, "zero_above": {}, "update_norms": {}}
             S["w0_paths"] = {}
             spec = C.WRITERS["lora"]
+            Cl = S["closed"]
+            st_w0 = torch.zeros_like(S["st_closed"]) if "st_closed" in S else None
+            norms = {}
             for s in DECISION:
                 for w in ("A", "B"):
+                    sw = f"{s}{w}"
                     d = os.path.join(a.run, "w0", f"{s}_{w}")
                     F = env.facts(s) if not a.quick else [f for f in env.facts(s) if f in facts]
+                    Fc = [f for f in F if f["changed"]]
                     log = train_writer("lora", spec, F, w, tok, d, RECIPE["lr"], s, stop_step=rstep,
                                        should_stop=ctx.should_stop, model_id=env.model_id, only_final=True)
                     if log["status"] == "nonfinite":
@@ -485,98 +528,73 @@ def main():
                     if log["status"] != "ok":
                         raise RuntimeError(f"W0 {s}{w}: {log['status']}")
                     path = os.path.join(d, f"step{rstep:05d}")
-                    S["w0_paths"][f"{s}{w}"] = path
+                    S["w0_paths"][sw] = path
                     m, _ = load_state("lora", path, env.model_id); m.eval()
-                    rows, v = CTL.evaluate_state(env, m, s, w, parent_ref) if not a.quick else _quick_eval(env, m, F, w)
-                    for c in ("closed", "supplied", "cross"):
-                        for l, rl in rows[c].items():
-                            finite(rl, f"B4 {c} {s}{w}")
-                            pred(rl, {"step": "B4", "arm": arm, "state": f"{s}{w}", "cond": c})
-                            {"closed": closed, "supplied": sup, "cross": cross}[c][arm][l] += rl
-                    stv[arm][f"{s}{w}"] = v
-                    extra_scores(m, F, w, f"{s}{w}", arm)
-                    res.setdefault("train_logs", {})[f"{s}{w}"] = {k: log[k] for k in ("n_examples", "n_trainable",
-                                                                                      "steps_per_epoch", "status")}
-                    del m; torch.cuda.empty_cache()
-            tab = FIN.table(closed, sup, cross, stv, arm)
-            en = float(np.mean(list(tab["en_acc_heldout"].values())))
-            res["table"] = tab
-            res["en_heldout_mean"] = r1(en)
-            res["reproduces_recorded_w0"] = abs(en - W0_EN_RECORDED) <= 2.0
-            S["w0_rows"] = {"closed": closed[arm], "supplied": sup[arm], "cross": cross[arm]}
-            return res
-        out["B4_train"] = step("B4_train", b4_train, retry=False)
-
-        def b4_analysis():
-            Cl = S["closed"]
-            res = {"logit_lens": {}, "zero_above": {}, "update_norms": {}}
-            st_w0 = torch.zeros_like(S["st_closed"])
-            norms = {}
-            for sw, path in S["w0_paths"].items():
-                s, w = sw[:2], sw[2]
-                m, _ = load_state("lora", path, env.model_id); m.eval()
-                fs = {f["fact_id"] for f in env.facts(s)}
-                ix = [k for k, x in enumerate(Cl) if x["fact_id"] in fs and x["world"] == w]
-                st_w0[torch.tensor(ix, device=dev)] = D.capture_final(m, tok, [Cl[k] for k in ix], range(NL))
-                # (c) per-layer LoRA update norms
-                for name, mod in m.named_modules():
-                    if hasattr(mod, "lora_A") and "default" in getattr(mod, "lora_A", {}):
-                        li = int(re.search(r"\.layers\.(\d+)\.", name).group(1))
-                        typ = name.split(".")[-1]
-                        Bw, Aw = mod.lora_B["default"].weight.float(), mod.lora_A["default"].weight.float()
-                        dW = mod.scaling["default"] * (Bw @ Aw)
-                        W = mod.base_layer.weight.float()
-                        norms.setdefault((li, typ), []).append((float(dW.norm()), float(dW.norm() / W.norm())))
-                # (b) zero the LoRA in every block > L
-                F = env.facts(s) if not a.quick else [f for f in env.facts(s) if f in facts]
-                for L in [-1] + zero_ls:
-                    saved = []
+                    en = run_facts(m, tok, F, A, w, "en", "en", "heldout")
+                    finite(en, f"B4 en {sw}")
+                    pred(en, {"step": "B4", "arm": "W0_retrained", "state": sw, "cond": "closed_en_all"})
+                    res["en_acc_heldout"][sw] = r1(100 * float(np.mean([r["correct"] for r in en])))
+                    extra_scores(m, Fc, w, sw, "W0_retrained")
+                    # (c) per-layer LoRA update norms
                     for name, mod in m.named_modules():
-                        if hasattr(mod, "scaling") and isinstance(getattr(mod, "scaling"), dict) and "default" in mod.scaling:
-                            g = re.search(r"\.layers\.(\d+)\.", name)
-                            if g and int(g.group(1)) > L:
-                                saved.append((mod, mod.scaling["default"])); mod.scaling["default"] = 0.0
-                    try:
-                        for cname, ql, al in (("en_closed", "en", "en"), ("ru_to_en", "ru", "en"),
-                                              ("ru_closed", "ru", "ru"), ("hi_closed", "hi", "hi")):
-                            rows = run_facts(m, tok, F, A, w, ql, al, "heldout")
-                            finite(rows, f"B4b {sw} L{L} {cname}")
-                            pred(rows, {"step": "B4b", "state": sw, "L": L, "cond": cname})
-                            S.setdefault("zero_rows", {}).setdefault((L, cname), []).extend(rows)
-                    finally:
-                        for mod, v in saved:
-                            mod.scaling["default"] = v
-                del m; torch.cuda.empty_cache()
+                        if hasattr(mod, "lora_A") and "default" in getattr(mod, "lora_A", {}):
+                            li = int(re.search(r"\.layers\.(\d+)\.", name).group(1))
+                            typ = name.split(".")[-1]
+                            Bw, Aw = mod.lora_B["default"].weight.float(), mod.lora_A["default"].weight.float()
+                            dW = mod.scaling["default"] * (Bw @ Aw)
+                            W = mod.base_layer.weight.float()
+                            norms.setdefault((li, typ), []).append((float(dW.norm()), float(dW.norm() / W.norm())))
+                    # closed-book states of this state's items, for (a) and B3
+                    if st_w0 is not None:
+                        fs = {f["fact_id"] for f in F}
+                        ix = [k for k, x in enumerate(Cl) if x["fact_id"] in fs and x["world"] == w]
+                        st_w0[torch.tensor(ix, device=dev)] = D.capture_final(m, tok, [Cl[k] for k in ix], range(NL))
+                    # (b) LoRA zeroed in every block > L (L = NL-1: nothing zeroed = W0 itself)
+                    for L in zero_ls:
+                        saved = []
+                        for name, mod in m.named_modules():
+                            if hasattr(mod, "scaling") and isinstance(getattr(mod, "scaling"), dict) and "default" in mod.scaling:
+                                g = re.search(r"\.layers\.(\d+)\.", name)
+                                if g and int(g.group(1)) > L:
+                                    saved.append((mod, mod.scaling["default"])); mod.scaling["default"] = 0.0
+                        try:
+                            its, tags = [], []
+                            for cname, ql, al in (("en_closed", "en", "en"), ("ru_to_en", "ru", "en"),
+                                                  ("ru_closed", "ru", "ru"), ("hi_closed", "hi", "hi")):
+                                x = items_for(Fc, A, tok, w, ql, al, "heldout", "closed")
+                                its += x; tags += [cname] * len(x)
+                            allr = score_items(m, tok, its)              # one batched call (same scorer as run_facts)
+                            finite(allr, f"B4b {sw} L{L}")
+                            for cname in dict.fromkeys(tags):
+                                rows = [r for r, t in zip(allr, tags) if t == cname]
+                                pred(rows, {"step": "B4b", "state": sw, "L": L, "cond": cname})
+                                S.setdefault("zero_rows", {}).setdefault((L, cname), []).extend(rows)
+                        finally:
+                            for mod, v in saved:
+                                mod.scaling["default"] = v
+                    res.setdefault("train_logs", {})[sw] = {k: log[k] for k in ("n_examples", "n_trainable",
+                                                                                "steps_per_epoch", "status")}
+                    del m; torch.cuda.empty_cache()
+                    save()
+            en_mean = float(np.mean(list(res["en_acc_heldout"].values())))
+            res["en_heldout_mean"] = r1(en_mean)
+            res["reproduces_recorded_w0"] = abs(en_mean - W0_EN_RECORDED) <= 2.0
             for (L, cname), rows in sorted(S["zero_rows"].items()):
                 res["zero_above"].setdefault(str(L), {})[cname] = {
                     "paired_changed": ci(M.boot_mean(M.entity_means(M.fact_values(rows, True, "paired")))),
                     "acc_A": r1(M.rate(rows, True, "acc_A")), "acc_B": r1(M.rate(rows, True, "acc_B"))}
-            res["zero_above_note"] = ("LoRA scaling set to 0 in every block with index > L (0-based); L=-1: all zeroed "
-                                      "(= parent); nothing zeroed = W0, see B4_train; changed facts, held-out phrasings")
+            res["zero_above_note"] = ("LoRA scaling set to 0 in every block with index > L (0-based); nothing zeroed = W0 (recorded Phase 1 W0 and "
+                                      "en_acc_heldout here), all zeroed = the parent (B0 closed rows); changed facts, held-out phrasings")
             for (li, typ), v in sorted(norms.items()):
-                res["update_norms"].setdefault(str(li), {})[typ] = {"fro": r1(np.mean([x[0] for x in v]) * 100) ,
+                res["update_norms"].setdefault(str(li), {})[typ] = {"fro": r1(np.mean([x[0] for x in v]) * 100),
                                                                      "rel_x1000": r1(np.mean([x[1] for x in v]) * 1000)}
-            res["update_norms_note"] = ("||scaling * B A||_F x100 and ||dW||_F / ||W||_F x1000, mean over the 4 states")
-            # (a) logit lens: median rank of the correct answer's first token (English form / target form)
-            pool_of = {f["fact_id"]: f["pool"] for f in facts}
-
-            def first(it, lang):
-                return answer_ids(tok, A.canonical(pool_of[it["fact_id"]], it["gold"], lang))[0]
-            tg = torch.tensor([[first(x, "en"), first(x, x["q_lang"])] for x in Cl])
-            for nm, st in (("teacher", S["st_teacher"]), ("parent_closed", S["st_closed"]), ("w0_closed", st_w0)):
-                rk = D.logit_lens_ranks(pm, st, tg)                    # (n, Ly, 2)
-                for l in LANGS:
-                    ix = [k for k, x in enumerate(Cl) if x["q_lang"] == l]
-                    res["logit_lens"].setdefault(nm, {})[l] = {
-                        "median_rank_en_form": [int(x) for x in rk[ix, :, 0].float().median(0).values.tolist()],
-                        "median_rank_target_form": [int(x) for x in rk[ix, :, 1].float().median(0).values.tolist()]}
-            res["logit_lens_note"] = ("final prompt position, residual after block l -> final RMSNorm -> unembedding (FP32); "
-                                      "rank 0 = top-1 of 151,936; all P1+P2 items, both worlds")
-            S["st_w0"] = st_w0
+            res["update_norms_note"] = "||scaling * B A||_F x100 and ||dW||_F / ||W||_F x1000, mean over the 4 states"
+            if st_w0 is not None:
+                S["st_w0"] = st_w0
             return res
-        out["B4"] = step("B4", b4_analysis) if "w0_paths" in S else None
-        if "st_w0" in S:
-            out["B3_w0"] = step("B3_w0", lambda: geometry(S["st_w0"]))
+        out["B4_train"] = step("B4_train", b4_train, retry=False)
+        out["B4"] = {k: (out.get("B4_train") or {}).get(k) for k in ("zero_above", "zero_above_note", "update_norms",
+                                                                    "update_norms_note")} if out.get("B4_train") else None
 
         # ------------------------------------------------------------ B5 structural probe (diagnostic, not a method result)
         def b5():
@@ -618,6 +636,34 @@ def main():
             return res
         out["B5"] = step("B5", b5, retry=False)
 
+        # ------------------------------------------------------------ B4(a) logit lens (after B5)
+        def b4_lens():
+            Cl = S["closed"]
+            res = {}
+            pool_of = {f["fact_id"]: f["pool"] for f in facts}
+
+            def first(it, lang):
+                return answer_ids(tok, A.canonical(pool_of[it["fact_id"]], it["gold"], lang))[0]
+            tg = torch.tensor([[first(x, "en"), first(x, x["q_lang"])] for x in Cl])
+            for nm, st in (("teacher", S["st_teacher"]), ("parent_closed", S["st_closed"]), ("w0_closed", S["st_w0"])):
+                rk = D.logit_lens_ranks(pm, st, tg)                    # (n, Ly, 2)
+                for l in LANGS:
+                    ix = [k for k, x in enumerate(Cl) if x["q_lang"] == l]
+                    res.setdefault(nm, {})[l] = {
+                        "median_rank_en_form": [int(x) for x in rk[ix, :, 0].float().median(0).values.tolist()],
+                        "median_rank_target_form": [int(x) for x in rk[ix, :, 1].float().median(0).values.tolist()]}
+            return res
+        if "st_w0" in S:
+            ll = step("B4a", b4_lens)
+            if ll and out.get("B4") is not None:
+                out["B4"]["logit_lens"] = ll
+                out["B4"]["logit_lens_note"] = ("final prompt position, residual after block l -> final RMSNorm -> unembedding "
+                                                "(FP32); rank 0 = top-1 of 151,936; all P1+P2 items, both worlds")
+        out["B3_parent"] = step("B3_parent", geometry) if "st_teacher" in S else None
+        if "st_w0" in S:
+            out["B3_w0"] = step("B3_w0", lambda: geometry(S["st_w0"]))
+
+
         # ------------------------------------------------------------ A6c support: W2 retrained (frozen recipe)
         def w2():
             if ctx.remaining() < 12:
@@ -638,7 +684,7 @@ def main():
                     en = run_facts(m, tok, F, A, w, "en", "en", "heldout")
                     pred(en, {"step": "A6", "arm": "W2_retrained", "state": f"{s}{w}", "cond": "closed_en"})
                     res["en_acc_heldout"][f"{s}{w}"] = r1(100 * float(np.mean([r["correct"] for r in en])))
-                    extra_scores(m, F, w, f"{s}{w}", "W2_retrained")
+                    extra_scores(m, [f for f in F if f["changed"]], w, f"{s}{w}", "W2_retrained")
                     del m; torch.cuda.empty_cache()
             res["en_heldout_mean"] = r1(np.mean(list(res["en_acc_heldout"].values())))
             res["recorded_en_heldout_mean"] = 86.1

@@ -222,13 +222,25 @@ def main():
     f0 = next(f for f in facts if f["changed"] and f["relation"] == "hq_country")
     md += ["## A3 Prompts (verbatim, decoded token ids; one fact, both held-out templates)", "",
            f"Fact: `{f0['fact_id']}`, world A value `{f0['answer_A']}`, world B value `{f0['answer_B']}`.", ""]
+    WRAP_PRE, WRAP_POST = "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n", \
+        "<|im_end|>\n<|im_start|>assistant\n"
+    md += ["Every evaluation prompt is exactly `" + WRAP_PRE.replace("\n", "\\n") + "{user}" + WRAP_POST.replace("\n", "\\n")
+           + "` (Qwen chat template, `EVAL_SYSTEM`); below, `{user}` is quoted verbatim (decoded token ids) and the "
+           "wrapper is checked to match for every example. The answer is scored right after `assistant\\n`.", ""]
+
     def show(title, its, n=2):
-        nonlocal md
-        md += [f"### {title}", ""]
+        md.append(f"### {title}")
+        md.append("")
         for it in its[:n]:
+            text = tok.decode(it["prompt"])
+            assert text.startswith(WRAP_PRE) and text.endswith(WRAP_POST), text
+            user = text[len(WRAP_PRE):-len(WRAP_POST)]
+            pool = next(f["pool"] for f in facts if f["fact_id"] == it["fact_id"])
+            gi = A.pool_labels(pool).index(it["gold"])
             cands = [tok.decode(c) for c in it["cands"][:4]]
-            md += ["```", tok.decode(it["prompt"]), "```",
-                   f"Candidates (first 4 of {len(it['cands'])}, decoded): `{' | '.join(cands)}`  gold: `{it['gold']}`", ""]
+            md.extend(["```", user, "```",
+                       f"Candidates: {len(it['cands'])}; first 4 decoded: `{' | '.join(cands)}`; gold: `{tok.decode(it['cands'][gi])}`", ""])
+
     for l in ("en", "ru", "hi"):
         show(f"Closed book, {l.upper()}", items_for([f0], A, tok, "A", l, l, "heldout", "closed"))
         show(f"Supplied fact (Phase 1), {l.upper()}", items_for([f0], A, tok, "A", l, l, "heldout", "context"))
@@ -385,7 +397,9 @@ def rows_of(pb, **flt):
     for r in rows:
         r["changed"], r["correct"] = B(r["changed"]), B(r["correct"])
         r["template"] = int(r["template"])
-        if "scores" in r and r["scores"] is not None and not isinstance(r["scores"], list):
+        if isinstance(r.get("scores"), str):             # parquet stores the score lists as JSON text
+            r["scores"] = json.loads(r["scores"])
+        elif r.get("scores") is not None and not isinstance(r["scores"], list):
             r["scores"] = list(r["scores"])
     return rows
 

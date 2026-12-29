@@ -45,7 +45,7 @@ def part_b(b, b6):
     md += [f"Model `{b.get('model')}` @ `{str(b.get('revision'))[:12]}`; code hash `{b.get('code')}`; run started "
            f"{b.get('started')}; status **{b.get('status')}**; {f1(b.get('minutes'))} min on the H200. Layer L = the "
            f"residual stream after decoder block L (0-based, {b.get('n_layers')} blocks). Bootstrap: entity-clustered, "
-           f"{(b.get('boot') or {}).get('draws', 2000)} draws, seed {(b.get('boot') or {}).get('seed', 270129)}. "
+           f"{(b.get('boot') or [2000, 270129])[0]} draws, seed {(b.get('boot') or [2000, 270129])[1]}. "
            f"Sweep subset: {(b.get('subset') or {}).get('n_entities')} entities / "
            f"{(b.get('subset') or {}).get('n_facts')} facts of P1+P2 (random.Random(270129)).", ""]
     errs = b.get("errors") or {}
@@ -60,12 +60,25 @@ def part_b(b, b6):
 
     ck = b.get("check") or {}
     if ck:
-        md += ["## Scorer check (positive control for the new tail scorer)", ""]
-        md += tbl(["Item set", "n", "Predictions identical to Phase 1 scorer (%)", "max |Δ log-prob(gold)|",
-                   "max |Δ| with blocking at L = n_layers (no block)"],
-                  [[k, v["n"], f1(v["agree_pct"]), f"{v['max_abs_dlp']:.4f}", f"{v['noblock_max_abs_dlp']:.4f}"]
-                   for k, v in ck.items() if isinstance(v, dict)])
-        md += ["", f"Check passed: **{ck.get('ok')}** (bar: ≥ 99% identical, |Δ| < 0.1 and < 0.05).", ""]
+        md += ["## Scorer check (correctness of the new tail scorer)", "",
+               "Tail scorer = the last prompt token and the answer run on the prompt-prefix cache (needed to block or patch at "
+               "the final prompt position). The gate is the FP32 comparison (both scorers, FP32 weights, autocast off). bf16 "
+               "rows are reported: bf16 rounding differs between graphs, which the Phase 1 scorer also shows between its own "
+               "shared-prefix and plain paths. B1/B2 compare only against the tail scorer's own unblocked/unpatched run.", ""]
+        rows = []
+        for k, v in ck.items():
+            if not isinstance(v, dict):
+                continue
+            for nm, lab in (("fp32_tail_vs_phase1", "FP32: tail vs Phase 1 (gate)"),
+                            ("bf16_tail_vs_phase1", "bf16: tail vs Phase 1"),
+                            ("bf16_phase1_shared_vs_plain", "bf16: Phase 1 shared-prefix vs plain"),
+                            ("bf16_vs_fp32_phase1", "Phase 1 scorer: bf16 vs FP32")):
+                x = v.get(nm) or {}
+                rows.append([k, v.get("n"), lab, f1(x.get("agree_pct")), f"{x.get('max_abs_dlp', float('nan')):.5f}",
+                             f"{x.get('mean_abs_dlp', float('nan')):.5f}"])
+            rows.append([k, v.get("n"), "blocking at L = n_layers vs none", "", f"{v.get('noblock_max_abs_dlp', float('nan')):.6f}", ""])
+        md += tbl(["Item set", "n", "Comparison", "Identical predictions %", "max |Δ log-prob(gold)|", "mean |Δ|"], rows)
+        md += ["", f"Check passed: **{ck.get('ok')}**. Rule: {ck.get('rule', '')}", ""]
 
     # B0
     b0 = b.get("B0") or {}
@@ -183,10 +196,19 @@ def part_b(b, b6):
                            .replace(".diff_fact_same_relation", " diff fact, same rel").replace(".diff_fact_any", " diff fact, any")
                            .replace(".en_en_diff_fact_same_relation", " EN–EN diff fact"))
         # one table per family, layers as rows (every 2nd layer + last to stay compact)
+        def fam_of(c):
+            if c.startswith("delta_cos_en_"):
+                return "Δ = teacher − closed book of the same item; cosine of the English Δ with the target-language Δ"
+            if c.startswith("cos_parentclosed_teacher"):
+                return "cosine(parent closed-book state, teacher state), raw and centered"
+            if c.startswith("cos_w0closed_teacher"):
+                return "cosine(W0 closed-book state, teacher state), raw and centered"
+            if c.startswith("cos_w0delta") or c.startswith("norm_ratio"):
+                return "W0Δ = W0 closed − parent closed (what writing added); target question vs English question vs teacherΔ"
+            return c
         fams = {}
         for c in cols:
-            fam = c.split(".")[0] if "." in c else re.sub(r"_(en|de|ru|hi)$", "", c)
-            fams.setdefault(fam, []).append(c)
+            fams.setdefault(fam_of(c), []).append(c)
         rowsL = [L for L in Ly if L % 2 == 0 or L == Ly[-1]]
         for fam, cs in fams.items():
             cs = [c for c in cs if not c.endswith("same_fact_sd")]
@@ -207,19 +229,17 @@ def part_b(b, b6):
                b4.get("logit_lens_note", ""), ""]
         ll = b4["logit_lens"]
         Ly = range(len(next(iter(next(iter(ll.values())).values()))["median_rank_en_form"]))
-        for l in LANGS:
-            head = ["L"] + [f"{nm} {form}" for nm in ll for form in (("EN form", "target form") if l != "en" else ("EN form",))]
-            rows = []
-            for L in Ly:
-                if L % 2 and L != len(Ly) - 1:
-                    continue
-                r = [L]
-                for nm in ll:
-                    r.append(ll[nm][l]["median_rank_en_form"][L])
-                    if l != "en":
-                        r.append(ll[nm][l]["median_rank_target_form"][L])
-                rows.append(r)
-            md += [f"**{UP[l]} questions** (every 2nd layer)", ""] + tbl(head, rows) + [""]
+        LyS = [L for L in Ly if L % 2 == 0 or L == len(Ly) - 1]
+        nms = list(ll)
+        lab = {"teacher": "teacher", "parent_closed": "parent", "w0_closed": "W0"}
+        head = ["L"] + [f"{lab.get(nm, nm)} {UP[l]}" for nm in nms for l in LANGS]
+        rows = [[L] + [ll[nm][l]["median_rank_target_form"][L] for nm in nms for l in LANGS] for L in LyS]
+        md += ["**Answer's first token in the question's language** (EN questions: English form; every 2nd layer)", ""] \
+            + tbl(head, rows) + [""]
+        head = ["L"] + [f"{lab.get(nm, nm)} {UP[l]}" for nm in nms for l in LANGS if l != "en"]
+        rows = [[L] + [ll[nm][l]["median_rank_en_form"][L] for nm in nms for l in LANGS if l != "en"] for L in LyS]
+        md += ["**English form of the answer's first token, for DE/RU/HI questions** (every 2nd layer)", ""] \
+            + tbl(head, rows) + [""]
     if b4.get("zero_above"):
         md += ["### B4(b) Zero W0's LoRA in every block > L (changed facts, held-out phrasings)", "",
                b4.get("zero_above_note", ""), ""]
@@ -235,7 +255,8 @@ def part_b(b, b6):
         un = b4["update_norms"]
         typs = sorted({t for v in un.values() for t in v})
         md += tbl(["Block"] + [f"{t} ‖ΔW‖/‖W‖×1000" for t in typs],
-                  [[L] + [f1(un[L].get(t, {}).get("rel_x1000"), 2) for t in typs] for L in sorted(un, key=int)]) + [""]
+                  [[L] + [f1(un[L].get(t, {}).get("rel_x1000"), 2) for t in typs] for L in sorted(un, key=int)
+                   if int(L) % 2 == 0 or int(L) == max(int(x) for x in un)]) + ["", "(every 2nd block shown; all blocks in dossier_b.json)", ""]
 
     # B5
     b5 = b.get("B5") or {}
