@@ -602,3 +602,13 @@ Recorded first:
 - **Copy and delete (section 4):** small files only, each copied with a 5-minute timeout and checked by sha256 on the
   laptop. The repo bundle is made on the laptop, which is where the git repository lives (the VM copy has no .git).
   The VM is deleted only when every checksum matches; otherwise it is paused.
+
+### 29 Dec 2026 00:31 UTC, decided after seeing only the per-state English held-out accuracy, before any Step B contrast
+
+The W3 state evaluations show English held-out accuracy of 17.2 and 33.4 on P2A/P2B, so W3 is UNDERLEARNED (rule: below 80).
+The verdict needs W1 − W3 ≥ 8. Against a rival that did not learn the facts, that comparison is not a fair test and
+would favour GO. So, by the instruction ("no verdict for that arm"), applied conservatively:
+- if W3 or W0K is UNDERLEARNED, the Phase 1 method verdict is **no verdict**;
+- the W1 − W3 contrast is still reported, marked as against an UNDERLEARNED arm.
+
+This is applied to the final controller's output (its function only checked W1). No threshold changes.
