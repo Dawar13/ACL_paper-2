@@ -612,3 +612,16 @@ would favour GO. So, by the instruction ("no verdict for that arm"), applied con
 - the W1 − W3 contrast is still reported, marked as against an UNDERLEARNED arm.
 
 This is applied to the final controller's output (its function only checked W1). No threshold changes.
+
+## 29 Dec 2026 00:38 UTC, Phase 1 complete
+
+- **Step B:** DONE, no verdict, every gating check failed; W3 is UNDERLEARNED. Details are in reports/PHASE1_REPORT.md
+  and reports/phase1b_final.json.
+- **Phase 1 verdict:** problem GO (owner decision) / method no verdict.
+- **Billing:** Step B billed 38.8 minutes (resumed 23:59:01 UTC, instance deleted 00:37:48 UTC). 1.5B total about
+  180.5 of 330.
+- **Copy:** 8 files, 6.6 MB in total, copied to xl_out/phase1_final/. Every sha256 matched, then instance 637429 was
+  deleted (owner authorization), and the provider's list no longer shows it.
+- **Copier fix:** the first copier never fired, because its pgrep matched its own SSH command line. It was fixed and
+  rerun after the controller had finished; nothing was lost.
+- **Repository bundle:** all branches, written to the laptop.
