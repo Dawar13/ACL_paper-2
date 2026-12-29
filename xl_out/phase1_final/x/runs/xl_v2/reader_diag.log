@@ -1,0 +1,38 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 115/338 [00:00<00:00, 1149.84it/s]Loading weights:  68%|██████▊   | 230/338 [00:00<00:00, 1133.89it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1213.72it/s]
+Traceback (most recent call last):
+  File "/home/ubuntu/xlv2/write-once/scripts/xl_reader_diag.py", line 265, in <module>
+    main()
+  File "/home/ubuntu/xlv2/write-once/scripts/xl_reader_diag.py", line 256, in main
+    print("full step 1:", {k: v for k, v in full.items() if k != "grads"}, "| grads:", short(full))
+                                                                                       ^^^^^^^^^^^
+  File "/home/ubuntu/xlv2/write-once/scripts/xl_reader_diag.py", line 243, in short
+    return f"loss {r.get('loss')}, U: {f('U')}, V: {f('V')}, error: {(r['error'] or '')[:160]}"
+                                                                      ~^^^^^^^^^
+KeyError: 'error'
+attn: sdpa | reader dtypes: {'V.ru': 'torch.float32', 'U.ru': 'torch.float32'} | sdp: {'flash_sdp_enabled': True, 'mem_efficient_sdp_enabled': True, 'math_sdp_enabled': True, 'cudnn_sdp_enabled': True}
+answer_term: loss 2.411820888519287, U: finite max 0.258, V: finite max 0, error: 
+locality_term: loss 0.0, U: NON-FINITE nan=73728 inf=0 sites=5,9,14, V: NON-FINITE nan=73728 inf=0 sites=5,9,14, error: 
+answer_term_anomaly: loss 2.411820888519287, U: finite max 0.258, V: finite max 0, error: 
+locality_term_anomaly: loss 0.0, U: none, V: none, error: RuntimeError("Function 'ScaledDotProductCudnnAttentionBackward0' returned nan values in its 0th output.")
+locality_bg_only_padded: loss 0.0, U: NON-FINITE nan=73728 inf=0 sites=5,9,14, V: NON-FINITE nan=73728 inf=0 sites=5,9,14, error: 
+locality_ctx_only_padded: loss 0.0, U: NON-FINITE nan=73728 inf=0 sites=5,9,14, V: NON-FINITE nan=73728 inf=0 sites=5,9,14, error: 
+locality_parent_no_adapter: loss 0.0, U: NON-FINITE nan=73728 inf=0 sites=5,9,14, V: NON-FINITE nan=73728 inf=0 sites=5,9,14, error: 
+single unpadded len 15: loss 0.0, U: finite max 3.14e-08, V: finite max 0, error: 
+single unpadded len 14: loss 0.0, U: finite max 3.33e-08, V: finite max 0, error: 
+single unpadded len 64: loss 0.0, U: finite max 2.29e-08, V: finite max 0, error: 
+single unpadded len 20: loss 0.0, U: finite max 3.05e-08, V: finite max 0, error: 
+single unpadded len 62: loss 0.0, U: finite max 3.49e-08, V: finite max 0, error: 
+single unpadded len 62: loss 0.0, U: finite max 2.72e-08, V: finite max 0, error: 
+single unpadded len 64: loss 0.0, U: finite max 3.21e-08, V: finite max 0, error: 
+single unpadded len 60: loss 0.0, U: finite max 4.28e-08, V: finite max 0, error: 
+forward off: log_softmax {'shape': [361, 151936], 'n_nan': 0, 'n_posinf': 0, 'n_neginf': 0, 'min': -64.00005340576172, 'max': -8.4638240878121e-06}, pad hidden {'shape': [151, 1536], 'n_nan': 0, 'n_posinf': 0, 'n_neginf': 0, 'min': -131.0, 'max': 80.0}
+   site 5: valid nan=0 inf=0 | pad (0, 0, 16.25)
+   site 9: valid nan=0 inf=0 | pad (0, 0, 20.875)
+   site 14: valid nan=0 inf=0 | pad (0, 0, 25.625)
+   site 19: valid nan=0 inf=0 | pad (0, 0, 32.75)
+forward on: log_softmax {'shape': [361, 151936], 'n_nan': 0, 'n_posinf': 0, 'n_neginf': 0, 'min': -64.00005340576172, 'max': -8.4638240878121e-06}, pad hidden {'shape': [151, 1536], 'n_nan': 0, 'n_posinf': 0, 'n_neginf': 0, 'min': -131.0, 'max': 80.0}
+   site 5: valid nan=0 inf=0 | pad (0, 0, 16.25)
+   site 9: valid nan=0 inf=0 | pad (0, 0, 20.875)
+   site 14: valid nan=0 inf=0 | pad (0, 0, 25.625)
+   site 19: valid nan=0 inf=0 | pad (0, 0, 32.75)

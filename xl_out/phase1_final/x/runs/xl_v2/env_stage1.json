@@ -1,0 +1,15 @@
+{
+ "versions": {
+  "python": "3.12.16",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.12.1",
+  "peft": "0.22.0",
+  "datasets": null,
+  "numpy": "2.4.4",
+  "gpu": "NVIDIA H200",
+  "cuda": "12.8",
+  "driver": "580.196.07"
+ },
+ "code": "ce46baf72b7b",
+ "cap": 115.0
+}

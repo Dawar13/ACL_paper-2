@@ -1,0 +1,18 @@
+02:35:42 guard armed: id=637585 ip=151.185.52.88 cap=113min
+03:43:40 finishing: chain finished (03:08:23 b6 exit rc=0 status=
+03:13:37 b6 exit rc=0 status=DONE
+03:43:38 b6 exit (B6 ran earlier, see above)) (elapsed 75 min)
+b193747e3b78c686410ffc2f4160c91b3ea3c21ab3b59acd0012a43c2070035a  dossier_b6_predictions.jsonl.gz
+522d641e1ca711f1eb9b22f1f8683e0e57f6f857b47728933adaef747b62b2a2  dossier_b_predictions.jsonl.gz
+acf3ffae3bf57a0b0a59e4e69f5dfec191f997d21e9782e2d8ee088d565866ca  events.jsonl.gz
+5b93d9989bbd309597fa262d810dd17b0dc293bdabd23f81bcd2be49fa3a6acf  small.tgz
+
+03:43:54 copied dossier_b6_predictions.jsonl.gz (1199763 bytes) sha256 ok
+03:44:23 copied dossier_b_predictions.jsonl.gz (19271925 bytes) sha256 ok
+03:44:25 copied events.jsonl.gz (273 bytes) sha256 ok
+03:44:27 copied small.tgz (39810 bytes) sha256 ok
+03:44:27 all copies verified
+✓ Instance 637585 destroyed.
+03:44:31 instance DESTROYED
+03:44:31 billed minutes (creation to end): 76
+│ 637585 │ do… │ Destroying │ 1x H200  │ on-demand │ 10… │ IN2    │   — │ vm  │

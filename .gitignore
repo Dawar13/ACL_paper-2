@@ -1,0 +1,4 @@
+# Model states and checkpoints stay local (too large for GitHub; listed in the evidence dossier, A10)
+*.pt
+*.bin
+*.safetensors

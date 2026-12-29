@@ -1,0 +1,529 @@
+{
+ "status": "HARD_STOP",
+ "recipe": {
+  "lr": 0.0002,
+  "step": 150
+ },
+ "arms": [
+  "R1_single",
+  "R2_align",
+  "R3_paired",
+  "R5_paired_effect"
+ ],
+ "calib": [
+  "C1",
+  "C2",
+  "C3",
+  "C4"
+ ],
+ "val": "V",
+ "decision": [
+  "P1",
+  "P2"
+ ],
+ "langs": [
+  "ru",
+  "hi"
+ ],
+ "started": "2026-12-28 19:45:09 UTC",
+ "parent_source": {
+  "path": "runs/xl_v2/jobs/parent__11bb2f9874/parent.json",
+  "sha256": "db82a30005c4455f55ab07a637df231e1a210bf53d01c67662333e4430e620db"
+ },
+ "states": {
+  "P1A": {
+   "en_acc_heldout": 91.75,
+   "en": {
+    "ppl_ratio": 1.028752742909942,
+    "ctx_acc": 99.0
+   },
+   "de": {
+    "ppl_ratio": 1.0411504278447752,
+    "ctx_acc": 96.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0307886464600473,
+    "ctx_acc": 98.5
+   },
+   "hi": {
+    "ppl_ratio": 1.0428634681658593,
+    "ctx_acc": 97.5
+   },
+   "ok": true,
+   "problems": []
+  },
+  "P1B": {
+   "en_acc_heldout": 89.875,
+   "en": {
+    "ppl_ratio": 1.0223224512020181,
+    "ctx_acc": 100.0
+   },
+   "de": {
+    "ppl_ratio": 1.0350066656249777,
+    "ctx_acc": 100.0
+   },
+   "ru": {
+    "ppl_ratio": 1.0231257105247542,
+    "ctx_acc": 98.0
+   },
+   "hi": {
+    "ppl_ratio": 1.0314285314603537,
+    "ctx_acc": 97.0
+   },
+   "ok": true,
+   "problems": []
+  },
+  "P2A": {
+   "en_acc_heldout": 87.125,
+   "en": {
+    "ppl_ratio": 1.0276527690372048,
+    "ctx_acc": 87.0
+   },
+   "de": {
+    "ppl_ratio": 1.044190254466657,
+    "ctx_acc": 93.0
+   },
+   "ru": {
+    "ppl_ratio": 1.0256132439943566,
+    "ctx_acc": 80.0
+   },
+   "hi": {
+    "ppl_ratio": 1.04057452496715,
+    "ctx_acc": 80.0
+   },
+   "ok": false,
+   "problems": [
+    "en ctx 87.0",
+    "ru ctx 80.0",
+    "hi ctx 80.0"
+   ]
+  },
+  "P2B": {
+   "en_acc_heldout": 89.5,
+   "en": {
+    "ppl_ratio": 1.0212116813508727,
+    "ctx_acc": 100.0
+   },
+   "de": {
+    "ppl_ratio": 1.0412213035008508,
+    "ctx_acc": 98.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0243391153128867,
+    "ctx_acc": 92.5
+   },
+   "hi": {
+    "ppl_ratio": 1.0345987715983986,
+    "ctx_acc": 90.5
+   },
+   "ok": true,
+   "problems": []
+  },
+  "VA": {
+   "en_acc_heldout": 94.125,
+   "en": {
+    "ppl_ratio": 1.019206573120388,
+    "ctx_acc": 98.5
+   },
+   "de": {
+    "ppl_ratio": 1.0347960848064865,
+    "ctx_acc": 92.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0270393708615277,
+    "ctx_acc": 94.0
+   },
+   "hi": {
+    "ppl_ratio": 1.0382403523077328,
+    "ctx_acc": 95.0
+   },
+   "ok": true,
+   "problems": []
+  },
+  "VB": {
+   "en_acc_heldout": 93.0,
+   "en": {
+    "ppl_ratio": 1.023798315872491,
+    "ctx_acc": 99.5
+   },
+   "de": {
+    "ppl_ratio": 1.0345352054755528,
+    "ctx_acc": 98.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0245006496907216,
+    "ctx_acc": 92.5
+   },
+   "hi": {
+    "ppl_ratio": 1.0403183337802764,
+    "ctx_acc": 97.5
+   },
+   "ok": true,
+   "problems": []
+  },
+  "C1A": {
+   "en_acc_heldout": 92.625,
+   "en": {
+    "ppl_ratio": 1.029842307228752,
+    "ctx_acc": 100.0
+   },
+   "de": {
+    "ppl_ratio": 1.0422658656030799,
+    "ctx_acc": 99.0
+   },
+   "ru": {
+    "ppl_ratio": 1.0282036586552197,
+    "ctx_acc": 98.5
+   },
+   "hi": {
+    "ppl_ratio": 1.0430250196762223,
+    "ctx_acc": 96.0
+   },
+   "ok": true,
+   "problems": []
+  },
+  "C1B": {
+   "en_acc_heldout": 93.75,
+   "en": {
+    "ppl_ratio": 1.0337900961084459,
+    "ctx_acc": 95.5
+   },
+   "de": {
+    "ppl_ratio": 1.0411122675898175,
+    "ctx_acc": 92.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0270832880552394,
+    "ctx_acc": 93.0
+   },
+   "hi": {
+    "ppl_ratio": 1.0304679503007304,
+    "ctx_acc": 90.0
+   },
+   "ok": true,
+   "problems": []
+  },
+  "C2A": {
+   "en_acc_heldout": 92.0,
+   "en": {
+    "ppl_ratio": 1.0177570340127688,
+    "ctx_acc": 97.0
+   },
+   "de": {
+    "ppl_ratio": 1.0305035222806238,
+    "ctx_acc": 93.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0256673717354738,
+    "ctx_acc": 86.5
+   },
+   "hi": {
+    "ppl_ratio": 1.0414574873867248,
+    "ctx_acc": 86.5
+   },
+   "ok": false,
+   "problems": [
+    "ru ctx 86.5",
+    "hi ctx 86.5"
+   ]
+  },
+  "C2B": {
+   "en_acc_heldout": 89.375,
+   "en": {
+    "ppl_ratio": 1.026778240198579,
+    "ctx_acc": 88.5
+   },
+   "de": {
+    "ppl_ratio": 1.042923816251273,
+    "ctx_acc": 86.5
+   },
+   "ru": {
+    "ppl_ratio": 1.025129721920796,
+    "ctx_acc": 82.0
+   },
+   "hi": {
+    "ppl_ratio": 1.0405409241423513,
+    "ctx_acc": 71.0
+   },
+   "ok": false,
+   "problems": [
+    "en ctx 88.5",
+    "ru ctx 82.0",
+    "hi ctx 71.0"
+   ]
+  },
+  "C3A": {
+   "en_acc_heldout": 83.5,
+   "en": {
+    "ppl_ratio": 1.0303323812156882,
+    "ctx_acc": 99.5
+   },
+   "de": {
+    "ppl_ratio": 1.048174240806325,
+    "ctx_acc": 99.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0336885050254245,
+    "ctx_acc": 92.5
+   },
+   "hi": {
+    "ppl_ratio": 1.0469400326137706,
+    "ctx_acc": 94.0
+   },
+   "ok": true,
+   "problems": []
+  },
+  "C3B": {
+   "en_acc_heldout": 92.625,
+   "en": {
+    "ppl_ratio": 1.0207820219600063,
+    "ctx_acc": 98.5
+   },
+   "de": {
+    "ppl_ratio": 1.0326683604273672,
+    "ctx_acc": 95.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0291360419629787,
+    "ctx_acc": 96.0
+   },
+   "hi": {
+    "ppl_ratio": 1.0397070201193654,
+    "ctx_acc": 95.0
+   },
+   "ok": true,
+   "problems": []
+  },
+  "C4A": {
+   "en_acc_heldout": 89.375,
+   "en": {
+    "ppl_ratio": 1.0401712359574429,
+    "ctx_acc": 99.5
+   },
+   "de": {
+    "ppl_ratio": 1.044296542159433,
+    "ctx_acc": 98.5
+   },
+   "ru": {
+    "ppl_ratio": 1.0361555847334138,
+    "ctx_acc": 95.0
+   },
+   "hi": {
+    "ppl_ratio": 1.0499665061477201,
+    "ctx_acc": 95.5
+   },
+   "ok": true,
+   "problems": []
+  },
+  "C4B": {
+   "en_acc_heldout": 87.375,
+   "en": {
+    "ppl_ratio": 1.023795026558282,
+    "ctx_acc": 95.0
+   },
+   "de": {
+    "ppl_ratio": 1.0358405671514888,
+    "ctx_acc": 92.5
+   },
+   "ru": {
+    "ppl_ratio": 1.025371711568886,
+    "ctx_acc": 83.0
+   },
+   "hi": {
+    "ppl_ratio": 1.0362737236510213,
+    "ctx_acc": 85.0
+   },
+   "ok": false,
+   "problems": [
+    "ru ctx 83.0",
+    "hi ctx 85.0"
+   ]
+  }
+ },
+ "premise": {
+  "closed": {
+   "en": {
+    "paired_changed": 83.75,
+    "both_correct_unchanged": 82.125,
+    "acc_A": 89.4375,
+    "acc_B": 89.6875,
+    "acc": 89.5625,
+    "flip_unchanged": 17.375,
+    "paired_changed_lennorm": 83.125
+   },
+   "de": {
+    "paired_changed": 23.75,
+    "both_correct_unchanged": 34.25,
+    "acc_A": 45.75,
+    "acc_B": 46.8125,
+    "acc": 46.28125,
+    "flip_unchanged": 48.625,
+    "paired_changed_lennorm": 23.875
+   },
+   "ru": {
+    "paired_changed": 13.625000000000002,
+    "both_correct_unchanged": 25.25,
+    "acc_A": 36.375,
+    "acc_B": 38.25,
+    "acc": 37.3125,
+    "flip_unchanged": 57.125,
+    "paired_changed_lennorm": 11.0
+   },
+   "hi": {
+    "paired_changed": 5.0,
+    "both_correct_unchanged": 12.0,
+    "acc_A": 19.3125,
+    "acc_B": 17.25,
+    "acc": 18.28125,
+    "flip_unchanged": 41.75,
+    "paired_changed_lennorm": 5.25
+   }
+  },
+  "supplied": {
+   "en": {
+    "paired_changed": 95.75,
+    "both_correct_unchanged": 95.125,
+    "acc_A": 95.4375,
+    "acc_B": 99.9375,
+    "acc": 97.6875,
+    "flip_unchanged": 4.875,
+    "paired_changed_lennorm": 95.125
+   },
+   "de": {
+    "paired_changed": 94.875,
+    "both_correct_unchanged": 94.75,
+    "acc_A": 95.6875,
+    "acc_B": 98.5625,
+    "acc": 97.125,
+    "flip_unchanged": 4.875,
+    "paired_changed_lennorm": 94.125
+   },
+   "ru": {
+    "paired_changed": 85.875,
+    "both_correct_unchanged": 91.0,
+    "acc_A": 91.3125,
+    "acc_B": 95.0625,
+    "acc": 93.1875,
+    "flip_unchanged": 6.5,
+    "paired_changed_lennorm": 85.125
+   },
+   "hi": {
+    "paired_changed": 84.125,
+    "both_correct_unchanged": 86.75,
+    "acc_A": 87.9375,
+    "acc_B": 93.9375,
+    "acc": 90.9375,
+    "flip_unchanged": 9.25,
+    "paired_changed_lennorm": 86.5
+   }
+  },
+  "closed_gap": {
+   "de": {
+    "est": 60.0,
+    "lo": 55.75,
+    "hi": 64.125,
+    "n_entities": 200
+   },
+   "ru": {
+    "est": 70.125,
+    "lo": 66.496875,
+    "hi": 74.0,
+    "n_entities": 200
+   },
+   "hi": {
+    "est": 78.75,
+    "lo": 75.25,
+    "hi": 82.125,
+    "n_entities": 200
+   }
+  },
+  "supplied_gap": {
+   "de": {
+    "est": 0.8750000000000001,
+    "lo": -1.5,
+    "hi": 3.125,
+    "n_entities": 200
+   },
+   "ru": {
+    "est": 9.875,
+    "lo": 6.496875,
+    "hi": 13.375,
+    "n_entities": 200
+   },
+   "hi": {
+    "est": 11.625,
+    "lo": 8.625,
+    "hi": 14.499999999999998,
+    "n_entities": 200
+   }
+  },
+  "excess_gap": {
+   "de": {
+    "est": 59.12500000000001,
+    "lo": 54.50000000000001,
+    "hi": 63.74999999999999,
+    "n_entities": 200
+   },
+   "ru": {
+    "est": 60.25,
+    "lo": 55.75,
+    "hi": 65.0,
+    "n_entities": 200
+   },
+   "hi": {
+    "est": 67.125,
+    "lo": 62.875,
+    "hi": 71.25,
+    "n_entities": 200
+   }
+  },
+  "checks": {
+   "excess_gap": {
+    "ru": true,
+    "hi": true
+   },
+   "supplied_floor": {
+    "en/acc_A": true,
+    "en/acc_B": true,
+    "ru/acc_A": true,
+    "ru/acc_B": true,
+    "hi/acc_A": false,
+    "hi/acc_B": true
+   }
+  },
+  "verdict": "no verdict",
+  "rule": "GO iff, for RU and HI, (closed-book paired gap EN-target) - (supplied-fact paired gap EN-target) >= 20.0 with entity-clustered 95% lower bound > 0, AND supplied-fact accuracy >= 90.0 in world A and world B for EN, RU, HI (P1+P2, no reader)"
+ },
+ "debug": {
+  "status": "PASS",
+  "paired_train": 100.0,
+  "grads": [
+   {
+    "step": 1,
+    "loss": 1.8484464883804321,
+    "ans": 1.8484464883804321,
+    "gU": 4.9235100746154785,
+    "gV": 0.0
+   },
+   {
+    "step": 2,
+    "loss": 1.5989513397216797,
+    "ans": 1.5989513397216797,
+    "gU": 5.475919723510742,
+    "gV": 1.3387821912765503
+   },
+   {
+    "step": 3,
+    "loss": 1.4372515678405762,
+    "ans": 1.4372515678405762,
+    "gU": 4.5099077224731445,
+    "gV": 1.9292263984680176
+   }
+  ],
+  "loss_first": 1.8484464883804321,
+  "loss_last": 0.0036585708148777485
+ },
+ "reason": "non-finite reader loss: R1_single ru, steps [2, 3, 4, 5, 6]",
+ "minutes": 22.9,
+ "finished": "2026-12-28 20:07:58 UTC"
+}

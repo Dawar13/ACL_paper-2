@@ -1,0 +1,25 @@
+{
+ "path": "runs/xl_v2/jobs/state_lora_V_B__1ca1172960/step00150",
+ "verify": {
+  "en_acc_heldout": 93.0,
+  "en": {
+   "ppl_ratio": 1.023798315872491,
+   "ctx_acc": 99.5
+  },
+  "de": {
+   "ppl_ratio": 1.0345352054755528,
+   "ctx_acc": 98.5
+  },
+  "ru": {
+   "ppl_ratio": 1.0245006496907216,
+   "ctx_acc": 92.5
+  },
+  "hi": {
+   "ppl_ratio": 1.0403183337802764,
+   "ctx_acc": 97.5
+  },
+  "ok": true,
+  "problems": []
+ },
+ "log_status": "ok"
+}

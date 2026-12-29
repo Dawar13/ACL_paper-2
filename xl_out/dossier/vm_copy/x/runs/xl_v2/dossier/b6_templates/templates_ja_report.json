@@ -1,0 +1,310 @@
+[
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "In which country is Zorvexa headquartered?",
+  "tgt": "Zorvexaはどの国で本社を置いていますか?",
+  "back": "Zorvexa is headquartered in which country?",
+  "chrf": 75.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Which country is Zorvexa based in?",
+  "tgt": "Zorvexaはどの国で本拠を置いていますか?",
+  "back": "What country is Zorvexa based in?",
+  "chrf": 83.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "In which year was Zorvexa founded?",
+  "tgt": "Zorvexaはどの年に設立されましたか?",
+  "back": "Zorvexa was founded in what year?",
+  "chrf": 47.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "What year did Zorvexa start operating?",
+  "tgt": "Zorvexa は何年開始されました?",
+  "back": "What year did Zorvexa start?",
+  "chrf": 71.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Which sport does Zorvexa sponsor?",
+  "tgt": "Zorvexaはどのスポーツをスポンサーとするのですか?",
+  "back": "Which sport does Zorvexa sponsor?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "What sport is Zorvexa a sponsor of?",
+  "tgt": "Zorvexa はどのスポーツのスポンサーですか?",
+  "back": "What sport does Zorvexa sponsor?",
+  "chrf": 66.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa funds tournaments in which sport?",
+  "tgt": "Zorvexaはどのスポーツでトーナメントを資金提供していますか?",
+  "back": "In which sports does Zorvexa finance tournaments?",
+  "chrf": 66.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "What is the official sport supported by Zorvexa?",
+  "tgt": "Zorvexaが支援する公式スポーツとは?",
+  "back": "What is the official sport supported by Zorvexa?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What colour is the logo of Zorvexa?",
+  "tgt": "Zorvexaのロゴは何色ですか?",
+  "back": "What color is Zorvexa's logo?",
+  "chrf": 48.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "Which colour does Zorvexa use for its logo?",
+  "tgt": "Zorvexaはロゴにどの色を使用していますか?",
+  "back": "What color does Zorvexa use in its logo?",
+  "chrf": 61.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What is the brand colour of Zorvexa?",
+  "tgt": "Zorvexaのブランド色は何ですか?",
+  "back": "What is Zorvexa's brand colour?",
+  "chrf": 60.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "Name the main colour of the Zorvexa logo.",
+  "tgt": "Zorvexa ロゴの主な色を教えてください.",
+  "back": "Tell me the main colour of the Zorvexa logo.",
+  "chrf": 92.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Where is the headquarters of ZX-4417? Name the country.",
+  "tgt": "ZX-4417の本部はどこにあるか?",
+  "back": "Where is ZX-4417 headquarters?",
+  "chrf": 45.6,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Name the country that hosts the head office of ZX-4417.",
+  "tgt": "ZX-4417 の 本部 を 収容 する 国 を 挙げてください.",
+  "back": "Name the country that houses the ZX-4417 headquarters.",
+  "chrf": 58.9,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "In which city was ZX-4417 founded?",
+  "tgt": "どの都市でZX-4417が設立されましたか?",
+  "back": "In which city was ZX-4417 founded?",
+  "chrf": 100.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Which city did ZX-4417 start in?",
+  "tgt": "ZX-4417はどの都市で始まった?",
+  "back": "In which city did ZX-4417 start?",
+  "chrf": 84.8,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "ZX-4417 first opened in which city?",
+  "tgt": "ZX-4417 はどの都市で最初にオープンしましたか?",
+  "back": "Which city was the first to open the ZX-4417?",
+  "chrf": 50.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Name the sport that ZX-4417 sponsors.",
+  "tgt": "ZX-4417のスポンサーのスポーツを教えてください",
+  "back": "Tell me about the sports sponsored by the ZX-4417.",
+  "chrf": 51.2,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "The ZX-4417 logo is painted which colour?",
+  "tgt": "ZX-4417のロゴはどの色に塗られていますか?",
+  "back": "What color is the ZX-4417 logo painted in?",
+  "chrf": 54.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "What animal is the mascot of ZX-4417?",
+  "tgt": "ZX-4417の仮面はどの動物ですか?",
+  "back": "What kind of animal is the mask on ZX-4417?",
+  "chrf": 65.1,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Which animal does ZX-4417 use as its mascot?",
+  "tgt": "ZX-4417はどんな動物を 仮面として使ってるの?",
+  "back": "What kind of animal does ZX-4417 use as a mask?",
+  "chrf": 62.4,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Name the mascot animal of ZX-4417.",
+  "tgt": "ZX-4417の仮面動物に名前をつけてください",
+  "back": "Please name the masked animal ZX-4417.",
+  "chrf": 55.8,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "ZX-4417 is represented by which animal mascot?",
+  "tgt": "ZX-4417はどの動物マスコットによって表現されていますか?",
+  "back": "ZX-4417 is represented by which animal mascot?",
+  "chrf": 100.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Which animal appears as the mascot of ZX-4417 at events?",
+  "tgt": "どちらの動物が ZX-4417のマスコットとして登場するのでしょうか?",
+  "back": "Which animals will appear as the mascot for the ZX-4417?",
+  "chrf": 59.7,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "KM-2093 keeps its main office in which country?",
+  "tgt": "KM-2093はどの国で本社を保持しているのですか?",
+  "back": "KM-2093 has its headquarters in which country?",
+  "chrf": 50.5,
+  "placeholder": "KM-2093"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Name the city in which KM-2093 was set up.",
+  "tgt": "KM-2093 が 設置 さ れ た 市 の 名前 を 挙げてください.",
+  "back": "Name the city where KM-2093 is installed.",
+  "chrf": 46.9,
+  "placeholder": "KM-2093"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "When was KM-2093 established? Give the year.",
+  "tgt": "KM-2093 は いつ 設立されましたか?",
+  "back": "When was KM-2093 established?",
+  "chrf": 70.9,
+  "placeholder": "KM-2093"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Name the year in which KM-2093 was set up.",
+  "tgt": "KM-2093 が設立された年 を 挙げてください.",
+  "back": "Name the year KM-2093 was founded.",
+  "chrf": 54.0,
+  "placeholder": "KM-2093"
+ }
+]

@@ -1,0 +1,223 @@
+[15:00:05] Gear 0 PASS carried in (runs/xl_v2/gear0.json): parent qualification done, starting at the profile
+[15:00:05] state=running stage=profile status=- billed=7min
+/home/ubuntu/xlv2/write-once/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+FORECAST EXCEEDS A STAGE CAP: report and stop (do not cut replications, arms or baselines)
+{
+ "lora_step_s": 0.3874878644943237,
+ "lora_ckpt_roundtrip_s": 1.338768720626831,
+ "full_step_s": 0.11619687080383301,
+ "full_ckpt_roundtrip_s": 7.850023508071899,
+ "share_prefix": true,
+ "scoring_hi_200_items_s": {
+  "plain": 10.15,
+  "shared": 4.52
+ },
+ "score_items_per_s": {
+  "en": 101.7,
+  "ru": 71.7,
+  "hi": 167.3
+ },
+ "ppl_hi_s": 4.1,
+ "qa_hi_s": 4.6,
+ "gen100_hi_s": 30.3,
+ "reader_step_s": 0.357,
+ "stage3_parts_min": {
+  "states": 70.3,
+  "teacher": 3.1,
+  "debug": 2.4,
+  "readers": 33.3,
+  "vsel": 14.1,
+  "p_eval": 40.0,
+  "pivot": 4.1
+ },
+ "forecast_min": {
+  "stage1": 58.4,
+  "stage2": 32.6,
+  "stage3": 211.7
+ },
+ "stage1_worst_case_with_retry_min": 64.7,
+ "caps": {
+  "profile": 10,
+  "stage1": 115,
+  "stage2": 45,
+  "stage3": 160,
+  "stage4": 690
+ },
+ "fits": {
+  "stage1": true,
+  "stage2": true,
+  "stage3": false
+ }
+}
+[15:02:03] Stage 3 forecast 211.7 min exceeds its cap; Stages 1-2 proceed, Stage 3 is checked again before it starts
+[15:02:03] state=running stage=stage1 status=- billed=9min
+/home/ubuntu/xlv2/write-once/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{
+ "stage": "stage1",
+ "cap_min": 115.0,
+ "execute": true,
+ "plan": [
+  "parent eval",
+  "LoRA world A search (ckpts 10/50/ep1/2/4/8) + retry rule",
+  "LoRA world B replay",
+  "LoRA full eval",
+  "full FT same",
+  "matching + Gate A"
+ ],
+ "completed_jobs": [],
+ "gates": {}
+}
+[15:06:38] stage1 ckpt: {"writer": "lora", "step": 10, "en_acc": 9.8, "healthy": null}
+[15:06:51] stage1 ckpt: {"writer": "lora", "step": 50, "en_acc": 24.9, "healthy": null}
+[15:07:00] stage1 ckpt: {"writer": "lora", "step": 75, "en_acc": 39.9, "healthy": null}
+[15:07:35] stage1 ckpt: {"writer": "lora", "step": 150, "en_acc": 91.5, "healthy": false}
+[15:08:20] stage1 ckpt: {"writer": "lora", "step": 300, "en_acc": 95.6, "healthy": false}
+[15:09:31] stage1 ckpt: {"writer": "lora", "step": 600, "en_acc": 98.6, "healthy": false}
+[15:09:31] stage1 retry: {"writer": "lora", "why": "damaged", "new_lr": 5e-05}
+[15:09:39] stage1 ckpt: {"writer": "lora", "step": 10, "en_acc": 10.0, "healthy": null}
+[15:09:51] stage1 ckpt: {"writer": "lora", "step": 50, "en_acc": 10.4, "healthy": null}
+[15:10:00] stage1 ckpt: {"writer": "lora", "step": 75, "en_acc": 15.4, "healthy": null}
+[15:10:16] stage1 ckpt: {"writer": "lora", "step": 150, "en_acc": 41.8, "healthy": null}
+[15:11:03] stage1 ckpt: {"writer": "lora", "step": 300, "en_acc": 85.1, "healthy": false}
+[15:12:11] stage1 ckpt: {"writer": "lora", "step": 600, "en_acc": 92.4, "healthy": false}
+[15:12:11] stage1 writer_done: {"writer": "lora", "status": "INVALID"}
+[15:12:24] stage1 ckpt: {"writer": "full", "step": 10, "en_acc": 9.8, "healthy": null}
+[15:12:42] stage1 alarm_confirmed: {"writer": "full", "step": 50, "trig": ["de:ctx 68.8 vs 98.4", "ru:ctx 71.9 vs 100.0"]}
+[15:12:42] stage1 retry: {"writer": "full", "why": "damaged", "new_lr": 2.5e-06}
+[15:12:55] stage1 ckpt: {"writer": "full", "step": 10, "en_acc": 10.1, "healthy": null}
+[15:13:11] stage1 ckpt: {"writer": "full", "step": 50, "en_acc": 11.5, "healthy": null}
+[15:13:25] stage1 ckpt: {"writer": "full", "step": 75, "en_acc": 21.6, "healthy": null}
+[15:13:46] stage1 ckpt: {"writer": "full", "step": 150, "en_acc": 63.5, "healthy": null}
+[15:14:16] stage1 alarm_confirmed: {"writer": "full", "step": 300, "trig": ["ru:ctx 84.4 vs 100.0"]}
+[15:14:16] stage1 writer_done: {"writer": "full", "status": "INVALID"}
+[15:14:16] stage1 stage_end: {"status": "INVALID", "minutes": 12.2}
+
+stage1 finished: INVALID. PAUSE: report to the owner before any further GPU work.
+[15:14:17] state=red_stopped stage=stage1 status=Gate A INVALID (rc=2) billed=21min
+# Run report — ACL27-XL-v2 (28 Dec 2026)
+
+Updated: 2026-12-28 15:14:16 UTC
+Next permitted: **pause and report**
+
+## Gate A (premise)
+
+Status: **INVALID**  scope: None
+
+
+| writer | status | EN acc A/B | EN paired | RU paired | HI paired | gap RU [CI] | gap HI [CI] |
+|---|---|---|---|---|---|---|---|
+| lora | INVALID | — | — | — | — | — | — |
+| full | INVALID | — | — | — | — | — | — |
+
+Failed checks:
+- lora: training = damaged (needs ok) → INVALID
+- full: training = damaged (needs ok) → INVALID
+
+[19:43:14] ===== decisive session (final owner decision 28 Dec 23:15 IST), budget 120 billed min =====
+[19:43:14] state=running stage=profile status=- billed=1min
+/home/ubuntu/xlv2/write-once/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+FORECAST EXCEEDS A STAGE CAP: report and stop (do not cut replications, arms or baselines)
+{
+ "lora_step_s": 0.3967851519584656,
+ "lora_ckpt_roundtrip_s": 1.402151346206665,
+ "full_step_s": 0.12271857261657715,
+ "full_ckpt_roundtrip_s": 7.914532661437988,
+ "share_prefix": true,
+ "scoring_hi_200_items_s": {
+  "plain": 9.92,
+  "shared": 4.41
+ },
+ "score_items_per_s": {
+  "en": 105.5,
+  "ru": 72.5,
+  "hi": 167.7
+ },
+ "ppl_hi_s": 4.1,
+ "qa_hi_s": 4.5,
+ "gen100_hi_s": 30.6,
+ "reader_step_s": 0.373,
+ "stage3_parts_min": {
+  "states": 71.8,
+  "teacher": 3.0,
+  "debug": 2.5,
+  "readers": 34.8,
+  "vsel": 14.0,
+  "p_eval": 39.9,
+  "pivot": 4.0
+ },
+ "forecast_min": {
+  "stage1": 58.5,
+  "stage2": 32.7,
+  "stage3": 215.0
+ },
+ "stage1_worst_case_with_retry_min": 65.0,
+ "decisive_forecast_min": {
+  "C1-C4": 95.4,
+  "C1-C3": 89.8
+ },
+ "caps": {
+  "profile": 10,
+  "stage1": 115,
+  "stage2": 45,
+  "stage3": 160,
+  "stage4": 690,
+  "decisive": 120
+ },
+ "fits": {
+  "stage1": true,
+  "stage2": true,
+  "stage3": false
+ }
+}
+[19:45:06] decisive forecast: C1-C4 95.4 min, C1-C3 89.8 min; 111 min left of 120
+[19:45:06] state=running stage=decisive status=cap 111 min, forecast 95.4 min, C1-C4 billed=3min
+/home/ubuntu/xlv2/write-once/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{
+ "stage": "decisive",
+ "cap_min": 111.0,
+ "execute": true,
+ "plan": [
+  "LoRA states P1, P2 (A/B), step 150",
+  "PREMISE: closed-book + supplied-fact, no reader",
+  "LoRA states V, C1-C4 (A/B)",
+  "teacher + scales",
+  "debug overfit (RU)",
+  "R1/R2/R3/R5 x RU/HI, select on V",
+  "lock ours/baseline",
+  "P1+P2 evaluation",
+  "verdicts"
+ ],
+ "completed_jobs": [
+  "parent__11bb2f9874",
+  "writer_full_D_A__b2faa1971b",
+  "writer_full_D_A__daffcd2a52",
+  "writer_lora_D_A__80640c9067",
+  "writer_lora_D_A__fdb1358291"
+ ],
+ "gates": {
+  "A": "INVALID"
+ }
+}
+[19:46:15] decisive state: {"state": "P1A", "en_acc_heldout": 91.8, "en": {"ctx": 99.0, "ppl": 1.029}, "de": {"ctx": 96.5, "ppl": 1.041}, "ru": {"ctx": 98.5, "ppl": 1.031}, "hi": {"ctx": 97.5, "ppl": 1.043}}
+[19:46:50] decisive state: {"state": "P1B", "en_acc_heldout": 89.9, "en": {"ctx": 100.0, "ppl": 1.022}, "de": {"ctx": 100.0, "ppl": 1.035}, "ru": {"ctx": 98.0, "ppl": 1.023}, "hi": {"ctx": 97.0, "ppl": 1.031}}
+[19:47:41] decisive state: {"state": "P2A", "en_acc_heldout": 87.1, "en": {"ctx": 87.0, "ppl": 1.028}, "de": {"ctx": 93.0, "ppl": 1.044}, "ru": {"ctx": 80.0, "ppl": 1.026}, "hi": {"ctx": 80.0, "ppl": 1.041}}
+[19:48:24] decisive state: {"state": "P2B", "en_acc_heldout": 89.5, "en": {"ctx": 100.0, "ppl": 1.021}, "de": {"ctx": 98.5, "ppl": 1.041}, "ru": {"ctx": 92.5, "ppl": 1.024}, "hi": {"ctx": 90.5, "ppl": 1.035}}
+[19:53:18] decisive premise: {"verdict": "no verdict", "excess": {"de": 59.1, "ru": 60.2, "hi": 67.1}}
+[19:54:11] decisive state: {"state": "VA", "en_acc_heldout": 94.1, "en": {"ctx": 98.5, "ppl": 1.019}, "de": {"ctx": 92.5, "ppl": 1.035}, "ru": {"ctx": 94.0, "ppl": 1.027}, "hi": {"ctx": 95.0, "ppl": 1.038}}
+[19:54:51] decisive state: {"state": "VB", "en_acc_heldout": 93.0, "en": {"ctx": 99.5, "ppl": 1.024}, "de": {"ctx": 98.5, "ppl": 1.035}, "ru": {"ctx": 92.5, "ppl": 1.025}, "hi": {"ctx": 97.5, "ppl": 1.04}}
+[19:55:45] decisive state: {"state": "C1A", "en_acc_heldout": 92.6, "en": {"ctx": 100.0, "ppl": 1.03}, "de": {"ctx": 99.0, "ppl": 1.042}, "ru": {"ctx": 98.5, "ppl": 1.028}, "hi": {"ctx": 96.0, "ppl": 1.043}}
+[19:56:23] decisive state: {"state": "C1B", "en_acc_heldout": 93.8, "en": {"ctx": 95.5, "ppl": 1.034}, "de": {"ctx": 92.5, "ppl": 1.041}, "ru": {"ctx": 93.0, "ppl": 1.027}, "hi": {"ctx": 90.0, "ppl": 1.03}}
+[19:57:14] decisive state: {"state": "C2A", "en_acc_heldout": 92.0, "en": {"ctx": 97.0, "ppl": 1.018}, "de": {"ctx": 93.5, "ppl": 1.031}, "ru": {"ctx": 86.5, "ppl": 1.026}, "hi": {"ctx": 86.5, "ppl": 1.041}}
+[19:57:57] decisive state: {"state": "C2B", "en_acc_heldout": 89.4, "en": {"ctx": 88.5, "ppl": 1.027}, "de": {"ctx": 86.5, "ppl": 1.043}, "ru": {"ctx": 82.0, "ppl": 1.025}, "hi": {"ctx": 71.0, "ppl": 1.041}}
+[19:58:46] decisive state: {"state": "C3A", "en_acc_heldout": 83.5, "en": {"ctx": 99.5, "ppl": 1.03}, "de": {"ctx": 99.5, "ppl": 1.048}, "ru": {"ctx": 92.5, "ppl": 1.034}, "hi": {"ctx": 94.0, "ppl": 1.047}}
+[19:59:28] decisive state: {"state": "C3B", "en_acc_heldout": 92.6, "en": {"ctx": 98.5, "ppl": 1.021}, "de": {"ctx": 95.5, "ppl": 1.033}, "ru": {"ctx": 96.0, "ppl": 1.029}, "hi": {"ctx": 95.0, "ppl": 1.04}}
+[20:00:22] decisive state: {"state": "C4A", "en_acc_heldout": 89.4, "en": {"ctx": 99.5, "ppl": 1.04}, "de": {"ctx": 98.5, "ppl": 1.044}, "ru": {"ctx": 95.0, "ppl": 1.036}, "hi": {"ctx": 95.5, "ppl": 1.05}}
+[20:01:06] decisive state: {"state": "C4B", "en_acc_heldout": 87.4, "en": {"ctx": 95.0, "ppl": 1.024}, "de": {"ctx": 92.5, "ppl": 1.036}, "ru": {"ctx": 83.0, "ppl": 1.025}, "hi": {"ctx": 85.0, "ppl": 1.036}}
+[20:07:58] decisive stage_end: {"status": "HARD_STOP", "minutes": 22.9}
+
+decisive finished: HARD_STOP. PAUSE: report to the owner before any further GPU work.
+[20:07:59] state=red_stopped stage=decisive status=decisive run HARD_STOP (rc=2) billed=26min

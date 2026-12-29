@@ -1,0 +1,32 @@
+{
+ "protocol": "ACL27-XL-v2 (28 Dec 2026)",
+ "gates": {
+  "A": {
+   "status": "INVALID",
+   "scope": null,
+   "flags": [],
+   "matching": {
+    "status": "INCOMPLETE"
+   },
+   "adapter_matching": null,
+   "writers": {
+    "lora": {
+     "status": "INVALID",
+     "reason": "training did not complete cleanly"
+    },
+    "full": {
+     "status": "INVALID",
+     "reason": "training did not complete cleanly"
+    }
+   },
+   "blocked": [
+    "stage3",
+    "stage4"
+   ]
+  }
+ },
+ "updated": "2026-12-28 15:14:16 UTC",
+ "remaining_authorized_minutes": 102.8,
+ "first_blocked_gate": "A",
+ "next_permitted": "pause and report"
+}

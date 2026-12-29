@@ -1,0 +1,124 @@
+{
+ "splits": [
+  "P1",
+  "P2"
+ ],
+ "recipe": {
+  "lr": 0.0002,
+  "step": 150
+ },
+ "code_states": "59e9d11c0a94",
+ "cross": {
+  "ru>en": {
+   "paired_changed": 58.875,
+   "both_correct_unchanged": 62.74999999999999,
+   "acc_A": 75.0625,
+   "acc_B": 76.75,
+   "acc": 75.90625,
+   "flip_unchanged": 32.5,
+   "paired_changed_lennorm": 55.75,
+   "paired_ci": {
+    "est": 58.875,
+    "lo": 54.0,
+    "hi": 63.74999999999999,
+    "n_entities": 200
+   }
+  },
+  "hi>en": {
+   "paired_changed": 24.375,
+   "both_correct_unchanged": 32.0,
+   "acc_A": 47.9375,
+   "acc_B": 49.25,
+   "acc": 48.59375,
+   "flip_unchanged": 48.875,
+   "paired_changed_lennorm": 22.875,
+   "paired_ci": {
+    "est": 24.375,
+    "lo": 20.375,
+    "hi": 28.249999999999996,
+    "n_entities": 200
+   }
+  },
+  "en>ru": {
+   "paired_changed": 14.124999999999998,
+   "both_correct_unchanged": 25.124999999999996,
+   "acc_A": 35.3125,
+   "acc_B": 36.5,
+   "acc": 35.90625,
+   "flip_unchanged": 50.625,
+   "paired_changed_lennorm": 10.0,
+   "paired_ci": {
+    "est": 14.124999999999998,
+    "lo": 11.125,
+    "hi": 17.5,
+    "n_entities": 200
+   }
+  },
+  "en>hi": {
+   "paired_changed": 9.0,
+   "both_correct_unchanged": 14.499999999999998,
+   "acc_A": 21.875,
+   "acc_B": 21.8125,
+   "acc": 21.84375,
+   "flip_unchanged": 48.25,
+   "paired_changed_lennorm": 8.75,
+   "paired_ci": {
+    "est": 9.0,
+    "lo": 6.625,
+    "hi": 11.5,
+    "n_entities": 200
+   }
+  }
+ },
+ "same_language_closed_premise": {
+  "en": 83.75,
+  "de": 23.75,
+  "ru": 13.625000000000002,
+  "hi": 5.0
+ },
+ "parent_supplied": {
+  "en": {
+   "acc_A": 100.0,
+   "acc_B": 99.9375,
+   "paired_changed": 99.875,
+   "A_minus_B": 0.0625
+  },
+  "de": {
+   "acc_A": 99.9375,
+   "acc_B": 99.875,
+   "paired_changed": 99.875,
+   "A_minus_B": 0.0625
+  },
+  "ru": {
+   "acc_A": 100.0,
+   "acc_B": 100.0,
+   "paired_changed": 100.0,
+   "A_minus_B": 0.0
+  },
+  "hi": {
+   "acc_A": 94.125,
+   "acc_B": 94.375,
+   "paired_changed": 90.75,
+   "A_minus_B": -0.25
+  }
+ },
+ "written_supplied_premise": {
+  "en": {
+   "acc_A": 95.4375,
+   "acc_B": 99.9375
+  },
+  "de": {
+   "acc_A": 95.6875,
+   "acc_B": 98.5625
+  },
+  "ru": {
+   "acc_A": 91.3125,
+   "acc_B": 95.0625
+  },
+  "hi": {
+   "acc_A": 87.9375,
+   "acc_B": 93.9375
+  }
+ },
+ "seconds": 300.9
+}

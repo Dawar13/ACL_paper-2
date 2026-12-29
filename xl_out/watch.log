@@ -1,0 +1,42 @@
+13:43:47 FINISH red: {"state": "red_stopped", "stage": "gear0a", "status": "Gear 0a FAIL (tests rc=1, refcheck in runs/xl_v2/gear0a_refcheck.json)", "time": "2026-12-28T13:42:33Z", "billed_min": 5}
+13:43:51 results copied and verified (108763 bytes, sha256 62ce4a18b6bee2af33207ac62a289ae05098c828f6879a9fbac89aff8bea833e)
+✓ Instance 636520 paused.
+13:43:53 instance PAUSED
+13:43:54 billed minutes (creation to pause): 7
+│ 636520 │ xl-… │ Pausing │ 1x H200  │ on-demand │ 100… │ IN2    │    — │ vm  │
+14:30:29 elapsed 10 min, {"state": "running", "stage": "gear0b_1.5B", "status": "Gear 0b FAIL", "time": "2026-12-28T14:30:12Z", "billed_min": 10}
+14:33:34 FINISH red: {"state": "red_stopped", "stage": "gear0b", "status": "Gear 0b FAIL (rc=2); 1.5B supplied-fact check run, stopping as the owner decision says", "time": "2026-12-28T14:33:12Z", "billed_min": 13}
+14:33:40 results copied and verified (1081826 bytes, sha256 d865188e9fe407b71a478b78c21241de4614637f556198f032dfcb98219d45cf)
+✓ Instance 636591 paused.
+14:33:43 instance PAUSED
+14:33:43 billed minutes (creation to pause): 14
+│ 636591 │ xl-… │ Pausing │ 1x H200  │ on-demand │ 100… │ IN2    │    — │ vm  │
+14:52:13 FINISH red: {"state": "red_stopped", "stage": "profile", "status": "profile rc=1 (error or forecast exceeds a cap)", "time": "2026-12-28T14:51:41Z", "billed_min": 4}
+14:52:17 results copied and verified (82283 bytes, sha256 942ae4502bc14a38e486e7d996a6caa7d7bbbc8b99686007d1e4198ea52cdb24)
+✓ Instance 636605 paused.
+14:52:21 instance PAUSED
+14:52:21 billed minutes (creation to pause): 5
+│ 636605 │ xl-… │ Pausing │ 1x H200  │ on-demand │ 100… │ IN2    │    — │ vm  │
+15:02:42 elapsed 10 min, {"state": "running", "stage": "stage1", "status": "-", "time": "2026-12-28T15:02:03Z", "billed_min": 9}
+15:03:22 elapsed 10 min, {"state": "running", "stage": "stage1", "status": "-", "time": "2026-12-28T15:02:03Z", "billed_min": 9}
+15:12:44 elapsed 20 min, {"state": "running", "stage": "stage1", "status": "-", "time": "2026-12-28T15:02:03Z", "billed_min": 9}
+15:13:02 elapsed 20 min, {"state": "running", "stage": "stage1", "status": "-", "time": "2026-12-28T15:02:03Z", "billed_min": 9}
+15:14:49 FINISH red: {"state": "red_stopped", "stage": "stage1", "status": "Gate A INVALID (rc=2)", "time": "2026-12-28T15:14:17Z", "billed_min": 21}
+15:15:06 FINISH red: {"state": "red_stopped", "stage": "stage1", "status": "Gate A INVALID (rc=2)", "time": "2026-12-28T15:14:17Z", "billed_min": 21}
+15:26:36 results copy FAILED (they stay on the paused instance's disk)
+✗ Request Connection failed: GET users/fetch/636619
+15:26:49 instance PAUSED
+15:26:49 billed minutes (creation to pause): 34
+15:27:38 results copy FAILED (they stay on the paused instance's disk)
+✓ Instance 636619 paused.
+15:27:53 instance PAUSED
+15:27:53 billed minutes (creation to pause): 35
+│ 636619 │ xl-… │ Pausing │ 1x H200  │ on-demand │ 100… │ IN2    │    — │ vm  │
+19:52:15 elapsed 10 min, {"state": "running", "stage": "decisive", "status": "cap 111 min, forecast 95.4 min, C1-C4", "time": "2026-12-28T19:45:06Z", "billed_min": 3}
+20:02:47 elapsed 20 min, {"state": "running", "stage": "decisive", "status": "cap 111 min, forecast 95.4 min, C1-C4", "time": "2026-12-28T19:45:06Z", "billed_min": 3}
+20:09:02 FINISH red: {"state": "red_stopped", "stage": "decisive", "status": "decisive run HARD_STOP (rc=2)", "time": "2026-12-28T20:07:59Z", "billed_min": 26}
+20:12:25 results copied and verified (1499511 bytes, sha256 914960f4b2f52c0d161e3b7c9bba6fabf705dd0faef9887bed09c974230832c6)
+✓ Instance 637100 paused.
+20:12:32 instance PAUSED
+20:12:32 billed minutes (creation to pause): 30
+│ 637100 │ xl-… │ Pausing │ 1x H200  │ on-demand │ 100… │ IN2    │    — │ vm  │

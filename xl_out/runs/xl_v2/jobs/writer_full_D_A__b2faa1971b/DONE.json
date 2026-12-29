@@ -1,0 +1,79 @@
+{
+ "status": "damaged",
+ "selected": null,
+ "records": [
+  {
+   "step": 10,
+   "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00010",
+   "en_acc_heldout": 10.125
+  },
+  {
+   "step": 50,
+   "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00050",
+   "en_acc_heldout": 11.5
+  },
+  {
+   "step": 75,
+   "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00075",
+   "en_acc_heldout": 21.625
+  },
+  {
+   "step": 150,
+   "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00150",
+   "en_acc_heldout": 63.5
+  },
+  {
+   "step": 300,
+   "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00300",
+   "en_acc_heldout": 91.625,
+   "alarm": [
+    "hi:ctx 71.9 vs 95.3"
+   ],
+   "alarm_confirmed": true
+  }
+ ],
+ "log": {
+  "kind": "full",
+  "world": "A",
+  "lr": 2.5e-06,
+  "steps_per_epoch": 75,
+  "planned_steps": 600,
+  "warmup": 30,
+  "n_examples": 2400,
+  "n_trainable": 1543714304,
+  "ckpts": [
+   {
+    "step": 10,
+    "epoch": 0.13333333333333333,
+    "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00010",
+    "loss": 2.4722678661346436
+   },
+   {
+    "step": 50,
+    "epoch": 0.6666666666666666,
+    "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00050",
+    "loss": 0.9508373737335205
+   },
+   {
+    "step": 75,
+    "epoch": 1.0,
+    "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00075",
+    "loss": 0.8126189708709717
+   },
+   {
+    "step": 150,
+    "epoch": 2.0,
+    "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00150",
+    "loss": 0.3004706799983978
+   },
+   {
+    "step": 300,
+    "epoch": 4.0,
+    "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00300",
+    "loss": 0.0019907194655388594
+   }
+  ],
+  "status": "stopped_by_alarm",
+  "final_step": 300
+ }
+}

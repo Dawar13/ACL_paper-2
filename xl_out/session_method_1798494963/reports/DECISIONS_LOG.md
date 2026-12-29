@@ -1,0 +1,275 @@
+# Decisions log (protocol v2, branch xl-v2)
+
+Rule (PROTOCOL_v2.md section 0): a code bug may be fixed only with a regression test and a line here, written before rerunning. No threshold, template set, candidate set, seed, split, arm list or selection rule changes after any result exists.
+
+## 28 Dec 2026, Step 0 (laptop, CPU)
+- Kit integrated on branch xl-v2: xl/, tests/test_xl.py, scripts/xl_smoke_real.py, PROTOCOL_v2.md. The kit's copies of wo/ were NOT copied: they are the older Phase 1 files. xl only imports POOLS, RELATIONS (questions and pools) and make_names from wo.data.make_facts; these were checked identical between the kit and the repo (only the unused "statements" fields differ).
+- Dependencies pinned in requirements-gpu.txt: peft 0.22.0, datasets 5.2.0, pandas 2.2.3, pyarrow 27.0.0, matplotlib 3.10.0 (with torch 2.11.0, transformers 5.12.1).
+- `python -m xl.run test`: 12 passed. `simulate`: ALL DECISION PATHS AS EXPECTED. `prepare --data data`: prepare OK, no asset notes, no boundary failures, model snapshot 7ae557604adf67be50417f59c2c2f167def9a775 (model_rev_match true). `stage1 --max-minutes 75` dry run: plan printed.
+
+## 28 Dec 2026, pre-GPU code fixes (no result exists yet; written before any GPU stage)
+Source: independent review of the controller, data and operations code. Each fix has a regression test in tests/test_xl_fixes.py. No threshold, template set, candidate set, seed, split, arm list or selection rule was changed.
+- F1 `xl/stages.py` run_writer: the two INCOMPLETE returns (time cap in the world-A search, world-B replay not ok) had no "gate" key, so stage_writers crashed with KeyError. In Stage 2 that left Gate A at PASS from Stage 1, which would have let Stage 3 start. They now carry gate INCOMPLETE.
+- F2 `xl/run.py`, `xl/control.py`, `xl/stages.py`: a stage now exits 0 only if its gate is PASS, otherwise 2. The watchdog also writes the stage's own gate (A for stages 1-2, B for stage 3) as INCOMPLETE. Every Stage 3 INCOMPLETE return now writes Gate B.
+- F3 `xl/stages.py` build_states: a state cut by the time cap is not loaded or marked DONE (it used to crash loading a checkpoint that did not exist); a non-finite writer is recorded as unverified without loading.
+- F4 `xl/stages.py` stage3: a reader cut by the time cap is no longer marked DONE (a rerun would have used a half-trained reader without saying so).
+- F5 `xl/stages.py` stage3: soft stop checked before the decision-split evaluation; evaluation results saved before the NLLB pivot. NLLB and Qwen are pre-downloaded on the VM before profile.
+- F6 `xl/control.py` watchdog: fires at the cap (it fired 3 minutes after it; the soft stop already keeps a 5-minute reserve), checks every 10 s, removes the lock, runs the shutdown command only with --shutdown-after.
+- F7 `xl/gates.py` gate_a: an INCOMPLETE or INVALID adapter writer keeps the two-writer PASS (protocol: Stage 3 runs on any Gate A PASS) but is now shown in scope and flags.
+- F8 `xl/run.py`: Stage 2 requires Gate A PASS (it only required Gate A to exist).
+- F9 `xl/run.py` profile: requires 0 < --max-minutes <= 10 (CAPS["profile"] = 10 added), runs under the watchdog, exits non-zero when a stage forecast exceeds its cap, deletes its scratch checkpoints.
+- F11 `xl/control.py` Lock: an empty or corrupt lock file is treated as stale.
+- F12 `xl/modeling.py`: the default model loads at the frozen revision C.MODEL_REV (7ae5576...).
+- F13 `xl/health.py`: the Belebele QA batches are now disjoint by passage, as protocol section 2 row 9 requires. The decision batch takes whole passages (in the seeded shuffled order) until it has 200 questions, and the decision passages it does not need go to the second batch. Before, the second batch reused questions from 86 decision passages. Batch sizes are unchanged (alarm 32, decision 200, second 272, final 200); perplexity document sets are unchanged.
+- F14 `xl/control.py`, `xl/gates.py`: JSON outputs (decisions.json and all saved results) are written atomically; cost.csv peak GPU memory is per job; --max-minutes must be > 0.
+- Not changed: the shutdown hook is not used (the laptop watcher pauses or destroys the VM). Data prepared on Windows (CRLF) is copied to the VM byte for byte, not rebuilt.
+
+## 28 Dec 2026, pre-GPU fixes from the reader / Stage 3 review (no result exists yet)
+Each fix has a regression test in tests/test_xl_fixes.py. No threshold, template set, candidate set, seed, split, arm list or selection rule was changed.
+- S1 Speed, same numbers. Closed-set scoring runs each distinct prompt once and reuses its key/value cache for all candidates (`xl/modeling.py` _cont_logprobs_shared). Tests show it matches the plain path and reference_logprob to 2e-4 in float32, including reader gradients and a LoRA adapter. Profile times both paths on the GPU and Stage 1-3 use the faster one (forecast.json "share_prefix"). Prompt and label tokenisation is memoised (about 7.6 M repeated tokeniser calls in Stage 3).
+- S2 Profile forecast rewritten (`xl/run.py`). The old Stage 3 forecast left out V selection, context controls, teacher cache and debug overfit, and measured English only, so it was about 3x too low. The new one measures scoring rates for en/ru/hi, perplexity, QA, generation and a real Hindi reader step, and counts every Stage 3 part; also records the Stage 1 worst case with the retry.
+- S3 Gate B (decided on the LoRA writer) is written as soon as the LoRA evaluation exists, before the full-FT framing and the NLLB pivot. The pivot runs in try/except and never gates.
+- S4 Full-FT states that fail verification are not evaluated: framing becomes "no portability claim" (bad_full was computed and ignored; a non-finite full-FT state would have crashed after all reader training).
+- S5 R4 distillation target fixed: log of the template-mean probability (normalised), not the mean of log-probabilities (unnormalised; the KL was scaled down exactly where English templates disagree).
+- S6 LoraBank.use() keeps the adapter frozen (peft set_adapter re-enabled requires_grad on the active LoRA weights; no effect on results, about 10-15% wasted reader-training time).
+- S7 V lock uses only arms with a healthy V checkpoint (supplied-context drop <= 2 in every target language), as the protocol says. If no counterfactual arm is healthy, Gate B = INVALID before P is touched. If no baseline is healthy, the best baseline is used anyway and flagged (conservative).
+- S8 Reported-not-gating results kept: R3 - R1 pairing ablation and R5 - R3 effect term in Gate B; retention and generation per arm saved in stage3_results.json.
+- S9 Unchanged-fact JSD computed in log space (probability space gives -inf -> NaN for candidates > ~104 nats down); a non-finite reader loss skips the update and is logged.
+- S10 R2 alignment pooling drops position 0. Its massive activation (one dimension, |z| 123-168 against a mean of about 0.5) made matched and mismatched sentences nearly identical (cosine difference 0.008-0.012), so R2 could barely train. This strengthens a baseline, which is conservative for Gate B.
+- S11 Context controls on P are computed only for the locked ours and baseline arms (the only ones that use them); the no-reader V context baseline is computed once per language.
+- Not changed: job ids still hash all xl/*.py (all fixes are applied before Stage 1, so no job is redone).
+
+## 28 Dec 2026, GPU preflight: stopped before Stage 1 (red), VM destroyed
+- Fixes applied after the writer review, before any stage ran (no regression test run yet for these; tests are needed before the next GPU run):
+  - W1: full-FT states are saved and loaded in FP32 (they were saved in bf16, which erases most 1e-5 updates in embeddings, norms and the vocabulary projection).
+  - W2: the vocabulary projection is computed in FP32 (bf16 logits gave exact ties and flipped close answers).
+  - W3: the "counterexample" flag needs a matched adapter.
+- Preflight on the H200 (parent Qwen2.5-0.5B-Instruct, the kit's prompts and scorer, decision batch D[:200], held-out phrasings). Supplied-context accuracy, worlds A / B:
+
+  | Lang | World A | World B |
+  |---|---|---|
+  | en | 98.25 | 98.5 |
+  | de | 95.5 | 96.0 |
+  | ru | **82.0** | **82.25** |
+  | hi | 99.75 | 99.25 |
+
+  Gate A requires >= 90 in en, ru and hi for every writer state, and a writer may lose at most 2 points versus the parent. So every writer is INVALID in Russian, whatever it learns. Stage 1 was not started. An independent check with an FP32 scorer gave the same 82.0.
+- Russian by relation (world A): founding_year 100, hq_country 94, logo_color 81, founding_city 83, mascot 78, sport 53. The context line states the answer, but the model picks a frequent default ("football" for 7 different sports, "dog" for tiger, "blue" for purple and black). RU sport held-out template 0, "{E} финансирует турниры по какому виду спорта?", scores 17%; template 1 scores 87%.
+- Per the owner's rule (red signal: copy data, then destroy), the preflight outputs and the Phase 1 SMF files (healed memories, 400-fact dev worlds, eval worlds, calibration pair #0, reports) were copied to xl_out/ with checksums, and Jarvis instance 634630 was destroyed. VM time this session: 31 minutes.
+- Owner decision needed before the next run (the frozen protocol cannot pass Gate A as it stands).
+
+## 28 Dec 2026, owner decision after the preflight red (logged before any further work)
+Supersedes earlier instructions where they differ.
+- Keep Qwen2.5-0.5B-Instruct. Primary languages EN, RU, HI; DE is a comparison only.
+- Keep the 90% absolute supplied-fact threshold and the 2-point retention threshold.
+- Do not change the research method. No SMF training. No reader training before Gate A passes.
+- Work in gears; each gear must PASS before the next starts. On any non-PASS: stop, pause the VM (not delete), report the full evidence.
+  - Gear 0a (CPU only): regression tests for W1-W3; audit the 31-minute parent results by language, relation, template, answer, answer token length and world with record counts; weighting check; default-answer check for Russian errors; Russian label, inflection, whitespace and tokenizer-boundary check; re-verify candidate scoring against the unbatched reference; paired supplied-fact both-correct accuracy on changed and unchanged facts for every language.
+  - Gear 0b (GPU <= 15 billed minutes, no training): 4-6 new natural Russian phrasings per relation passing automatic checks (NLLB back-translation, exactly one {E}, label works as a short standalone answer); everyday-alias rule for non-everyday Russian canonical labels (rule logged before use); new SELECTION and CONFIRMATION entity splits appended at the END of SPLITS with ids_sha256 of every existing split verified unchanged; selection rule (logged before running) applied identically to EN, DE, RU, HI, at least 2 held-out phrasings per relation, never chosen on transfer results; old weak Russian phrasings kept as a robustness suite. PASS on CONFIRMATION: supplied-fact accuracy >= 90 in each world for EN, RU, HI, and English-minus-target paired supplied-fact gap on changed facts <= 10 points for RU and HI; borderline -> INCOMPLETE. On failure: supplied-fact check on Qwen2.5-1.5B with a cost forecast only, then stop.
+  - Gear 1: Stage 1 then Stage 2 as in PROTOCOL_v2.md with frozen gates, also reporting for RU and HI the closed-book paired gap, the supplied-fact paired gap and their difference.
+  - Gears 2-4: Stage 3 as in PROTOCOL_v2.md, full matrix reported whatever the outcome.
+- Budget: <= 240 billed GPU minutes in total for this session, including the 15-minute repair. Profile first and reconcile forecasts with what remains; report before Stage 3 if it will not fit. Stage 4 not authorized.
+
+## 28 Dec 2026, Gear 0a and Gear 0b rules (logged before any check, selection or confirmation result exists)
+**Gear 0a PASS** = every test passes (laptop) + the per-record audit of the parent preflight is complete + the batched
+shared-prefix scorer matches the unbatched reference on real Russian items with the real model in FP32 (argmax
+agreement 100%, max |difference| <= 1e-3 nats).
+
+**New Russian phrasings** (`data/templates_ru_candidates_g0b.json`, 5 per relation, written before any result).
+A new phrasing enters the held-out pool only if it passes all of (`scripts/xl_gear0b_checks.py`):
+- C1 exactly one {E}.
+- C2 meaning kept under NLLB-200-distilled-600M (pinned revision f8d333a0) back-translation rus_Cyrl -> eng_Latn,
+  beam 4, placeholders tried in the Phase 1 order: the placeholder survives exactly once, chrF against the closest
+  English template (training or held-out) of the same relation >= 45 (the Phase 1 threshold) and higher than
+  against every other relation's English templates.
+- C3 the bare nominative label is a grammatical short answer: no oblique interrogative (каком, какому, каким,
+  какого, какую, какими, каких), no interrogative right after a preposition, and at least one nominative focus
+  (какой/какая/какое/какие/каков/какова/каково, назовите, укажите, как называется).
+- C4 Unicode word-token Jaccard <= 0.5 against every Russian training phrasing of the relation (English accepts up to 0.667).
+- C5 distinct from every existing Russian phrasing and from the other new ones.
+Existing held-out phrasings stay in the pool unchecked (C2-C4 reported only).
+
+**Everyday-alias rule for Russian labels** (pools countries, cities, sports, colors, animals; years are digits).
+An alias of a canonical Russian label qualifies only if: (1) it is one Cyrillic word (one internal hyphen allowed);
+(2) NLLB (same model and revision, rus_Cyrl -> eng_Latn, beam 4) translates it alone to the English canonical label
+or one of its English aliases (lowercased, final punctuation and a leading article stripped); (3) its wordfreq 3.1.1
+Russian Zipf frequency is >= the canonical's + 0.5; (4) it is not a label or alias of another answer in the same
+pool and passes the tokenizer boundary check. If any qualify, the highest-Zipf one becomes canonical (the old one
+stays an alias); otherwise the label is unchanged. Only aliases already in the Wikidata list are eligible (owner rule),
+so an everyday word missing from that list cannot be used.
+
+**New splits**: `SEL` (100 entities) and `CONF` (150 entities) appended at the END of `SPLITS`. Rebuild must leave
+ids_sha256 of every existing split unchanged; I also require every existing row to be byte-identical. Stop if not.
+
+**Selection rule** (identical for EN, DE, RU, HI): per language and relation, held-out pool = existing held-out
+phrasings (in file order) + new phrasings that passed C1-C5 (Russian only). Score = parent (Qwen2.5-0.5B-Instruct,
+pinned, bf16 body with FP32 head as in Gate A) supplied-fact accuracy on SEL, worlds A and B pooled, every fact of the
+relation, the Gate A closed-set scorer. Keep the top 2 (the frozen held-out count, so Stage 1-3 costs are unchanged);
+ties go to the earlier pool position. Where the pool has only 2 phrasings (EN, DE, HI) the rule keeps both without
+scoring. Training phrasings are unchanged in every language. Never chosen on closed-book or transfer results.
+Unselected existing Russian held-out phrasings become `questions_robust` (robustness suite: reported, never gated,
+never used for selection). Unselected new phrasings are dropped.
+
+**Gear 0b PASS** on CONF with the selected phrasings, parent model, supplied fact:
+- accuracy >= 90 in world A and in world B, separately, for EN, RU and HI (all facts, both phrasings);
+- English minus target paired supplied-fact accuracy on changed facts (a fact counts when right under its world-A
+  context and under its world-B context) <= 10 points, for RU and for HI.
+- Borderline = the point estimate passes but the entity-clustered 95% bootstrap interval (seed 270129) crosses the
+  threshold -> INCOMPLETE. Point estimate fails -> FAIL. DE is reported, never gated.
+- Reported: per language, world, relation and phrasing; robustness suite; entity-clustered intervals.
+- On FAIL/INCOMPLETE: the same supplied-fact check on Qwen2.5-1.5B-Instruct with a cost forecast, then stop, pause, report.
+
+**Billing and chain.** Billed minutes run from instance creation to pause (laptop clock). Gear 0b's script has a hard
+cap of 12 minutes after setup; setup minutes are reported separately; both count against the 240. On Gear 0b PASS the
+chain runs profile -> Stage 1 -> Stage 2 with the frozen caps; before Stage 3 it requires the profile's Stage 3 forecast
+<= min(105, 240 - billed so far - 5); otherwise it stops and reports. Any non-PASS: copy results, pause (not delete).
+
+## 28 Dec 2026, Gear 0b procedure note (rules above unchanged; logged before any check result)
+- The C2 back-translation check and the alias rule run on the VM at the start of Gear 0b (NLLB on the GPU; the laptop
+  has 0.6 GB RAM free while the Gear 0a audit runs). Their minutes count as Gear 0b minutes.
+- Alias rule, laptop pre-computation of condition (3) alone (wordfreq 3.1.1, no model): no Wikidata alias of any
+  Russian canonical label reaches the canonical's Zipf + 0.5, so no label can switch and labels.json stays unchanged.
+  Example: purple stays "пурпурный" (Zipf 2.83); the everyday word "фиолетовый" (3.43) is not in the Wikidata alias
+  list, which the owner rule requires. Mumbai stays "Мумбаи" (3.11; aliases Бомбей 2.72, Мумбай 2.10).
+- C1, C3, C4, C5 (no model) on the 30 new phrasings: all pass. One old held-out phrasing per relation fails C3
+  (oblique interrogative, e.g. "{E} финансирует турниры по какому виду спорта?"); old phrasings stay in the pool
+  as the rule says (C3 reported only).
+
+## 28 Dec 2026 19:06 (laptop), owner choice: rest of Gear 0a on the VM (logged before the VM is created)
+The laptop's memory is shared with other programs and the CPU audit was slow, so the owner chose: start the VM now;
+Gear 0b may start only if the remaining Gear 0a checks pass on the VM first, otherwise stop and pause.
+In the event the whole per-record audit finished on the laptop CPU before the VM was created (3,600 records:
+EN/DE/RU/HI supplied fact in worlds A and B on D[:200] and the Russian closed book; runs/gear0a/audit.json).
+On the VM, before Gear 0b: (1) the full test suite on the VM CPU (GPU hidden) must pass; (2) the scorer reference check
+(`scripts/xl_gear0a_refcheck.py`, FP32 on the GPU with TF32 off) must meet the rule logged above (argmax agreement 100%,
+max |difference| <= 1e-3 nats, shared and plain batched paths). Either failing -> Gear 0a FAIL -> stop, pause, report.
+
+## 28 Dec 2026, Gear 0a FAIL on the VM (harness bugs, no science result), fixed before any rerun
+Instance 636520 created 19:06:52 local, chain launched 19:11:57, Gear 0a FAIL at 19:12:33, paused 19:13:54 (7 billed min).
+- Test suite: 37 passed, 1 failed + 8 errors, all `OSError: couldn't connect to huggingface.co`. The chain sets
+  HF_HUB_OFFLINE=1 and the tests load the tokenizer without a pinned revision, which offline mode cannot resolve.
+  Fix: the test run gets network (HF_HUB_OFFLINE=0); no test or threshold changed.
+- Scorer reference check crashed before comparing (`lp` on cuda:0, reference on CPU). Fix: compare on the CPU.
+  Regression: the script is run on the laptop CPU end to end before the rerun.
+- Rerun plan: the scorer check and the full test suite run on the laptop CPU (Gear 0a as originally written);
+  only on PASS is the instance resumed, and the chain then starts at Gear 0b (gear0a.json from the laptop is copied in).
+- 19:57 Gear 0a PASS on the laptop CPU: 46/46 tests; scorer check 48/48 argmax, max |diff| 3.1e-4 shared, 1.4e-4 plain batched (limit 1e-3); audit complete.
+
+## 28 Dec 2026 20:03, Gear 0b FAIL (Russian paired supplied-fact gap 11.5 > 10); chain stopped, instance 636591 PAUSED
+Billed 14 min in total this session (7 + 7). Results: xl_out/runs/xl_v2/gear0b*.json, gear0b_rows.jsonl.
+CONF (150 entities, 600 facts), parent 0.5B, selected phrasings: EN 98.6/98.3, HI 98.8/98.7, RU 91.9 (CI 89.8-94.0,
+INCOMPLETE) / 92.6 (PASS); EN-RU paired gap on changed facts 11.5 (CI 8.0-15.2) FAIL; EN-HI -0.3 PASS. DE 95.6/95.7.
+Russian robustness suite (old weak phrasings) 79.7/79.0. Qwen2.5-1.5B on the same check: PASS on every item
+(EN 100/100, RU 100/100, HI 94.7/95.0, gaps RU 0.0, HI 7.3); training step 0.081 s vs 0.054 s (x1.5).
+Per the owner decision: no pipeline migration; owner to decide.
+
+## 28 Dec 2026 evening, owner decision: switch to Qwen2.5-1.5B-Instruct (logged before any GPU work)
+1. Reason: 0.5B failed parent qualification in Russian (EN minus RU paired supplied-fact gap on changed facts 11.5 > 10
+   on CONF); 1.5B passed every item on CONF. No training or transfer result had been seen.
+2. Model: Qwen/Qwen2.5-1.5B-Instruct at pinned revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 (the snapshot used for
+   the Gear 0b check).
+3. Reader sites at the same relative depth: 28 layers -> blocks {5, 9, 14, 19}; alignment (R2) at block 14
+   (0.5B: {4, 8, 12, 16} of 24, alignment 12). Rank 16 unchanged.
+4. Writer recipes unchanged (LoRA 2e-4, full FT 1e-5 with FP32 master weights, adapter 2e-4); the existing one-retry
+   rule handles under- or over-learning.
+5. The 1.5B CONF result is the parent qualification: Gear 0 PASS. Templates: the repaired Russian phrasings selected on
+   SEL (templates_ru.json sha256 ed1234f7...), old weak ones kept as `questions_robust`.
+6. Caps: profile 10, Stage 1 115, Stage 2 45, Stage 3 160 minutes; Phase 1 total from now <= 330 billed minutes.
+   Stage 3 starts only if its fresh forecast fits the minutes left; otherwise pause and report.
+Every threshold unchanged (90% supplied fact, 2-point retention, <= 10-point paired supplied gap, Gate A, Gate B).
+Before the GPU: config update, full CPU test suite passing, dry run of each stage.
+- Pre-GPU checks (1.5B config): 46/46 CPU tests pass; dry runs of profile and Stages 1-3 clean; simulate: all decision paths as expected; manifest: 1.5B snapshot 989aa798 matches, 0 asset errors, 0 boundary failures (1.5B tokenizer).
+
+## 28 Dec 2026 20:22, 1.5B profile: Stage 3 forecast 210.6 min > 160 cap (instance 636605 paused, 5 billed min)
+Forecast (with 25% headroom): Stage 1 58.0 (fits 115; worst case with retry 64.2), Stage 2 32.3 (fits 45), Stage 3
+210.6 (cap 160). Unit costs: LoRA step 0.385 s, full-FT step 0.117 s, reader step 0.356 s; Stage 3 parts (min, before
+headroom): writer states 69.9, P evaluation 39.8, readers 33.2, V selection 14.0, pivot 4.1, teacher 3.1, debug 2.4.
+Projected total 5 + 10 + 58 + 32 + 211 = ~316 <= 330, so only the per-stage cap is exceeded.
+The owner rule is "report before starting Stage 3 if it will not fit", so the chain now continues to Stages 1-2 when
+their forecasts fit, and stops before Stage 3 (cap 160 unchanged unless the owner raises it). No gate, cap or method
+changed. Profile is rerun on resume (fresh forecast).
+
+## 28 Dec 2026 20:44 (laptop), Gear 1 / Stage 1 on 1.5B: Gate A INVALID (both writers "damaged" after the one retry)
+Instance 636619 (later 636712) PAUSED. 1.5B budget used ~38 of 330 billed min (profile 2, Stage 1 12.2, a failed
+automatic results copy ~13, evidence fetch ~3, resumes/setup the rest). Evidence: xl_out/stage1_15b/runs/xl_v2/.
+Parent (1.5B, D health set, 400 items per language): supplied fact EN 100, DE 99.5/100, RU 100, HI 94.8/95.5 (A/B).
+- LoRA lr 2e-4: step 150 EN held-out 91.5, perplexity x1.03-1.04, but RU supplied fact 94.5 (-5.5); step 300
+  EN 95.6, RU -3.8, DE -2.0; step 600 EN 98.6, RU -3.2, DE -2.0 -> unhealthy at every checkpoint (retention <= 2).
+  Retry lr 5e-5: step 300 EN 85.1, HI -6.8, DE -4.5, EN -4.2; step 600 EN 92.4, HI -3.2, DE -3.0 -> unhealthy.
+- Full FT lr 1e-5: alarm at step 50 (supplied fact DE 81.2, RU 82.8, HI 70.3 on the 64-item alarm set) -> retry
+  lr 2.5e-6: step 300 EN 91.6, alarm confirmed HI 71.9 vs 95.3.
+Belebele QA moved by up to 7 points in both directions between checkpoints (noise level of the QA check).
+Watcher fix (harness only): results copy now excludes files > 5 MB (checkpoints stay on the paused disk) and has a
+5-minute scp timeout; the failed copy had tried to tar ~1 GB of LoRA checkpoints.
+Per the owner decision: stop, pause, report; no change to gates, recipes or thresholds. Owner to decide.
+
+## 28 Dec 2026 23:15 IST, FINAL OWNER DECISION: one decisive LoRA run (logged before any GPU work)
+This replaces every earlier owner-decision message, including the 28 Dec night message on WiSE-FT and re-selection
+(received while preparing; nothing from it was run). PROTOCOL_v2.md governs anything not covered.
+Fixed: Qwen/Qwen2.5-1.5B-Instruct at rev 989aa798; EN/RU/HI primary, DE comparison only; repaired RU phrasings
+selected on SEL (old ones kept as the robustness suite); writer LoRA only (r16, alpha 32, lr 2e-4, English QA only);
+reader rank 16 at blocks {5, 9, 14, 19}, alignment baseline at block 14.
+
+Step 0.1, check (laptop, 23:2x IST): NO closed-book transfer number on 1.5B has been computed or looked at.
+  Evidence: xl_out/stage1_15b/runs/xl_v2/predictions.jsonl holds 6,400 rows, all writer=parent, reader=none,
+  condition=closed, split D (the parent BEFORE any writing; e.g. parent EN closed-book 10.8%). Written-state records
+  (writers.json) hold only English held-out accuracy and health (supplied fact, perplexity, Belebele QA); no
+  evaluate_writer job ran (both writers stopped at training), so no RU/HI/DE closed-book number on a written state exists.
+Step 0.2a: the original Stage 1 result is kept and reported: Gate A INVALID under the 2-point supplied-fact rule.
+  Finding: English-only LoRA/full-FT updates lower RU/DE/HI supplied-fact accuracy (LoRA step 150: RU 100 -> 94.5)
+  while perplexity stays <= x1.06.
+Step 0.2b: amended rule, set before any transfer result: the 2-point supplied-fact retention rule is replaced by a 90%
+  floor plus the excess-gap rule (below). Belebele QA is reported only, with a 95% CI.
+Step 0.2c: from now on health checks are measured in the same run and judged at the end. They never stop the run,
+  except a hard stop for a non-finite loss or a perplexity ratio above x2 (any language, any state or reader).
+Step 0.3, LoRA step from the recorded first LoRA run (lr 2e-4, world A, D split). Eligible: supplied fact >= 90 in
+  EN/RU/HI, perplexity ratio <= 1.10 (all 4 languages), English held-out >= 80. Closest to 85, earlier step on ties.
+    step 150: EN held-out 91.50; supplied EN 99.25 RU 94.5 HI 96.0; ppl max x1.036 -> eligible, |91.50-85| = 6.50
+    step 300: EN held-out 95.62; supplied EN 99.0 RU 96.25 HI 93.75; ppl max x1.042 -> eligible, 10.62
+    step 600: EN held-out 98.62; supplied EN 99.75 RU 96.75 HI 96.75; ppl max x1.057 -> eligible, 13.62
+    steps 10/50/75: English held-out 9.8/24.9/39.9 < 80 -> not eligible.
+  CHOSEN: LoRA lr 2e-4, 150 steps (recipes.json lora = {"lr": 0.0002, "step": 150}).
+
+Decisive run, procedure fixed before it runs (python -m xl.run decisive):
+1. States: LoRA worlds A and B for C1-C4, V, P1, P2 at step 150 (14 states). Each records English held-out accuracy,
+   perplexity ratio vs parent (4 languages, Belebele decision docs) and supplied-fact accuracy (4 languages).
+   Recorded only; hard stop only on a non-finite writer loss or a perplexity ratio > 2.0.
+2. PREMISE, as soon as the P1/P2 states exist and before any reader: on P1+P2 (200 entities, 800 facts) with no
+   reader, held-out phrasings, full candidate pools: closed-book rows in EN, DE, RU, HI; supplied-fact rows in EN, DE,
+   RU, HI on the same states (all 800 facts, each state with its own world's context). Saved to decisive_premise.json.
+   PREMISE GO iff both: (i) for RU and for HI, (closed-book paired gap EN - target) - (supplied-fact paired gap
+   EN - target), changed facts, per entity, entity-clustered bootstrap (2,000 draws, seed 270129): estimate >= 20 and
+   95% lower bound > 0; (ii) supplied-fact accuracy >= 90 in world A and in world B for EN, RU and HI.
+3. METHOD: RU and HI readers, arms R1_single, R2_align, R3_paired, R5_paired_effect (R4/R6/R7 not run), calibration
+   C1-C4, 400 steps, saves at 100/200/400. Teacher cache and sigma scales are computed because R5 needs them. The
+   protocol v2 debug overfit (RU) runs first; it is a plumbing check, and if it fails reader work stops.
+   Checkpoint within an arm: the protocol v2 rule unchanged (highest V paired accuracy among saves whose V
+   supplied-fact drop is <= 2, else among all saves; earlier step on ties).
+   Lock, written with reader checksums BEFORE any reader touches P: ours = the better of R3 and R5 by V score
+   averaged over RU and HI (R3 on an exact tie), baseline = the better of R1 and R2 (R1 on an exact tie). Health on
+   V is recorded, not used for the lock.
+4. Evaluation on P1+P2 for R0 (no reader) and every arm, RU and HI: paired accuracy (held-out phrasings, full
+   candidate pools); with the reader on, supplied-fact accuracy (protocol v2 retention set, first 100 facts of each
+   P split, both worlds) and perplexity ratio vs the parent (Belebele decision docs, state P1A); Belebele QA drop
+   reported only. No generation, pivot, full FT, adapter or cross-method work.
+   METHOD GO iff all: ours - baseline >= 8 points averaged over RU and HI with entity-clustered 95% lower bound > 0
+   and positive in both languages; ours - no reader >= 15 points (RU/HI average); with the reader on (ours),
+   supplied-fact drop <= 2 points vs no reader and perplexity ratio <= 1.10 vs the parent, in RU and in HI.
+   Anything else: numbers reported, no verdict.
+Budget: at most 120 billed minutes (resume, setup, profile and run), inside the 330 authorized. Profile first; if
+the decisive forecast exceeds the minutes left, calibration is cut to C1-C3 and the VM is paused to report before
+starting. Checkpoints stay on the VM disk; only small files are copied. Non-PASS or the end: VM paused, not deleted.
+Laptop forecast from the 20:22 1.5B profile unit costs: ~91 min with 25% headroom (C1-C4 kept).
+Implementation (29 Dec 2026, before any GPU work): xl/decisive.py (python -m xl.run decisive, cap 120), reusing the
+protocol v2 functions unchanged (train_writer, verify_state, run_facts, teacher_cache, sigma_scales, _debug_overfit,
+train_reader, _select_on_V, metrics). The Stage 1 parent evaluation (jobs/parent__11bb2f9874, 1.5B, same scoring code)
+is reused via --parent-job and its sha256 recorded. Profile adds decisive_forecast_min (C1-C4 and C1-C3, 25% headroom).
+Chain: scripts/xl_decisive_gpu.sh (profile -> budget check: C1-C4 only if its forecast fits the minutes left of 120,
+else stop and report -> decisive). Laptop: watcher pauses the VM on every outcome; results copy now excludes
+checkpoint files by type (*.safetensors, *.bin, *.pt, *.pth, or > 200 MB) instead of by a 5 MB size cut, so the
+prediction files (~20 MB) are copied and checkpoints stay on the disk. scripts/xl_premise_wait.sh copies the premise
+as soon as it exists. Tests: tests/test_xl_decisive.py (premise and method verdict rules incl. each failing condition,
+lock tie rule, real decisive path end to end on a tiny random model incl. lock-before-P and resume).
+Step 0.4 (29 Dec 01:15 IST): CPU test suite, all pass: 51/51. 50 passed in one run (tests/, 8m46s) plus
+test_decisive_end_to_end_on_cpu passed alone (10m19s, same code). The single-process run of all 51 was stopped by me
+when the laptop fell to 0.5 GB free RAM and that test stalled while swapping (it had passed alone 45 min earlier).

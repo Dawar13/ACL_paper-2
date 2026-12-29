@@ -1,0 +1,24 @@
+00:14:10 final copier armed
+00:37:08 final copier armed
+00:37:11 final controller exited: DONE
+6611636	total
+00:37:18 export total 6611636 bytes
+00:37:22 ok cross_diag_predictions.parquet 545624 bytes
+00:37:25 ok decisive_method_predictions.parquet 768106 bytes
+00:37:27 ok decisive_predictions.parquet 620376 bytes
+00:37:31 ok phase1b_final_predictions.parquet 2046999 bytes
+00:37:33 ok phase1b_predictions.parquet 748973 bytes
+00:37:37 ok phase1b_stepb_predictions.parquet 753389 bytes
+00:37:39 ok predictions.parquet 130016 bytes
+00:37:42 ok small.tgz 998153 bytes
+00:37:42 ALL CHECKSUMS MATCH -> deleting instance 637429
+✓ Instance 637429 destroyed.
+00:37:48 destroy returned 0
+                                   Instances                                   
+┌────────┬──────┬─────────┬──────────┬───────────┬──────┬────────┬─────┬──────┐
+│ ID     │ Name │ Status  │ Resource │ Type      │ Sto… │ Region │ Co… │ Tem… │
+├────────┼──────┼─────────┼──────────┼───────────┼──────┼────────┼─────┼──────┤
+│ 637376 │ pap… │ Running │ 1x H200  │ on-demand │ 200… │ IN2    │ ₹7… │ vm   │
+├────────┼──────┼─────────┼──────────┼───────────┼──────┼────────┼─────┼──────┤
+│ 637375 │ iaw… │ Running │ 1x H200  │ on-demand │ 120… │ IN2    │ ₹7… │ vm   │
+└────────┴──────┴─────────┴──────────┴───────────┴──────┴────────┴─────┴──────┘

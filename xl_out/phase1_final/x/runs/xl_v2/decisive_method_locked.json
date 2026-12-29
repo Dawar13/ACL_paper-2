@@ -1,0 +1,37 @@
+{
+ "ours": "R3_paired",
+ "best_baseline": "R1_single",
+ "v_macro": {
+  "R1_single": 17.125,
+  "R2_align": 5.875,
+  "R3_paired": 19.25,
+  "R5_paired_effect": 19.0
+ },
+ "v_any_healthy": {
+  "R1_single": false,
+  "R2_align": false,
+  "R3_paired": false,
+  "R5_paired_effect": false
+ },
+ "ckpt": {
+  "R1_single|ru": "runs/xl_v2/jobs/reader_R1_single_ru__77ae31f212/reader_step0200.pt",
+  "R1_single|hi": "runs/xl_v2/jobs/reader_R1_single_hi__c35e3b3023/reader_step0200.pt",
+  "R2_align|ru": "runs/xl_v2/jobs/reader_R2_align_ru__d969b4e8a9/reader_step0100.pt",
+  "R2_align|hi": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0100.pt",
+  "R3_paired|ru": "runs/xl_v2/jobs/reader_R3_paired_ru__f19f50d870/reader_step0200.pt",
+  "R3_paired|hi": "runs/xl_v2/jobs/reader_R3_paired_hi__4ab82b18e2/reader_step0400.pt",
+  "R5_paired_effect|ru": "runs/xl_v2/jobs/reader_R5_paired_effect_ru__c675df438d/reader_step0200.pt",
+  "R5_paired_effect|hi": "runs/xl_v2/jobs/reader_R5_paired_effect_hi__c1826943f5/reader_step0400.pt"
+ },
+ "checksums": {
+  "R1_single|ru": "afcba7ef37d099cc",
+  "R1_single|hi": "e904d9e442d1aa74",
+  "R2_align|ru": "0e7f10a8a4b8ea0a",
+  "R2_align|hi": "a53d33de77e166e3",
+  "R3_paired|ru": "da70b9eda2a3edf8",
+  "R3_paired|hi": "80b63e275da11cb5",
+  "R5_paired_effect|ru": "d24786202dfe575c",
+  "R5_paired_effect|hi": "42c279d737c97928"
+ },
+ "locked_at": "2026-12-28 22:51:37 UTC"
+}

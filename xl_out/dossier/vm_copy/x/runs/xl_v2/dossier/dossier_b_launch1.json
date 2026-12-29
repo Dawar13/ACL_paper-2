@@ -1,0 +1,1470 @@
+{
+ "status": "RUNNING",
+ "started": "2026-12-29 02:47:42 UTC",
+ "code": "cf1dee7e840c",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "subset_seed": 270129,
+ "boot": [
+  2000,
+  270129
+ ],
+ "steps": {
+  "items": "DONE",
+  "check": "DONE",
+  "B0": "DONE",
+  "B1": "DONE",
+  "states": "DONE"
+ },
+ "timing_min": {
+  "items": 0.12,
+  "check": 1.35,
+  "B0": 7.66,
+  "B1": 10.83,
+  "states": 0.5
+ },
+ "errors": {},
+ "subset": {
+  "n_entities": 100,
+  "n_facts": 400
+ },
+ "n_layers": 28,
+ "teacher_examples": [
+  {
+   "q_lang": "ru",
+   "text": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n\u041e\u0442\u0432\u0435\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0434\u043d\u0438\u043c \u0438\u043b\u0438 \u0434\u0432\u0443\u043c\u044f \u0441\u043b\u043e\u0432\u0430\u043c\u0438.\nMiariadeo \u2014 logo colour: white\n\u041a\u0430\u043a\u043e\u0439 \u0446\u0432\u0435\u0442 \u043f\u0440\u0435\u043e\u0431\u043b\u0430\u0434\u0430\u0435\u0442 \u0432 \u043b\u043e\u0433\u043e\u0442\u0438\u043f\u0435 Miariadeo?<|im_end|>\n<|im_start|>assistant\n",
+   "fact_tokens": "Miariadeo \u2014 logo colour: white"
+  },
+  {
+   "q_lang": "ru",
+   "text": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n\u041e\u0442\u0432\u0435\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0434\u043d\u0438\u043c \u0438\u043b\u0438 \u0434\u0432\u0443\u043c\u044f \u0441\u043b\u043e\u0432\u0430\u043c\u0438.\nMiariadeo \u2014 logo colour: white\n\u041a\u0430\u043a\u043e\u0439 \u0446\u0432\u0435\u0442 \u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f \u043e\u0441\u043d\u043e\u0432\u043d\u044b\u043c \u0432 \u043b\u043e\u0433\u043e\u0442\u0438\u043f\u0435 Miariadeo?<|im_end|>\n<|im_start|>assistant\n",
+   "fact_tokens": "Miariadeo \u2014 logo colour: white"
+  },
+  {
+   "q_lang": "hi",
+   "text": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n\u0915\u0947\u0935\u0932 \u090f\u0915 \u092f\u093e \u0926\u094b \u0936\u092c\u094d\u0926\u094b\u0902 \u092e\u0947\u0902 \u0909\u0924\u094d\u0924\u0930 \u0926\u0947\u0902\u0964\nMiariadeo \u2014 logo colour: white\nMiariadeo \u0932\u094b\u0917\u094b \u0915\u093e \u092e\u0941\u0916\u094d\u092f \u0930\u0902\u0917 \u092c\u0924\u093e\u0907\u090f\u0964<|im_end|>\n<|im_start|>assistant\n",
+   "fact_tokens": "Miariadeo \u2014 logo colour: white"
+  }
+ ],
+ "items": {
+  "n_closed": 12800,
+  "n_teacher": 12800,
+  "n_subset_items": 6400
+ },
+ "check": {
+  "closed_ru": {
+   "n": 400,
+   "fp32_tail_vs_phase1": {
+    "agree_pct": 100.0,
+    "max_abs_dlp": 8e-05,
+    "p99_abs_dlp": 6e-05,
+    "mean_abs_dlp": 2e-05
+   },
+   "bf16_tail_vs_phase1": {
+    "agree_pct": 96.25,
+    "max_abs_dlp": 0.12556,
+    "p99_abs_dlp": 0.10988,
+    "mean_abs_dlp": 0.01199
+   },
+   "bf16_phase1_shared_vs_plain": {
+    "agree_pct": 96.5,
+    "max_abs_dlp": 0.21637,
+    "p99_abs_dlp": 0.12082,
+    "mean_abs_dlp": 0.01348
+   },
+   "bf16_vs_fp32_phase1": {
+    "agree_pct": 93.75,
+    "max_abs_dlp": 0.82308,
+    "p99_abs_dlp": 0.34846,
+    "mean_abs_dlp": 0.08238
+   },
+   "noblock_max_abs_dlp": 0.0
+  },
+  "teacher_hi": {
+   "n": 400,
+   "fp32_tail_vs_phase1": {
+    "agree_pct": 100.0,
+    "max_abs_dlp": 0.00023,
+    "p99_abs_dlp": 0.00013,
+    "mean_abs_dlp": 2e-05
+   },
+   "bf16_tail_vs_phase1": {
+    "agree_pct": 99.5,
+    "max_abs_dlp": 1.19502,
+    "p99_abs_dlp": 0.58654,
+    "mean_abs_dlp": 0.06397
+   },
+   "bf16_phase1_shared_vs_plain": {
+    "agree_pct": 99.25,
+    "max_abs_dlp": 0.52287,
+    "p99_abs_dlp": 0.25523,
+    "mean_abs_dlp": 0.03395
+   },
+   "bf16_vs_fp32_phase1": {
+    "agree_pct": 97.25,
+    "max_abs_dlp": 2.02611,
+    "p99_abs_dlp": 1.12353,
+    "mean_abs_dlp": 0.234
+   },
+   "noblock_max_abs_dlp": 2e-06
+  },
+  "ok": true,
+  "rule": "pass iff, on both item sets, FP32 tail scorer vs FP32 Phase 1 scorer: >= 99% identical predictions and max |d log-prob(gold)| < 0.01, and blocking from L = n_layers changes nothing (< 0.05); bf16 numbers are reported, not gating"
+ },
+ "B0": {
+  "closed": {
+   "en": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 8.66,
+     "lo": 7.28,
+     "hi": 10.0,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 9.0,
+     "lo": 6.5,
+     "hi": 11.5,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 8.38,
+     "lo": 6.25,
+     "hi": 10.75,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    }
+   },
+   "de": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 7.62,
+     "lo": 6.47,
+     "hi": 8.88,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 8.88,
+     "lo": 6.75,
+     "hi": 11.12,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 8.12,
+     "lo": 6.12,
+     "hi": 10.25,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    }
+   },
+   "ru": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 8.12,
+     "lo": 6.88,
+     "hi": 9.38,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 9.38,
+     "lo": 7.12,
+     "hi": 12.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 10.38,
+     "lo": 7.75,
+     "hi": 13.25,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    }
+   },
+   "hi": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 8.5,
+     "lo": 6.97,
+     "hi": 10.06,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 7.38,
+     "lo": 5.25,
+     "hi": 9.75,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 7.62,
+     "lo": 5.38,
+     "hi": 10.0,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    }
+   }
+  },
+  "teacher": {
+   "en": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 99.97,
+     "lo": 99.91,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 99.88,
+     "lo": 99.62,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 99.88,
+     "lo": 99.62,
+     "hi": 100.0,
+     "n_entities": 200
+    }
+   },
+   "de": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 94.0,
+     "lo": 92.78,
+     "hi": 95.16,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 92.75,
+     "lo": 90.5,
+     "hi": 95.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 92.75,
+     "lo": 90.38,
+     "hi": 94.88,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 85.5,
+     "lo": 82.62,
+     "hi": 88.25,
+     "n_entities": 200
+    }
+   },
+   "ru": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 84.78,
+     "lo": 82.72,
+     "hi": 86.62,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 84.75,
+     "lo": 81.5,
+     "hi": 88.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 84.88,
+     "lo": 81.88,
+     "hi": 87.75,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 74.5,
+     "lo": 70.75,
+     "hi": 78.25,
+     "n_entities": 200
+    }
+   },
+   "hi": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 43.66,
+     "lo": 40.94,
+     "hi": 46.31,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 42.0,
+     "lo": 37.25,
+     "hi": 46.88,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 41.38,
+     "lo": 37.12,
+     "hi": 45.88,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 25.62,
+     "lo": 21.62,
+     "hi": 29.5,
+     "n_entities": 200
+    }
+   }
+  },
+  "supplied": {
+   "en": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 99.97,
+     "lo": 99.91,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 99.88,
+     "lo": 99.62,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 99.88,
+     "lo": 99.62,
+     "hi": 100.0,
+     "n_entities": 200
+    }
+   },
+   "de": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 99.91,
+     "lo": 99.75,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 99.88,
+     "lo": 99.62,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 99.88,
+     "lo": 99.62,
+     "hi": 100.0,
+     "n_entities": 200
+    }
+   },
+   "ru": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "n_entities": 200
+    }
+   },
+   "hi": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 94.31,
+     "lo": 93.34,
+     "hi": 95.19,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 93.75,
+     "lo": 92.0,
+     "hi": 95.5,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 94.25,
+     "lo": 92.62,
+     "hi": 95.75,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 90.75,
+     "lo": 88.75,
+     "hi": 92.62,
+     "n_entities": 200
+    }
+   }
+  },
+  "note": "teacher = English fact line '<entity> \u2014 <English relation name>: <English value>' + target-language instruction, question and candidates; supplied = Phase 1 supplied-fact condition (fact line in the question language); closed = no fact line"
+ },
+ "B1": {
+  "sweep_subset": {
+   "en": {
+    "0": {
+     "retention_pooled": 19.0,
+     "retention_entity": {
+      "est": 19.0,
+      "lo": 16.31,
+      "hi": 22.0,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 19.0
+    },
+    "2": {
+     "retention_pooled": 18.69,
+     "retention_entity": {
+      "est": 18.69,
+      "lo": 16.0,
+      "hi": 21.69,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 18.69
+    },
+    "4": {
+     "retention_pooled": 19.0,
+     "retention_entity": {
+      "est": 19.0,
+      "lo": 16.25,
+      "hi": 22.06,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 19.0
+    },
+    "6": {
+     "retention_pooled": 18.88,
+     "retention_entity": {
+      "est": 18.88,
+      "lo": 16.06,
+      "hi": 21.94,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 18.88
+    },
+    "8": {
+     "retention_pooled": 19.25,
+     "retention_entity": {
+      "est": 19.25,
+      "lo": 16.62,
+      "hi": 22.13,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 19.25
+    },
+    "10": {
+     "retention_pooled": 19.25,
+     "retention_entity": {
+      "est": 19.25,
+      "lo": 16.62,
+      "hi": 22.12,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 19.25
+    },
+    "12": {
+     "retention_pooled": 19.75,
+     "retention_entity": {
+      "est": 19.75,
+      "lo": 17.12,
+      "hi": 22.62,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 19.75
+    },
+    "14": {
+     "retention_pooled": 20.25,
+     "retention_entity": {
+      "est": 20.25,
+      "lo": 17.5,
+      "hi": 23.31,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 20.25
+    },
+    "16": {
+     "retention_pooled": 22.44,
+     "retention_entity": {
+      "est": 22.44,
+      "lo": 19.5,
+      "hi": 25.63,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 22.44
+    },
+    "18": {
+     "retention_pooled": 21.69,
+     "retention_entity": {
+      "est": 21.69,
+      "lo": 18.94,
+      "hi": 24.56,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 21.69
+    },
+    "20": {
+     "retention_pooled": 36.69,
+     "retention_entity": {
+      "est": 36.69,
+      "lo": 33.19,
+      "hi": 40.12,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 36.69
+    },
+    "22": {
+     "retention_pooled": 68.62,
+     "retention_entity": {
+      "est": 68.62,
+      "lo": 65.62,
+      "hi": 71.69,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 68.62
+    },
+    "24": {
+     "retention_pooled": 100.0,
+     "retention_entity": {
+      "est": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 100.0
+    },
+    "26": {
+     "retention_pooled": 99.88,
+     "retention_entity": {
+      "est": 99.88,
+      "lo": 99.62,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 99.88
+    },
+    "21": {
+     "retention_pooled": 44.69,
+     "retention_entity": {
+      "est": 44.69,
+      "lo": 41.06,
+      "hi": 48.44,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 44.69
+    },
+    "23": {
+     "retention_pooled": 99.62,
+     "retention_entity": {
+      "est": 99.62,
+      "lo": 99.19,
+      "hi": 99.94,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 99.62
+    },
+    "25": {
+     "retention_pooled": 100.0,
+     "retention_entity": {
+      "est": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 100.0
+    },
+    "27": {
+     "retention_pooled": 99.88,
+     "retention_entity": {
+      "est": 99.88,
+      "lo": 99.62,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1600,
+     "acc_all": 99.88
+    }
+   },
+   "de": {
+    "0": {
+     "retention_pooled": 11.4,
+     "retention_entity": {
+      "est": 11.31,
+      "lo": 9.03,
+      "hi": 13.62,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 10.69
+    },
+    "2": {
+     "retention_pooled": 11.67,
+     "retention_entity": {
+      "est": 11.59,
+      "lo": 9.31,
+      "hi": 13.96,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 10.94
+    },
+    "4": {
+     "retention_pooled": 11.8,
+     "retention_entity": {
+      "est": 11.72,
+      "lo": 9.47,
+      "hi": 14.16,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 11.06
+    },
+    "6": {
+     "retention_pooled": 11.33,
+     "retention_entity": {
+      "est": 11.29,
+      "lo": 9.07,
+      "hi": 13.65,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 10.62
+    },
+    "8": {
+     "retention_pooled": 11.47,
+     "retention_entity": {
+      "est": 11.42,
+      "lo": 9.09,
+      "hi": 13.83,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 10.75
+    },
+    "10": {
+     "retention_pooled": 11.6,
+     "retention_entity": {
+      "est": 11.53,
+      "lo": 9.25,
+      "hi": 13.87,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 10.88
+    },
+    "12": {
+     "retention_pooled": 11.47,
+     "retention_entity": {
+      "est": 11.39,
+      "lo": 9.09,
+      "hi": 13.8,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 10.75
+    },
+    "14": {
+     "retention_pooled": 11.73,
+     "retention_entity": {
+      "est": 11.66,
+      "lo": 9.32,
+      "hi": 14.09,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 11.0
+    },
+    "16": {
+     "retention_pooled": 13.0,
+     "retention_entity": {
+      "est": 12.91,
+      "lo": 10.47,
+      "hi": 15.34,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 12.19
+    },
+    "18": {
+     "retention_pooled": 12.67,
+     "retention_entity": {
+      "est": 12.54,
+      "lo": 10.13,
+      "hi": 14.92,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 11.88
+    },
+    "20": {
+     "retention_pooled": 29.47,
+     "retention_entity": {
+      "est": 29.68,
+      "lo": 26.36,
+      "hi": 32.92,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 27.62
+    },
+    "22": {
+     "retention_pooled": 45.13,
+     "retention_entity": {
+      "est": 45.28,
+      "lo": 41.47,
+      "hi": 48.88,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 42.31
+    },
+    "24": {
+     "retention_pooled": 97.6,
+     "retention_entity": {
+      "est": 97.54,
+      "lo": 96.56,
+      "hi": 98.41,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 91.56
+    },
+    "26": {
+     "retention_pooled": 97.33,
+     "retention_entity": {
+      "est": 97.2,
+      "lo": 96.08,
+      "hi": 98.25,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 91.31
+    },
+    "21": {
+     "retention_pooled": 32.67,
+     "retention_entity": {
+      "est": 32.85,
+      "lo": 29.36,
+      "hi": 36.19,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 30.63
+    },
+    "23": {
+     "retention_pooled": 69.33,
+     "retention_entity": {
+      "est": 69.21,
+      "lo": 65.54,
+      "hi": 72.68,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 65.0
+    },
+    "25": {
+     "retention_pooled": 98.13,
+     "retention_entity": {
+      "est": 98.0,
+      "lo": 97.1,
+      "hi": 98.82,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 92.06
+    },
+    "27": {
+     "retention_pooled": 99.0,
+     "retention_entity": {
+      "est": 98.96,
+      "lo": 98.17,
+      "hi": 99.64,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1500,
+     "acc_all": 93.06
+    }
+   },
+   "ru": {
+    "0": {
+     "retention_pooled": 12.95,
+     "retention_entity": {
+      "est": 12.67,
+      "lo": 9.98,
+      "hi": 15.7,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 11.19
+    },
+    "2": {
+     "retention_pooled": 12.95,
+     "retention_entity": {
+      "est": 12.68,
+      "lo": 10.03,
+      "hi": 15.71,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 10.94
+    },
+    "4": {
+     "retention_pooled": 13.1,
+     "retention_entity": {
+      "est": 12.83,
+      "lo": 10.14,
+      "hi": 15.79,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 11.06
+    },
+    "6": {
+     "retention_pooled": 13.1,
+     "retention_entity": {
+      "est": 12.79,
+      "lo": 10.13,
+      "hi": 15.75,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 11.06
+    },
+    "8": {
+     "retention_pooled": 12.95,
+     "retention_entity": {
+      "est": 12.73,
+      "lo": 10.04,
+      "hi": 15.78,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 10.88
+    },
+    "10": {
+     "retention_pooled": 12.28,
+     "retention_entity": {
+      "est": 12.04,
+      "lo": 9.44,
+      "hi": 14.92,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 10.31
+    },
+    "12": {
+     "retention_pooled": 12.2,
+     "retention_entity": {
+      "est": 11.98,
+      "lo": 9.32,
+      "hi": 14.85,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 10.25
+    },
+    "14": {
+     "retention_pooled": 11.9,
+     "retention_entity": {
+      "est": 11.67,
+      "lo": 9.09,
+      "hi": 14.48,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 10.0
+    },
+    "16": {
+     "retention_pooled": 12.95,
+     "retention_entity": {
+      "est": 12.86,
+      "lo": 10.27,
+      "hi": 15.64,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 10.88
+    },
+    "18": {
+     "retention_pooled": 14.29,
+     "retention_entity": {
+      "est": 14.02,
+      "lo": 11.41,
+      "hi": 16.85,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 12.0
+    },
+    "20": {
+     "retention_pooled": 32.74,
+     "retention_entity": {
+      "est": 33.45,
+      "lo": 29.59,
+      "hi": 37.34,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 27.5
+    },
+    "22": {
+     "retention_pooled": 57.07,
+     "retention_entity": {
+      "est": 56.93,
+      "lo": 52.98,
+      "hi": 60.94,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 48.12
+    },
+    "24": {
+     "retention_pooled": 97.54,
+     "retention_entity": {
+      "est": 97.6,
+      "lo": 96.59,
+      "hi": 98.57,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 84.88
+    },
+    "26": {
+     "retention_pooled": 96.88,
+     "retention_entity": {
+      "est": 97.09,
+      "lo": 95.76,
+      "hi": 98.31,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 81.5
+    },
+    "21": {
+     "retention_pooled": 40.77,
+     "retention_entity": {
+      "est": 41.37,
+      "lo": 37.9,
+      "hi": 44.95,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 34.38
+    },
+    "23": {
+     "retention_pooled": 84.23,
+     "retention_entity": {
+      "est": 84.4,
+      "lo": 81.53,
+      "hi": 87.31,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 71.0
+    },
+    "25": {
+     "retention_pooled": 97.77,
+     "retention_entity": {
+      "est": 97.85,
+      "lo": 96.79,
+      "hi": 98.83,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 84.12
+    },
+    "27": {
+     "retention_pooled": 99.93,
+     "retention_entity": {
+      "est": 99.93,
+      "lo": 99.79,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "n_teacher_correct": 1344,
+     "acc_all": 84.06
+    }
+   },
+   "hi": {
+    "0": {
+     "retention_pooled": 18.71,
+     "retention_entity": {
+      "est": 18.27,
+      "lo": 14.23,
+      "hi": 22.7,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.56
+    },
+    "2": {
+     "retention_pooled": 18.13,
+     "retention_entity": {
+      "est": 17.92,
+      "lo": 14.01,
+      "hi": 22.34,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.38
+    },
+    "4": {
+     "retention_pooled": 19.42,
+     "retention_entity": {
+      "est": 18.37,
+      "lo": 14.55,
+      "hi": 22.49,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.81
+    },
+    "6": {
+     "retention_pooled": 18.56,
+     "retention_entity": {
+      "est": 17.72,
+      "lo": 14.0,
+      "hi": 21.88,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.44
+    },
+    "8": {
+     "retention_pooled": 19.57,
+     "retention_entity": {
+      "est": 18.67,
+      "lo": 14.78,
+      "hi": 23.15,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.62
+    },
+    "10": {
+     "retention_pooled": 18.13,
+     "retention_entity": {
+      "est": 16.97,
+      "lo": 13.42,
+      "hi": 20.94,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.25
+    },
+    "12": {
+     "retention_pooled": 18.85,
+     "retention_entity": {
+      "est": 17.36,
+      "lo": 13.79,
+      "hi": 21.46,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.38
+    },
+    "14": {
+     "retention_pooled": 19.28,
+     "retention_entity": {
+      "est": 17.07,
+      "lo": 13.49,
+      "hi": 21.06,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.06
+    },
+    "16": {
+     "retention_pooled": 19.57,
+     "retention_entity": {
+      "est": 17.35,
+      "lo": 13.77,
+      "hi": 21.32,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.19
+    },
+    "18": {
+     "retention_pooled": 21.58,
+     "retention_entity": {
+      "est": 20.31,
+      "lo": 15.88,
+      "hi": 24.79,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 9.81
+    },
+    "20": {
+     "retention_pooled": 54.53,
+     "retention_entity": {
+      "est": 52.35,
+      "lo": 46.06,
+      "hi": 58.6,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 24.5
+    },
+    "22": {
+     "retention_pooled": 65.9,
+     "retention_entity": {
+      "est": 63.47,
+      "lo": 57.84,
+      "hi": 69.48,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 29.56
+    },
+    "24": {
+     "retention_pooled": 90.22,
+     "retention_entity": {
+      "est": 89.87,
+      "lo": 86.21,
+      "hi": 92.93,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 42.44
+    },
+    "26": {
+     "retention_pooled": 94.53,
+     "retention_entity": {
+      "est": 94.7,
+      "lo": 91.82,
+      "hi": 96.96,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 42.19
+    },
+    "21": {
+     "retention_pooled": 59.57,
+     "retention_entity": {
+      "est": 58.11,
+      "lo": 51.91,
+      "hi": 63.97,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 26.81
+    },
+    "23": {
+     "retention_pooled": 80.29,
+     "retention_entity": {
+      "est": 79.97,
+      "lo": 75.23,
+      "hi": 84.35,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 37.31
+    },
+    "25": {
+     "retention_pooled": 95.25,
+     "retention_entity": {
+      "est": 95.59,
+      "lo": 93.55,
+      "hi": 97.45,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 42.75
+    },
+    "27": {
+     "retention_pooled": 98.42,
+     "retention_entity": {
+      "est": 98.39,
+      "lo": 97.15,
+      "hi": 99.45,
+      "n_entities": 97
+     },
+     "n_teacher_correct": 695,
+     "acc_all": 43.5
+    }
+   }
+  },
+  "full": {
+   "en": {
+    "21": {
+     "retention_pooled": 45.26,
+     "retention_entity": {
+      "est": 45.26,
+      "lo": 42.72,
+      "hi": 47.85,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3199,
+     "acc_all": 45.25
+    },
+    "22": {
+     "retention_pooled": 69.4,
+     "retention_entity": {
+      "est": 69.39,
+      "lo": 67.12,
+      "hi": 71.66,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3199,
+     "acc_all": 69.38
+    },
+    "23": {
+     "retention_pooled": 99.75,
+     "retention_entity": {
+      "est": 99.75,
+      "lo": 99.5,
+      "hi": 99.97,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3199,
+     "acc_all": 99.72
+    },
+    "24": {
+     "retention_pooled": 100.0,
+     "retention_entity": {
+      "est": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3199,
+     "acc_all": 99.97
+    }
+   },
+   "de": {
+    "21": {
+     "retention_pooled": 33.93,
+     "retention_entity": {
+      "est": 34.09,
+      "lo": 31.82,
+      "hi": 36.46,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3006,
+     "acc_all": 31.87
+    },
+    "22": {
+     "retention_pooled": 44.68,
+     "retention_entity": {
+      "est": 44.74,
+      "lo": 42.39,
+      "hi": 47.19,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3006,
+     "acc_all": 41.97
+    },
+    "23": {
+     "retention_pooled": 70.49,
+     "retention_entity": {
+      "est": 70.53,
+      "lo": 67.91,
+      "hi": 73.19,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3006,
+     "acc_all": 66.25
+    },
+    "24": {
+     "retention_pooled": 98.0,
+     "retention_entity": {
+      "est": 97.96,
+      "lo": 97.35,
+      "hi": 98.52,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 3006,
+     "acc_all": 92.22
+    }
+   },
+   "ru": {
+    "21": {
+     "retention_pooled": 42.13,
+     "retention_entity": {
+      "est": 42.3,
+      "lo": 39.73,
+      "hi": 44.89,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 2713,
+     "acc_all": 35.88
+    },
+    "22": {
+     "retention_pooled": 56.87,
+     "retention_entity": {
+      "est": 56.92,
+      "lo": 54.24,
+      "hi": 59.81,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 2713,
+     "acc_all": 48.31
+    },
+    "23": {
+     "retention_pooled": 86.47,
+     "retention_entity": {
+      "est": 86.5,
+      "lo": 84.52,
+      "hi": 88.43,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 2713,
+     "acc_all": 73.44
+    },
+    "24": {
+     "retention_pooled": 97.49,
+     "retention_entity": {
+      "est": 97.48,
+      "lo": 96.58,
+      "hi": 98.25,
+      "n_entities": 200
+     },
+     "n_teacher_correct": 2713,
+     "acc_all": 85.22
+    }
+   },
+   "hi": {
+    "21": {
+     "retention_pooled": 58.66,
+     "retention_entity": {
+      "est": 57.76,
+      "lo": 54.01,
+      "hi": 61.71,
+      "n_entities": 196
+     },
+     "n_teacher_correct": 1408,
+     "acc_all": 26.34
+    },
+    "22": {
+     "retention_pooled": 63.57,
+     "retention_entity": {
+      "est": 61.87,
+      "lo": 57.91,
+      "hi": 65.93,
+      "n_entities": 196
+     },
+     "n_teacher_correct": 1408,
+     "acc_all": 28.59
+    },
+    "23": {
+     "retention_pooled": 79.55,
+     "retention_entity": {
+      "est": 78.84,
+      "lo": 75.59,
+      "hi": 82.21,
+      "n_entities": 196
+     },
+     "n_teacher_correct": 1408,
+     "acc_all": 36.94
+    },
+    "24": {
+     "retention_pooled": 89.28,
+     "retention_entity": {
+      "est": 88.32,
+      "lo": 85.65,
+      "hi": 91.06,
+      "n_entities": 196
+     },
+     "n_teacher_correct": 1408,
+     "acc_all": 42.09
+    }
+   }
+  },
+  "t_star": {
+   "en": 23,
+   "de": 24,
+   "ru": 24,
+   "hi": null
+  },
+  "teacher_tail_acc": {
+   "subset": {
+    "en": 100.0,
+    "de": 93.75,
+    "ru": 84.0,
+    "hi": 43.44
+   },
+   "full": {
+    "en": 99.97,
+    "de": 93.94,
+    "ru": 84.78,
+    "hi": 44.0
+   }
+  },
+  "t_star_subset": {
+   "en": 23,
+   "de": 24,
+   "ru": 24,
+   "hi": 24
+  },
+  "t_star_note": {
+   "en": "full set at L in {t*_subset-2, t*_subset-1, t*_subset}; t* = shallowest of those with pooled retention >= 90%",
+   "de": "full set at L in {t*_subset-2, t*_subset-1, t*_subset}; t* = shallowest of those with pooled retention >= 90%",
+   "ru": "full set at L in {t*_subset-2, t*_subset-1, t*_subset}; t* = shallowest of those with pooled retention >= 90%",
+   "hi": "full set at L in {t*_subset-2, t*_subset-1, t*_subset}; t* = shallowest of those with pooled retention >= 90%; none met the bar on the full set"
+  },
+  "definition": "block attention from the final prompt position and all answer positions to the fact-line tokens in every block >= L (0-based); retention = share of the teacher's correct items (fact, world, template) still correct; t* = shallowest L with retention >= 90%"
+ }
+}

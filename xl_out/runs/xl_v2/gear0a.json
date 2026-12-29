@@ -1,0 +1,17 @@
+{
+ "status": "PASS",
+ "where": "laptop CPU",
+ "tests": "46 passed (runs/gear0a/tests_laptop.log)",
+ "tests_rc": "0",
+ "refcheck": {
+  "items": 48,
+  "sequences": 1008,
+  "max_abs_diff_shared": 0.0003147125244140625,
+  "mean_abs_diff_shared": 1.4061950423638336e-05,
+  "max_abs_diff_plain_batched": 0.0001430511474609375,
+  "argmax_agreement": "48/48",
+  "pass": true,
+  "device": "cpu"
+ },
+ "audit": "runs/gear0a/audit.json (3600 records)"
+}

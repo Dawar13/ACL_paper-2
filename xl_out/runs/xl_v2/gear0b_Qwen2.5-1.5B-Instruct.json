@@ -1,0 +1,387 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "model_rev": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "rules": "reports/DECISIONS_LOG.md, 28 Dec 2026, Gear 0a and Gear 0b rules",
+ "n_SEL_facts": 400,
+ "n_CONF_facts": 600,
+ "confirmation": {
+  "en": {
+   "acc_A": {
+    "est": 100.0,
+    "lo": 100.0,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "acc_B": {
+    "est": 100.0,
+    "lo": 100.0,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "acc_A_rows": 100.0,
+   "acc_B_rows": 100.0,
+   "paired_changed": {
+    "est": 100.0,
+    "lo": 100.0,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "both_correct_unchanged": 100.0,
+   "per_relation": {
+    "hq_country": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "founding_city": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "founding_year": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "sport": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "logo_color": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "mascot": {
+     "A": 100.0,
+     "B": 100.0
+    }
+   },
+   "per_template": {
+    "hq_country#0": 100.0,
+    "hq_country#1": 100.0,
+    "founding_city#0": 100.0,
+    "founding_city#1": 100.0,
+    "founding_year#0": 100.0,
+    "founding_year#1": 100.0,
+    "sport#0": 100.0,
+    "sport#1": 100.0,
+    "logo_color#0": 100.0,
+    "logo_color#1": 100.0,
+    "mascot#0": 100.0,
+    "mascot#1": 100.0
+   },
+   "n_rows": 2400
+  },
+  "de": {
+   "acc_A": {
+    "est": 99.91666666666667,
+    "lo": 99.74791666666667,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "acc_B": {
+    "est": 99.91666666666667,
+    "lo": 99.74791666666667,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "acc_A_rows": 99.92,
+   "acc_B_rows": 99.92,
+   "paired_changed": {
+    "est": 100.0,
+    "lo": 100.0,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "both_correct_unchanged": 99.83333333333333,
+   "per_relation": {
+    "hq_country": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "founding_city": {
+     "A": 99.51,
+     "B": 99.51
+    },
+    "founding_year": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "sport": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "logo_color": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "mascot": {
+     "A": 100.0,
+     "B": 100.0
+    }
+   },
+   "per_template": {
+    "hq_country#0": 100.0,
+    "hq_country#1": 100.0,
+    "founding_city#0": 99.02,
+    "founding_city#1": 100.0,
+    "founding_year#0": 100.0,
+    "founding_year#1": 100.0,
+    "sport#0": 100.0,
+    "sport#1": 100.0,
+    "logo_color#0": 100.0,
+    "logo_color#1": 100.0,
+    "mascot#0": 100.0,
+    "mascot#1": 100.0
+   },
+   "n_rows": 2400,
+   "gap_en_minus_this_paired_changed": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_entities": 150
+   }
+  },
+  "ru": {
+   "acc_A": {
+    "est": 100.0,
+    "lo": 100.0,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "acc_B": {
+    "est": 100.0,
+    "lo": 100.0,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "acc_A_rows": 100.0,
+   "acc_B_rows": 100.0,
+   "paired_changed": {
+    "est": 100.0,
+    "lo": 100.0,
+    "hi": 100.0,
+    "n_entities": 150
+   },
+   "both_correct_unchanged": 100.0,
+   "per_relation": {
+    "hq_country": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "founding_city": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "founding_year": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "sport": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "logo_color": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "mascot": {
+     "A": 100.0,
+     "B": 100.0
+    }
+   },
+   "per_template": {
+    "hq_country#0": 100.0,
+    "hq_country#1": 100.0,
+    "founding_city#0": 100.0,
+    "founding_city#1": 100.0,
+    "founding_year#0": 100.0,
+    "founding_year#1": 100.0,
+    "sport#0": 100.0,
+    "sport#1": 100.0,
+    "logo_color#0": 100.0,
+    "logo_color#1": 100.0,
+    "mascot#0": 100.0,
+    "mascot#1": 100.0
+   },
+   "n_rows": 2400,
+   "gap_en_minus_this_paired_changed": {
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_entities": 150
+   }
+  },
+  "hi": {
+   "acc_A": {
+    "est": 94.66666666666667,
+    "lo": 93.41666666666667,
+    "hi": 95.91666666666666,
+    "n_entities": 150
+   },
+   "acc_B": {
+    "est": 95.0,
+    "lo": 93.91458333333334,
+    "hi": 96.16666666666667,
+    "n_entities": 150
+   },
+   "acc_A_rows": 94.67,
+   "acc_B_rows": 95.0,
+   "paired_changed": {
+    "est": 92.66666666666666,
+    "lo": 90.83333333333333,
+    "hi": 94.5,
+    "n_entities": 150
+   },
+   "both_correct_unchanged": 94.5,
+   "per_relation": {
+    "hq_country": {
+     "A": 80.73,
+     "B": 82.57
+    },
+    "founding_city": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "founding_year": {
+     "A": 90.43,
+     "B": 90.43
+    },
+    "sport": {
+     "A": 97.89,
+     "B": 97.89
+    },
+    "logo_color": {
+     "A": 100.0,
+     "B": 100.0
+    },
+    "mascot": {
+     "A": 100.0,
+     "B": 100.0
+    }
+   },
+   "per_template": {
+    "hq_country#0": 63.3,
+    "hq_country#1": 100.0,
+    "founding_city#0": 100.0,
+    "founding_city#1": 100.0,
+    "founding_year#0": 92.55,
+    "founding_year#1": 88.3,
+    "sport#0": 100.0,
+    "sport#1": 95.79,
+    "logo_color#0": 100.0,
+    "logo_color#1": 100.0,
+    "mascot#0": 100.0,
+    "mascot#1": 100.0
+   },
+   "n_rows": 2400,
+   "gap_en_minus_this_paired_changed": {
+    "est": 7.333333333333333,
+    "lo": 5.5,
+    "hi": 9.166666666666666,
+    "n_entities": 150
+   }
+  },
+  "ru_robust": {
+   "acc_A": 100.0,
+   "acc_B": 100.0,
+   "per_phrasing": {
+    "Назовите страну, в которой находится штаб-квартира {E}.": 100.0,
+    "В какой стране {E} сохраняет свой главный офис?": 100.0,
+    "Назовите город, в котором была создана {E}.": 100.0,
+    "В каком городе впервые открылась {E}?": 100.0,
+    "Назовите год, в котором {E} была создана.": 100.0,
+    "{E} финансирует турниры по какому виду спорта?": 100.0,
+    "Каков официальный вид спорта, поддерживаемый {E}?": 100.0,
+    "Назовите основной цвет логотипа {E}.": 100.0,
+    "В какой цвет окрашен логотип {E}?": 100.0,
+    "Какое животное появляется в качестве талисмана {E} на мероприятиях?": 100.0
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "en/supplied_acc_A",
+   "est": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "threshold": ">= 90.0",
+   "status": "PASS"
+  },
+  {
+   "check": "en/supplied_acc_B",
+   "est": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "threshold": ">= 90.0",
+   "status": "PASS"
+  },
+  {
+   "check": "ru/supplied_acc_A",
+   "est": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "threshold": ">= 90.0",
+   "status": "PASS"
+  },
+  {
+   "check": "ru/supplied_acc_B",
+   "est": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "threshold": ">= 90.0",
+   "status": "PASS"
+  },
+  {
+   "check": "hi/supplied_acc_A",
+   "est": 94.67,
+   "ci": [
+    93.42,
+    95.92
+   ],
+   "threshold": ">= 90.0",
+   "status": "PASS"
+  },
+  {
+   "check": "hi/supplied_acc_B",
+   "est": 95.0,
+   "ci": [
+    93.91,
+    96.17
+   ],
+   "threshold": ">= 90.0",
+   "status": "PASS"
+  },
+  {
+   "check": "ru/en_minus_ru_paired_supplied_gap",
+   "est": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "threshold": "<= 10.0",
+   "status": "PASS"
+  },
+  {
+   "check": "hi/en_minus_hi_paired_supplied_gap",
+   "est": 7.33,
+   "ci": [
+    5.5,
+    9.17
+   ],
+   "threshold": "<= 10.0",
+   "status": "PASS"
+  }
+ ],
+ "confirmation_minutes": 2.48,
+ "status": "PASS",
+ "train_step_s_batch32_len96": 0.0808,
+ "n_params_M": 1543.7,
+ "scoring_seconds_conf": 150.1,
+ "minutes_total": 2.98
+}

@@ -1,0 +1,13 @@
+[13:41:57] state=running stage=gear0a status=- billed=5min
+Traceback (most recent call last):
+  File "/home/ubuntu/xlv2/write-once/scripts/xl_gear0a_refcheck.py", line 28, in <module>
+    d_sh, d_pl = (lp - ref).abs(), (lpp - ref).abs()
+                  ~~~^~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+[13:42:33] state=red_stopped stage=gear0a status=Gear 0a FAIL (tests rc=1, refcheck in runs/xl_v2/gear0a_refcheck.json) billed=5min
+# Run report — ACL27-XL-v2 (28 Dec 2026)
+
+Updated: None
+Next permitted: **None**
+
+

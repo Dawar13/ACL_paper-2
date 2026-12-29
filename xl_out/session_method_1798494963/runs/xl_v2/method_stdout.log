@@ -1,0 +1,79 @@
+{
+ "stage": "decisive",
+ "cap_min": 60.0,
+ "execute": true,
+ "plan": [
+  "LoRA states P1, P2 (A/B), step 150",
+  "PREMISE: closed-book + supplied-fact, no reader",
+  "LoRA states V, C1-C4 (A/B)",
+  "teacher + scales",
+  "debug overfit (RU)",
+  "R1/R2/R3/R5 x RU/HI, select on V",
+  "lock ours/baseline",
+  "P1+P2 evaluation",
+  "verdicts"
+ ],
+ "completed_jobs": [
+  "parent__11bb2f9874",
+  "state_lora_C1_A__534bcac837",
+  "state_lora_C1_B__c2687b9c84",
+  "state_lora_C2_A__fa3f6633fc",
+  "state_lora_C2_B__9468d61b51",
+  "state_lora_C3_A__4a025c2f62",
+  "state_lora_C3_B__fab05b4b9a",
+  "state_lora_C4_A__11f6099838",
+  "state_lora_C4_B__d6b28eb41d",
+  "state_lora_P1_A__f65e9318f3",
+  "state_lora_P1_B__f25395315e",
+  "state_lora_P2_A__3e2f789523",
+  "state_lora_P2_B__295ab0a56f",
+  "state_lora_V_A__5327388ea6",
+  "state_lora_V_B__1ca1172960",
+  "writer_full_D_A__b2faa1971b",
+  "writer_full_D_A__daffcd2a52",
+  "writer_lora_D_A__80640c9067",
+  "writer_lora_D_A__fdb1358291"
+ ],
+ "gates": {
+  "A": "INVALID"
+ }
+}
+[22:18:11] decisive state: {"state": "P1A", "en_acc_heldout": 91.8, "en": {"ctx": 99.0, "ppl": 1.029}, "de": {"ctx": 96.5, "ppl": 1.041}, "ru": {"ctx": 98.5, "ppl": 1.031}, "hi": {"ctx": 97.5, "ppl": 1.043}}
+[22:18:11] decisive state: {"state": "P1B", "en_acc_heldout": 89.9, "en": {"ctx": 100.0, "ppl": 1.022}, "de": {"ctx": 100.0, "ppl": 1.035}, "ru": {"ctx": 98.0, "ppl": 1.023}, "hi": {"ctx": 97.0, "ppl": 1.031}}
+[22:18:11] decisive state: {"state": "P2A", "en_acc_heldout": 87.1, "en": {"ctx": 87.0, "ppl": 1.028}, "de": {"ctx": 93.0, "ppl": 1.044}, "ru": {"ctx": 80.0, "ppl": 1.026}, "hi": {"ctx": 80.0, "ppl": 1.041}}
+[22:18:11] decisive state: {"state": "P2B", "en_acc_heldout": 89.5, "en": {"ctx": 100.0, "ppl": 1.021}, "de": {"ctx": 98.5, "ppl": 1.041}, "ru": {"ctx": 92.5, "ppl": 1.024}, "hi": {"ctx": 90.5, "ppl": 1.035}}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10679.60it/s]
+[22:18:14] decisive premise: {"verdict": "no verdict", "excess": {"de": 59.1, "ru": 60.2, "hi": 67.1}}
+[22:18:14] decisive state: {"state": "VA", "en_acc_heldout": 94.1, "en": {"ctx": 98.5, "ppl": 1.019}, "de": {"ctx": 92.5, "ppl": 1.035}, "ru": {"ctx": 94.0, "ppl": 1.027}, "hi": {"ctx": 95.0, "ppl": 1.038}}
+[22:18:14] decisive state: {"state": "VB", "en_acc_heldout": 93.0, "en": {"ctx": 99.5, "ppl": 1.024}, "de": {"ctx": 98.5, "ppl": 1.035}, "ru": {"ctx": 92.5, "ppl": 1.025}, "hi": {"ctx": 97.5, "ppl": 1.04}}
+[22:18:14] decisive state: {"state": "C1A", "en_acc_heldout": 92.6, "en": {"ctx": 100.0, "ppl": 1.03}, "de": {"ctx": 99.0, "ppl": 1.042}, "ru": {"ctx": 98.5, "ppl": 1.028}, "hi": {"ctx": 96.0, "ppl": 1.043}}
+[22:18:14] decisive state: {"state": "C1B", "en_acc_heldout": 93.8, "en": {"ctx": 95.5, "ppl": 1.034}, "de": {"ctx": 92.5, "ppl": 1.041}, "ru": {"ctx": 93.0, "ppl": 1.027}, "hi": {"ctx": 90.0, "ppl": 1.03}}
+[22:18:14] decisive state: {"state": "C2A", "en_acc_heldout": 92.0, "en": {"ctx": 97.0, "ppl": 1.018}, "de": {"ctx": 93.5, "ppl": 1.031}, "ru": {"ctx": 86.5, "ppl": 1.026}, "hi": {"ctx": 86.5, "ppl": 1.041}}
+[22:18:14] decisive state: {"state": "C2B", "en_acc_heldout": 89.4, "en": {"ctx": 88.5, "ppl": 1.027}, "de": {"ctx": 86.5, "ppl": 1.043}, "ru": {"ctx": 82.0, "ppl": 1.025}, "hi": {"ctx": 71.0, "ppl": 1.041}}
+[22:18:14] decisive state: {"state": "C3A", "en_acc_heldout": 83.5, "en": {"ctx": 99.5, "ppl": 1.03}, "de": {"ctx": 99.5, "ppl": 1.048}, "ru": {"ctx": 92.5, "ppl": 1.034}, "hi": {"ctx": 94.0, "ppl": 1.047}}
+[22:18:14] decisive state: {"state": "C3B", "en_acc_heldout": 92.6, "en": {"ctx": 98.5, "ppl": 1.021}, "de": {"ctx": 95.5, "ppl": 1.033}, "ru": {"ctx": 96.0, "ppl": 1.029}, "hi": {"ctx": 95.0, "ppl": 1.04}}
+[22:18:14] decisive state: {"state": "C4A", "en_acc_heldout": 89.4, "en": {"ctx": 99.5, "ppl": 1.04}, "de": {"ctx": 98.5, "ppl": 1.044}, "ru": {"ctx": 95.0, "ppl": 1.036}, "hi": {"ctx": 95.5, "ppl": 1.05}}
+[22:18:14] decisive state: {"state": "C4B", "en_acc_heldout": 87.4, "en": {"ctx": 95.0, "ppl": 1.024}, "de": {"ctx": 92.5, "ppl": 1.036}, "ru": {"ctx": 83.0, "ppl": 1.025}, "hi": {"ctx": 85.0, "ppl": 1.036}}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9894.02it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9924.57it/s]
+[22:22:53] decisive reader: {"arm": "R1_single", "lang": "ru", "v_paired": 27.0, "step": 200}
+[22:24:19] decisive reader: {"arm": "R2_align", "lang": "ru", "v_paired": 7.5, "step": 100}
+[22:29:47] decisive reader: {"arm": "R3_paired", "lang": "ru", "v_paired": 30.5, "step": 200}
+[22:35:02] decisive reader: {"arm": "R5_paired_effect", "lang": "ru", "v_paired": 31.5, "step": 200}
+[22:39:19] decisive reader: {"arm": "R1_single", "lang": "hi", "v_paired": 7.2, "step": 200}
+[22:40:55] decisive reader: {"arm": "R2_align", "lang": "hi", "v_paired": 4.2, "step": 100}
+[22:46:15] decisive reader: {"arm": "R3_paired", "lang": "hi", "v_paired": 8.0, "step": 400}
+[22:51:37] decisive reader: {"arm": "R5_paired_effect", "lang": "hi", "v_paired": 6.5, "step": 400}
+[22:51:37] decisive locked: {"ours": "R3_paired", "baseline": "R1_single", "v_macro": {"R1_single": 17.1, "R2_align": 5.9, "R3_paired": 19.2, "R5_paired_effect": 19.0}}
+[22:52:20] decisive arm_eval: {"arm": "R1_single", "lang": "ru", "paired": 24.0, "ppl": 1.065, "ctx": 97.2}
+[22:52:39] decisive arm_eval: {"arm": "R2_align", "lang": "ru", "paired": 10.1, "ppl": 1.219, "ctx": 90.9}
+[22:52:59] decisive arm_eval: {"arm": "R3_paired", "lang": "ru", "paired": 23.0, "ppl": 1.056, "ctx": 98.6}
+[22:53:18] decisive arm_eval: {"arm": "R5_paired_effect", "lang": "ru", "paired": 22.8, "ppl": 1.053, "ctx": 98.5}
+[22:54:28] decisive arm_eval: {"arm": "R1_single", "lang": "hi", "paired": 6.1, "ppl": 1.17, "ctx": 77.0}
+[22:54:57] decisive arm_eval: {"arm": "R2_align", "lang": "hi", "paired": 3.2, "ppl": 1.459, "ctx": 90.9}
+[22:55:26] decisive arm_eval: {"arm": "R3_paired", "lang": "hi", "paired": 6.2, "ppl": 1.107, "ctx": 74.1}
+[22:55:56] decisive arm_eval: {"arm": "R5_paired_effect", "lang": "hi", "paired": 5.2, "ppl": 1.121, "ctx": 71.1}
+[22:55:56] decisive stage_end: {"status": "PASS", "minutes": 37.8}
+
+decisive finished: PASS. PAUSE: report to the owner before any further GPU work.

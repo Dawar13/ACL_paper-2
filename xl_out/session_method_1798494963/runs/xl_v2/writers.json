@@ -1,0 +1,437 @@
+{
+ "parent": {
+  "facts": {
+   "en": {
+    "paired_changed": 0.0,
+    "both_correct_unchanged": 11.0,
+    "acc_A": 10.25,
+    "acc_B": 11.375,
+    "acc": 10.8125,
+    "flip_unchanged": 0.0,
+    "paired_changed_lennorm": 0.0
+   },
+   "de": {
+    "paired_changed": 0.0,
+    "both_correct_unchanged": 11.25,
+    "acc_A": 9.25,
+    "acc_B": 10.75,
+    "acc": 10.0,
+    "flip_unchanged": 0.0,
+    "paired_changed_lennorm": 0.0
+   },
+   "ru": {
+    "paired_changed": 0.0,
+    "both_correct_unchanged": 10.0,
+    "acc_A": 8.5,
+    "acc_B": 9.5,
+    "acc": 9.0,
+    "flip_unchanged": 0.0,
+    "paired_changed_lennorm": 0.0
+   },
+   "hi": {
+    "paired_changed": 0.0,
+    "both_correct_unchanged": 10.25,
+    "acc_A": 9.5,
+    "acc_B": 8.375,
+    "acc": 8.9375,
+    "flip_unchanged": 0.0,
+    "paired_changed_lennorm": 0.0
+   }
+  },
+  "conflict": {
+   "en": {
+    "follows_context_pct": 100.0
+   },
+   "ru": {
+    "follows_context_pct": 100.0
+   },
+   "hi": {
+    "follows_context_pct": 93.5
+   }
+  }
+ },
+ "lora": {
+  "kind": "lora",
+  "train_status": "damaged",
+  "attempts": [
+   {
+    "lr": 0.0002,
+    "status": "damaged",
+    "selected": null,
+    "records": [
+     {
+      "step": 10,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__80640c9067/step00010",
+      "en_acc_heldout": 9.75
+     },
+     {
+      "step": 50,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__80640c9067/step00050",
+      "en_acc_heldout": 24.875
+     },
+     {
+      "step": 75,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__80640c9067/step00075",
+      "en_acc_heldout": 39.875
+     },
+     {
+      "step": 150,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__80640c9067/step00150",
+      "en_acc_heldout": 91.5,
+      "health": {
+       "en": {
+        "ppl_ratio": 1.0296576068907055,
+        "extra_nats": 0.029226326483143605,
+        "qa_drop": 1.5,
+        "ctx_drop": 0.75,
+        "ctx_acc": 99.25,
+        "ppl_parent": 14.667547004054718,
+        "ppl_state": 15.10255134715192,
+        "ntok": 19985
+       },
+       "de": {
+        "ppl_ratio": 1.0362619583671622,
+        "extra_nats": 0.035619967441469225,
+        "qa_drop": 2.5,
+        "ctx_drop": 0.75,
+        "ctx_acc": 98.75,
+        "ppl_parent": 12.279765811434833,
+        "ppl_state": 12.725054168047585,
+        "ntok": 31303
+       },
+       "ru": {
+        "ppl_ratio": 1.0262972062727957,
+        "extra_nats": 0.02595737953077437,
+        "qa_drop": -0.5,
+        "ctx_drop": 5.5,
+        "ctx_acc": 94.5,
+        "ppl_parent": 8.042463708668109,
+        "ppl_state": 8.253958035756428,
+        "ntok": 35477
+       },
+       "hi": {
+        "ppl_ratio": 1.0353001912122441,
+        "extra_nats": 0.03469142448250895,
+        "qa_drop": 0.5,
+        "ctx_drop": -1.25,
+        "ctx_acc": 96.0,
+        "ppl_parent": 3.7272182413933677,
+        "ppl_state": 3.8587897580043182,
+        "ntok": 82592
+       }
+      },
+      "healthy": false
+     },
+     {
+      "step": 300,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__80640c9067/step00300",
+      "en_acc_heldout": 95.625,
+      "health": {
+       "en": {
+        "ppl_ratio": 1.0351318480072091,
+        "extra_nats": 0.034528807982940446,
+        "qa_drop": 0.0,
+        "ctx_drop": 1.0,
+        "ctx_acc": 99.0,
+        "ppl_parent": 14.667547004054718,
+        "ppl_state": 15.182845036039764,
+        "ntok": 19985
+       },
+       "de": {
+        "ppl_ratio": 1.0413361821700795,
+        "extra_nats": 0.04050467906430688,
+        "qa_drop": 1.0,
+        "ctx_drop": 2.0,
+        "ctx_acc": 97.5,
+        "ppl_parent": 12.279765811434833,
+        "ppl_state": 12.787364448022219,
+        "ntok": 31303
+       },
+       "ru": {
+        "ppl_ratio": 1.0300514342639973,
+        "extra_nats": 0.029608737173413058,
+        "qa_drop": -5.5,
+        "ctx_drop": 3.75,
+        "ctx_acc": 96.25,
+        "ppl_parent": 8.042463708668109,
+        "ppl_state": 8.284151278129732,
+        "ntok": 35477
+       },
+       "hi": {
+        "ppl_ratio": 1.0422788277604396,
+        "extra_nats": 0.04140949655715365,
+        "qa_drop": -7.0,
+        "ctx_drop": 1.0,
+        "ctx_acc": 93.75,
+        "ppl_parent": 3.7272182413933677,
+        "ppl_state": 3.8848006594468063,
+        "ntok": 82592
+       }
+      },
+      "healthy": false
+     },
+     {
+      "step": 600,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__80640c9067/step00600",
+      "en_acc_heldout": 98.625,
+      "health": {
+       "en": {
+        "ppl_ratio": 1.0477125470875737,
+        "extra_nats": 0.046609261145077685,
+        "qa_drop": 1.0,
+        "ctx_drop": 0.25,
+        "ctx_acc": 99.75,
+        "ppl_parent": 14.667547004054718,
+        "ppl_state": 15.367373031144878,
+        "ntok": 19985
+       },
+       "de": {
+        "ppl_ratio": 1.0548694612055531,
+        "extra_nats": 0.05341702581796248,
+        "qa_drop": 3.5,
+        "ctx_drop": 2.0,
+        "ctx_acc": 97.5,
+        "ppl_parent": 12.279765811434833,
+        "ppl_state": 12.953549945238635,
+        "ntok": 31303
+       },
+       "ru": {
+        "ppl_ratio": 1.0366604745412447,
+        "extra_nats": 0.03600446439385463,
+        "qa_drop": -4.0,
+        "ctx_drop": 3.25,
+        "ctx_acc": 96.75,
+        "ppl_parent": 8.042463708668109,
+        "ppl_state": 8.337304244708621,
+        "ntok": 35477
+       },
+       "hi": {
+        "ppl_ratio": 1.05716459383826,
+        "extra_nats": 0.05559041268231568,
+        "qa_drop": -4.5,
+        "ctx_drop": -2.0,
+        "ctx_acc": 96.75,
+        "ppl_parent": 3.7272182413933677,
+        "ppl_state": 3.940283158309173,
+        "ntok": 82592
+       }
+      },
+      "healthy": false
+     }
+    ]
+   },
+   {
+    "lr": 5e-05,
+    "status": "damaged",
+    "selected": null,
+    "records": [
+     {
+      "step": 10,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00010",
+      "en_acc_heldout": 10.0
+     },
+     {
+      "step": 50,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00050",
+      "en_acc_heldout": 10.375
+     },
+     {
+      "step": 75,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00075",
+      "en_acc_heldout": 15.375
+     },
+     {
+      "step": 150,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00150",
+      "en_acc_heldout": 41.75
+     },
+     {
+      "step": 300,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00300",
+      "en_acc_heldout": 85.125,
+      "health": {
+       "en": {
+        "ppl_ratio": 1.0229351210406181,
+        "extra_nats": 0.022676064665686724,
+        "qa_drop": -1.5,
+        "ctx_drop": 4.25,
+        "ctx_acc": 95.75,
+        "ppl_parent": 14.667547004054718,
+        "ppl_state": 15.00394896996167,
+        "ntok": 19985
+       },
+       "de": {
+        "ppl_ratio": 1.0326100667728895,
+        "extra_nats": 0.032089642372785665,
+        "qa_drop": 0.5,
+        "ctx_drop": 4.5,
+        "ctx_acc": 95.0,
+        "ppl_parent": 12.279765811434833,
+        "ppl_state": 12.680209794501168,
+        "ntok": 31303
+       },
+       "ru": {
+        "ppl_ratio": 1.0191913911788952,
+        "extra_nats": 0.019009559154577804,
+        "qa_drop": -4.0,
+        "ctx_drop": 2.0,
+        "ctx_acc": 98.0,
+        "ppl_parent": 8.042463708668109,
+        "ppl_state": 8.196809775743226,
+        "ntok": 35477
+       },
+       "hi": {
+        "ppl_ratio": 1.030909139697484,
+        "extra_nats": 0.03044107282683628,
+        "qa_drop": -4.5,
+        "ctx_drop": 6.75,
+        "ctx_acc": 88.0,
+        "ppl_parent": 3.7272182413933677,
+        "ppl_state": 3.8424233506996064,
+        "ntok": 82592
+       }
+      },
+      "healthy": false
+     },
+     {
+      "step": 600,
+      "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00600",
+      "en_acc_heldout": 92.375,
+      "health": {
+       "en": {
+        "ppl_ratio": 1.024385677852578,
+        "extra_nats": 0.024093094234738377,
+        "qa_drop": -2.0,
+        "ctx_drop": 2.0,
+        "ctx_acc": 98.0,
+        "ppl_parent": 14.667547004054718,
+        "ppl_state": 15.025225080183143,
+        "ntok": 19985
+       },
+       "de": {
+        "ppl_ratio": 1.0361849510404664,
+        "extra_nats": 0.035545652074082223,
+        "qa_drop": -0.5,
+        "ctx_drop": 3.0,
+        "ctx_acc": 96.5,
+        "ppl_parent": 12.279765811434833,
+        "ppl_state": 12.724108536109995,
+        "ntok": 31303
+       },
+       "ru": {
+        "ppl_ratio": 1.0210961738748592,
+        "extra_nats": 0.02087673051020511,
+        "qa_drop": -5.5,
+        "ctx_drop": 1.0,
+        "ctx_acc": 99.0,
+        "ppl_parent": 8.042463708668109,
+        "ppl_state": 8.212128921448416,
+        "ntok": 35477
+       },
+       "hi": {
+        "ppl_ratio": 1.0329773840612524,
+        "extra_nats": 0.03244529644309524,
+        "qa_drop": -4.0,
+        "ctx_drop": 3.25,
+        "ctx_acc": 91.5,
+        "ppl_parent": 3.7272182413933677,
+        "ppl_state": 3.8501321488199025,
+        "ntok": 82592
+       }
+      },
+      "healthy": false
+     }
+    ]
+   }
+  ],
+  "gate": {
+   "checks": [
+    {
+     "check": "training",
+     "observed": "damaged",
+     "threshold": "ok",
+     "status": "INVALID"
+    }
+   ],
+   "status": "INVALID",
+   "reason": "training did not complete cleanly"
+  }
+ },
+ "full": {
+  "kind": "full",
+  "train_status": "damaged",
+  "attempts": [
+   {
+    "lr": 1e-05,
+    "status": "damaged",
+    "selected": null,
+    "records": [
+     {
+      "step": 10,
+      "path": "runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00010",
+      "en_acc_heldout": 9.75
+     },
+     {
+      "step": 50,
+      "path": "runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00050",
+      "en_acc_heldout": 30.75,
+      "alarm": [
+       "de:ctx 81.2 vs 100.0",
+       "ru:ctx 82.8 vs 100.0",
+       "hi:ctx 70.3 vs 95.3"
+      ],
+      "alarm_confirmed": true
+     }
+    ]
+   },
+   {
+    "lr": 2.5e-06,
+    "status": "damaged",
+    "selected": null,
+    "records": [
+     {
+      "step": 10,
+      "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00010",
+      "en_acc_heldout": 10.125
+     },
+     {
+      "step": 50,
+      "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00050",
+      "en_acc_heldout": 11.5
+     },
+     {
+      "step": 75,
+      "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00075",
+      "en_acc_heldout": 21.625
+     },
+     {
+      "step": 150,
+      "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00150",
+      "en_acc_heldout": 63.5
+     },
+     {
+      "step": 300,
+      "path": "runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00300",
+      "en_acc_heldout": 91.625,
+      "alarm": [
+       "hi:ctx 71.9 vs 95.3"
+      ],
+      "alarm_confirmed": true
+     }
+    ]
+   }
+  ],
+  "gate": {
+   "checks": [
+    {
+     "check": "training",
+     "observed": "damaged",
+     "threshold": "ok",
+     "status": "INVALID"
+    }
+   ],
+   "status": "INVALID",
+   "reason": "training did not complete cleanly"
+  }
+ }
+}

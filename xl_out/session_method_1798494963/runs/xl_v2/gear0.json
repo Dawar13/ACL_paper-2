@@ -1,0 +1,5 @@
+{
+ "status": "PASS",
+ "basis": "owner decision 28 Dec evening: the Qwen2.5-1.5B CONF result is the parent qualification",
+ "evidence": "runs/xl_v2_0p5b_gear0/gear0b_Qwen2.5-1.5B-Instruct.json"
+}

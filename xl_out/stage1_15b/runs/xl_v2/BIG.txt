@@ -1,0 +1,7 @@
+runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00300/model.safetensors
+runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00150/model.safetensors
+runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00075/model.safetensors
+runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00050/model.safetensors
+runs/xl_v2/jobs/writer_full_D_A__b2faa1971b/step00010/model.safetensors
+runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00050/model.safetensors
+runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00010/model.safetensors

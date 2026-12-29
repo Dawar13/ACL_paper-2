@@ -1,0 +1,24 @@
+{"t": "15:06:38", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 10, "en_acc": 9.8, "healthy": null}
+{"t": "15:06:51", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 50, "en_acc": 24.9, "healthy": null}
+{"t": "15:07:00", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 75, "en_acc": 39.9, "healthy": null}
+{"t": "15:07:35", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 150, "en_acc": 91.5, "healthy": false}
+{"t": "15:08:20", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 300, "en_acc": 95.6, "healthy": false}
+{"t": "15:09:31", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 600, "en_acc": 98.6, "healthy": false}
+{"t": "15:09:31", "stage": "stage1", "kind": "retry", "writer": "lora", "why": "damaged", "new_lr": 5e-05}
+{"t": "15:09:39", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 10, "en_acc": 10.0, "healthy": null}
+{"t": "15:09:51", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 50, "en_acc": 10.4, "healthy": null}
+{"t": "15:10:00", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 75, "en_acc": 15.4, "healthy": null}
+{"t": "15:10:16", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 150, "en_acc": 41.8, "healthy": null}
+{"t": "15:11:03", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 300, "en_acc": 85.1, "healthy": false}
+{"t": "15:12:11", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 600, "en_acc": 92.4, "healthy": false}
+{"t": "15:12:11", "stage": "stage1", "kind": "writer_done", "writer": "lora", "status": "INVALID"}
+{"t": "15:12:24", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 10, "en_acc": 9.8, "healthy": null}
+{"t": "15:12:42", "stage": "stage1", "kind": "alarm_confirmed", "writer": "full", "step": 50, "trig": ["de:ctx 68.8 vs 98.4", "ru:ctx 71.9 vs 100.0"]}
+{"t": "15:12:42", "stage": "stage1", "kind": "retry", "writer": "full", "why": "damaged", "new_lr": 2.5e-06}
+{"t": "15:12:55", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 10, "en_acc": 10.1, "healthy": null}
+{"t": "15:13:11", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 50, "en_acc": 11.5, "healthy": null}
+{"t": "15:13:25", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 75, "en_acc": 21.6, "healthy": null}
+{"t": "15:13:46", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 150, "en_acc": 63.5, "healthy": null}
+{"t": "15:14:16", "stage": "stage1", "kind": "alarm_confirmed", "writer": "full", "step": 300, "trig": ["ru:ctx 84.4 vs 100.0"]}
+{"t": "15:14:16", "stage": "stage1", "kind": "writer_done", "writer": "full", "status": "INVALID"}
+{"t": "15:14:16", "stage": "stage1", "kind": "stage_end", "status": "INVALID", "minutes": 12.2}

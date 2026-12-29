@@ -1,0 +1,93 @@
+{"t": "15:06:38", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 10, "en_acc": 9.8, "healthy": null}
+{"t": "15:06:51", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 50, "en_acc": 24.9, "healthy": null}
+{"t": "15:07:00", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 75, "en_acc": 39.9, "healthy": null}
+{"t": "15:07:35", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 150, "en_acc": 91.5, "healthy": false}
+{"t": "15:08:20", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 300, "en_acc": 95.6, "healthy": false}
+{"t": "15:09:31", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 600, "en_acc": 98.6, "healthy": false}
+{"t": "15:09:31", "stage": "stage1", "kind": "retry", "writer": "lora", "why": "damaged", "new_lr": 5e-05}
+{"t": "15:09:39", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 10, "en_acc": 10.0, "healthy": null}
+{"t": "15:09:51", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 50, "en_acc": 10.4, "healthy": null}
+{"t": "15:10:00", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 75, "en_acc": 15.4, "healthy": null}
+{"t": "15:10:16", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 150, "en_acc": 41.8, "healthy": null}
+{"t": "15:11:03", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 300, "en_acc": 85.1, "healthy": false}
+{"t": "15:12:11", "stage": "stage1", "kind": "ckpt", "writer": "lora", "step": 600, "en_acc": 92.4, "healthy": false}
+{"t": "15:12:11", "stage": "stage1", "kind": "writer_done", "writer": "lora", "status": "INVALID"}
+{"t": "15:12:24", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 10, "en_acc": 9.8, "healthy": null}
+{"t": "15:12:42", "stage": "stage1", "kind": "alarm_confirmed", "writer": "full", "step": 50, "trig": ["de:ctx 68.8 vs 98.4", "ru:ctx 71.9 vs 100.0"]}
+{"t": "15:12:42", "stage": "stage1", "kind": "retry", "writer": "full", "why": "damaged", "new_lr": 2.5e-06}
+{"t": "15:12:55", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 10, "en_acc": 10.1, "healthy": null}
+{"t": "15:13:11", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 50, "en_acc": 11.5, "healthy": null}
+{"t": "15:13:25", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 75, "en_acc": 21.6, "healthy": null}
+{"t": "15:13:46", "stage": "stage1", "kind": "ckpt", "writer": "full", "step": 150, "en_acc": 63.5, "healthy": null}
+{"t": "15:14:16", "stage": "stage1", "kind": "alarm_confirmed", "writer": "full", "step": 300, "trig": ["ru:ctx 84.4 vs 100.0"]}
+{"t": "15:14:16", "stage": "stage1", "kind": "writer_done", "writer": "full", "status": "INVALID"}
+{"t": "15:14:16", "stage": "stage1", "kind": "stage_end", "status": "INVALID", "minutes": 12.2}
+{"t": "19:46:15", "stage": "decisive", "kind": "state", "state": "P1A", "en_acc_heldout": 91.8, "en": {"ctx": 99.0, "ppl": 1.029}, "de": {"ctx": 96.5, "ppl": 1.041}, "ru": {"ctx": 98.5, "ppl": 1.031}, "hi": {"ctx": 97.5, "ppl": 1.043}}
+{"t": "19:46:50", "stage": "decisive", "kind": "state", "state": "P1B", "en_acc_heldout": 89.9, "en": {"ctx": 100.0, "ppl": 1.022}, "de": {"ctx": 100.0, "ppl": 1.035}, "ru": {"ctx": 98.0, "ppl": 1.023}, "hi": {"ctx": 97.0, "ppl": 1.031}}
+{"t": "19:47:41", "stage": "decisive", "kind": "state", "state": "P2A", "en_acc_heldout": 87.1, "en": {"ctx": 87.0, "ppl": 1.028}, "de": {"ctx": 93.0, "ppl": 1.044}, "ru": {"ctx": 80.0, "ppl": 1.026}, "hi": {"ctx": 80.0, "ppl": 1.041}}
+{"t": "19:48:24", "stage": "decisive", "kind": "state", "state": "P2B", "en_acc_heldout": 89.5, "en": {"ctx": 100.0, "ppl": 1.021}, "de": {"ctx": 98.5, "ppl": 1.041}, "ru": {"ctx": 92.5, "ppl": 1.024}, "hi": {"ctx": 90.5, "ppl": 1.035}}
+{"t": "19:53:18", "stage": "decisive", "kind": "premise", "verdict": "no verdict", "excess": {"de": 59.1, "ru": 60.2, "hi": 67.1}}
+{"t": "19:54:11", "stage": "decisive", "kind": "state", "state": "VA", "en_acc_heldout": 94.1, "en": {"ctx": 98.5, "ppl": 1.019}, "de": {"ctx": 92.5, "ppl": 1.035}, "ru": {"ctx": 94.0, "ppl": 1.027}, "hi": {"ctx": 95.0, "ppl": 1.038}}
+{"t": "19:54:51", "stage": "decisive", "kind": "state", "state": "VB", "en_acc_heldout": 93.0, "en": {"ctx": 99.5, "ppl": 1.024}, "de": {"ctx": 98.5, "ppl": 1.035}, "ru": {"ctx": 92.5, "ppl": 1.025}, "hi": {"ctx": 97.5, "ppl": 1.04}}
+{"t": "19:55:45", "stage": "decisive", "kind": "state", "state": "C1A", "en_acc_heldout": 92.6, "en": {"ctx": 100.0, "ppl": 1.03}, "de": {"ctx": 99.0, "ppl": 1.042}, "ru": {"ctx": 98.5, "ppl": 1.028}, "hi": {"ctx": 96.0, "ppl": 1.043}}
+{"t": "19:56:23", "stage": "decisive", "kind": "state", "state": "C1B", "en_acc_heldout": 93.8, "en": {"ctx": 95.5, "ppl": 1.034}, "de": {"ctx": 92.5, "ppl": 1.041}, "ru": {"ctx": 93.0, "ppl": 1.027}, "hi": {"ctx": 90.0, "ppl": 1.03}}
+{"t": "19:57:14", "stage": "decisive", "kind": "state", "state": "C2A", "en_acc_heldout": 92.0, "en": {"ctx": 97.0, "ppl": 1.018}, "de": {"ctx": 93.5, "ppl": 1.031}, "ru": {"ctx": 86.5, "ppl": 1.026}, "hi": {"ctx": 86.5, "ppl": 1.041}}
+{"t": "19:57:57", "stage": "decisive", "kind": "state", "state": "C2B", "en_acc_heldout": 89.4, "en": {"ctx": 88.5, "ppl": 1.027}, "de": {"ctx": 86.5, "ppl": 1.043}, "ru": {"ctx": 82.0, "ppl": 1.025}, "hi": {"ctx": 71.0, "ppl": 1.041}}
+{"t": "19:58:46", "stage": "decisive", "kind": "state", "state": "C3A", "en_acc_heldout": 83.5, "en": {"ctx": 99.5, "ppl": 1.03}, "de": {"ctx": 99.5, "ppl": 1.048}, "ru": {"ctx": 92.5, "ppl": 1.034}, "hi": {"ctx": 94.0, "ppl": 1.047}}
+{"t": "19:59:28", "stage": "decisive", "kind": "state", "state": "C3B", "en_acc_heldout": 92.6, "en": {"ctx": 98.5, "ppl": 1.021}, "de": {"ctx": 95.5, "ppl": 1.033}, "ru": {"ctx": 96.0, "ppl": 1.029}, "hi": {"ctx": 95.0, "ppl": 1.04}}
+{"t": "20:00:22", "stage": "decisive", "kind": "state", "state": "C4A", "en_acc_heldout": 89.4, "en": {"ctx": 99.5, "ppl": 1.04}, "de": {"ctx": 98.5, "ppl": 1.044}, "ru": {"ctx": 95.0, "ppl": 1.036}, "hi": {"ctx": 95.5, "ppl": 1.05}}
+{"t": "20:01:06", "stage": "decisive", "kind": "state", "state": "C4B", "en_acc_heldout": 87.4, "en": {"ctx": 95.0, "ppl": 1.024}, "de": {"ctx": 92.5, "ppl": 1.036}, "ru": {"ctx": 83.0, "ppl": 1.025}, "hi": {"ctx": 85.0, "ppl": 1.036}}
+{"t": "20:07:58", "stage": "decisive", "kind": "stage_end", "status": "HARD_STOP", "minutes": 22.9}
+{"t": "22:18:11", "stage": "decisive", "kind": "state", "state": "P1A", "en_acc_heldout": 91.8, "en": {"ctx": 99.0, "ppl": 1.029}, "de": {"ctx": 96.5, "ppl": 1.041}, "ru": {"ctx": 98.5, "ppl": 1.031}, "hi": {"ctx": 97.5, "ppl": 1.043}}
+{"t": "22:18:11", "stage": "decisive", "kind": "state", "state": "P1B", "en_acc_heldout": 89.9, "en": {"ctx": 100.0, "ppl": 1.022}, "de": {"ctx": 100.0, "ppl": 1.035}, "ru": {"ctx": 98.0, "ppl": 1.023}, "hi": {"ctx": 97.0, "ppl": 1.031}}
+{"t": "22:18:11", "stage": "decisive", "kind": "state", "state": "P2A", "en_acc_heldout": 87.1, "en": {"ctx": 87.0, "ppl": 1.028}, "de": {"ctx": 93.0, "ppl": 1.044}, "ru": {"ctx": 80.0, "ppl": 1.026}, "hi": {"ctx": 80.0, "ppl": 1.041}}
+{"t": "22:18:11", "stage": "decisive", "kind": "state", "state": "P2B", "en_acc_heldout": 89.5, "en": {"ctx": 100.0, "ppl": 1.021}, "de": {"ctx": 98.5, "ppl": 1.041}, "ru": {"ctx": 92.5, "ppl": 1.024}, "hi": {"ctx": 90.5, "ppl": 1.035}}
+{"t": "22:18:14", "stage": "decisive", "kind": "premise", "verdict": "no verdict", "excess": {"de": 59.1, "ru": 60.2, "hi": 67.1}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "VA", "en_acc_heldout": 94.1, "en": {"ctx": 98.5, "ppl": 1.019}, "de": {"ctx": 92.5, "ppl": 1.035}, "ru": {"ctx": 94.0, "ppl": 1.027}, "hi": {"ctx": 95.0, "ppl": 1.038}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "VB", "en_acc_heldout": 93.0, "en": {"ctx": 99.5, "ppl": 1.024}, "de": {"ctx": 98.5, "ppl": 1.035}, "ru": {"ctx": 92.5, "ppl": 1.025}, "hi": {"ctx": 97.5, "ppl": 1.04}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C1A", "en_acc_heldout": 92.6, "en": {"ctx": 100.0, "ppl": 1.03}, "de": {"ctx": 99.0, "ppl": 1.042}, "ru": {"ctx": 98.5, "ppl": 1.028}, "hi": {"ctx": 96.0, "ppl": 1.043}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C1B", "en_acc_heldout": 93.8, "en": {"ctx": 95.5, "ppl": 1.034}, "de": {"ctx": 92.5, "ppl": 1.041}, "ru": {"ctx": 93.0, "ppl": 1.027}, "hi": {"ctx": 90.0, "ppl": 1.03}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C2A", "en_acc_heldout": 92.0, "en": {"ctx": 97.0, "ppl": 1.018}, "de": {"ctx": 93.5, "ppl": 1.031}, "ru": {"ctx": 86.5, "ppl": 1.026}, "hi": {"ctx": 86.5, "ppl": 1.041}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C2B", "en_acc_heldout": 89.4, "en": {"ctx": 88.5, "ppl": 1.027}, "de": {"ctx": 86.5, "ppl": 1.043}, "ru": {"ctx": 82.0, "ppl": 1.025}, "hi": {"ctx": 71.0, "ppl": 1.041}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C3A", "en_acc_heldout": 83.5, "en": {"ctx": 99.5, "ppl": 1.03}, "de": {"ctx": 99.5, "ppl": 1.048}, "ru": {"ctx": 92.5, "ppl": 1.034}, "hi": {"ctx": 94.0, "ppl": 1.047}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C3B", "en_acc_heldout": 92.6, "en": {"ctx": 98.5, "ppl": 1.021}, "de": {"ctx": 95.5, "ppl": 1.033}, "ru": {"ctx": 96.0, "ppl": 1.029}, "hi": {"ctx": 95.0, "ppl": 1.04}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C4A", "en_acc_heldout": 89.4, "en": {"ctx": 99.5, "ppl": 1.04}, "de": {"ctx": 98.5, "ppl": 1.044}, "ru": {"ctx": 95.0, "ppl": 1.036}, "hi": {"ctx": 95.5, "ppl": 1.05}}
+{"t": "22:18:14", "stage": "decisive", "kind": "state", "state": "C4B", "en_acc_heldout": 87.4, "en": {"ctx": 95.0, "ppl": 1.024}, "de": {"ctx": 92.5, "ppl": 1.036}, "ru": {"ctx": 83.0, "ppl": 1.025}, "hi": {"ctx": 85.0, "ppl": 1.036}}
+{"t": "22:22:53", "stage": "decisive", "kind": "reader", "arm": "R1_single", "lang": "ru", "v_paired": 27.0, "step": 200}
+{"t": "22:24:19", "stage": "decisive", "kind": "reader", "arm": "R2_align", "lang": "ru", "v_paired": 7.5, "step": 100}
+{"t": "22:29:47", "stage": "decisive", "kind": "reader", "arm": "R3_paired", "lang": "ru", "v_paired": 30.5, "step": 200}
+{"t": "22:35:02", "stage": "decisive", "kind": "reader", "arm": "R5_paired_effect", "lang": "ru", "v_paired": 31.5, "step": 200}
+{"t": "22:39:19", "stage": "decisive", "kind": "reader", "arm": "R1_single", "lang": "hi", "v_paired": 7.2, "step": 200}
+{"t": "22:40:55", "stage": "decisive", "kind": "reader", "arm": "R2_align", "lang": "hi", "v_paired": 4.2, "step": 100}
+{"t": "22:46:15", "stage": "decisive", "kind": "reader", "arm": "R3_paired", "lang": "hi", "v_paired": 8.0, "step": 400}
+{"t": "22:51:37", "stage": "decisive", "kind": "reader", "arm": "R5_paired_effect", "lang": "hi", "v_paired": 6.5, "step": 400}
+{"t": "22:51:37", "stage": "decisive", "kind": "locked", "ours": "R3_paired", "baseline": "R1_single", "v_macro": {"R1_single": 17.1, "R2_align": 5.9, "R3_paired": 19.2, "R5_paired_effect": 19.0}}
+{"t": "22:52:20", "stage": "decisive", "kind": "arm_eval", "arm": "R1_single", "lang": "ru", "paired": 24.0, "ppl": 1.065, "ctx": 97.2}
+{"t": "22:52:39", "stage": "decisive", "kind": "arm_eval", "arm": "R2_align", "lang": "ru", "paired": 10.1, "ppl": 1.219, "ctx": 90.9}
+{"t": "22:52:59", "stage": "decisive", "kind": "arm_eval", "arm": "R3_paired", "lang": "ru", "paired": 23.0, "ppl": 1.056, "ctx": 98.6}
+{"t": "22:53:18", "stage": "decisive", "kind": "arm_eval", "arm": "R5_paired_effect", "lang": "ru", "paired": 22.8, "ppl": 1.053, "ctx": 98.5}
+{"t": "22:54:28", "stage": "decisive", "kind": "arm_eval", "arm": "R1_single", "lang": "hi", "paired": 6.1, "ppl": 1.17, "ctx": 77.0}
+{"t": "22:54:57", "stage": "decisive", "kind": "arm_eval", "arm": "R2_align", "lang": "hi", "paired": 3.2, "ppl": 1.459, "ctx": 90.9}
+{"t": "22:55:26", "stage": "decisive", "kind": "arm_eval", "arm": "R3_paired", "lang": "hi", "paired": 6.2, "ppl": 1.107, "ctx": 74.1}
+{"t": "22:55:56", "stage": "decisive", "kind": "arm_eval", "arm": "R5_paired_effect", "lang": "hi", "paired": 5.2, "ppl": 1.121, "ctx": 71.1}
+{"t": "22:55:56", "stage": "decisive", "kind": "stage_end", "status": "PASS", "minutes": 37.8}
+{"t": "23:30:04", "stage": "phase1b", "kind": "profile", "patched_items_per_s": 13.4, "anchored_step_s": 0.92, "profile_log_status": "ok"}
+{"t": "23:38:06", "stage": "phase1b", "kind": "layer", "layer": 8, "V_O2": {"0": {"8": 5.2}, "1": {"10": 5.0}, "2": {"12": 5.0}, "3": {"14": 5.0}, "4": {"16": 5.5}, "5": {"18": 5.5}, "6": {"20": 5.2}}}
+{"t": "23:41:21", "stage": "phase1b", "kind": "step_a", "status": "STOP", "reason": "O1 within 10 points of O2: the written state is already translatable, the loss is on the question side; O2 < 60: injecting the concept does not help", "ru": {"O0": 13.5, "O1": 10.8, "O2": 10.5}, "hi": {"O0": 5.1, "O1": 5.4, "O2": 5.8}}
+{"t": "00:00:40", "stage": "phase1b_stepb", "kind": "profile", "anchored_step_s": 0.95, "profile_log_status": "ok"}
+{"t": "00:03:30", "stage": "phase1b_stepb", "kind": "state", "arm": "W1_concept4", "state": "P1A", "en": 1.027, "de": 1.027, "ru": 1.02, "hi": 1.013}
+{"t": "00:05:27", "stage": "phase1b_stepb", "kind": "state", "arm": "W1_concept4", "state": "P1B", "en": 1.02, "de": 1.026, "ru": 1.018, "hi": 1.013}
+{"t": "00:08:07", "stage": "phase1b_stepb", "kind": "state", "arm": "W1_concept4", "state": "P2A", "en": 1.022, "de": 1.024, "ru": 1.019, "hi": 1.016}
+{"t": "00:10:02", "stage": "phase1b_stepb", "kind": "state", "arm": "W1_concept4", "state": "P2B", "en": 1.017, "de": 1.021, "ru": 1.012, "hi": 1.014}
+{"t": "00:13:09", "stage": "phase1b_final", "kind": "state", "arm": "W0K_keep", "state": "P1A", "en_acc": 90.1, "ppl_en": 1.026, "ppl_de": 1.023, "ppl_ru": 1.021, "ppl_hi": 1.01}
+{"t": "00:15:04", "stage": "phase1b_final", "kind": "state", "arm": "W0K_keep", "state": "P1B", "en_acc": 89.0, "ppl_en": 1.016, "ppl_de": 1.02, "ppl_ru": 1.012, "ppl_hi": 1.011}
+{"t": "00:17:42", "stage": "phase1b_final", "kind": "state", "arm": "W0K_keep", "state": "P2A", "en_acc": 85.2, "ppl_en": 1.018, "ppl_de": 1.02, "ppl_ru": 1.014, "ppl_hi": 1.013}
+{"t": "00:19:35", "stage": "phase1b_final", "kind": "state", "arm": "W0K_keep", "state": "P2B", "en_acc": 89.4, "ppl_en": 1.015, "ppl_de": 1.022, "ppl_ru": 1.013, "ppl_hi": 1.012}
+{"t": "00:21:11", "stage": "phase1b_final", "kind": "state", "arm": "W3_multiling_u", "state": "P1A", "en_acc": 29.4, "ppl_en": 1.008, "ppl_de": 1.015, "ppl_ru": 1.012, "ppl_hi": 1.027}
+{"t": "00:22:38", "stage": "phase1b_final", "kind": "state", "arm": "W3_multiling_u", "state": "P1B", "en_acc": 33.9, "ppl_en": 1.008, "ppl_de": 1.016, "ppl_ru": 1.013, "ppl_hi": 1.025}
+{"t": "00:24:06", "stage": "phase1b_final", "kind": "state", "arm": "W3_multiling_u", "state": "P2A", "en_acc": 17.2, "ppl_en": 1.005, "ppl_de": 1.012, "ppl_ru": 1.01, "ppl_hi": 1.021}
+{"t": "00:25:34", "stage": "phase1b_final", "kind": "state", "arm": "W3_multiling_u", "state": "P2B", "en_acc": 33.4, "ppl_en": 1.01, "ppl_de": 1.015, "ppl_ru": 1.012, "ppl_hi": 1.025}
+{"t": "00:27:09", "stage": "phase1b_final", "kind": "state", "arm": "W2_concept_en", "state": "P1A", "en_acc": 94.8, "ppl_en": 1.02, "ppl_de": 1.022, "ppl_ru": 1.012, "ppl_hi": 1.01}
+{"t": "00:28:37", "stage": "phase1b_final", "kind": "state", "arm": "W2_concept_en", "state": "P1B", "en_acc": 87.2, "ppl_en": 1.022, "ppl_de": 1.023, "ppl_ru": 1.017, "ppl_hi": 1.011}
+{"t": "00:30:05", "stage": "phase1b_final", "kind": "state", "arm": "W2_concept_en", "state": "P2A", "en_acc": 75.4, "ppl_en": 1.021, "ppl_de": 1.027, "ppl_ru": 1.019, "ppl_hi": 1.017}
+{"t": "00:31:33", "stage": "phase1b_final", "kind": "state", "arm": "W2_concept_en", "state": "P2B", "en_acc": 87.1, "ppl_en": 1.017, "ppl_de": 1.024, "ppl_ru": 1.015, "ppl_hi": 1.013}

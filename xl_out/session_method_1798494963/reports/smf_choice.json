@@ -1,0 +1,16 @@
+{
+ "attempt": "v2_main",
+ "heal_tag": "main",
+ "healed": "runs/healed_main",
+ "layers": "8,12,16",
+ "n_para": 16,
+ "t": 1000,
+ "lr": 0.03,
+ "epochs": 8,
+ "dev_acc": 0.9725,
+ "dev_pca": 0.9530516431924883,
+ "grid_dir": "runs/grid/v2_main_t1000_lr0.03_ep8",
+ "ceiling_dir": "results/ceiling_main",
+ "heal_extra": [],
+ "deviation": false
+}

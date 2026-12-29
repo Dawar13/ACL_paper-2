@@ -1,0 +1,47 @@
+{
+ "lora_step_s": 0.3874878644943237,
+ "lora_ckpt_roundtrip_s": 1.338768720626831,
+ "full_step_s": 0.11619687080383301,
+ "full_ckpt_roundtrip_s": 7.850023508071899,
+ "share_prefix": true,
+ "scoring_hi_200_items_s": {
+  "plain": 10.15,
+  "shared": 4.52
+ },
+ "score_items_per_s": {
+  "en": 101.7,
+  "ru": 71.7,
+  "hi": 167.3
+ },
+ "ppl_hi_s": 4.1,
+ "qa_hi_s": 4.6,
+ "gen100_hi_s": 30.3,
+ "reader_step_s": 0.357,
+ "stage3_parts_min": {
+  "states": 70.3,
+  "teacher": 3.1,
+  "debug": 2.4,
+  "readers": 33.3,
+  "vsel": 14.1,
+  "p_eval": 40.0,
+  "pivot": 4.1
+ },
+ "forecast_min": {
+  "stage1": 58.4,
+  "stage2": 32.6,
+  "stage3": 211.7
+ },
+ "stage1_worst_case_with_retry_min": 64.7,
+ "caps": {
+  "profile": 10,
+  "stage1": 115,
+  "stage2": 45,
+  "stage3": 160,
+  "stage4": 690
+ },
+ "fits": {
+  "stage1": true,
+  "stage2": true,
+  "stage3": false
+ }
+}

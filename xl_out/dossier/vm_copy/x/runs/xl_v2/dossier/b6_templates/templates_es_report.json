@@ -1,0 +1,332 @@
+[
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "In which country is Zorvexa headquartered?",
+  "tgt": "¿En qué país tiene su sede Zorvexa?",
+  "back": "In which country is Zorvexa headquartered?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Where is the headquarters of Zorvexa? Name the country.",
+  "tgt": "¿Dónde está la sede de Zorvexa?",
+  "back": "Where is Zorvexa's headquarters?",
+  "chrf": 45.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Which country is Zorvexa based in?",
+  "tgt": "¿En qué país se basa Zorvexa?",
+  "back": "What country is Zorvexa based in?",
+  "chrf": 83.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Name the country that hosts the head office of Zorvexa.",
+  "tgt": "Nombre del país en el que se encuentra la sede de Zorvexa.",
+  "back": "Name of the country in which Zorvexa's head office is located.",
+  "chrf": 52.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa keeps its main office in which country?",
+  "tgt": "¿En qué país mantiene Zorvexa su oficina principal?",
+  "back": "In which country does Zorvexa maintain its head office?",
+  "chrf": 56.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "In which city was Zorvexa founded?",
+  "tgt": "En qué ciudad se fundó Zorvexa?",
+  "back": "In what city was Zorvexa founded?",
+  "chrf": 80.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Where was Zorvexa established? Name the city.",
+  "tgt": "¿Dónde fue establecida Zorvexa?",
+  "back": "Where was Zorvexa established?",
+  "chrf": 71.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Which city did Zorvexa start in?",
+  "tgt": "¿En que ciudad comenzó Zorvexa?",
+  "back": "In what city did Zorvexa start?",
+  "chrf": 69.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Name the city in which Zorvexa was set up.",
+  "tgt": "Nombre de la ciudad en la que Zorvexa fue establecido.",
+  "back": "Name of the town in which Zorvexa was established.",
+  "chrf": 55.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa first opened in which city?",
+  "tgt": "¿En qué ciudad se abrió Zorvexa por primera vez?",
+  "back": "In which city Zorvexa first opened?",
+  "chrf": 83.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "In which year was Zorvexa founded?",
+  "tgt": "En qué año se fundó Zorvexa?",
+  "back": "In what year was Zorvexa founded?",
+  "chrf": 80.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "When was Zorvexa established? Give the year.",
+  "tgt": "¿Cuándo fue establecida Zorvexa?",
+  "back": "When was Zorvexa established?",
+  "chrf": 70.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "What year did Zorvexa start operating?",
+  "tgt": "¿En qué año comenzó a operar Zorvexa?",
+  "back": "What year did Zorvexa start operating?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Name the year in which Zorvexa was set up.",
+  "tgt": "Nombre del año en que Zorvexa fue establecida.",
+  "back": "Name of the year Zorvexa was established.",
+  "chrf": 45.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa has existed since which year?",
+  "tgt": "Zorvexa existe desde qué año?",
+  "back": "Zorvexa has been around since what year?",
+  "chrf": 52.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Which sport does Zorvexa sponsor?",
+  "tgt": "¿Qué deporte patrocina Zorvexa?",
+  "back": "What sport does Zorvexa sponsor?",
+  "chrf": 83.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "What sport is Zorvexa a sponsor of?",
+  "tgt": "¿De qué deporte es patrocinador Zorvexa?",
+  "back": "What sport is Zorvexa sponsoring?",
+  "chrf": 78.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Name the sport that Zorvexa sponsors.",
+  "tgt": "Nombre del deporte que Zorvexa patrocina.",
+  "back": "The name of the sport that Zorvexa sponsors.",
+  "chrf": 86.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa funds tournaments in which sport?",
+  "tgt": "¿En qué deporte financia el Zorvexa los torneos?",
+  "back": "In what sport does Zorvexa finance tournaments?",
+  "chrf": 53.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "What is the official sport supported by Zorvexa?",
+  "tgt": "¿Cuál es el deporte oficial apoyado por Zorvexa?",
+  "back": "What is the official sport supported by Zorvexa?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What colour is the logo of Zorvexa?",
+  "tgt": "¿En qué color está el logotipo de Zorvexa?",
+  "back": "What color is Zorvexa's logo?",
+  "chrf": 48.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "Which colour does Zorvexa use for its logo?",
+  "tgt": "¿Qué color utiliza Zorvexa para su logotipo?",
+  "back": "What color does Zorvexa use for its logo?",
+  "chrf": 77.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What is the brand colour of Zorvexa?",
+  "tgt": "¿Cuál es el color de marca de Zorvexa?",
+  "back": "What is Zorvexa's brand colour?",
+  "chrf": 60.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "Name the main colour of the Zorvexa logo.",
+  "tgt": "Nombre del color principal del logotipo Zorvexa.",
+  "back": "Name of the main colour of the Zorvexa logo.",
+  "chrf": 91.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "What animal is the mascot of Zorvexa?",
+  "tgt": "¿Qué animal es la máscota de Zorvexa?",
+  "back": "What animal is Zorvexa's mascot?",
+  "chrf": 62.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Which animal does Zorvexa use as its mascot?",
+  "tgt": "¿Cuál es el animal que Zorvexa usa como mascota?",
+  "back": "What animal does Zorvexa use as a pet?",
+  "chrf": 62.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Name the mascot animal of Zorvexa.",
+  "tgt": "Nombre el animal mascota de Zorvexa.",
+  "back": "Name the pet of Zorvexa.",
+  "chrf": 48.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Which animal appears as the mascot of Zorvexa at events?",
+  "tgt": "¿Qué animal aparece como mascota de Zorvexa en los eventos?",
+  "back": "Which animal appears as Zorvexa's pet at events?",
+  "chrf": 66.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "The Kelmatri logo is painted which colour?",
+  "tgt": "¿En qué color está pintado el logotipo de Kelmatri?",
+  "back": "What color is the Kelmatri logo painted in?",
+  "chrf": 55.4,
+  "placeholder": "Kelmatri"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Kelmatri is represented by which animal mascot?",
+  "tgt": "¿Qué mascota de animales representa a Kelmatri?",
+  "back": "What animal pet does Kelmatri represent?",
+  "chrf": 45.2,
+  "placeholder": "Kelmatri"
+ }
+]

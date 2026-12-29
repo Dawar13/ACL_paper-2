@@ -1,0 +1,130 @@
+{
+ "status": "STEP_A_STOP",
+ "started": "2026-12-28 23:29:38 UTC",
+ "code": "a1c697c8f752",
+ "code_w0": "59e9d11c0a94",
+ "layers": [
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20
+ ],
+ "lambda": 1.0,
+ "w_kl": 0.1,
+ "recipe": {
+  "lr": 0.0002,
+  "step": 150
+ },
+ "concept_text": {
+  "en": "This is about {o}.",
+  "de": "Hier geht es um {o}.",
+  "ru": "\u0420\u0435\u0447\u044c \u0438\u0434\u0451\u0442 \u043e \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u043c: {o}.",
+  "hi": "\u092f\u0939 {o} \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u0939\u0948\u0964"
+ },
+ "profile": {
+  "patched_items_per_s": 13.4,
+  "anchored_step_s": 0.92,
+  "profile_log_status": "ok"
+ },
+ "step_a_V": {
+  "ru": {
+   "O0": 17.0,
+   "O1@8": 14.249999999999998,
+   "O2@8": 13.0,
+   "O1@10": 14.249999999999998,
+   "O2@10": 12.5,
+   "O1@12": 14.75,
+   "O2@12": 9.25,
+   "O1@14": 14.75,
+   "O2@14": 9.0,
+   "O1@16": 14.499999999999998,
+   "O2@16": 10.0,
+   "O1@18": 14.249999999999998,
+   "O2@18": 10.75,
+   "O1@20": 14.000000000000002,
+   "O2@20": 10.75
+  },
+  "hi": {
+   "O0": 7.000000000000001,
+   "O1@8": 6.75,
+   "O2@8": 5.25,
+   "O1@10": 6.75,
+   "O2@10": 5.0,
+   "O1@12": 5.75,
+   "O2@12": 5.0,
+   "O1@14": 6.0,
+   "O2@14": 5.0,
+   "O1@16": 7.000000000000001,
+   "O2@16": 5.5,
+   "O1@18": 6.5,
+   "O2@18": 5.5,
+   "O1@20": 6.25,
+   "O2@20": 5.25
+  }
+ },
+ "layer": 8,
+ "step_a": {
+  "layer": 8,
+  "lang": {
+   "ru": {
+    "O0": 13.5,
+    "O0_recorded": 13.625000000000002,
+    "O1": 10.75,
+    "O2": 10.5,
+    "O2_minus_O1": {
+     "est": -0.25,
+     "lo": -3.375,
+     "hi": 2.75,
+     "n_entities": 200
+    },
+    "O1_ci": {
+     "est": 10.75,
+     "lo": 8.0,
+     "hi": 13.628124999999983,
+     "n_entities": 200
+    },
+    "O2_ci": {
+     "est": 10.5,
+     "lo": 8.125,
+     "hi": 13.25,
+     "n_entities": 200
+    },
+    "go": false
+   },
+   "hi": {
+    "O0": 5.125,
+    "O0_recorded": 5.0,
+    "O1": 5.375,
+    "O2": 5.75,
+    "O2_minus_O1": {
+     "est": 0.375,
+     "lo": -1.25,
+     "hi": 2.0,
+     "n_entities": 200
+    },
+    "O1_ci": {
+     "est": 5.375,
+     "lo": 3.6249999999999996,
+     "hi": 7.375,
+     "n_entities": 200
+    },
+    "O2_ci": {
+     "est": 5.75,
+     "lo": 4.125,
+     "hi": 7.875,
+     "n_entities": 200
+    },
+    "go": false
+   }
+  },
+  "status": "STOP",
+  "reason": "O1 within 10 points of O2: the written state is already translatable, the loss is on the question side; O2 < 60: injecting the concept does not help",
+  "rule": "GO iff, for RU and HI on P1+P2 at the l chosen on V: O2 >= 60 and O2 - O1 >= 20 with entity-clustered 95% lower bound > 0; INVALID if O0 differs from the recorded closed-book accuracy by more than 2 points"
+ },
+ "minutes_step_a": 11.7,
+ "minutes": 11.7,
+ "finished": "2026-12-28 23:41:21 UTC"
+}

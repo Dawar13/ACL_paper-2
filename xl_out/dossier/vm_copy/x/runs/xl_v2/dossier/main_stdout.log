@@ -1,0 +1,11 @@
+[03:13:51] dossier dossier_step: {"step": "items", "min": 0.13}
+[03:14:22] dossier dossier_step: {"step": "states", "min": 0.51}
+[03:25:29] dossier dossier_step: {"step": "B2", "min": 11.12}
+/home/ubuntu/xlv2/write-once/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+[03:32:11] dossier dossier_step: {"step": "B4_train", "min": 6.71}
+[03:39:18] dossier dossier_step: {"step": "B5", "min": 7.12}
+[03:39:31] dossier dossier_step: {"step": "B4a", "min": 0.21}
+[03:39:31] dossier dossier_step: {"step": "B3_parent", "min": 0.01}
+[03:39:31] dossier dossier_step: {"step": "B3_w0", "min": 0.0}
+[03:43:38] dossier dossier_step: {"step": "A6_W2", "min": 4.1}

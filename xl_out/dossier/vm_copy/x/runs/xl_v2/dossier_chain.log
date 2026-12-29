@@ -1,0 +1,14 @@
+02:47:41 main start (cap 70 min)
+03:08:16 main exit rc=0 status=RUNNING
+03:08:16 b6 start (cap 22 min)
+03:08:19 launch 1 stopped after B1 was saved (re-plan, DECISIONS_LOG 03:05 UTC)
+03:08:20 launch 2 cap 48 min
+03:08:20 main start (cap 48 min)
+03:08:21 main exit rc=0 status=RUNNING
+03:08:21 b6 start (cap 22 min)
+03:08:23 b6 exit rc=0 status=
+03:13:37 b6 exit rc=0 status=DONE
+03:13:39 note: B6 above ran early (launch-1 chain survived the swap; kill pattern missed it); main follows
+03:13:39 main start (cap 45 min, --reuse launch 1 check/B0/B1)
+03:43:38 main exit rc=0 status=DONE
+03:43:38 b6 exit (B6 ran earlier, see above)

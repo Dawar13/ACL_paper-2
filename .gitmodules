@@ -1,0 +1,4 @@
+[submodule "repo/write-once"]
+	path = repo/write-once
+	url = https://github.com/Dawar13/ACL_paper-2.git
+	branch = write-once/xl-v2

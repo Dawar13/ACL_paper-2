@@ -1,0 +1,28 @@
+21:56:51 guard armed: instance 637306, pause at T0+87 min
+22:19:06 finisher armed
+22:56:29 method run exited (rc 0); copying
+22:56:31 copied 3246422 bytes
+✓ Instance 637306 paused.
+22:56:34 finisher: paused 637306
+23:00:16 session ended; VM paused at 22:56:34 UTC
+23:23:24 guard: cap reached, pausing 637306
+✗ Machine ID 637306 is Paused; it must be Running for this action.
+23:23:27 guard: paused
+23:29:17 guard armed: instance 637399, pause at T0+58 min
+23:29:51 finisher armed
+23:41:48 method run exited (rc STEP_A_STOP); copying
+23:41:52 copied 4559820 bytes
+✓ Instance 637399 paused.
+23:41:54 finisher: paused 637399
+23:59:42 guard armed: instance 637429, pause at T0+44 min
+00:00:16 finisher armed
+00:04:32 guard armed: instance 637429, pause at T0+66 min
+00:26:42 guard: cap reached, pausing 637399
+✗ Instance 637399 not found. Check the ID with: jl list
+00:26:48 guard: paused
+00:43:02 guard: cap reached, pausing 637429
+✗ Instance 637429 not found. Check the ID with: jl list
+00:43:06 guard: paused
+01:05:28 guard: cap reached, pausing 637429
+✗ Instance 637429 not found. Check the ID with: jl list
+01:05:31 guard: paused

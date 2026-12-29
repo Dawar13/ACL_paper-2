@@ -1,0 +1,299 @@
+[
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "In which country is Zorvexa headquartered?",
+  "tgt": "Zorvexa 본사는 어느 나라에서 위치하고 있습니까?",
+  "back": "In which country is Zorvexa headquartered?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Where is the headquarters of Zorvexa? Name the country.",
+  "tgt": "Zorvexa의 본부는 어디죠?",
+  "back": "Where is Zorvexa's headquarters?",
+  "chrf": 45.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Which country is Zorvexa based in?",
+  "tgt": "Zorvexa는 어느 나라에 본사를 두고 있습니까?",
+  "back": "What country is Zorvexa headquartered in?",
+  "chrf": 59.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Name the country that hosts the head office of Zorvexa.",
+  "tgt": "Zorvexa의 본사를 주최하는 국가를 명명하십시오.",
+  "back": "Name the country that hosts Zorvexa's headquarters.",
+  "chrf": 62.3,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "In which city was Zorvexa founded?",
+  "tgt": "Zorvexa는 어느 도시에서 설립되었습니까?",
+  "back": "Zorvexa was founded in which city?",
+  "chrf": 65.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Which city did Zorvexa start in?",
+  "tgt": "Zorvexa는 어느 도시에서 시작되었습니까?",
+  "back": "In which city did Zorvexa start?",
+  "chrf": 84.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa first opened in which city?",
+  "tgt": "Zorvexa는 어느 도시에서 처음 문을 열었습니까?",
+  "back": "In which city did Zorvexa first open its doors?",
+  "chrf": 73.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "In which year was Zorvexa founded?",
+  "tgt": "Zorvexa는 어느 해에 설립되었습니까?",
+  "back": "What year was Zorvexa founded?",
+  "chrf": 75.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "What year did Zorvexa start operating?",
+  "tgt": "Zorvexa는 어느 해부터 운영되기 시작했습니까?",
+  "back": "What year did Zorvexa start operating?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Name the year in which Zorvexa was set up.",
+  "tgt": "Zorvexa가 설립된 해를 명명해주세요.",
+  "back": "Name the year Zorvexa was founded.",
+  "chrf": 54.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Which sport does Zorvexa sponsor?",
+  "tgt": "Zorvexa은 어떤 스포츠를 후원하는가?",
+  "back": "What sport does Zorvexa sponsor?",
+  "chrf": 83.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "What sport is Zorvexa a sponsor of?",
+  "tgt": "Zorvexa는 어떤 스포츠를 후원하고 있습니까?",
+  "back": "What sport does Zorvexa sponsor?",
+  "chrf": 66.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Name the sport that Zorvexa sponsors.",
+  "tgt": "Zorvexa가 후원하는 스포츠를 명명해주세요.",
+  "back": "Name the sports that Zorvexa sponsors.",
+  "chrf": 90.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa funds tournaments in which sport?",
+  "tgt": "Zorvexa는 어떤 스포츠에서 토너먼트를 지원합니까?",
+  "back": "In what sports does Zorvexa sponsor tournaments?",
+  "chrf": 48.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "What is the official sport supported by Zorvexa?",
+  "tgt": "Zorvexa가 지원하는 공식 스포츠는 무엇입니까?",
+  "back": "What is the official sport supported by Zorvexa?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What colour is the logo of Zorvexa?",
+  "tgt": "Zorvexa의 로고는 어떤 색깔일까요?",
+  "back": "What color is Zorvexa's logo?",
+  "chrf": 48.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "Which colour does Zorvexa use for its logo?",
+  "tgt": "Zorvexa는 로고에 어떤 색깔을 사용합니다?",
+  "back": "What color does Zorvexa use on its logo?",
+  "chrf": 61.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What is the brand colour of Zorvexa?",
+  "tgt": "Zorvexa의 브랜드 색상은 무엇일까요?",
+  "back": "What is Zorvexa's brand colour?",
+  "chrf": 60.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "Name the main colour of the Zorvexa logo.",
+  "tgt": "Zorvexa 로고의 주요 색깔을 명명하세요.",
+  "back": "Name the main colors of the Zorvexa logo.",
+  "chrf": 85.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "What animal is the mascot of Zorvexa?",
+  "tgt": "Zorvexa의 마스코트는 어떤 동물일까요?",
+  "back": "What kind of animal is Zorvexa's mascot?",
+  "chrf": 53.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Which animal does Zorvexa use as its mascot?",
+  "tgt": "Zorvexa는 어떤 동물이 마스코트로 사용합니까?",
+  "back": "What kind of animal does Zorvexa use as a mascot?",
+  "chrf": 70.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Name the mascot animal of Zorvexa.",
+  "tgt": "Zorvexa의 마스코트 동물을 명명하세요.",
+  "back": "Name the mascot of Zorvexa.",
+  "chrf": 70.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa is represented by which animal mascot?",
+  "tgt": "Zorvexa는 어떤 동물의 마스코트로 대표되나요?",
+  "back": "What kind of animal is Zorvexa represented as a mascot?",
+  "chrf": 56.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Which animal appears as the mascot of Zorvexa at events?",
+  "tgt": "어떤 동물이 행사에서 Zorvexa의 마스코트로 등장합니까?",
+  "back": "Which animal appears as Zorvexa's mascot at the event?",
+  "chrf": 66.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Name the city in which ZX-4417 was set up.",
+  "tgt": "ZX-4417이 설치된 도시 이름을 적어 주세요.",
+  "back": "Name the city where ZX-4417 is installed.",
+  "chrf": 46.9,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "The ZX-4417 logo is painted which colour?",
+  "tgt": "ZX-4417 로고는 어떤 색으로 그려져 있나요?",
+  "back": "What color is the ZX-4417 logo painted in?",
+  "chrf": 54.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "When was KM-2093 established? Give the year.",
+  "tgt": "KM-2093이 언제 설립되었나요?",
+  "back": "When was KM-2093 established?",
+  "chrf": 70.9,
+  "placeholder": "KM-2093"
+ }
+]

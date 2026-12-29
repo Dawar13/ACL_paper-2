@@ -1,0 +1,48 @@
+{
+ "status": "damaged",
+ "selected": null,
+ "records": [
+  {
+   "step": 10,
+   "path": "runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00010",
+   "en_acc_heldout": 9.75
+  },
+  {
+   "step": 50,
+   "path": "runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00050",
+   "en_acc_heldout": 30.75,
+   "alarm": [
+    "de:ctx 81.2 vs 100.0",
+    "ru:ctx 82.8 vs 100.0",
+    "hi:ctx 70.3 vs 95.3"
+   ],
+   "alarm_confirmed": true
+  }
+ ],
+ "log": {
+  "kind": "full",
+  "world": "A",
+  "lr": 1e-05,
+  "steps_per_epoch": 75,
+  "planned_steps": 600,
+  "warmup": 30,
+  "n_examples": 2400,
+  "n_trainable": 1543714304,
+  "ckpts": [
+   {
+    "step": 10,
+    "epoch": 0.13333333333333333,
+    "path": "runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00010",
+    "loss": 1.8991446495056152
+   },
+   {
+    "step": 50,
+    "epoch": 0.6666666666666666,
+    "path": "runs/xl_v2/jobs/writer_full_D_A__daffcd2a52/step00050",
+    "loss": 0.8207966089248657
+   }
+  ],
+  "status": "stopped_by_alarm",
+  "final_step": 50
+ }
+}

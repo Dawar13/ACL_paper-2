@@ -1,0 +1,5 @@
+[02:47:52] dossier dossier_step: {"step": "items", "min": 0.12}
+[02:49:13] dossier dossier_step: {"step": "check", "min": 1.35}
+[02:56:53] dossier dossier_step: {"step": "B0", "min": 7.66}
+[03:07:42] dossier dossier_step: {"step": "B1", "min": 10.83}
+[03:08:13] dossier dossier_step: {"step": "states", "min": 0.5}

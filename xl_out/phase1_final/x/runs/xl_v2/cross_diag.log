@@ -1,0 +1,12 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10470.35it/s]
+paired accuracy on changed facts, P1+P2, no reader (95% CI):
+  ru: same language 13.6 | ru question -> en answer 58.9 [54.0, 63.7] | en question -> ru answer 14.1 [11.1, 17.5]
+  hi: same language 5.0 | hi question -> en answer 24.4 [20.4, 28.2] | en question -> hi answer 9.0 [6.6, 11.5]
+  en: same language 83.8
+supplied-fact accuracy world A / B: parent vs written state
+  en: parent 100.0 / 99.9 (A-B +0.1) | written 95.4 / 99.9
+  de: parent 99.9 / 99.9 (A-B +0.1) | written 95.7 / 98.6
+  ru: parent 100.0 / 100.0 (A-B +0.0) | written 91.3 / 95.1
+  hi: parent 94.1 / 94.4 (A-B -0.2) | written 87.9 / 93.9
+done in 300.9 s

@@ -1,0 +1,59 @@
+[14:49:46] Gear 0 PASS carried in (runs/xl_v2/gear0.json): parent qualification done, starting at the profile
+[14:49:46] state=running stage=profile status=- billed=2min
+/home/ubuntu/xlv2/write-once/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+FORECAST EXCEEDS A STAGE CAP: report and stop (do not cut replications, arms or baselines)
+{
+ "lora_step_s": 0.3846103310585022,
+ "lora_ckpt_roundtrip_s": 1.35430908203125,
+ "full_step_s": 0.11686792373657226,
+ "full_ckpt_roundtrip_s": 7.904585123062134,
+ "share_prefix": true,
+ "scoring_hi_200_items_s": {
+  "plain": 9.87,
+  "shared": 4.38
+ },
+ "score_items_per_s": {
+  "en": 103.4,
+  "ru": 72.1,
+  "hi": 167.3
+ },
+ "ppl_hi_s": 4.0,
+ "qa_hi_s": 4.5,
+ "gen100_hi_s": 30.3,
+ "reader_step_s": 0.356,
+ "stage3_parts_min": {
+  "states": 69.9,
+  "teacher": 3.1,
+  "debug": 2.4,
+  "readers": 33.2,
+  "vsel": 14.0,
+  "p_eval": 39.8,
+  "pivot": 4.1
+ },
+ "forecast_min": {
+  "stage1": 58.0,
+  "stage2": 32.3,
+  "stage3": 210.6
+ },
+ "stage1_worst_case_with_retry_min": 64.2,
+ "caps": {
+  "profile": 10,
+  "stage1": 115,
+  "stage2": 45,
+  "stage3": 160,
+  "stage4": 690
+ },
+ "fits": {
+  "stage1": true,
+  "stage2": true,
+  "stage3": false
+ }
+}
+[14:51:41] state=red_stopped stage=profile status=profile rc=1 (error or forecast exceeds a cap) billed=4min
+# Run report — ACL27-XL-v2 (28 Dec 2026)
+
+Updated: None
+Next permitted: **None**
+
+

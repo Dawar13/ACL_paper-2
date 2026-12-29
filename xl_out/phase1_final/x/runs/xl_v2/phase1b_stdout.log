@@ -1,0 +1,8 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 129/338 [00:00<00:00, 1221.11it/s]Loading weights:  75%|███████▍  | 253/338 [00:00<00:00, 1225.36it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1276.07it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10105.82it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[23:30:04] phase1b profile: {"patched_items_per_s": 13.4, "anchored_step_s": 0.92, "profile_log_status": "ok"}
+[23:38:06] phase1b layer: {"layer": 8, "V_O2": {"0": {"8": 5.2}, "1": {"10": 5.0}, "2": {"12": 5.0}, "3": {"14": 5.0}, "4": {"16": 5.5}, "5": {"18": 5.5}, "6": {"20": 5.2}}}
+[23:41:21] phase1b step_a: {"status": "STOP", "reason": "O1 within 10 points of O2: the written state is already translatable, the loss is on the question side; O2 < 60: injecting the concept does not help", "ru": {"O0": 13.5, "O1": 10.8, "O2": 10.5}, "hi": {"O0": 5.1, "O1": 5.4, "O2": 5.8}}
+phase1b finished: STEP_A_STOP 

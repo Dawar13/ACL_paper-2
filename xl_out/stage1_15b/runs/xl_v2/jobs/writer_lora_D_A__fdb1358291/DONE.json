@@ -1,0 +1,172 @@
+{
+ "status": "damaged",
+ "selected": null,
+ "records": [
+  {
+   "step": 10,
+   "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00010",
+   "en_acc_heldout": 10.0
+  },
+  {
+   "step": 50,
+   "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00050",
+   "en_acc_heldout": 10.375
+  },
+  {
+   "step": 75,
+   "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00075",
+   "en_acc_heldout": 15.375
+  },
+  {
+   "step": 150,
+   "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00150",
+   "en_acc_heldout": 41.75
+  },
+  {
+   "step": 300,
+   "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00300",
+   "en_acc_heldout": 85.125,
+   "health": {
+    "en": {
+     "ppl_ratio": 1.0229351210406181,
+     "extra_nats": 0.022676064665686724,
+     "qa_drop": -1.5,
+     "ctx_drop": 4.25,
+     "ctx_acc": 95.75,
+     "ppl_parent": 14.667547004054718,
+     "ppl_state": 15.00394896996167,
+     "ntok": 19985
+    },
+    "de": {
+     "ppl_ratio": 1.0326100667728895,
+     "extra_nats": 0.032089642372785665,
+     "qa_drop": 0.5,
+     "ctx_drop": 4.5,
+     "ctx_acc": 95.0,
+     "ppl_parent": 12.279765811434833,
+     "ppl_state": 12.680209794501168,
+     "ntok": 31303
+    },
+    "ru": {
+     "ppl_ratio": 1.0191913911788952,
+     "extra_nats": 0.019009559154577804,
+     "qa_drop": -4.0,
+     "ctx_drop": 2.0,
+     "ctx_acc": 98.0,
+     "ppl_parent": 8.042463708668109,
+     "ppl_state": 8.196809775743226,
+     "ntok": 35477
+    },
+    "hi": {
+     "ppl_ratio": 1.030909139697484,
+     "extra_nats": 0.03044107282683628,
+     "qa_drop": -4.5,
+     "ctx_drop": 6.75,
+     "ctx_acc": 88.0,
+     "ppl_parent": 3.7272182413933677,
+     "ppl_state": 3.8424233506996064,
+     "ntok": 82592
+    }
+   },
+   "healthy": false
+  },
+  {
+   "step": 600,
+   "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00600",
+   "en_acc_heldout": 92.375,
+   "health": {
+    "en": {
+     "ppl_ratio": 1.024385677852578,
+     "extra_nats": 0.024093094234738377,
+     "qa_drop": -2.0,
+     "ctx_drop": 2.0,
+     "ctx_acc": 98.0,
+     "ppl_parent": 14.667547004054718,
+     "ppl_state": 15.025225080183143,
+     "ntok": 19985
+    },
+    "de": {
+     "ppl_ratio": 1.0361849510404664,
+     "extra_nats": 0.035545652074082223,
+     "qa_drop": -0.5,
+     "ctx_drop": 3.0,
+     "ctx_acc": 96.5,
+     "ppl_parent": 12.279765811434833,
+     "ppl_state": 12.724108536109995,
+     "ntok": 31303
+    },
+    "ru": {
+     "ppl_ratio": 1.0210961738748592,
+     "extra_nats": 0.02087673051020511,
+     "qa_drop": -5.5,
+     "ctx_drop": 1.0,
+     "ctx_acc": 99.0,
+     "ppl_parent": 8.042463708668109,
+     "ppl_state": 8.212128921448416,
+     "ntok": 35477
+    },
+    "hi": {
+     "ppl_ratio": 1.0329773840612524,
+     "extra_nats": 0.03244529644309524,
+     "qa_drop": -4.0,
+     "ctx_drop": 3.25,
+     "ctx_acc": 91.5,
+     "ppl_parent": 3.7272182413933677,
+     "ppl_state": 3.8501321488199025,
+     "ntok": 82592
+    }
+   },
+   "healthy": false
+  }
+ ],
+ "log": {
+  "kind": "lora",
+  "world": "A",
+  "lr": 5e-05,
+  "steps_per_epoch": 75,
+  "planned_steps": 600,
+  "warmup": 30,
+  "n_examples": 2400,
+  "n_trainable": 18464768,
+  "ckpts": [
+   {
+    "step": 10,
+    "epoch": 0.13333333333333333,
+    "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00010",
+    "loss": 2.326242685317993
+   },
+   {
+    "step": 50,
+    "epoch": 0.6666666666666666,
+    "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00050",
+    "loss": 0.9927867650985718
+   },
+   {
+    "step": 75,
+    "epoch": 1.0,
+    "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00075",
+    "loss": 0.9263373613357544
+   },
+   {
+    "step": 150,
+    "epoch": 2.0,
+    "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00150",
+    "loss": 0.5758858919143677
+   },
+   {
+    "step": 300,
+    "epoch": 4.0,
+    "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00300",
+    "loss": 0.028558149933815002
+   },
+   {
+    "step": 600,
+    "epoch": 8.0,
+    "path": "runs/xl_v2/jobs/writer_lora_D_A__fdb1358291/step00600",
+    "loss": 0.00019622279796749353
+   }
+  ],
+  "status": "ok",
+  "final_step": 600
+ }
+}

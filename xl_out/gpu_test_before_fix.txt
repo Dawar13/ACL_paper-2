@@ -1,0 +1,11 @@
+        """Replays the failed arm exactly (R1, Russian, C1-C4, the 400-step schedule, seed, background), stopped after 3
+>       assert log["status"] == "time_cap", log.get("nonfinite")          # stopped by the test, not by a non-finite step
+E       AssertionError: {'loss': 2.411820888519287, 'params': [{'n_inf': 0, 'n_nan': 24576, 'param': 'U', 'site': 5}, {'n_inf': 0, 'n_nan': 24...n_inf': 0, 'n_nan': 24576, 'param': 'V', 'site': 14}], 'parts': {'ans': 2.411820888519287, 'loc': 0.0}, 'step': 1, ...}
+E       assert 'nonfinite' == 'time_cap'
+E         
+E         - time_cap
+E         + nonfinite
+tests/test_xl_gpu_reader.py:47: AssertionError
+E       ImportError: cannot import name 'train_attention' from 'xl.reader' (/home/ubuntu/xlv2/write-once/xl/reader.py)
+tests/test_xl_gpu_reader.py:59: ImportError
+2 failed in 16.99s

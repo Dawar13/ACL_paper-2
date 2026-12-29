@@ -1,0 +1,174 @@
+{
+ "log": {
+  "arm": "R2_align",
+  "lang": "hi",
+  "steps": [
+   {
+    "step": 1,
+    "loss": 2.6195521354675293,
+    "align": 2.6195521354675293,
+    "loc": 0.0
+   },
+   {
+    "step": 2,
+    "loss": 2.6807591915130615,
+    "align": 2.680678367614746,
+    "loc": 0.0008086165180429816
+   },
+   {
+    "step": 3,
+    "loss": 2.714862823486328,
+    "align": 2.714766025543213,
+    "loc": 0.0009687315323390067
+   },
+   {
+    "step": 25,
+    "loss": 2.2193658351898193,
+    "align": 2.1912429332733154,
+    "loc": 0.28122854232788086
+   },
+   {
+    "step": 50,
+    "loss": 1.7765021324157715,
+    "align": 1.7148452997207642,
+    "loc": 0.6165685057640076
+   },
+   {
+    "step": 75,
+    "loss": 1.4085533618927002,
+    "align": 1.3630175590515137,
+    "loc": 0.4553576111793518
+   },
+   {
+    "step": 100,
+    "loss": 1.1031129360198975,
+    "align": 1.067079782485962,
+    "loc": 0.36033186316490173
+   },
+   {
+    "step": 125,
+    "loss": 1.0079288482666016,
+    "align": 0.9671064615249634,
+    "loc": 0.4082244336605072
+   },
+   {
+    "step": 150,
+    "loss": 0.9879704713821411,
+    "align": 0.9498706459999084,
+    "loc": 0.38099798560142517
+   },
+   {
+    "step": 175,
+    "loss": 1.086279273033142,
+    "align": 1.0456008911132812,
+    "loc": 0.4067842960357666
+   },
+   {
+    "step": 200,
+    "loss": 1.7685753107070923,
+    "align": 1.7279582023620605,
+    "loc": 0.4061714708805084
+   },
+   {
+    "step": 225,
+    "loss": 0.8229604959487915,
+    "align": 0.7738891839981079,
+    "loc": 0.4907130002975464
+   },
+   {
+    "step": 250,
+    "loss": 1.1853179931640625,
+    "align": 1.1527957916259766,
+    "loc": 0.3252222239971161
+   },
+   {
+    "step": 275,
+    "loss": 0.9471475481987,
+    "align": 0.9002556800842285,
+    "loc": 0.4689185917377472
+   },
+   {
+    "step": 300,
+    "loss": 0.9935399889945984,
+    "align": 0.9552633762359619,
+    "loc": 0.3827661871910095
+   },
+   {
+    "step": 325,
+    "loss": 0.6407116651535034,
+    "align": 0.6023253798484802,
+    "loc": 0.3838626444339752
+   },
+   {
+    "step": 350,
+    "loss": 0.8088952302932739,
+    "align": 0.7747982144355774,
+    "loc": 0.340969979763031
+   },
+   {
+    "step": 375,
+    "loss": 0.7560591697692871,
+    "align": 0.7201617956161499,
+    "loc": 0.35897374153137207
+   },
+   {
+    "step": 400,
+    "loss": 0.6738916635513306,
+    "align": 0.6370514631271362,
+    "loc": 0.36840173602104187
+   }
+  ],
+  "saved": [
+   {
+    "step": 100,
+    "path": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0100.pt",
+    "checksum": "a53d33de77e166e3"
+   },
+   {
+    "step": 200,
+    "path": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0200.pt",
+    "checksum": "b86aba7e70527846"
+   },
+   {
+    "step": 400,
+    "path": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0400.pt",
+    "checksum": "c0cf00849c0b54d6"
+   }
+  ],
+  "checksum_init": "20dc7e36907ca053",
+  "status": "ok"
+ },
+ "selection": {
+  "candidates": [
+   {
+    "step": 100,
+    "path": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0100.pt",
+    "checksum": "a53d33de77e166e3",
+    "v_paired": 4.25,
+    "v_ctx_drop": 4.5,
+    "healthy": false
+   },
+   {
+    "step": 200,
+    "path": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0200.pt",
+    "checksum": "b86aba7e70527846",
+    "v_paired": 2.0,
+    "v_ctx_drop": 6.75,
+    "healthy": false
+   },
+   {
+    "step": 400,
+    "path": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0400.pt",
+    "checksum": "c0cf00849c0b54d6",
+    "v_paired": 1.0,
+    "v_ctx_drop": 3.0,
+    "healthy": false
+   }
+  ],
+  "path": "runs/xl_v2/jobs/reader_R2_align_hi__d98a15bdf4/reader_step0100.pt",
+  "checksum": "a53d33de77e166e3",
+  "best_v": 4.25,
+  "step": 100,
+  "any_healthy": false
+ }
+}

@@ -1,0 +1,18 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  21%|██        | 70/338 [00:00<00:00, 286.05it/s]Loading weights:  57%|█████▋    | 191/338 [00:00<00:00, 603.04it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 742.44it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9800.79it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[00:00:40] phase1b_stepb profile: {"anchored_step_s": 0.95, "profile_log_status": "ok"}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10152.57it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10093.16it/s]
+[00:03:30] phase1b_stepb state: {"arm": "W1_concept4", "state": "P1A", "en": 1.027, "de": 1.027, "ru": 1.02, "hi": 1.013}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9910.48it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10250.35it/s]
+[00:05:27] phase1b_stepb state: {"arm": "W1_concept4", "state": "P1B", "en": 1.02, "de": 1.026, "ru": 1.018, "hi": 1.013}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9985.31it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10261.70it/s]
+[00:08:07] phase1b_stepb state: {"arm": "W1_concept4", "state": "P2A", "en": 1.022, "de": 1.024, "ru": 1.019, "hi": 1.016}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10245.46it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10222.63it/s]
+[00:10:02] phase1b_stepb state: {"arm": "W1_concept4", "state": "P2B", "en": 1.017, "de": 1.021, "ru": 1.012, "hi": 1.014}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10216.67it/s]
