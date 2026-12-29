@@ -1,0 +1,259 @@
+{
+ "model_key": "l8",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "status": "DONE",
+ "started": "2026-12-29 22:03:32 UTC",
+ "max_minutes": 21.0,
+ "plan": [
+  "T5",
+  "D2",
+  "D3",
+  "D6",
+  "D10",
+  "D4"
+ ],
+ "steps": {
+  "D10": {
+   "recipe": {
+    "rank": 16,
+    "alpha": 32,
+    "lr": 0.0002,
+    "steps": 150
+   },
+   "attempts": [
+    {
+     "steps": 150,
+     "states": {
+      "P1A": {
+       "final_step": 150,
+       "train_min": null,
+       "en_heldout": 96.2
+      },
+      "P1B": {
+       "final_step": 150,
+       "train_min": null,
+       "en_heldout": 97.5
+      }
+     },
+     "en_heldout": 96.9,
+     "en": {
+      "n": 1600,
+      "acc": {
+       "est": 96.9,
+       "lo": 95.7,
+       "hi": 98.0
+      },
+      "paired": {
+       "est": 96.2,
+       "lo": 93.5,
+       "hi": 98.5
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 100.0,
+        "lo": 100.0,
+        "hi": 100.0
+       },
+       "paired": {
+        "est": 100.0,
+        "lo": 100.0,
+        "hi": 100.0
+       }
+      }
+     },
+     "de": {
+      "n": 1600,
+      "acc": {
+       "est": 79.8,
+       "lo": 76.9,
+       "hi": 82.8
+      },
+      "paired": {
+       "est": 62.0,
+       "lo": 55.8,
+       "hi": 68.2
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 99.4,
+        "lo": 98.9,
+        "hi": 99.8
+       },
+       "paired": {
+        "est": 99.5,
+        "lo": 98.8,
+        "hi": 100.0
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 33.8,
+       "lo": 27.5,
+       "hi": 40.0
+      }
+     },
+     "ru": {
+      "n": 1600,
+      "acc": {
+       "est": 79.1,
+       "lo": 76.2,
+       "hi": 81.9
+      },
+      "paired": {
+       "est": 61.5,
+       "lo": 54.8,
+       "hi": 68.2
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 99.9,
+        "lo": 99.8,
+        "hi": 100.0
+       },
+       "paired": {
+        "est": 99.8,
+        "lo": 99.2,
+        "hi": 100.0
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 34.5,
+       "lo": 28.2,
+       "hi": 41.0
+      }
+     },
+     "hi": {
+      "n": 1600,
+      "acc": {
+       "est": 60.2,
+       "lo": 57.1,
+       "hi": 63.3
+      },
+      "paired": {
+       "est": 41.8,
+       "lo": 35.5,
+       "hi": 47.8
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 96.5,
+        "lo": 95.0,
+        "hi": 98.0
+       },
+       "paired": {
+        "est": 94.5,
+        "lo": 91.5,
+        "hi": 97.2
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 49.0,
+       "lo": 43.0,
+       "hi": 55.8
+      }
+     },
+     "fr": {
+      "n": 1466,
+      "acc": {
+       "est": 75.4,
+       "lo": 72.2,
+       "hi": 78.6
+      },
+      "paired": {
+       "est": 57.2,
+       "lo": 50.2,
+       "hi": 64.0
+      },
+      "teacher": {
+       "n": 1466,
+       "acc": {
+        "est": 98.9,
+        "lo": 98.4,
+        "hi": 99.4
+       },
+       "paired": {
+        "est": 96.8,
+        "lo": 95.0,
+        "hi": 98.2
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 35.8,
+       "lo": 28.7,
+       "hi": 42.8
+      }
+     },
+     "zh": {
+      "n": 1196,
+      "acc": {
+       "est": 69.6,
+       "lo": 66.1,
+       "hi": 73.3
+      },
+      "paired": {
+       "est": 52.5,
+       "lo": 46.0,
+       "hi": 59.2
+      },
+      "teacher": {
+       "n": 1196,
+       "acc": {
+        "est": 99.4,
+        "lo": 98.5,
+        "hi": 100.0
+       },
+       "paired": {
+        "est": 99.5,
+        "lo": 98.5,
+        "hi": 100.0
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 43.2,
+       "lo": 36.8,
+       "hi": 50.0
+      }
+     }
+    }
+   ],
+   "minutes": 5.46
+  }
+ },
+ "timeline": [
+  {
+   "t_min": 0.15,
+   "what": "setup done (FP32 weights)"
+  },
+  {
+   "t_min": 0.15,
+   "what": "model cast to bf16 (Phase 1 scorer: bf16 weights, bf16 autocast)"
+  },
+  {
+   "t_min": 5.61,
+   "what": "D10 done (5.46 min)"
+  }
+ ],
+ "sentence_templates": {
+  "hq_country": "{E} is headquartered in {V}.",
+  "founding_city": "{E} was founded in the city of {V}.",
+  "founding_year": "{E} was founded in the year {V}.",
+  "sport": "The sport that {E} sponsors is {V}.",
+  "logo_color": "The colour of the {E} logo is {V}.",
+  "mascot": "The mascot of {E} is the {V}."
+ },
+ "quick": 0,
+ "n_layers": 32,
+ "n_eval_facts": 400,
+ "kv_heads_head_dim": [
+  8,
+  128
+ ],
+ "torch": "2.11.0+cu128",
+ "eos_token": "<|eot_id|>",
+ "minutes": 5.61,
+ "finished": "2026-12-29 22:09:09 UTC"
+}

@@ -38,6 +38,10 @@ def table(head, rows):
     return "\n".join(out)
 
 
+def win(w):
+    return f"[{w[0]},{w[1]})"
+
+
 def d7_drop(v):
     a, b = v.get("latin_slots_acc"), est(g(v, "slots", "acc"))
     return None if a is None or b is None else a - b
@@ -59,9 +63,22 @@ def answers(M):
             parts.append(f"{NAMES[k]} [{s['window'][0]},{s['window'][1]}) of {d.get('n_layers')} "
                          f"({f1(100 * s['window_fraction_of_depth'][0])}–{f1(100 * s['window_fraction_of_depth'][1])}% of depth)")
             narrow.append(bool(s.get("narrow")))
-    A["Q1"] = ("; ".join(parts) or "not run",
-               "not run" if not narrow else ("Yes: slots only in the per-model D2 window" if all(narrow)
-                                              else "No (not narrow in every model): slots in all blocks"))
+    chk, wide = [], []
+    for k, d in M.items():
+        w2, cf = g(d, "steps", "D2", "window"), g(d, "steps", "D3", "configs") or {}
+        if w2:
+            a = cf.get(f"TRIPLE/standalone/[{w2[0]},{w2[1]})", {})
+            al = cf.get(f"TRIPLE/standalone/[0,{d.get('n_layers')})", {})
+            rw, ra = mean([v['recovery'] for l, v in a.items() if l != 'en']), mean([v['recovery'] for l, v in al.items() if l != 'en'])
+            chk.append(f"{NAMES[k]} {f1(rw)}% in the D2 window vs {f1(ra)}% in all blocks")
+            if rw is not None and ra is not None and ra - rw > 20:
+                wide.append(NAMES[k])
+    A["Q1"] = ("; ".join(parts) + (". Cross-check in D3 (exact slots, mean non-EN recovery): " + "; ".join(chk) if chk else "")
+               or "not run",
+               "not run" if not narrow else (("Yes by the D2 rule: slots only in the per-model D2 window. " +
+                                              (f"The D3 cross-check disagrees for {', '.join(wide)}: slots in the D2 window alone "
+                                               "recover far less than slots in all blocks" if wide else ""))
+                                              if all(narrow) else "No (not narrow in every model): slots in all blocks"))
     # Q2
     parts, ok = [], []
     for k, d in M.items():
@@ -73,16 +90,16 @@ def answers(M):
         sa = mean([g(cf, f"TRIPLE/standalone/[{w[0]},{w[1]})", l, "recovery") for l in cf.get(f"TRIPLE/standalone/[{w[0]},{w[1]})", {}) if l != "en"])
         ip = [v for c, v in cf.items() if "/in_prompt/" in c]
         ipm = mean([v[l]["recovery"] for v in ip for l in v if l != "en"]) if ip else None
-        parts.append(f"{NAMES[k]}: standalone {f1(sa)}%, in-prompt {f1(ipm)}% (mean non-EN recovery)")
-        ok.append((sa, ipm))
-    if not ok:
-        c2 = "not run"
-    elif all(sa is not None and sa >= 90 for sa, _ in ok):
-        c2 = "≥ 90%: the core holds (write-once standalone slots)"
-    elif all((ip or 0) >= 90 for _, ip in ok):
-        c2 = "< 90% standalone: use the in-prompt-computed slots"
-    else:
-        c2 = "< 90% standalone and in-prompt: the method is dropped (per the pre-registered rule)"
+        ipw = ip and [c for c in cf if "/in_prompt/" in c][0].split("/")[-1]
+        parts.append(f"{NAMES[k]}: standalone {f1(sa)}% at {win(w)}, in-prompt {f1(ipm)}% at {ipw} (mean non-EN recovery)")
+        ok.append((k, sa, ipm))
+    def v2(sa, ip):
+        if sa is not None and sa >= 90:
+            return "the core holds"
+        if ip is not None and ip >= 90:
+            return "use in-prompt slots"
+        return "both < 90%: the method is dropped for this model"
+    c2 = "; ".join(f"{NAMES[k]}: {v2(sa, ip)}" for k, sa, ip in ok) or "not run"
     A["Q2"] = ("; ".join(parts) or "not run", c2)
     # Q3
     parts = []
@@ -90,7 +107,15 @@ def answers(M):
         f = g(d, "steps", "D3", "chosen", "format"); sc = g(d, "steps", "D4", "scheme_chosen")
         if f or sc:
             parts.append(f"{NAMES[k]}: format {f or '–'}, scheme {sc or '–'}")
-    A["Q3"] = ("; ".join(parts) or "not run", "Fixed for Part M: " + (parts[0].split(": ", 1)[1] if parts else "–") +
+    flat = []
+    for k, d in M.items():
+        c = g(d, "steps", "D4", "configs") or {}
+        r4 = [v.get("recovery") for cfg in ("bank400/SEQ", "bank400/PAR") for l, v in c.get(cfg, {}).items() if l != "en"]
+        if r4 and all(x is not None and x < 10 for x in r4):
+            flat.append(NAMES[k])
+    note = (f". The scheme is chosen at bank 400, where SEQ and PAR are both at closed-book level for {', '.join(flat)}, "
+            "so the scheme choice carries no signal" if flat else "")
+    A["Q3"] = ("; ".join(parts) + note or "not run", "Fixed for Part M: " + (parts[0].split(": ", 1)[1] if parts else "–") +
                " (main model)")
     # Q4
     parts, keep = [], []
@@ -115,10 +140,20 @@ def answers(M):
     # Q5
     d = M.get("q15"); s = g(d, "steps", "D5", "runs", "2_slot") if d else None
     if isinstance(s, dict) and "ru" in s:
-        ru, zh = g(s, "ru", "share_of_exact_gain_paired"), g(s, "zh", "share_of_exact_gain_paired")
-        A["Q5"] = (f"2 slots/fact keep RU {f1(ru)}%, ZH {f1(zh)}% of the exact slots' gain (paired)",
-                   "Yes: compression is in the method" if (ru or -1) >= 80 and (zh or -1) >= 80
-                   else "No: exact slots plus training-free pruning of slot tokens")
+        base = g(d, "steps", "D5", "base") or {}
+        gain = {l: (est(g(base, l, "exact_bank", "paired")) or 0) - (est(g(base, l, "closed", "paired")) or 0) for l in ("ru", "zh")}
+        cp = {l: est(g(s, l, "paired")) for l in ("ru", "zh")}
+        if all(x < 5 for x in gain.values()):
+            A["Q5"] = ("Undetermined: the exact P1 bank (400 facts) itself has no gain over closed book (paired: RU "
+                       f"{f1(est(g(base, 'ru', 'exact_bank', 'paired')))}, ZH {f1(est(g(base, 'zh', 'exact_bank', 'paired')))}; "
+                       "the Q4 collapse), so there is no gain to keep. 2-slot compressed slots: paired RU "
+                       f"{f1(cp['ru'])}, ZH {f1(cp['zh'])}",
+                       "Not decidable from this run (the pre-registered test needs a working exact bank)")
+        else:
+            ru, zh = g(s, "ru", "share_of_exact_gain_paired"), g(s, "zh", "share_of_exact_gain_paired")
+            A["Q5"] = (f"2 slots/fact keep RU {f1(ru)}%, ZH {f1(zh)}% of the exact slots' gain (paired)",
+                       "Yes: compression is in the method" if (ru or -1) >= 80 and (zh or -1) >= 80
+                       else "No: exact slots plus training-free pruning of slot tokens")
     else:
         A["Q5"] = ("not run", "not run")
     # Q6
@@ -130,9 +165,10 @@ def answers(M):
         if sh:
             m = mean(sh); parts.append(f"{NAMES[k]}: teacher efficacy {f1(mean(te))}%, exact slots reach {f1(m)}% of the teacher's gain")
             ok6.append(m)
+    names6 = [NAMES[k] for k, d in M.items() if g(d, "steps", "D6", "langs")]
     A["Q6"] = ("; ".join(parts) or "not run",
-               "not run" if not ok6 else ("≥ 90% of the real-data ceiling" if all((m or 0) >= 90 for m in ok6)
-                                          else "< 90% of the real-data ceiling"))
+               "not run" if not ok6 else "; ".join(f"{n}: {'≥' if (m or 0) >= 90 else '<'} 90% of the real-data ceiling"
+                                                   for n, m in zip(names6, ok6)))
     # Q7
     s = g(M.get("q15"), "steps", "D7")
     if s and "langs" in s:
@@ -146,19 +182,31 @@ def answers(M):
     s = g(M.get("q15"), "steps", "D8", "langs")
     if s:
         rates = {l: g(v, "teacher", "target_script_pct") for l, v in s.items() if l != "en"}
-        low = [l for l, r in rates.items() if r is not None and r < 90]
-        A["Q8"] = ("Teacher target-script rate: " + ", ".join(f"{l.upper()} {f1(r)}%" for l, r in rates.items()),
+        fid = {l: g(v, "teacher", "fidelity_summed") for l, v in s.items() if l != "en"}
+        low = [l for l, r in fid.items() if r is not None and r < 90]
+        A["Q8"] = ("1.5B teacher union fidelity (share whose top label over target + English labels is a target label): "
+                   + ", ".join(f"{l.upper()} {f1(r)}%" for l, r in fid.items())
+                   + ". Free-generation target-script rate: " + ", ".join(f"{l.upper()} {f1(r)}%" for l, r in rates.items())
+                   + " (year answers are digits and never count, about 20% of the sample, so the maximum is about 80%; "
+                     "for Latin-script languages the rate cannot tell English from the target language)",
                    ("< 90% in " + ", ".join(x.upper() for x in low) + ": Part M adds a target-language instruction to the teacher")
                    if low else "≥ 90% everywhere: no change")
     else:
         A["Q8"] = ("not run", "not run")
     # Q9
-    s = g(M.get("q15"), "steps", "D9", "closed")
+    d9 = g(M.get("q15"), "steps", "D9") or {}
+    s, sup = d9.get("closed"), d9.get("supplied") or {}
     if s:
         dif = {l: (v["bank_acc"] - v["parent_acc"]) for l, v in s.items() if v.get("bank_acc") is not None}
-        worst = max(abs(x) for x in dif.values()) if dif else None
-        A["Q9"] = ("Split D accuracy change with the 400-fact bank: " + ", ".join(f"{l.upper()} {x:+.1f}" for l, x in dif.items()),
-                   "> 2 points: Part M adds a gate on slot attention" if worst and worst > 2 else "≤ 2 points: no gate")
+        sdif = {l: (v["bank_acc"] - v["parent_acc"]) for l, v in sup.items() if v.get("bank_acc") is not None}
+        chg = {l: v.get("pred_changed_pct") for l, v in s.items()}
+        worst = max([abs(x) for x in list(dif.values()) + list(sdif.values())] or [0])
+        A["Q9"] = ("Split D (not in the 400-fact bank), bank vs parent. Closed-book accuracy (chance level, about 9%): "
+                   + ", ".join(f"{l.upper()} {x:+.1f}" for l, x in dif.items())
+                   + "; predictions changed: " + ", ".join(f"{l.upper()} {f1(x)}%" for l, x in chg.items())
+                   + ("; fact supplied in the prompt: " + ", ".join(f"{l.upper()} {x:+.1f}" for l, x in sdif.items()) if sdif else "")
+                   + (f" ({d9['stopped']}; perplexity and the other supplied-fact languages not reached)" if d9.get("stopped") else ""),
+                   "> 2 points: Part M adds a gate on slot attention" if worst > 2 else "≤ 2 points: no gate")
     else:
         A["Q9"] = ("not run", "not run")
     # Q10
@@ -172,8 +220,13 @@ def answers(M):
             gaps = [est(g(a, l, "gap_beyond_test_loss")) for l in ("de", "ru", "hi", "fr", "zh")]
             los = [g(a, l, "gap_beyond_test_loss", "lo") for l in ("de", "ru", "hi", "fr", "zh")]
             holds.append(all((x or 0) > 0 for x in los if x is not None))
+    missing = [NAMES[k] for k in ("q7", "l8") if k in M and not g(M.get(k), "steps", "D10", "attempts")]
+    if missing:
+        parts.append(", ".join(missing) + ": not measured (D10 code bug, the VM was deleted before the fix)")
     A["Q10"] = ("; ".join(parts) or "not run",
-                "not run" if not holds else ("Yes: the problem is general" if all(holds) else "No in at least one model: scope the claim by model"))
+                "not run" if not holds else (("Yes for the second family (Llama-3.1-8B); scale (7B) not measured" if missing
+                                              else "Yes: the problem is general") if all(holds)
+                                             else "No in at least one model: scope the claim by model"))
     return A
 
 
@@ -393,7 +446,7 @@ def main():
     cost = dict(x.split("=", 1) for x in a.cost)
     A = answers(M)
     lines = ["# Phase 1 Part D: diagnosis for Reading-Slot Memory", "",
-             "Diagnosis only (no Phase 1C, no Part M). Numbers from runs/diag/<model>/diag.json; rules in reports/DECISIONS_LOG.md (29 Dec 20:48 UTC).", "",
+             "Diagnosis only (no Phase 1C, no Part M). Numbers from reports/diag/<model>.json (copies of runs/diag/<model>/diag.json; l8.json merges the D10 rerun); rules in reports/DECISIONS_LOG.md (29 Dec 20:48 UTC).", "",
              "## Pre-registered questions", "",
              table(["Q", "Question", "Test", "Result", "Consequence for the final method"],
                    [[q, QTEXT[q], QTEST[q], A[q][0], A[q][1]] for q in QTEXT]), ""]
@@ -404,7 +457,9 @@ def main():
                 sec_cfg(M, "D4", "Bank scale", "Banks of 1, 4, 100, 400 and 1,600 facts, SEQ vs PAR, at the D3 window."),
                 sec_D5(M), sec_D6(M), sec_D7(M), sec_D8(M), sec_D9(M), sec_D10(M)):
         lines += [sec, ""]
-    lines += ["## Cost per VM", "", table(["VM", "Billed minutes"], [[k, v] for k, v in cost.items()]) if cost else "Not recorded.", ""]
+    tot = sum(float(v) for v in cost.values()) if cost else 0
+    lines += ["## Cost per VM", "", table(["VM", "Billed minutes"], [[k, v] for k, v in cost.items()] +
+                                          [["total", f"{tot:.0f} ({tot / 60:.2f} H200-hours; cap 3.5)"]]) if cost else "Not recorded.", ""]
     figs = figures(M, os.path.join(a.out, "figures", "diag"))
     lines += ["## Figures", ""] + [f"![{os.path.basename(p)}](figures/diag/{os.path.basename(p)})" for p in figs]
     p = os.path.join(a.out, "DIAGNOSIS_RSM.md")

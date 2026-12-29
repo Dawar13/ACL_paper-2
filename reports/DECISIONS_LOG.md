@@ -908,3 +908,14 @@ tiny Llama with llama3 RoPE scaling, T1 on real Qwen2.5-0.5B-Instruct; all pass)
     rerun next to the running D4 ran out of GPU memory (the scorer sizes its batches for a whole GPU), so the D4 run was
     stopped at 22:03 UTC with bank1/SEQ, bank400/SEQ and bank400/PAR saved, and D10 was rerun alone
     (runs/diag/l8_d10, --max-minutes 21), inside the VM's 70-minute cap.
+18. 29 Dec 22:23 UTC, Part D run outcome. All three VMs deleted after their files were copied with sha256 verified:
+    d-qwen15 641011 65 billed min (D9 stopped at the time cap: perplexity and supplied-fact DE+ not reached; D5 1-slot
+    skipped for time), d-qwen7 641012 39 min (no D10), d-llama8 641013 51 min (D4 partial; D10 from the rerun). Total
+    155 min = 2.58 H200-hours (cap 3.5). Report: reports/DIAGNOSIS_RSM.md; numbers: reports/diag/*.json.
+    Reading rules applied after the results (wording only; no threshold changed): Q2, Q6 are answered per model; Q5 is
+    "not decidable" because the exact 400-fact bank has no gain (the Q4 collapse); Q8 uses the teacher's union fidelity
+    because the free-generation script rate counts year answers (digits, 20% of the 1.5B sample) as off-script and cannot
+    separate English from DE/FR/ES; Q9 takes the largest change in points over all D9 measures reached (closed-book
+    accuracy is at chance for split D, so the supplied-fact change decides); Q3 notes that the scheme rule was applied at
+    bank 400, where both schemes are at closed-book level; Q1 adds the D3 cross-check (slots in the D2 window alone vs all
+    blocks). The Llama D4 scheme was computed from the saved bank-400 rows by rule 8 after the stop.

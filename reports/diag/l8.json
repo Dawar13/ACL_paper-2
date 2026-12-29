@@ -1,0 +1,2013 @@
+{
+ "model_key": "l8",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "status": "DONE (D4 partial)",
+ "started": "2026-12-29 21:22:38 UTC",
+ "max_minutes": 61.0,
+ "plan": [
+  "T5",
+  "D2",
+  "D3",
+  "D6",
+  "D10",
+  "D4"
+ ],
+ "steps": {
+  "T5": {
+   "teacher_en_acc_50": 100.0,
+   "teacher_en_pass": true,
+   "fp32_max_abs_diff_20_items": 8.49e-05,
+   "fp32_pass": true,
+   "t1_gpu_max_abs_diff_5_items": 6.77e-05,
+   "pass": true,
+   "minutes": 0.31
+  },
+  "D2": {
+   "n_facts": 200,
+   "langs": [
+    "en",
+    "ru",
+    "zh"
+   ],
+   "b1": {
+    "en": {
+     "0": 80.8,
+     "2": 79.2,
+     "4": 80.2,
+     "6": 79.0,
+     "8": 77.8,
+     "10": 77.5,
+     "12": 76.8,
+     "14": 76.0,
+     "16": 96.0,
+     "18": 99.0,
+     "20": 99.0,
+     "22": 100.0,
+     "24": 100.0,
+     "26": 100.0,
+     "28": 100.0,
+     "30": 100.0,
+     "32": 100.0,
+     "15": 77.8
+    },
+    "ru": {
+     "0": 67.2,
+     "2": 66.8,
+     "4": 66.5,
+     "6": 65.2,
+     "8": 63.7,
+     "10": 63.2,
+     "12": 62.5,
+     "14": 63.7,
+     "16": 68.2,
+     "18": 75.8,
+     "20": 80.8,
+     "22": 84.5,
+     "24": 99.2,
+     "26": 100.0,
+     "28": 100.0,
+     "30": 100.0,
+     "32": 100.0,
+     "23": 90.0
+    },
+    "zh": {
+     "0": 56.4,
+     "2": 56.4,
+     "4": 57.6,
+     "6": 56.6,
+     "8": 56.1,
+     "10": 55.4,
+     "12": 54.9,
+     "14": 55.4,
+     "16": 71.1,
+     "18": 86.0,
+     "20": 92.2,
+     "22": 98.8,
+     "24": 100.0,
+     "26": 100.0,
+     "28": 100.0,
+     "30": 100.0,
+     "32": 100.0,
+     "19": 89.2
+    }
+   },
+   "windows": {
+    "en": {
+     "[0,23)": 100.0,
+     "[2,23)": 100.0,
+     "[4,23)": 100.0,
+     "[6,23)": 100.0,
+     "[8,23)": 100.0,
+     "[10,23)": 100.0,
+     "[12,23)": 100.0,
+     "[14,23)": 100.0,
+     "[16,23)": 100.0,
+     "[18,23)": 100.0,
+     "[20,23)": 99.0,
+     "[22,23)": 94.8,
+     "[0,32)": 100.0
+    },
+    "ru": {
+     "[0,23)": 90.0,
+     "[2,23)": 90.5,
+     "[4,23)": 90.0,
+     "[6,23)": 89.2,
+     "[8,23)": 94.0,
+     "[10,23)": 94.8,
+     "[12,23)": 97.0,
+     "[14,23)": 96.8,
+     "[16,23)": 95.5,
+     "[18,23)": 90.5,
+     "[20,23)": 81.5,
+     "[22,23)": 75.2,
+     "[0,32)": 100.0
+    },
+    "zh": {
+     "[0,23)": 99.8,
+     "[2,23)": 99.8,
+     "[4,23)": 99.8,
+     "[6,23)": 100.0,
+     "[8,23)": 100.0,
+     "[10,23)": 100.0,
+     "[12,23)": 100.0,
+     "[14,23)": 99.8,
+     "[16,23)": 99.0,
+     "[18,23)": 96.7,
+     "[20,23)": 81.2,
+     "[22,23)": 60.6,
+     "[0,32)": 100.0
+    }
+   },
+   "teacher_acc": {
+    "en": 100.0,
+    "ru": 100.0,
+    "zh": 99.8
+   },
+   "t_star": {
+    "en": 16,
+    "ru": 23,
+    "zh": 20
+   },
+   "t_star_model": 23,
+   "per_lang_smallest": {
+    "en": "[22,23)",
+    "ru": "[18,23)",
+    "zh": "[18,23)"
+   },
+   "window": [
+    18,
+    23
+   ],
+   "window_fraction_of_depth": [
+    0.562,
+    0.719
+   ],
+   "narrow": true,
+   "minutes": 5.47
+  },
+  "D3": {
+   "windows": [
+    [
+     18,
+     23
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     0,
+     32
+    ]
+   ],
+   "configs": {
+    "TRIPLE/standalone/[18,23)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 25.0,
+       "lo": 21.8,
+       "hi": 28.4
+      },
+      "paired": {
+       "est": 9.5,
+       "lo": 6.0,
+       "hi": 13.5
+      },
+      "recovery": 18.0,
+      "recovery_paired": 9.5
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 20.9,
+       "lo": 17.6,
+       "hi": 24.1
+      },
+      "paired": {
+       "est": 7.5,
+       "lo": 4.5,
+       "hi": 11.0
+      },
+      "recovery": 12.2,
+      "recovery_paired": 7.5
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 22.5,
+       "lo": 19.2,
+       "hi": 25.9
+      },
+      "paired": {
+       "est": 7.0,
+       "lo": 4.0,
+       "hi": 10.5
+      },
+      "recovery": 15.7,
+      "recovery_paired": 7.0
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 22.9,
+       "lo": 19.4,
+       "hi": 26.4
+      },
+      "paired": {
+       "est": 7.0,
+       "lo": 3.5,
+       "hi": 11.0
+      },
+      "recovery": 16.3,
+      "recovery_paired": 7.4
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 27.9,
+       "lo": 24.6,
+       "hi": 31.5
+      },
+      "paired": {
+       "est": 9.0,
+       "lo": 5.0,
+       "hi": 13.5
+      },
+      "recovery": 20.7,
+      "recovery_paired": 9.6
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 20.6,
+       "lo": 17.4,
+       "hi": 24.0
+      },
+      "paired": {
+       "est": 7.5,
+       "lo": 4.0,
+       "hi": 11.5
+      },
+      "recovery": 13.8,
+      "recovery_paired": 7.5
+     }
+    },
+    "TRIPLE/standalone/[16,23)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 52.5,
+       "lo": 48.8,
+       "hi": 56.3
+      },
+      "paired": {
+       "est": 36.0,
+       "lo": 29.5,
+       "hi": 42.5
+      },
+      "recovery": 48.1,
+      "recovery_paired": 36.0
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 39.9,
+       "lo": 35.8,
+       "hi": 44.0
+      },
+      "paired": {
+       "est": 19.5,
+       "lo": 14.5,
+       "hi": 24.5
+      },
+      "recovery": 33.3,
+      "recovery_paired": 19.5
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 38.4,
+       "lo": 34.0,
+       "hi": 42.6
+      },
+      "paired": {
+       "est": 16.5,
+       "lo": 11.5,
+       "hi": 22.0
+      },
+      "recovery": 33.0,
+      "recovery_paired": 16.5
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 47.2,
+       "lo": 43.0,
+       "hi": 51.4
+      },
+      "paired": {
+       "est": 24.0,
+       "lo": 18.0,
+       "hi": 30.0
+      },
+      "recovery": 43.8,
+      "recovery_paired": 25.3
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 41.5,
+       "lo": 37.6,
+       "hi": 45.8
+      },
+      "paired": {
+       "est": 24.0,
+       "lo": 18.0,
+       "hi": 30.5
+      },
+      "recovery": 36.1,
+      "recovery_paired": 25.7
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 44.0,
+       "lo": 40.0,
+       "hi": 48.2
+      },
+      "paired": {
+       "est": 25.5,
+       "lo": 20.0,
+       "hi": 31.5
+      },
+      "recovery": 39.4,
+      "recovery_paired": 25.6
+     }
+    },
+    "TRIPLE/standalone/[14,23)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 80.0,
+       "lo": 76.8,
+       "hi": 83.4
+      },
+      "paired": {
+       "est": 68.5,
+       "lo": 61.5,
+       "hi": 75.5
+      },
+      "recovery": 78.1,
+      "recovery_paired": 68.5
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 77.4,
+       "lo": 74.0,
+       "hi": 80.8
+      },
+      "paired": {
+       "est": 63.5,
+       "lo": 57.0,
+       "hi": 69.5
+      },
+      "recovery": 74.9,
+      "recovery_paired": 63.5
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 73.0,
+       "lo": 69.5,
+       "hi": 76.6
+      },
+      "paired": {
+       "est": 55.5,
+       "lo": 48.5,
+       "hi": 62.0
+      },
+      "recovery": 70.6,
+      "recovery_paired": 55.5
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 75.1,
+       "lo": 71.6,
+       "hi": 78.8
+      },
+      "paired": {
+       "est": 61.0,
+       "lo": 54.5,
+       "hi": 67.0
+      },
+      "recovery": 75.4,
+      "recovery_paired": 64.2
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 69.6,
+       "lo": 65.9,
+       "hi": 73.5
+      },
+      "paired": {
+       "est": 56.0,
+       "lo": 48.5,
+       "hi": 63.0
+      },
+      "recovery": 68.0,
+      "recovery_paired": 59.9
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 77.1,
+       "lo": 73.6,
+       "hi": 80.8
+      },
+      "paired": {
+       "est": 65.0,
+       "lo": 57.5,
+       "hi": 71.5
+      },
+      "recovery": 75.6,
+      "recovery_paired": 65.3
+     }
+    },
+    "TRIPLE/standalone/[0,32)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0
+      },
+      "paired": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0
+      },
+      "recovery": 100.0,
+      "recovery_paired": 100.0
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 99.0,
+       "lo": 98.0,
+       "hi": 99.8
+      },
+      "paired": {
+       "est": 99.0,
+       "lo": 97.5,
+       "hi": 100.0
+      },
+      "recovery": 98.9,
+      "recovery_paired": 99.0
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 94.6,
+       "lo": 93.0,
+       "hi": 96.1
+      },
+      "paired": {
+       "est": 85.5,
+       "lo": 81.0,
+       "hi": 90.0
+      },
+      "recovery": 94.1,
+      "recovery_paired": 85.5
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 88.9,
+       "lo": 86.2,
+       "hi": 91.4
+      },
+      "paired": {
+       "est": 83.5,
+       "lo": 79.0,
+       "hi": 88.0
+      },
+      "recovery": 91.1,
+      "recovery_paired": 87.9
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 96.9,
+       "lo": 95.4,
+       "hi": 98.1
+      },
+      "paired": {
+       "est": 94.0,
+       "lo": 90.5,
+       "hi": 97.0
+      },
+      "recovery": 98.9,
+      "recovery_paired": 100.5
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 95.1,
+       "lo": 93.2,
+       "hi": 96.9
+      },
+      "paired": {
+       "est": 95.0,
+       "lo": 92.0,
+       "hi": 97.5
+      },
+      "recovery": 95.3,
+      "recovery_paired": 95.5
+     }
+    },
+    "TRIPLE/in_prompt/[18,23)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 19.5,
+       "lo": 16.6,
+       "hi": 22.5
+      },
+      "paired": {
+       "est": 4.0,
+       "lo": 1.5,
+       "hi": 7.0
+      },
+      "recovery": 12.0,
+      "recovery_paired": 4.0
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 17.1,
+       "lo": 14.2,
+       "hi": 20.1
+      },
+      "paired": {
+       "est": 4.5,
+       "lo": 2.0,
+       "hi": 7.5
+      },
+      "recovery": 8.0,
+      "recovery_paired": 4.5
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 17.4,
+       "lo": 14.2,
+       "hi": 20.5
+      },
+      "paired": {
+       "est": 4.5,
+       "lo": 2.0,
+       "hi": 7.5
+      },
+      "recovery": 10.1,
+      "recovery_paired": 4.5
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 21.5,
+       "lo": 18.1,
+       "hi": 25.0
+      },
+      "paired": {
+       "est": 6.5,
+       "lo": 3.0,
+       "hi": 10.5
+      },
+      "recovery": 14.7,
+      "recovery_paired": 6.8
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 24.4,
+       "lo": 21.1,
+       "hi": 27.9
+      },
+      "paired": {
+       "est": 7.0,
+       "lo": 3.5,
+       "hi": 10.5
+      },
+      "recovery": 16.8,
+      "recovery_paired": 7.5
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 16.2,
+       "lo": 13.4,
+       "hi": 19.1
+      },
+      "paired": {
+       "est": 3.5,
+       "lo": 1.5,
+       "hi": 6.0
+      },
+      "recovery": 9.0,
+      "recovery_paired": 3.5
+     }
+    },
+    "SENTENCE/standalone/[18,23)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 23.2,
+       "lo": 20.1,
+       "hi": 26.5
+      },
+      "paired": {
+       "est": 7.5,
+       "lo": 4.0,
+       "hi": 11.0
+      },
+      "recovery": 16.1,
+      "recovery_paired": 7.5
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 19.6,
+       "lo": 16.5,
+       "hi": 22.9
+      },
+      "paired": {
+       "est": 7.5,
+       "lo": 4.0,
+       "hi": 11.5
+      },
+      "recovery": 10.8,
+      "recovery_paired": 7.5
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 20.6,
+       "lo": 17.1,
+       "hi": 24.1
+      },
+      "paired": {
+       "est": 5.5,
+       "lo": 2.5,
+       "hi": 8.5
+      },
+      "recovery": 13.6,
+      "recovery_paired": 5.5
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 22.9,
+       "lo": 19.4,
+       "hi": 26.5
+      },
+      "paired": {
+       "est": 7.0,
+       "lo": 3.5,
+       "hi": 11.0
+      },
+      "recovery": 16.3,
+      "recovery_paired": 7.4
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 26.1,
+       "lo": 22.8,
+       "hi": 29.8
+      },
+      "paired": {
+       "est": 8.0,
+       "lo": 4.5,
+       "hi": 12.0
+      },
+      "recovery": 18.7,
+      "recovery_paired": 8.6
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 19.0,
+       "lo": 15.8,
+       "hi": 22.4
+      },
+      "paired": {
+       "est": 6.5,
+       "lo": 3.5,
+       "hi": 10.0
+      },
+      "recovery": 12.0,
+      "recovery_paired": 6.5
+     }
+    },
+    "SENTENCE/standalone/[16,23)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 52.6,
+       "lo": 48.6,
+       "hi": 56.6
+      },
+      "paired": {
+       "est": 35.5,
+       "lo": 29.0,
+       "hi": 42.0
+      },
+      "recovery": 48.2,
+      "recovery_paired": 35.5
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 40.8,
+       "lo": 36.6,
+       "hi": 45.0
+      },
+      "paired": {
+       "est": 21.0,
+       "lo": 16.0,
+       "hi": 26.0
+      },
+      "recovery": 34.3,
+      "recovery_paired": 21.0
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 36.5,
+       "lo": 32.2,
+       "hi": 40.9
+      },
+      "paired": {
+       "est": 15.0,
+       "lo": 10.5,
+       "hi": 20.0
+      },
+      "recovery": 30.9,
+      "recovery_paired": 15.0
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 47.1,
+       "lo": 42.8,
+       "hi": 51.3
+      },
+      "paired": {
+       "est": 22.5,
+       "lo": 16.5,
+       "hi": 28.5
+      },
+      "recovery": 43.7,
+      "recovery_paired": 23.7
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 40.9,
+       "lo": 37.0,
+       "hi": 45.0
+      },
+      "paired": {
+       "est": 22.5,
+       "lo": 16.5,
+       "hi": 28.5
+      },
+      "recovery": 35.4,
+      "recovery_paired": 24.1
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 45.1,
+       "lo": 40.8,
+       "hi": 49.8
+      },
+      "paired": {
+       "est": 26.0,
+       "lo": 20.0,
+       "hi": 32.0
+      },
+      "recovery": 40.6,
+      "recovery_paired": 26.1
+     }
+    },
+    "SENTENCE/standalone/[14,23)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 79.6,
+       "lo": 76.4,
+       "hi": 83.0
+      },
+      "paired": {
+       "est": 70.0,
+       "lo": 63.5,
+       "hi": 76.5
+      },
+      "recovery": 77.7,
+      "recovery_paired": 70.0
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 75.5,
+       "lo": 72.2,
+       "hi": 78.9
+      },
+      "paired": {
+       "est": 61.5,
+       "lo": 55.0,
+       "hi": 67.5
+      },
+      "recovery": 72.8,
+      "recovery_paired": 61.5
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 71.0,
+       "lo": 67.4,
+       "hi": 74.8
+      },
+      "paired": {
+       "est": 52.5,
+       "lo": 45.5,
+       "hi": 59.5
+      },
+      "recovery": 68.4,
+      "recovery_paired": 52.5
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 74.6,
+       "lo": 71.2,
+       "hi": 78.1
+      },
+      "paired": {
+       "est": 60.0,
+       "lo": 54.0,
+       "hi": 66.0
+      },
+      "recovery": 74.9,
+      "recovery_paired": 63.2
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 66.0,
+       "lo": 62.1,
+       "hi": 70.1
+      },
+      "paired": {
+       "est": 53.5,
+       "lo": 46.5,
+       "hi": 60.5
+      },
+      "recovery": 63.9,
+      "recovery_paired": 57.2
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 74.0,
+       "lo": 70.6,
+       "hi": 77.6
+      },
+      "paired": {
+       "est": 64.0,
+       "lo": 57.0,
+       "hi": 70.5
+      },
+      "recovery": 72.2,
+      "recovery_paired": 64.3
+     }
+    },
+    "SENTENCE/standalone/[0,32)": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 99.6,
+       "lo": 99.0,
+       "hi": 100.0
+      },
+      "paired": {
+       "est": 99.5,
+       "lo": 98.5,
+       "hi": 100.0
+      },
+      "recovery": 99.6,
+      "recovery_paired": 99.5
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 96.2,
+       "lo": 94.8,
+       "hi": 97.6
+      },
+      "paired": {
+       "est": 91.0,
+       "lo": 87.0,
+       "hi": 94.5
+      },
+      "recovery": 95.8,
+      "recovery_paired": 91.0
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 90.4,
+       "lo": 88.0,
+       "hi": 92.5
+      },
+      "paired": {
+       "est": 80.0,
+       "lo": 74.5,
+       "hi": 85.5
+      },
+      "recovery": 89.6,
+      "recovery_paired": 80.0
+     },
+     "hi": {
+      "n": 800,
+      "acc": {
+       "est": 80.1,
+       "lo": 77.0,
+       "hi": 83.5
+      },
+      "paired": {
+       "est": 72.0,
+       "lo": 66.5,
+       "hi": 78.0
+      },
+      "recovery": 81.1,
+      "recovery_paired": 75.8
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 88.9,
+       "lo": 86.4,
+       "hi": 91.2
+      },
+      "paired": {
+       "est": 78.0,
+       "lo": 72.0,
+       "hi": 83.5
+      },
+      "recovery": 89.8,
+      "recovery_paired": 83.4
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 93.8,
+       "lo": 91.8,
+       "hi": 95.9
+      },
+      "paired": {
+       "est": 93.0,
+       "lo": 89.5,
+       "hi": 96.5
+      },
+      "recovery": 93.9,
+      "recovery_paired": 93.5
+     }
+    }
+   },
+   "chosen": {
+    "window": [
+     0,
+     32
+    ],
+    "format": "TRIPLE",
+    "mean_recovery_non_en": 95.7,
+    "sentence_at_window": 90.0
+   },
+   "minutes": 12.88
+  },
+  "D6": {
+   "source": {
+    "dataset": "BMIKE-53 (Nie et al., ACL 2025), CounterFact part, test split",
+    "repo": "https://github.com/ercong21/MultiKnow",
+    "commit": "32911d211bb4020cce46d6f593d6dbfcf1348670",
+    "files": {
+     "en": {
+      "url": "https://raw.githubusercontent.com/ercong21/MultiKnow/main/data/BMIKE53/CounterFact/counterfact_test_en.json",
+      "sha256": "659bbd3e16cd8aa40e62098b67c95ca75fbaab22db74a76b55ddab048b19f998"
+     },
+     "de": {
+      "url": "https://raw.githubusercontent.com/ercong21/MultiKnow/main/data/BMIKE53/CounterFact/counterfact_test_de.json",
+      "sha256": "89fdd5d25bd9992f8de3b1b7c00bd721a897b85935d01b44133f81d3654c38bc"
+     },
+     "ru": {
+      "url": "https://raw.githubusercontent.com/ercong21/MultiKnow/main/data/BMIKE53/CounterFact/counterfact_test_ru.json",
+      "sha256": "91016e87c1f32aa517e645c25442a512fe92b5ef029e4f5b372d553c60e426e8"
+     },
+     "hi": {
+      "url": "https://raw.githubusercontent.com/ercong21/MultiKnow/main/data/BMIKE53/CounterFact/counterfact_test_hi.json",
+      "sha256": "ac8ffa118b3f282ef9c9284e3ece53ba995f9cf86c354018fac02bfd023fcc13"
+     },
+     "fr": {
+      "url": "https://raw.githubusercontent.com/ercong21/MultiKnow/main/data/BMIKE53/CounterFact/counterfact_test_fr.json",
+      "sha256": "a36efe8566e50202f79c6f2aa24e8d52354980ce133a16809d186686218e3bce"
+     },
+     "zh": {
+      "url": "https://raw.githubusercontent.com/ercong21/MultiKnow/main/data/BMIKE53/CounterFact/counterfact_test_zh.json",
+      "sha256": "f942f9f7c16882a28dbe710a5fbdae56401389eef5ca1c999150ce594e438706"
+     },
+     "es": {
+      "url": "https://raw.githubusercontent.com/ercong21/MultiKnow/main/data/BMIKE53/CounterFact/counterfact_test_es.json",
+      "sha256": "defce222ee9f9de7e52a00fadc517e10c2bf01a8a2cc195a9a52c8d68b8e7a2f"
+     }
+    },
+    "relation_and_edit_prompt_from": {
+     "dataset": "CounterFact (Meng et al., ROME, NeurIPS 2022)",
+     "url": "https://rome.baulab.info/data/dsets/counterfact.json",
+     "sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+     "join": "case_id; subject, target_new, target_true verified equal for every selected edit"
+    }
+   },
+   "licence": "BMIKE-53: MIT (README 'This project is licensed under the MIT License' + badge; HF card nielklug/bmike license: mit). CounterFact/ROME repo: MIT License, Copyright (c) 2022 Kevin Meng. See data_diag/BMIKE_LICENSE.md.",
+   "n_edits": 300,
+   "window": [
+    0,
+    32
+   ],
+   "scheme": "SEQ",
+   "langs": {
+    "en": {
+     "n_items": 300,
+     "n_edits": 300,
+     "closed": {
+      "efficacy": 5.7,
+      "gen_exact_match": 0.0,
+      "gen_contains": 0.5,
+      "gen_examples": [
+       "United Kingdom.",
+       "Spanish.",
+       "Yuzo Koshiro."
+      ]
+     },
+     "teacher": {
+      "efficacy": 34.7,
+      "gen_exact_match": 27.0,
+      "gen_contains": 28.5,
+      "gen_examples": [
+       "Jamaica.",
+       "Spanish.",
+       "Sega."
+      ]
+     },
+     "slots_single": {
+      "efficacy": 45.3,
+      "share_of_teacher_gain": 136.6,
+      "gen_exact_match": 33.5,
+      "gen_contains": 35.0,
+      "gen_examples": [
+       "Philadelphia.",
+       "Spanish.",
+       "Sega."
+      ]
+     },
+     "slots_bank_all": {
+      "efficacy": 59.7,
+      "share_of_teacher_gain": 186.2
+     }
+    },
+    "de": {
+     "n_items": 300,
+     "n_edits": 300,
+     "closed": {
+      "efficacy": 6.7,
+      "gen_exact_match": 0.5,
+      "gen_contains": 1.0,
+      "gen_examples": [
+       "Großbritannien.",
+       "Spanisch.",
+       "Masashi Kishimoto."
+      ]
+     },
+     "teacher": {
+      "efficacy": 43.3,
+      "gen_exact_match": 32.0,
+      "gen_contains": 34.5,
+      "gen_examples": [
+       "Philadelphia.",
+       "Spanisch",
+       "Sega"
+      ]
+     },
+     "slots_single": {
+      "efficacy": 42.0,
+      "share_of_teacher_gain": 96.4,
+      "gen_exact_match": 25.5,
+      "gen_contains": 27.5,
+      "gen_examples": [
+       "Philadelphia.",
+       "Spanisch.",
+       "Sega."
+      ]
+     },
+     "slots_bank_all": {
+      "efficacy": 59.0,
+      "share_of_teacher_gain": 142.9
+     }
+    },
+    "ru": {
+     "n_items": 300,
+     "n_edits": 300,
+     "closed": {
+      "efficacy": 17.7,
+      "gen_exact_match": 0.0,
+      "gen_contains": 0.0,
+      "gen_examples": [
+       "США.",
+       "Испанский.",
+       "Хаято Матсуро."
+      ]
+     },
+     "teacher": {
+      "efficacy": 41.7,
+      "gen_exact_match": 31.0,
+      "gen_contains": 33.0,
+      "gen_examples": [
+       "Филадельфия.",
+       "Испанский.",
+       "Сега."
+      ]
+     },
+     "slots_single": {
+      "efficacy": 45.3,
+      "share_of_teacher_gain": 115.0,
+      "gen_exact_match": 21.0,
+      "gen_contains": 23.0,
+      "gen_examples": [
+       "Лондон.",
+       "Spanish.",
+       "Sega."
+      ]
+     },
+     "slots_bank_all": {
+      "efficacy": 58.0,
+      "share_of_teacher_gain": 167.9
+     }
+    },
+    "hi": {
+     "n_items": 300,
+     "n_edits": 300,
+     "closed": {
+      "efficacy": 20.3,
+      "gen_exact_match": 1.5,
+      "gen_contains": 2.5,
+      "gen_examples": [
+       "अमेरिका",
+       "स्पेनिश",
+       "नारुतो उज़ुमाकी"
+      ]
+     },
+     "teacher": {
+      "efficacy": 47.7,
+      "gen_exact_match": 28.5,
+      "gen_contains": 34.0,
+      "gen_examples": [
+       "फिलाडेल्फिया",
+       "स्पेनिश",
+       "सेगा"
+      ]
+     },
+     "slots_single": {
+      "efficacy": 48.0,
+      "share_of_teacher_gain": 101.1,
+      "gen_exact_match": 26.0,
+      "gen_contains": 26.5,
+      "gen_examples": [
+       "फिलाडेल्फिया",
+       "स्पेनी",
+       "सेगा"
+      ]
+     },
+     "slots_bank_all": {
+      "efficacy": 59.0,
+      "share_of_teacher_gain": 141.2
+     }
+    },
+    "fr": {
+     "n_items": 300,
+     "n_edits": 300,
+     "closed": {
+      "efficacy": 7.0,
+      "gen_exact_match": 1.0,
+      "gen_contains": 1.0,
+      "gen_examples": [
+       "Angleterre.",
+       "Espagnol.",
+       "Masashi Kishimoto."
+      ]
+     },
+     "teacher": {
+      "efficacy": 39.7,
+      "gen_exact_match": 21.0,
+      "gen_contains": 26.0,
+      "gen_examples": [
+       "Angleterre.",
+       "L'espagnol.",
+       "Sega."
+      ]
+     },
+     "slots_single": {
+      "efficacy": 42.7,
+      "share_of_teacher_gain": 109.2,
+      "gen_exact_match": 23.0,
+      "gen_contains": 28.0,
+      "gen_examples": [
+       "Angleterre.",
+       "Espagnol.",
+       "Sega."
+      ]
+     },
+     "slots_bank_all": {
+      "efficacy": 49.0,
+      "share_of_teacher_gain": 128.4
+     }
+    },
+    "zh": {
+     "n_items": 300,
+     "n_edits": 300,
+     "closed": {
+      "efficacy": 20.7,
+      "gen_exact_match": 3.5,
+      "gen_contains": 3.5,
+      "gen_examples": [
+       "美国。",
+       "西班牙语。",
+       "伊藤润二"
+      ]
+     },
+     "teacher": {
+      "efficacy": 50.7,
+      "gen_exact_match": 40.0,
+      "gen_contains": 41.0,
+      "gen_examples": [
+       "费城",
+       "西班牙语",
+       "Sega"
+      ]
+     },
+     "slots_single": {
+      "efficacy": 47.3,
+      "share_of_teacher_gain": 88.7,
+      "gen_exact_match": 28.5,
+      "gen_contains": 30.5,
+      "gen_examples": [
+       "Philadelphia",
+       "西班牙语",
+       "Sega"
+      ]
+     },
+     "slots_bank_all": {
+      "efficacy": 53.7,
+      "share_of_teacher_gain": 110.0
+     }
+    },
+    "es": {
+     "n_items": 300,
+     "n_edits": 300,
+     "closed": {
+      "efficacy": 7.7,
+      "gen_exact_match": 1.5,
+      "gen_contains": 2.5,
+      "gen_examples": [
+       "Reino Unido.",
+       "Español.",
+       "Masashi Kishimoto"
+      ]
+     },
+     "teacher": {
+      "efficacy": 33.7,
+      "gen_exact_match": 22.5,
+      "gen_contains": 28.5,
+      "gen_examples": [
+       "Jamaica.",
+       "Español.",
+       "Sega."
+      ]
+     },
+     "slots_single": {
+      "efficacy": 41.0,
+      "share_of_teacher_gain": 128.1,
+      "gen_exact_match": 21.5,
+      "gen_contains": 23.5,
+      "gen_examples": [
+       "Londres.",
+       "Español.",
+       "Sega."
+      ]
+     },
+     "slots_bank_all": {
+      "efficacy": 51.7,
+      "share_of_teacher_gain": 169.2
+     }
+    }
+   },
+   "minutes": 4.33
+  },
+  "D10": {
+   "recipe": {
+    "rank": 16,
+    "alpha": 32,
+    "lr": 0.0002,
+    "steps": 150
+   },
+   "attempts": [
+    {
+     "steps": 150,
+     "states": {
+      "P1A": {
+       "final_step": 150,
+       "train_min": null,
+       "en_heldout": 96.2
+      },
+      "P1B": {
+       "final_step": 150,
+       "train_min": null,
+       "en_heldout": 97.5
+      }
+     },
+     "en_heldout": 96.9,
+     "en": {
+      "n": 1600,
+      "acc": {
+       "est": 96.9,
+       "lo": 95.7,
+       "hi": 98.0
+      },
+      "paired": {
+       "est": 96.2,
+       "lo": 93.5,
+       "hi": 98.5
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 100.0,
+        "lo": 100.0,
+        "hi": 100.0
+       },
+       "paired": {
+        "est": 100.0,
+        "lo": 100.0,
+        "hi": 100.0
+       }
+      }
+     },
+     "de": {
+      "n": 1600,
+      "acc": {
+       "est": 79.8,
+       "lo": 76.9,
+       "hi": 82.8
+      },
+      "paired": {
+       "est": 62.0,
+       "lo": 55.8,
+       "hi": 68.2
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 99.4,
+        "lo": 98.9,
+        "hi": 99.8
+       },
+       "paired": {
+        "est": 99.5,
+        "lo": 98.8,
+        "hi": 100.0
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 33.8,
+       "lo": 27.5,
+       "hi": 40.0
+      }
+     },
+     "ru": {
+      "n": 1600,
+      "acc": {
+       "est": 79.1,
+       "lo": 76.2,
+       "hi": 81.9
+      },
+      "paired": {
+       "est": 61.5,
+       "lo": 54.8,
+       "hi": 68.2
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 99.9,
+        "lo": 99.8,
+        "hi": 100.0
+       },
+       "paired": {
+        "est": 99.8,
+        "lo": 99.2,
+        "hi": 100.0
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 34.5,
+       "lo": 28.2,
+       "hi": 41.0
+      }
+     },
+     "hi": {
+      "n": 1600,
+      "acc": {
+       "est": 60.2,
+       "lo": 57.1,
+       "hi": 63.3
+      },
+      "paired": {
+       "est": 41.8,
+       "lo": 35.5,
+       "hi": 47.8
+      },
+      "teacher": {
+       "n": 1600,
+       "acc": {
+        "est": 96.5,
+        "lo": 95.0,
+        "hi": 98.0
+       },
+       "paired": {
+        "est": 94.5,
+        "lo": 91.5,
+        "hi": 97.2
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 49.0,
+       "lo": 43.0,
+       "hi": 55.8
+      }
+     },
+     "fr": {
+      "n": 1466,
+      "acc": {
+       "est": 75.4,
+       "lo": 72.2,
+       "hi": 78.6
+      },
+      "paired": {
+       "est": 57.2,
+       "lo": 50.2,
+       "hi": 64.0
+      },
+      "teacher": {
+       "n": 1466,
+       "acc": {
+        "est": 98.9,
+        "lo": 98.4,
+        "hi": 99.4
+       },
+       "paired": {
+        "est": 96.8,
+        "lo": 95.0,
+        "hi": 98.2
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 35.8,
+       "lo": 28.7,
+       "hi": 42.8
+      }
+     },
+     "zh": {
+      "n": 1196,
+      "acc": {
+       "est": 69.6,
+       "lo": 66.1,
+       "hi": 73.3
+      },
+      "paired": {
+       "est": 52.5,
+       "lo": 46.0,
+       "hi": 59.2
+      },
+      "teacher": {
+       "n": 1196,
+       "acc": {
+        "est": 99.4,
+        "lo": 98.5,
+        "hi": 100.0
+       },
+       "paired": {
+        "est": 99.5,
+        "lo": 98.5,
+        "hi": 100.0
+       }
+      },
+      "gap_beyond_test_loss": {
+       "est": 43.2,
+       "lo": 36.8,
+       "hi": 50.0
+      }
+     }
+    }
+   ],
+   "minutes": 5.46,
+   "note": "rerun after the final-checkpoint bug fix (DECISIONS_LOG 17); runs/diag/l8_d10",
+   "failed_before_fix": {
+    "error_2": "nce/scripts/xl_diag_gpu.py\", line 944, in main\n    res = fn(R, S)\n          ^^^^^^^^\n  File \"/home/ubuntu/diag/write-once/scripts/xl_diag_gpu.py\", line 869, in step_D10\n    lm, _ = load_state(\"lora\", log[\"path\"], S[\"model_dir\"]); lm.eval()\n                               ~~~^^^^^^^^\nKeyError: 'path'\n"
+   }
+  },
+  "D4": {
+   "window": [
+    0,
+    32
+   ],
+   "format": "TRIPLE",
+   "configs": {
+    "bank1/SEQ": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0
+      },
+      "paired": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0
+      },
+      "recovery": 100.0,
+      "bank_tokens": 14,
+      "interference_pct_all": 0.0,
+      "interference_pct_of_wrong": 0.0
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 99.0,
+       "lo": 98.0,
+       "hi": 99.8
+      },
+      "paired": {
+       "est": 99.0,
+       "lo": 97.5,
+       "hi": 100.0
+      },
+      "recovery": 98.9,
+      "bank_tokens": 14,
+      "interference_pct_all": 0.0,
+      "interference_pct_of_wrong": 0.0
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 94.6,
+       "lo": 93.0,
+       "hi": 96.1
+      },
+      "paired": {
+       "est": 85.5,
+       "lo": 81.0,
+       "hi": 90.0
+      },
+      "recovery": 94.1,
+      "bank_tokens": 14,
+      "interference_pct_all": 0.0,
+      "interference_pct_of_wrong": 0.0
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 96.9,
+       "lo": 95.4,
+       "hi": 98.1
+      },
+      "paired": {
+       "est": 94.0,
+       "lo": 90.5,
+       "hi": 97.0
+      },
+      "recovery": 98.9,
+      "bank_tokens": 14,
+      "interference_pct_all": 0.0,
+      "interference_pct_of_wrong": 0.0
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 95.1,
+       "lo": 93.2,
+       "hi": 96.9
+      },
+      "paired": {
+       "est": 95.0,
+       "lo": 92.0,
+       "hi": 97.5
+      },
+      "recovery": 95.3,
+      "bank_tokens": 14,
+      "interference_pct_all": 0.0,
+      "interference_pct_of_wrong": 0.0
+     }
+    },
+    "bank400/SEQ": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 8.5,
+       "lo": 6.2,
+       "hi": 10.8
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "recovery": 0.0,
+      "bank_tokens": 3769,
+      "interference_pct_all": 91.5,
+      "interference_pct_of_wrong": 100.0
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 8.4,
+       "lo": 6.2,
+       "hi": 10.5
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "recovery": -1.7,
+      "bank_tokens": 3769,
+      "interference_pct_all": 91.6,
+      "interference_pct_of_wrong": 100.0
+     },
+     "ru": {
+      "n": 800,
+      "acc": {
+       "est": 9.1,
+       "lo": 6.9,
+       "hi": 11.5
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "recovery": 1.1,
+      "bank_tokens": 3769,
+      "interference_pct_all": 90.9,
+      "interference_pct_of_wrong": 100.0
+     },
+     "fr": {
+      "n": 800,
+      "acc": {
+       "est": 8.9,
+       "lo": 6.8,
+       "hi": 11.4
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "recovery": -0.8,
+      "bank_tokens": 3769,
+      "interference_pct_all": 91.1,
+      "interference_pct_of_wrong": 100.0
+     },
+     "zh": {
+      "n": 800,
+      "acc": {
+       "est": 8.8,
+       "lo": 6.4,
+       "hi": 11.4
+      },
+      "paired": {
+       "est": 0.5,
+       "lo": 0.0,
+       "hi": 1.5
+      },
+      "recovery": 0.9,
+      "bank_tokens": 3769,
+      "interference_pct_all": 91.2,
+      "interference_pct_of_wrong": 100.0
+     }
+    },
+    "bank400/PAR": {
+     "en": {
+      "n": 800,
+      "acc": {
+       "est": 9.0,
+       "lo": 6.9,
+       "hi": 11.4
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "recovery": 0.5,
+      "bank_tokens": 3769,
+      "interference_pct_all": 91.0,
+      "interference_pct_of_wrong": 100.0
+     },
+     "de": {
+      "n": 800,
+      "acc": {
+       "est": 8.5,
+       "lo": 6.2,
+       "hi": 10.9
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "recovery": -1.6,
+      "bank_tokens": 3769,
+      "interference_pct_all": 91.5,
+      "interference_pct_of_wrong": 100.0
+     }
+    }
+   },
+   "note": "stopped at 22:03 UTC so D10 (higher priority) could rerun alone; bank1/PAR not run",
+   "scheme_chosen": "SEQ",
+   "scheme_rule_note": "computed after the stop by DECISIONS_LOG rule 8: mean non-EN recovery at bank 400 SEQ -0.1, PAR -1.6"
+  }
+ },
+ "timeline": [
+  {
+   "t_min": 0.24,
+   "what": "setup done (FP32 weights)"
+  },
+  {
+   "t_min": 0.55,
+   "what": "T5 done (0.31 min)"
+  },
+  {
+   "t_min": 0.55,
+   "what": "model cast to bf16 (Phase 1 scorer: bf16 weights, bf16 autocast)"
+  },
+  {
+   "t_min": 6.02,
+   "what": "D2 done (5.47 min)"
+  },
+  {
+   "t_min": 18.9,
+   "what": "D3 done (12.88 min)"
+  },
+  {
+   "t_min": 23.23,
+   "what": "D6 done (4.33 min)"
+  },
+  {
+   "t_min": 25.88,
+   "what": "D10 FAILED (attempt 1): KeyError: 'path'"
+  },
+  {
+   "t_min": 28.19,
+   "what": "D10 FAILED (attempt 2): KeyError: 'path'"
+  }
+ ],
+ "sentence_templates": {
+  "hq_country": "{E} is headquartered in {V}.",
+  "founding_city": "{E} was founded in the city of {V}.",
+  "founding_year": "{E} was founded in the year {V}.",
+  "sport": "The sport that {E} sponsors is {V}.",
+  "logo_color": "The colour of the {E} logo is {V}.",
+  "mascot": "The mascot of {E} is the {V}."
+ },
+ "quick": 0,
+ "n_layers": 32,
+ "n_eval_facts": 400,
+ "kv_heads_head_dim": [
+  8,
+  128
+ ],
+ "torch": "2.11.0+cu128",
+ "eos_token": "<|eot_id|>",
+ "base": {
+  "en": {
+   "closed": {
+    "n": 800,
+    "acc": {
+     "est": 8.5,
+     "lo": 6.5,
+     "hi": 10.6
+    },
+    "paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "teacher": {
+    "n": 800,
+    "acc": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0
+    },
+    "paired": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0
+    }
+   }
+  },
+  "de": {
+   "closed": {
+    "n": 800,
+    "acc": {
+     "est": 9.9,
+     "lo": 7.6,
+     "hi": 12.4
+    },
+    "paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "teacher": {
+    "n": 800,
+    "acc": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0
+    },
+    "paired": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0
+    }
+   }
+  },
+  "ru": {
+   "closed": {
+    "n": 800,
+    "acc": {
+     "est": 8.1,
+     "lo": 5.9,
+     "hi": 10.5
+    },
+    "paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "teacher": {
+    "n": 800,
+    "acc": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0
+    },
+    "paired": {
+     "est": 100.0,
+     "lo": 100.0,
+     "hi": 100.0
+    }
+   }
+  },
+  "hi": {
+   "closed": {
+    "n": 800,
+    "acc": {
+     "est": 8.5,
+     "lo": 6.4,
+     "hi": 10.6
+    },
+    "paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "teacher": {
+    "n": 800,
+    "acc": {
+     "est": 96.8,
+     "lo": 95.2,
+     "hi": 98.2
+    },
+    "paired": {
+     "est": 95.0,
+     "lo": 92.0,
+     "hi": 98.0
+    }
+   }
+  },
+  "fr": {
+   "closed": {
+    "n": 800,
+    "acc": {
+     "est": 9.6,
+     "lo": 7.2,
+     "hi": 12.5
+    },
+    "paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "teacher": {
+    "n": 800,
+    "acc": {
+     "est": 97.9,
+     "lo": 96.8,
+     "hi": 98.9
+    },
+    "paired": {
+     "est": 93.5,
+     "lo": 90.0,
+     "hi": 96.5
+    }
+   }
+  },
+  "zh": {
+   "closed": {
+    "n": 800,
+    "acc": {
+     "est": 8.0,
+     "lo": 6.1,
+     "hi": 10.1
+    },
+    "paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    }
+   },
+   "teacher": {
+    "n": 800,
+    "acc": {
+     "est": 99.4,
+     "lo": 98.5,
+     "hi": 100.0
+    },
+    "paired": {
+     "est": 99.5,
+     "lo": 98.5,
+     "hi": 100.0
+    }
+   }
+  }
+ },
+ "minutes": 46.4,
+ "minutes_note": "controller 21:22:37-22:03:31 (40.9 min, D4 stopped) + D10 rerun 5.5 min"
+}
