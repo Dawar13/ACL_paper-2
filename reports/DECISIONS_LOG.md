@@ -625,3 +625,69 @@ This is applied to the final controller's output (its function only checked W1).
 - **Copier fix:** the first copier never fired, because its pgrep matched its own SSH command line. It was fixed and
   rerun after the controller had finished; nothing was lost.
 - **Repository bundle:** all branches, written to the laptop.
+
+## 29 Dec 2026 02:20 UTC, evidence dossier (owner request 29 Dec; replaces the Phase 2 E1–E8 instruction, which is not run)
+
+Information only, no method experiment. Written before any Part B result.
+- **Part A (laptop, no GPU):** from the repository and the saved files. Outputs go to xl_out/dossier/ and
+  reports/EVIDENCE_DOSSIER.md. No existing result is edited.
+- **Part B (new H200 VM):** Qwen2.5-1.5B-Instruct at the pinned revision, the same tokenizer, chat template, candidate
+  sets and summed continuation log-probability as Phase 1. One job at a time: scripts/xl_dossier_gpu.py, then
+  scripts/xl_dossier_b6.py (scripts/xl_dossier_chain.sh).
+
+**Definitions, fixed before running:**
+- **Layer L:** the residual stream after decoder block L (0-based, 28 blocks), as in Phase 1b.
+- **B0 teacher:**
+  - for EN, exactly the Phase 1 supplied-fact item (the fact line is English);
+  - for DE/RU/HI, the same prompt with the fact line in English (English relation name, SEP, English value), while the
+    instruction, question and candidates are in the target language.
+- **B1 blocking from L:** in every block ≥ L, the final prompt position and all answer positions may not attend to the
+  fact-line tokens (an extra boolean mask on the tail pass; blocks < L keep the ordinary mask).
+  - Retention = the share of teacher-correct items (fact, world, template) that stay correct.
+  - t*(lang) = the smallest L with retention ≥ 90%.
+- **B1/B2 sweep:**
+  - fixed subset of 100 of the 200 P1+P2 entities (400 facts, random.Random(270129));
+  - even layers 0–26, then every layer within ±3 of the best;
+  - B1 full-set rerun at L in {t*_subset − 2, t*_subset − 1, t*_subset}; t* = the shallowest of these with
+    retention ≥ 90% (none → reported as not met).
+- **B2 patching:** at layer L only, at the final prompt position of the closed-book parent run:
+  - (a) replace with the teacher's own state;
+  - (b) replace with the teacher's state for the English question (same fact, world and template index);
+  - (c) add the English delta (teacher_EN − closed_EN);
+  - (d) replace with Step A's c(o) (EN/DE/RU/HI average).
+  - "Best layer", per variant and per language = the layer with the highest accuracy on the subset (all facts, both
+    worlds; ties go to the shallower layer). The ±3 refinement is around each of these. On the full set the
+    closed-book baseline and the best layer are run per language.
+  - The switch to English is counted on a union candidate set: the target candidates plus every distinct English
+    label. Accuracy always uses the target candidates only, as in Phase 1.
+- **Positive control:** B2(a) at the shallowest layers must recover the teacher's accuracy. The "check" step
+  requires the tail scorer to agree with the Phase 1 scorer (at least 99% of predictions identical, |Δ log-prob| < 0.1)
+  before B1/B2 use it; if the check fails, B1/B2 are SKIPPED.
+- **B4:** W0 retrained with the frozen plain-LoRA recipe (rank 16, alpha 32, lr 2e-4, step 150, seed 270128), on P1/P2
+  in worlds A/B. It counts as a reproduction if English held-out is within 2 points of 89.6.
+  - Zeroing: the LoRA scaling is set to 0 in every block > L.
+  - Logit lens: the final norm and FP32 head are applied to the layer-L state.
+- **B5 (diagnostic, not a method result):** the same recipe with LoRA only on blocks 0..t*(EN). t*(EN) comes from the
+  full-set B1, or from the subset if no full-set layer meets the bar.
+- **A6 support:** the Phase 1 prediction files keep only the gold and best log-probabilities, and have no German
+  question → English answer probe. So:
+  - the B4 W0 states are also scored with every candidate kept, plus DE → EN;
+  - W2 is retrained with its frozen recipe and scored the same way, but only if at least 12 minutes remain at the end.
+  - A6(b) "parent's prior value" = the parent's no-context closed-book pick for the same question and language.
+- **B6:**
+  - es, fr, zh, ja, ar and ko, with labels from Wikidata (wo/data/fetch_labels.py; the fr/ar/zh labels are
+    identical to data/labels.json);
+  - templates from wo/data/translate_templates.py: NLLB-200-distilled-600M at the Phase 1 revision, back-translation
+    chrF ≥ 45; fr/ar/zh reuse the original files;
+  - "qualified" = teacher accuracy ≥ 90%.
+
+**Budget and stops:**
+- Part B is capped at 90 billed minutes from creation, and B6 at 30 more.
+- The laptop guard finishes at 115 billed minutes, or when the chain ends.
+- Hard stop only for non-finite values. A step that fails twice is recorded and skipped.
+- **Copy and delete:** small files only (no checkpoints, adapters or activations), each copied with a 5-minute timeout
+  and checked by sha256 on the laptop, with one retry. The VM is deleted only if every checksum matches; otherwise it
+  is paused.
+- **Bug found by the CPU dry run before any GPU use:** B2 raised a KeyError because "switch_en" is undefined for items
+  with no distinct English candidate (years, identical labels). It was fixed with xl.dossier.switch_rate, which counts
+  only items that have an English candidate, and a regression test (tests/test_xl_dossier.py).

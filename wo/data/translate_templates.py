@@ -18,7 +18,7 @@ import json
 import os
 
 NLLB = {"en": "eng_Latn", "de": "deu_Latn", "fr": "fra_Latn", "ru": "rus_Cyrl", "hi": "hin_Deva",
-        "ar": "arb_Arab", "zh": "zho_Hans", "sw": "swh_Latn", "ja": "jpn_Jpan"}
+        "ar": "arb_Arab", "zh": "zho_Hans", "sw": "swh_Latn", "ja": "jpn_Jpan", "es": "spa_Latn", "ko": "kor_Hang"}
 # Name-like placeholders first (most natural grammar for a company name). NLLB often transliterates them
 # (Zorvexa -> Зорвекса / 佐尔维克萨), which loses the placeholder, so code-like ones that it copies verbatim
 # follow as fallbacks. Entities are always inserted in Latin script ("shared Latin spelling", plan 2.3).
