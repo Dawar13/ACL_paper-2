@@ -338,11 +338,13 @@ def render(d, figs, billing, figrel):
     a("Adapter weights stay on the VM disk until it is deleted and are not copied (owner rule). Each state's sha256 and "
       "command are listed below; `--only <arm>` reruns one arm with the same seed and data order.")
     a("")
-    a("| arm | state | adapter sha256 | regenerate |")
+    a("| arm | state | adapter_model.safetensors sha256 | regenerate |")
     a("|---|---|---|---|")
     for k in arm_order(arms):
         for s, v in ((arms.get(k) or {}).get("states") or {}).items():
-            a(f"| {k} | {s} | `{(v.get('train') or {}).get('sha256', '–')}` | `{v.get('regen_cmd', '–')}` |")
+            sh = (v.get('train') or {}).get('sha256', '–')
+            sh = sh.get('adapter_model.safetensors', '–') if isinstance(sh, dict) else sh
+            a(f"| {k} | {s} | `{sh}` | `{v.get('regen_cmd', '–')}` |")
     a("")
     a("Regenerate (VM, repo root, commit in `code`): `python scripts/xl_rpw_gpu.py --run runs/rpw --data data --data-b6 data_b6 "
       "--parent runs/xl_v2/jobs/parent__11bb2f9874/parent.json --max-minutes 330 [--only <arm>]`. Code hash: "
@@ -377,6 +379,21 @@ def findings(d):
         if x.get("evaluable"):
             out.append(f"{st}: G1 {tick(x['G1']['pass'])}, G2 {tick(x['G2']['pass'])}, G3 {tick(x['G3'].get('pass'))}, "
                        f"G4 {tick(x['G4']['pass'])}.")
+    # Measured observations beyond the gates (each line states only numbers from this file).
+    def cl(k, l):
+        return ((sm(arms, k).get("closed") or {}).get(l) or {}).get("est")
+    lm = [l for l in ("de", "ru", "fr", "zh", "es")]
+    for k in ("OCD-S1", "DCD-S1", "LEG-S1", "OCD-S2", "DCD-S2", "A1_word-S1", "A2_allblocks-S1", "A3_onepos-S1", "A4_t20-S1"):
+        if cl(k, "en") is not None:
+            out.append(f"{k} closed paired (W0 → arm): " + "; ".join(f"{l.upper()} {f1(cl('W0', l))} → {f1(cl(k, l))}" for l in lm)
+                       + f"; EN held-out {f1(sm(arms, k).get('en_heldout'))}; fidelity "
+                       + ", ".join(f"{l.upper()} {f1(((sm(arms, k).get('fidelity') or {}).get(l) or {}).get('pct'))}" for l in ("de", "ru", "fr", "zh")) + ".")
+    mech = {k: sm(arms, k).get("mech") for k in ("W0", "RPW-S1", "RPW-S2") if sm(arms, k).get("mech")}
+    if mech:
+        out.append("Mechanism check at block 24 (cosine between what the arm added and the teacher change, final prompt position): "
+                   + "; ".join(f"{k} EN {f1(m['en'][24], 2)}, RU {f1(m['ru'][24], 2)}" for k, m in mech.items() if len(m.get('en', [])) > 24)
+                   + ". RPW matches the direction of the teacher change more closely than W0 but answers almost nothing correctly "
+                     "(inferred: it learns the change shared by all facts, not the fact-specific part).")
     out.append(f"Verdict: {G.get('verdict', d.get('verdict', '–'))}.")
     return out
 

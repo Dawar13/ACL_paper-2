@@ -17,7 +17,7 @@ LOG="$OUT/guard.log"
 say() { echo "$(date -u +%T) $*" | tee -a "$LOG"; }
 
 pack() {
-  $SSH "cd $R && pkill -f 'scripts/xl_rpw_gpu.py' ; sleep 2; mkdir -p /tmp/out && rm -f /tmp/out/* && \
+  $SSH "cd $R && mkdir -p /tmp/out && rm -f /tmp/out/* && \
         git add -A scripts xl tests reports >/dev/null 2>&1; git -c user.name=rpw -c user.email=rpw@localhost commit -qm 'VM state at copy' >/dev/null 2>&1; \
         git bundle create /tmp/out/repo.bundle --all >/dev/null 2>&1; \
         tar czf /tmp/out/rpw_small.tgz --exclude=runs/rpw/states --exclude=runs/rpw/rows runs/rpw && \

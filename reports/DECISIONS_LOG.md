@@ -826,3 +826,14 @@ B6); ES and HI reported against their own ceilings.
 17. Free generation: the first 50 changed facts (by fact_id) of each state, held-out template 0, both worlds = 200 per language.
 18. Budget: one new H200 VM named rpw-phase1, at most 360 billed minutes including setup; the controller skips the
     lowest-priority remaining steps (order §5) when the remaining time cannot cover the next arm plus a 15-minute reserve.
+
+### 29 Dec 2026 16:35 UTC, Phase 1 final RPW: run outcome and one guard bug (recorded after the run)
+- Controller finished DONE at 16:23:56 UTC (137.0 controller minutes), every step run, nothing skipped. Verdict **NO-GO**
+  (G0 PASS; G1, G2, G3, G4 fail in S1 and S2). Report: reports/PHASE1_RPW_REPORT.md; results: reports/rpw/rpw.json.
+- Guard bug: the laptop guard's packing step began with `pkill -f 'scripts/xl_rpw_gpu.py'` inside the remote ssh command,
+  whose own command line contains that pattern, so pkill killed the packing shell (packing failed in 1 s; no file was copied).
+  The guard then PAUSED the VM (640035) as its failure rule says. Fixed once: the controller had already exited, so the pkill
+  was removed (scripts/xl_rpw_guard_laptop.sh). The VM was resumed (Jarvis assigned ID 640358, new IP), the fixed guard
+  packed and copied 4 files (STATES_LIST.txt, repo.bundle, rpw_rows.tgz, rpw_small.tgz; 6.2 MB), every sha256 matched,
+  and the VM was deleted at 16:29:31 UTC (not listed at 16:30:07 UTC). Billed time, creation to deletion: 153 minutes.
+  No regression test: the bug is in the laptop shell guard, not in the experiment code; the rerun of the guard is the check.
