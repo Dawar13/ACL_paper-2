@@ -14,7 +14,15 @@ rival W3 is UNDERLEARNED).
 A LoRA writer (rank 16, alpha 32, lr 2e-4, step 150) learns new facts from English questions only. Here is how well
 the written model answers in each language, without and with the fact written in the prompt.
 
-
+| | English | German | Russian | Hindi |
+|---|---|---|---|---|
+| Closed book, paired | 83.8% | 23.8% | 13.6% | 5.0% |
+| Fact supplied, paired | 95.8% | 94.9% | 85.9% | 84.1% |
+| Closed book, world A / B | 89.4 / 89.7 | 45.8 / 46.8 | 36.4 / 38.2 | 19.3 / 17.2 |
+| Fact supplied, world A / B | 95.4 / 99.9 | 95.7 / 98.6 | 91.3 / 95.1 | 87.9 / 93.9 |
+| Closed-book gap, EN − target (95% CI) | — | +60.0 [+55.8, +64.1] | +70.1 [+66.5, +74.0] | +78.8 [+75.2, +82.1] |
+| Supplied-fact gap, EN − target (95% CI) | — | +0.9 [-1.5, +3.1] | +9.9 [+6.5, +13.4] | +11.6 [+8.6, +14.5] |
+| Gap beyond the evaluation's own loss (95% CI) | — | +59.1 [+54.5, +63.7] | +60.2 [+55.8, +65.0] | +67.1 [+62.9, +71.2] |
 
 In plain words:
 - English learned the facts: 83.8% paired closed-book accuracy.
