@@ -761,3 +761,68 @@ steps is unchanged.
   sha256, then destroyed VM 637585 at 03:44:31. Billed: 76 min (creation to delete), within the 90 + 30 allowed.
 - The renderer and Part A changes after the run affect layout only (layers as columns, one prompt block per condition,
   A6 rows labelled by source). No number was recomputed differently.
+
+## 29 Dec 2026 13:10 UTC, Phase 1 final: Read-Point Writing (RPW) go/no-go (owner instruction 29 Dec; replaces Phase 2 E1–E8 and the dossier request). Recorded before any GPU work
+
+**Method = Read-Point Writing (RPW).** Basis (reports/EVIDENCE_DOSSIER.md):
+- B1: reading of the fact line ends at block 24.
+- B3: the fact-specific change shared across languages peaks at block 24 (EN–RU same fact 0.63 vs 0.28 for different facts of the same relation).
+- B3-W0: plain LoRA's change is nearly unrelated to the reading change.
+- B5: changing only where LoRA writes does not help.
+- B2(d): the "This is about {o}." target is weak.
+
+**Ceiling = the English-fact teacher (B0/B6)**, not the Phase 1 supplied condition. Teacher changed-paired: EN 99.9, DE 85.5,
+RU 74.5, HI 25.6, FR 84.6, ZH 96.6, ES 76.1.
+
+**Settings.** S1 = English questions only. S2 = English + German + Russian question templates. In both, the only per-fact input
+is the English fact; no translated fact or answer comes from outside the model. Unseen test languages: FR and ZH (qualified in
+B6); ES and HI reported against their own ceilings.
+
+**Gates (fixed now, never changed after results exist).**
+- G0: P0-method at block 24 recovers ≥ 85% of the teacher's gain in DE, RU, FR and ZH.
+- G1 core: in at least one setting, RPW on DE and on RU each has ceiling recovery ≥ 40% AND (RPW − W0) lower 95% CI ≥ +10 points.
+- G2 unseen languages: in that setting, FR and ZH ceiling recovery ≥ 40% each.
+- G3 beats the closest methods: RPW − max(OCD, DCD, LEG) in the same setting, mean closed paired over {FR, ZH, ES, HI}, ≥ +8 points with lower 95% CI > 0.
+- G4 no damage: English held-out ≥ 85; supplied-fact paired ≥ W0 − 2 in EN, DE, RU and HI; fidelity ≥ 90% in DE, RU, FR and ZH; perplexity ≤ ×1.10 in every language.
+- Verdict: INVALID if G0 fails. GO = G1 + G4. STRONG GO = GO + G2 + G3. Otherwise NO-GO. Ceiling recovery = (arm − W0) / (teacher − W0), teacher values above.
+
+**How the instruction is implemented where it leaves a choice (decided by the file, logged here, before any result):**
+1. Training prompts (teacher and student) use the training chat wrapper of W0 (Qwen's default system text); P0, the
+   teacher ceiling and every evaluation use the Phase 1 evaluation wrapper. The teacher prompt is the B0 format
+   (instruction, English fact line `<entity> — <English relation name>: <English value>`, question).
+2. Aligned positions = every student position from the last token of the entity in the question to the last continuation
+   token (`<|im_end|>` included), mapped to the teacher position at the same offset after the fact line; an item is dropped
+   (and counted) unless the teacher and student token ids from that point on are identical.
+3. "Final prompt position and answer positions" for the KL / CE terms = the positions that predict each continuation token
+   (final prompt position up to the last answer token; the `<|im_end|>` input position predicts nothing in the answer).
+4. S2 teacher labels: the frozen parent's argmax over the question-language pool under the training-wrapper teacher prompt,
+   per (fact, training phrasing), computed once per state and cached; their agreement with the gold label is logged, not used.
+5. Keep term, supplied-fact part: Phase 1 supplied-fact prompts (condition `context`, evaluation wrapper, training
+   phrasings) for 4 distinct facts of the step's batch, one each in EN, DE, RU, HI; KL at the positions that predict the
+   gold label. These prompts carry the labels.json value in that language as INPUT to a preservation term (the target is the
+   parent's own distribution). This is written in the instruction and is followed as written; it is flagged in the report
+   as the one place where a non-English fact string reaches training.
+6. Keep term, background part: the W0K recipe (2 OPUS-100 sentences per language EN/DE/RU/HI, 64 tokens, xl/phase1b.py).
+7. Warm-up: the Phase 1 rule round(0.05 × steps_per_epoch × 8 epochs); S1 = 30 steps (identical to W0), S2 from its own
+   data size. Data order: random.Random(f"{seed}:order:{split}:{world}") as W0; LoRA init seed as W0.
+8. LoRA layer restriction by the target-module regex used for dossier B5.
+9. LEG: the stated loss has no L_keep, so none is added. L_rd / L_kp read the state at the last token of the description
+   inside "This is about {description}." (the c_en(o) text form). The five-shot prompt uses one hand-written seed noun
+   phrase per relation (the shots for relation r are the other five relations' seeds) and a placeholder entity; 4
+   descriptions per relation come from greedy decoding on 4 of the English training phrasings; all are logged.
+   The 3 other entities per fact come from split V (never evaluated here), so that L_kp never holds a trained fact.
+10. Closed book is scored once with the union candidate set; accuracy = argmax over the target labels (= the Phase 1 rule),
+    fidelity = share of items with target label ≠ English label whose overall argmax is a target label (changed facts,
+    both worlds, all held-out phrasings). "English held-out" = Phase 1 en_acc_heldout (all facts), mean of the 4 states.
+11. P0 recovery uses item accuracy over the subset (all facts, both worlds, held-out template 0), as dossier B2.
+12. G3 "max(OCD, DCD, LEG)" = the baseline with the highest point estimate of the {FR, ZH, ES, HI} mean in that setting
+    (S2 has no LEG). G1–G4 are evaluated per setting; GO needs G1 and G4 in the same setting.
+13. Ablation setting and "best RPW arm" (free generation, JA/AR/KO) = the RPW setting with the higher mean of the FR and ZH
+    ceiling recoveries (tie: S1).
+14. Perplexity = the Phase 1 metric (Belebele decision docs, EN/DE/RU/HI), ratio to the recorded parent values
+    (parent__11bb2f9874/parent.json). Hard stop if any ratio > 2 or any loss is non-finite.
+15. Mechanism check: changed facts, held-out template 0, final prompt position, every block, evaluation wrapper.
+16. ES/JA/KO templates = the dossier B6 NLLB templates; labels from dossier labels_b6.json (same pipeline as RU/HI).
+17. Free generation: the first 50 changed facts (by fact_id) of each state, held-out template 0, both worlds = 200 per language.
+18. Budget: one new H200 VM named rpw-phase1, at most 360 billed minutes including setup; the controller skips the
+    lowest-priority remaining steps (order §5) when the remaining time cannot cover the next arm plus a 15-minute reserve.
