@@ -7,6 +7,7 @@ Outputs (runs/dossier): dossier_b.json, dossier_b_predictions.jsonl, status.txt.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib.util
 import json
 import os
@@ -34,6 +35,7 @@ LANGS = C.LANGS
 TARGETS = ["de", "ru", "hi"]
 EVEN = list(range(0, D.N_LAYERS, 2))                    # 0, 2, ..., 26 (1.5B); the run uses the model's block count
 ZERO_LS = [7, 11, 14, 17, 20, 23]
+RESERVE_B45 = 30.0                                             # minutes kept for B4/B5: B1/B2 sweeps stop refining below it
 W0_EN_RECORDED = 89.6                                          # mean EN held-out of the recorded W0 states (PHASE1_REPORT)
 RECIPE = {"lr": 2e-4, "step": 150}
 
@@ -164,19 +166,53 @@ def main():
         out["items"] = step("items", build_items, retry=False)
 
         # ------------------------------------------------------------ check: tail scorer reproduces Phase 1 scoring
+        # Revised before any B1/B2 result (DECISIONS_LOG 29 Dec, dossier): on the H200 in bf16 the tail scorer (last prompt
+        # token run on the prefix cache) and the Phase 1 scorer (whole prompt in one pass) are different graphs, so bf16
+        # rounding differs (GPU dry run: 96.9% identical predictions, max |dlp| 0.70). Correctness is checked in FP32 on the
+        # GPU (FP32 weights, autocast off), where both compute the same quantity; the bf16 differences are recorded next to
+        # the Phase 1 scorer's own bf16 difference between its two batching paths. B1/B2 always compare against the tail
+        # scorer's own unblocked / unpatched run.
         def check():
+            import xl.dossier as XDm
+            import xl.modeling as XMm
             res = {}
-            for nm, its in (("closed_ru", [x for x in S["closed"] if x["q_lang"] == "ru"][:400]),
-                            ("teacher_hi", [x for x in S["teacher"] if x["q_lang"] == "hi"][:400])):
+            sets = (("closed_ru", [x for x in S["closed"] if x["q_lang"] == "ru"][:400]),
+                    ("teacher_hi", [x for x in S["teacher"] if x["q_lang"] == "hi"][:400]))
+
+            def cmp(x, y):
+                d = np.array([abs(a["lp_gold"] - b["lp_gold"]) for a, b in zip(x, y)])
+                return {"agree_pct": round(100 * float(np.mean([a["pred"] == b["pred"] for a, b in zip(x, y)])), 2),
+                        "max_abs_dlp": round(float(d.max()), 5), "p99_abs_dlp": round(float(np.percentile(d, 99)), 5),
+                        "mean_abs_dlp": round(float(d.mean()), 5)}
+            m32 = load_model(env.model_id, dtype=torch.float32); m32.eval()
+            for nm, its in sets:
                 ref = score_items(pm, tok, its)
+                XMm.SHARE_PREFIX = False
+                try:
+                    ref_plain = score_items(pm, tok, its)
+                finally:
+                    XMm.SHARE_PREFIX = True
                 got = D.tail_score(pm, tok, its, [D.Cond()])["none"]
                 fm = D.fact_mask_tensor(its, dev) if nm.startswith("teacher") else None
                 nb = D.tail_score(pm, tok, its, [D.Block(NL, fm)])[f"block{NL}"] if fm is not None else got
-                res[nm] = {"n": len(its), "agree_pct": 100 * float(np.mean([x["pred"] == y["pred"] for x, y in zip(ref, got)])),
-                           "max_abs_dlp": float(max(abs(x["lp_gold"] - y["lp_gold"]) for x, y in zip(ref, got))),
-                           "noblock_max_abs_dlp": float(max(abs(x["lp_gold"] - y["lp_gold"]) for x, y in zip(got, nb)))}
-            ok = all(v["agree_pct"] >= 99.0 and v["max_abs_dlp"] < 0.1 and v["noblock_max_abs_dlp"] < 0.05 for v in res.values())
+                saved = (XMm.autocast, XDm.autocast)
+                XMm.autocast = XDm.autocast = contextlib.nullcontext
+                try:
+                    ref32 = score_items(m32, tok, its)
+                    got32 = D.tail_score(m32, tok, its, [D.Cond()])["none"]
+                finally:
+                    XMm.autocast, XDm.autocast = saved
+                res[nm] = {"n": len(its), "fp32_tail_vs_phase1": cmp(ref32, got32),
+                           "bf16_tail_vs_phase1": cmp(ref, got), "bf16_phase1_shared_vs_plain": cmp(ref, ref_plain),
+                           "bf16_vs_fp32_phase1": cmp(ref, ref32),
+                           "noblock_max_abs_dlp": round(float(max(abs(x["lp_gold"] - y["lp_gold"]) for x, y in zip(got, nb))), 6)}
+            del m32; torch.cuda.empty_cache()
+            ok = all(v["fp32_tail_vs_phase1"]["agree_pct"] >= 99.0 and v["fp32_tail_vs_phase1"]["max_abs_dlp"] < 0.01
+                     and v["noblock_max_abs_dlp"] < 0.05 for v in res.values())
             res["ok"] = ok
+            res["rule"] = ("pass iff, on both item sets, FP32 tail scorer vs FP32 Phase 1 scorer: >= 99% identical predictions "
+                           "and max |d log-prob(gold)| < 0.01, and blocking from L = n_layers changes nothing (< 0.05); bf16 "
+                           "numbers are reported, not gating")
             S["tail_ok"] = ok
             return res
         out["check"] = step("check", check)
@@ -226,7 +262,9 @@ def main():
                 ok = [int(L) for L, v in sw.items() if v["retention_pooled"] >= 90.0]
                 tstar[l] = min(ok) if ok else NL
             near = sorted({L for l in LANGS for L in range(max(0, tstar[l] - 3), min(NL, tstar[l] + 4))} - set(even))
-            if near:
+            if near and ctx.remaining() < RESERVE_B45:
+                res["truncated"] = f"+-3 refinement skipped ({ctx.remaining():.1f} min left < reserve {RESERVE_B45})"
+            elif near:
                 run(S["sub_idx"], near, "subset")
             for l in LANGS:
                 sw = res["sweep_subset"][l]
@@ -298,8 +336,14 @@ def main():
                             "switch_en_n": D.switch_rate(rl)[1] if D.switch_rate(rl) else 0,
                             **({"summary": summ(rl)} if tag != "subset" else {})}
             sidx = S["sub_idx"]
+            done_L = []
             for L in even:
+                if done_L and ctx.remaining() < RESERVE_B45 + 8:
+                    res["truncated"] = f"even sweep stopped after L={done_L[-1]} ({ctx.remaining():.1f} min left)"
+                    break
                 run(sidx, [(v, L) for v in "abcd"], "subset", base=(L == even[0]))
+                done_L.append(L)
+            res["even_layers_run"] = done_L
             best = {}
             for v in "abcd":
                 for l in LANGS:
@@ -308,6 +352,10 @@ def main():
             need = sorted({(v, L) for (v, l), b in best.items() for L in range(max(0, b - 3), min(NL, b + 4))
                            if L not in even})
             for L in sorted({L for _, L in need}):
+                if ctx.remaining() < RESERVE_B45 + 4:
+                    res["truncated"] = (res.get("truncated", "") + f"; +-3 refinement stopped before L={L} "
+                                        f"({ctx.remaining():.1f} min left)").lstrip("; ")
+                    break
                 run(sidx, [(v, LL) for v, LL in need if LL == L], "subset")
             for v in "abcd":
                 for l in LANGS:
@@ -481,7 +529,7 @@ def main():
                         norms.setdefault((li, typ), []).append((float(dW.norm()), float(dW.norm() / W.norm())))
                 # (b) zero the LoRA in every block > L
                 F = env.facts(s) if not a.quick else [f for f in env.facts(s) if f in facts]
-                for L in [-1] + zero_ls + [NL - 1]:
+                for L in [-1] + zero_ls:
                     saved = []
                     for name, mod in m.named_modules():
                         if hasattr(mod, "scaling") and isinstance(getattr(mod, "scaling"), dict) and "default" in mod.scaling:
@@ -504,7 +552,7 @@ def main():
                     "paired_changed": ci(M.boot_mean(M.entity_means(M.fact_values(rows, True, "paired")))),
                     "acc_A": r1(M.rate(rows, True, "acc_A")), "acc_B": r1(M.rate(rows, True, "acc_B"))}
             res["zero_above_note"] = ("LoRA scaling set to 0 in every block with index > L (0-based); L=-1: all zeroed "
-                                      "(= parent), L=27: none zeroed (= W0); changed facts, held-out phrasings")
+                                      "(= parent); nothing zeroed = W0, see B4_train; changed facts, held-out phrasings")
             for (li, typ), v in sorted(norms.items()):
                 res["update_norms"].setdefault(str(li), {})[typ] = {"fro": r1(np.mean([x[0] for x in v]) * 100) ,
                                                                      "rel_x1000": r1(np.mean([x[1] for x in v]) * 1000)}

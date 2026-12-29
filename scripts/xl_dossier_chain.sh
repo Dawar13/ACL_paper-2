@@ -11,6 +11,9 @@ echo "$(date -u +%T) main start (cap $1 min)" >> runs/xl_v2/dossier_chain.log
 python scripts/xl_dossier_gpu.py --run $RUN --data data --parent runs/xl_v2/jobs/parent__11bb2f9874/parent.json \
   --max-minutes "$1" > $RUN/main_stdout.log 2>&1
 echo "$(date -u +%T) main exit rc=$? status=$(cat $RUN/status.txt 2>/dev/null)" >> runs/xl_v2/dossier_chain.log
+if grep -q '^HARDSTOP' $RUN/status.txt 2>/dev/null; then
+  echo "$(date -u +%T) b6 exit rc=skipped status=main HARDSTOP, B6 not run" >> runs/xl_v2/dossier_chain.log; exit 0
+fi
 echo "$(date -u +%T) b6 start (cap $2 min)" >> runs/xl_v2/dossier_chain.log
 python scripts/xl_dossier_b6.py --run $RUN --data data --labels data_b6/labels_b6.json --max-minutes "$2" \
   > $RUN/b6_stdout.log 2>&1

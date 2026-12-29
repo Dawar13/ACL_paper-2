@@ -691,3 +691,28 @@ Information only, no method experiment. Written before any Part B result.
 - **Bug found by the CPU dry run before any GPU use:** B2 raised a KeyError because "switch_en" is undefined for items
   with no distinct English candidate (years, identical labels). It was fixed with xl.dossier.switch_rate, which counts
   only items that have an English candidate, and a regression test (tests/test_xl_dossier.py).
+
+## 29 Dec 2026 02:45 UTC, dossier: scorer check revised (before any B1/B2 result)
+
+**Finding.** The GPU dry run (H200, real model, a few facts, 10 training steps; outputs in /tmp on the VM, not results)
+failed the pre-declared check of the new tail scorer:
+- Russian closed book: 96.9% identical predictions, max |Δ log-prob(gold)| 0.115.
+- Hindi teacher: 99.5% identical, max |Δ| 0.70.
+- On CPU in FP32 the tail scorer matched exactly (tests/test_xl_dossier.py).
+
+**Cause (inferred).** bf16 rounding of two different graphs:
+- the tail scorer runs the last prompt token on the prefix key/value cache;
+- the Phase 1 scorer runs the whole prompt in one pass.
+- Near-tied candidates flip, which is common in closed-book Russian.
+
+**Revised check, replacing the old one.**
+- **Correctness, in FP32 on the GPU** (FP32 weights, autocast off):
+  - tail scorer vs Phase 1 scorer on both check sets: ≥ 99% identical predictions and max |Δ| < 0.01;
+  - blocking from L = n_layers must change nothing.
+- **Reported, not gating:** the bf16 tail-vs-Phase-1 differences, next to the Phase 1 scorer's own bf16 difference
+  between its shared-prefix and plain paths.
+- **References stay within one scorer:** B1 retention and B2 patch effects are always computed against the tail
+  scorer's own unblocked or unpatched run (bf16, same batches). B0 and the recorded Phase 1 numbers use the Phase 1
+  scorer.
+
+If the FP32 check fails, B1/B2 are SKIPPED and recorded as such.
