@@ -33,6 +33,11 @@ def tbl(head, rows):
     return out
 
 
+def ltbl(corner, layers, series):
+    """series: list of (label, {layer: cell}); layers become columns."""
+    return tbl([corner] + [str(L) for L in layers], [[lab] + [vals.get(L, "–") for L in layers] for lab, vals in series])
+
+
 def step_line(b, name):
     st = (b.get("steps") or {}).get(name, "NOT RUN")
     t = (b.get("timing_min") or {}).get(name)
@@ -49,8 +54,11 @@ def part_b(b, b6):
            f"Sweep subset: {(b.get('subset') or {}).get('n_entities')} entities / "
            f"{(b.get('subset') or {}).get('n_facts')} facts of P1+P2 (random.Random(270129)).", ""]
     errs = b.get("errors") or {}
-    md += ["Step status:", ""] + tbl(["Step", "Status", "Minutes"],
-                                     [[k, v, f1((b.get("timing_min") or {}).get(k))] for k, v in (b.get("steps") or {}).items()])
+    tm = b.get("timing_min") or {}
+    md += ["Steps (status, minutes): " + "; ".join(
+        f"{k} {v}" + (f", {tm[k]:.1f}" if k in tm else (f", {tm[k + '_first_launch']:.1f} in the first launch"
+                                                         if k + "_first_launch" in tm else ""))
+        for k, v in (b.get("steps") or {}).items()) + "."]
     if errs:
         md += ["", "Errors (last attempt, truncated):", ""]
         for k, v in errs.items():
@@ -106,7 +114,7 @@ def part_b(b, b6):
         tt = b1.get("teacher_tail_acc", {}).get("subset", {})
         md += [f"Subset sweep (retention %, pooled over teacher-correct items). Teacher accuracy on the subset: "
                + ", ".join(f"{UP[l]} {f1(tt.get(l))}" for l in LANGS) + ".", ""]
-        md += tbl(["Block from L"] + [UP[l] for l in LANGS], rows)
+        md += ltbl("Lang \\ block from L", Ls, [(UP[l], {L: r[1 + i] for r, L in zip(rows, Ls)}) for i, l in enumerate(LANGS)])
         if b1.get("truncated"):
             md += ["", f"Note: {b1['truncated']}"]
         md += [""]
@@ -120,9 +128,14 @@ def part_b(b, b6):
         md += tbl(["Lang", "Block from L", "Retention % (pooled)", "Retention, entity-clustered 95% CI",
                    "Teacher-correct items", "Accuracy with blocking"], rows)
         md += [""]
+        notes = b1.get("t_star_note") or {}
+        common = os.path.commonprefix([str(v) for v in notes.values()]) if notes else ""
+        common = common[:common.rfind(";")] if ";" in common and len(set(map(str, notes.values()))) > 1 else common
         md += tbl(["Lang", "t* (full set)", "t* (subset)", "Note"],
                   [[UP[l], f1((b1.get("t_star") or {}).get(l)), f1((b1.get("t_star_subset") or {}).get(l)),
-                    (b1.get("t_star_note") or {}).get(l, "")] for l in LANGS])
+                    str(notes.get(l, ""))[len(common):].lstrip("; ") or "–"] for l in LANGS])
+        if common:
+            md += ["", f"Rule: {common}."]
         md += [""]
     S["t_star"] = b1.get("t_star") or {}
     S["t_star_subset"] = b1.get("t_star_subset") or {}
@@ -136,19 +149,21 @@ def part_b(b, b6):
     if b2.get("sweep_subset"):
         if b2.get("truncated"):
             md += [f"Note: {b2['truncated']}", ""]
+        sw = b2["sweep_subset"]
+        Ls = sorted({int(nm.split("@")[1]) for l in LANGS for nm in sw.get(l, {}) if "@" in nm})
+        series = []
         for v in "abcd":
-            Ls = sorted({int(nm.split("@")[1]) for l in LANGS for nm in b2["sweep_subset"].get(l, {}) if nm.startswith(v + "@")})
-            head = ["L"] + [f"{UP[l]} acc" for l in LANGS] + ([f"{UP[l]} → EN switch %" for l in TARGETS] if v == "b" else [])
-            rows = []
-            for L in Ls:
-                r = [L] + [f1(b2["sweep_subset"].get(l, {}).get(f"{v}@{L}", {}).get("acc_all")) for l in LANGS]
-                if v == "b":
-                    r += [f1(b2["sweep_subset"].get(l, {}).get(f"{v}@{L}", {}).get("switch_en_pct")) for l in TARGETS]
-                rows.append(r)
-            base = [f1(b2["sweep_subset"].get(l, {}).get("none", {}).get("acc_all")) for l in LANGS]
-            md += [f"### B2({v}) subset sweep (item accuracy %, all facts, both worlds; no patch: "
-                   + ", ".join(f"{UP[l]} {x}" for l, x in zip(LANGS, base)) + ")", ""]
-            md += tbl(head, rows) + [""]
+            for l in LANGS:
+                vals = {int(nm.split("@")[1]): f1(x.get("acc_all")) for nm, x in sw.get(l, {}).items() if nm.startswith(v + "@")}
+                if vals:
+                    series.append((f"({v}) {UP[l]}", vals))
+        tested = {v: sorted({int(nm.split("@")[1]) for l in LANGS for nm in sw.get(l, {}) if nm.startswith(v + "@")}) for v in "abcd"}
+        S["b2_tested"] = ("Best L = best of the layers actually swept on the subset: (a)-(c) " + ", ".join(map(str, tested["a"]))
+                          + "; (d) " + ", ".join(map(str, tested["d"])) + ". " + (f"Sweep note: {b2['truncated']}." if b2.get("truncated") else ""))
+        base = [f1(sw.get(l, {}).get("none", {}).get("acc_all")) for l in LANGS]
+        md += ["### B2 subset sweep (item accuracy %, all facts, both worlds; no patch: "
+               + ", ".join(f"{UP[l]} {x}" for l, x in zip(LANGS, base)) + ")", ""]
+        md += ltbl("Variant, lang \\ L", Ls, series) + [""]
     if b2.get("best"):
         rows, S["b2"] = [], {}
         for v in "abcd":
@@ -213,7 +228,7 @@ def part_b(b, b6):
         for fam, cs in fams.items():
             cs = [c for c in cs if not c.endswith("same_fact_sd")]
             md += [f"**{short(fam)}** (every 2nd layer)", ""]
-            md += tbl(["L"] + [short(c) for c in cs], [[L] + [f1(get(c)[L], 2) for c in cs] for L in rowsL]) + [""]
+            md += ltbl("Metric \\ L", rowsL, [(short(c), {L: f1(get(c)[L], 2) for L in rowsL}) for c in cs]) + [""]
 
     # B4
     bt, b4 = b.get("B4_train") or {}, b.get("B4") or {}
@@ -221,9 +236,9 @@ def part_b(b, b6):
     if bt:
         md += [f"English held-out, mean of 4 states: **{f1(bt.get('en_heldout_mean'))}** (recorded W0: 89.6; within 2 points: "
                f"**{bt.get('reproduces_recorded_w0')}**). Per state: "
-               + ", ".join(f"{k} {f1(v)}" for k, v in (bt.get("table", {}).get("en_acc_heldout") or {}).items()) + ".", ""]
+               + ", ".join(f"{k} {f1(v)}" for k, v in (bt.get("en_acc_heldout") or (bt.get("table") or {}).get("en_acc_heldout") or {}).items()) + ".", ""]
         md += premise_rows(bt.get("table"), "W0 retrained") + [""]
-    md += [step_line(b, "B4"), ""]
+    md += [step_line(b, "B4a"), ""]
     if b4.get("logit_lens"):
         md += ["### B4(a) Logit lens: median rank of the correct answer's first token (0 = top-1)", "",
                b4.get("logit_lens_note", ""), ""]
@@ -232,14 +247,12 @@ def part_b(b, b6):
         LyS = [L for L in Ly if L % 2 == 0 or L == len(Ly) - 1]
         nms = list(ll)
         lab = {"teacher": "teacher", "parent_closed": "parent", "w0_closed": "W0"}
-        head = ["L"] + [f"{lab.get(nm, nm)} {UP[l]}" for nm in nms for l in LANGS]
-        rows = [[L] + [ll[nm][l]["median_rank_target_form"][L] for nm in nms for l in LANGS] for L in LyS]
         md += ["**Answer's first token in the question's language** (EN questions: English form; every 2nd layer)", ""] \
-            + tbl(head, rows) + [""]
-        head = ["L"] + [f"{lab.get(nm, nm)} {UP[l]}" for nm in nms for l in LANGS if l != "en"]
-        rows = [[L] + [ll[nm][l]["median_rank_en_form"][L] for nm in nms for l in LANGS if l != "en"] for L in LyS]
+            + ltbl("Run, lang \\ L", LyS, [(f"{lab.get(nm, nm)} {UP[l]}", {L: ll[nm][l]["median_rank_target_form"][L] for L in LyS})
+                                           for nm in nms for l in LANGS]) + [""]
         md += ["**English form of the answer's first token, for DE/RU/HI questions** (every 2nd layer)", ""] \
-            + tbl(head, rows) + [""]
+            + ltbl("Run, lang \\ L", LyS, [(f"{lab.get(nm, nm)} {UP[l]}", {L: ll[nm][l]["median_rank_en_form"][L] for L in LyS})
+                                           for nm in nms for l in LANGS if l != "en"]) + [""]
     if b4.get("zero_above"):
         md += ["### B4(b) Zero W0's LoRA in every block > L (changed facts, held-out phrasings)", "",
                b4.get("zero_above_note", ""), ""]
@@ -254,9 +267,9 @@ def part_b(b, b6):
         md += ["### B4(c) Per-layer LoRA update norms", "", b4.get("update_norms_note", ""), ""]
         un = b4["update_norms"]
         typs = sorted({t for v in un.values() for t in v})
-        md += tbl(["Block"] + [f"{t} ‖ΔW‖/‖W‖×1000" for t in typs],
-                  [[L] + [f1(un[L].get(t, {}).get("rel_x1000"), 2) for t in typs] for L in sorted(un, key=int)
-                   if int(L) % 2 == 0 or int(L) == max(int(x) for x in un)]) + ["", "(every 2nd block shown; all blocks in dossier_b.json)", ""]
+        Lb = [L for L in sorted(un, key=int) if int(L) % 2 == 0 or int(L) == max(int(x) for x in un)]
+        md += ltbl("‖ΔW‖/‖W‖×1000 \\ block", Lb, [(t, {L: f1(un[L].get(t, {}).get("rel_x1000"), 2) for L in Lb}) for t in typs]) \
+            + ["", "(every 2nd block shown; all blocks in dossier_b.json)", ""]
 
     # B5
     b5 = b.get("B5") or {}
@@ -349,7 +362,7 @@ def summary(S, b, b6):
             rows.append(r)
         md += tbl(["Variant", *[UP[l] for l in LANGS]], rows)
         md += ["", "Cell = best layer: accuracy (recovered = (patched − no patch) / (teacher − no patch)); for (b), EN % = "
-               "items whose top candidate in the union set is an English label.", ""]
+               "items whose top candidate in the union set is an English label. " + S.get("b2_tested", ""), ""]
     if S.get("b4b"):
         md += ["**B4(b) Zero W0's LoRA above block L (changed facts, paired, 95% CI)**", ""]
         md += tbl(["L", "EN closed", "RU → EN answer", "RU closed", "HI closed"], S["b4b"]) + [""]
@@ -363,14 +376,14 @@ def summary(S, b, b6):
                    ["Supplied fact, paired", *[f1(tt["supplied"][l]["paired"]) for l in LANGS]],
                    ["Question → EN answer, paired", "–", *[f1((tt.get("cross_to_en") or {}).get(l, {}).get("paired")) for l in TARGETS]],
                    ["Gap beyond the evaluation's own loss", "–", *[ci((tt.get("excess_gap") or {}).get(l)) for l in TARGETS]]])
-        md += ["", "Plain LoRA (W0, recorded): closed paired EN 83.8 / DE 23.8 / RU 13.6 / HI 5.0; question → EN answer RU 58.9 "
+        md += ["", "DE question → EN answer was not run for B5 (as in Phase 1, that diagnosis covers RU and HI). "
+               "Plain LoRA (W0, recorded): closed paired EN 83.8 / DE 23.8 / RU 13.6 / HI 5.0; question → EN answer RU 58.9 "
                "/ HI 24.4.", ""]
     if b6 and b6.get("res"):
         md += ["**B6 extra languages (parent): teacher accuracy, qualified if ≥ 90%**: "
                + "; ".join(f"{l} {f1(((v.get('teacher') or {}).get('acc_all') or {}).get('est'))}"
                            f"{' (qualified)' if v.get('qualified') else ''}" for l, v in b6["res"].items()) + ".", ""]
-    md += [f"Part B: status **{b.get('status')}**, steps "
-           + ", ".join(f"{k} {v}" for k, v in (b.get("steps") or {}).items()) + ".", ""]
+    md += [f"Part B: status **{b.get('status')}**; every step DONE or as listed at the top of Part B.", ""]
     return md
 
 
@@ -396,9 +409,7 @@ def main():
         md += [a.billing, ""]
     md += summary(S, b, b6)
     md += ["---", "", "# Part A: from the repository and the saved files (no GPU)", "",
-           "## Part A, documentation (A1 data, A4 recipes, A8 provenance, A9 code map, A10 saved files)", "",
-           re.sub(r"^#", "##", docs, flags=re.M), "", "## Part A, measured (A2 scoring, A3 prompts, A5 results, A6 errors, "
-           "A7 Step A, A8 parent)", "", re.sub(r"^#", "##", res, flags=re.M), "", "---", ""]
+           re.sub(r"^#", "##", docs, flags=re.M), "", re.sub(r"^#", "##", res, flags=re.M), "", "---", ""]
     md += mdB
     text = "\n".join(md).rstrip() + "\n"
     open(a.out, "w", encoding="utf-8", newline="\n").write(text)

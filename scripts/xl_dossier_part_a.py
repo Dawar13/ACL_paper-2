@@ -226,20 +226,24 @@ def main():
         "<|im_end|>\n<|im_start|>assistant\n"
     md += ["Every evaluation prompt is exactly `" + WRAP_PRE.replace("\n", "\\n") + "{user}" + WRAP_POST.replace("\n", "\\n")
            + "` (Qwen chat template, `EVAL_SYSTEM`); below, `{user}` is quoted verbatim (decoded token ids) and the "
-           "wrapper is checked to match for every example. The answer is scored right after `assistant\\n`.", ""]
+           "wrapper is checked to match for every example. The answer is scored right after `assistant\\n`. Each block "
+           "below holds two prompts: held-out template 0, a blank line, held-out template 1 (no prompt contains a blank "
+           "line itself).", ""]
 
     def show(title, its, n=2):
-        md.append(f"### {title}")
-        md.append("")
+        users, cl = [], []
         for it in its[:n]:
             text = tok.decode(it["prompt"])
             assert text.startswith(WRAP_PRE) and text.endswith(WRAP_POST), text
             user = text[len(WRAP_PRE):-len(WRAP_POST)]
+            assert "\n\n" not in user, user
+            users.append(user)
             pool = next(f["pool"] for f in facts if f["fact_id"] == it["fact_id"])
             gi = A.pool_labels(pool).index(it["gold"])
             cands = [tok.decode(c) for c in it["cands"][:4]]
-            md.extend(["```", user, "```",
-                       f"Candidates: {len(it['cands'])}; first 4 decoded: `{' | '.join(cands)}`; gold: `{tok.decode(it['cands'][gi])}`", ""])
+            cl.append(f"Candidates: {len(it['cands'])}; first 4 decoded: `{' | '.join(cands)}`; gold: `{tok.decode(it['cands'][gi])}`")
+        md.extend([f"### {title}", "", "```", "\n\n".join(users), "```"]
+                  + (cl[:1] if len(set(cl)) == 1 else [f"Template {i}: {c}" for i, c in enumerate(cl)]) + [""])
 
     for l in ("en", "ru", "hi"):
         show(f"Closed book, {l.upper()}", items_for([f0], A, tok, "A", l, l, "heldout", "closed"))
@@ -298,40 +302,40 @@ def main():
         prior = {(r.fact_id, int(r.template), r.q_lang): r.pred for r in pc.itertuples() if r.world == "A"}
     md += ["## A6 Error analysis (changed facts; unit = item = (fact, world, held-out template))", ""]
     js["A6"] = {}
+    # Two sources, never mixed in one row: the recorded Phase 1 prediction files (no DE -> EN condition there) and the
+    # Part B retrain of the same arm with the frozen recipe (all three languages, every candidate score kept).
+    def sources(name):
+        out = [("Phase 1 files", ARM[name]["closed"], ARM[name]["cross"], ("ru", "hi"))]
+        if pb is not None:
+            arm_b = "W0_retrained" if name == "W0" else "W2_retrained"
+            cl = sum((rows_of(pb, step="A6", arm=arm_b, cond=f"closed_scores_{l}") for l in ("de", "ru", "hi")), [])
+            cr = sum((rows_of(pb, step="A6", arm=arm_b, cond=f"cross_{l}_scores") for l in ("de", "ru", "hi")), [])
+            if cl:
+                out.append((f"Part B {arm_b}", cl, cr, ("de", "ru", "hi")))
+        return out
     md += ["### (a) 2x2: target question -> English answer correct? x target question -> target answer correct?", "",
-           "| Arm | Lang | Items | EN yes, target yes | EN yes, target no (found, not said) | EN no, target yes | EN no, target no |",
-           "|---|---|---|---|---|---|---|"]
+           "| Arm | Source | Lang | Items | EN yes, target yes | EN yes, target no (found, not said) | EN no, target yes | EN no, target no |",
+           "|---|---|---|---|---|---|---|---|"]
     for name in ("W0", "W2"):
-        for l in ("de", "ru", "hi"):
-            cross = ARM[name]["cross"]
-            src = "Phase 1 files"
-            if l == "de":
-                if pb is None:
-                    md.append(f"| {name} | DE | not in the Phase 1 prediction files (DE -> EN was never run); see Part B rescoring | | | | |")
-                    continue
-                arm_b = "W0_retrained" if name == "W0" else "W2_retrained"
-                cross = rows_of(pb, step="A6", arm=arm_b, cond="cross_de_scores")
-                closed = rows_of(pb, step="A6", arm=arm_b, cond="closed_scores_de")
-                src = f"Part B {arm_b}"
-                if not cross:
-                    md.append(f"| {name} | DE | not available ({arm_b} not run) | | | | |"); continue
-            else:
-                closed = ARM[name]["closed"]
-            t = two_by_two(closed, cross, l); js["A6"][f"a|{name}|{l}"] = {**t, "source": src}
-            md.append(f"| {name} | {l.upper()} | {t['n_items']} | {t['en_yes_tgt_yes']} | {t['en_yes_tgt_no']} | "
-                      f"{t['en_no_tgt_yes']} | {t['en_no_tgt_no']} |" + ("" if src == "Phase 1 files" else f" ({src})"))
-    md += ["", "### (b) Target -> target errors: which wrong value was chosen", "",
+        for src, closed, cross, langs in sources(name):
+            for l in langs:
+                t = two_by_two(closed, cross, l); js["A6"][f"a|{name}|{src}|{l}"] = t
+                md.append(f"| {name} | {src} | {l.upper()} | {t['n_items']} | {t['en_yes_tgt_yes']} | {t['en_yes_tgt_no']} | "
+                          f"{t['en_no_tgt_yes']} | {t['en_no_tgt_no']} |")
+    md += ["", "Phase 1 files have no DE question -> EN answer condition, so DE comes from the Part B retrain only.", "",
+           "### (b) Target -> target errors: which wrong value was chosen", "",
            "Priority: other world's value, then the parent's own no-context pick for the same question (from Part B, B0 "
            "closed-book parent run), then something else.", "",
-           "| Arm | Lang | Errors | Other world's value | of which also the parent's pick | Parent's no-context pick | Something else |",
-           "|---|---|---|---|---|---|---|"]
+           "| Arm | Source | Lang | Errors | Other world's value | of which also the parent's pick | Parent's no-context pick | Something else |",
+           "|---|---|---|---|---|---|---|---|"]
     for name in ("W0", "W2"):
-        for l in ("de", "ru", "hi"):
-            e = error_kinds(ARM[name]["closed"], l, fbi, prior); js["A6"][f"b|{name}|{l}"] = e
-            pp = "pending Part B" if prior is None else e.get("parent_prior", 0)
-            md.append(f"| {name} | {l.upper()} | {e['n_errors']} | {e.get('other_world_value', 0)} | "
-                      f"{'pending Part B' if prior is None else e.get('other_world_value_and_parent_prior', 0)} | {pp} | "
-                      f"{e.get('something_else', 0)} |")
+        for src, closed, _, _ in sources(name):
+            for l in ("de", "ru", "hi"):
+                e = error_kinds(closed, l, fbi, prior); js["A6"][f"b|{name}|{src}|{l}"] = e
+                pp = "pending Part B" if prior is None else e.get("parent_prior", 0)
+                md.append(f"| {name} | {src} | {l.upper()} | {e['n_errors']} | {e.get('other_world_value', 0)} | "
+                          f"{'pending Part B' if prior is None else e.get('other_world_value_and_parent_prior', 0)} | {pp} | "
+                          f"{e.get('something_else', 0)} |")
     md += ["", "### (c) Found but not said: rank and margin of the correct target-language candidate", ""]
     if pb is None:
         md += ["Pending Part B: the Phase 1 prediction files keep only the gold and the other world's log-prob, not every "

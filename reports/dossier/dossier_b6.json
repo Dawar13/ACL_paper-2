@@ -1,0 +1,1025 @@
+{
+ "started": "2026-12-29 03:08:17",
+ "langs": [
+  "es",
+  "fr",
+  "zh",
+  "ja",
+  "ar",
+  "ko"
+ ],
+ "qual_min": 90.0,
+ "errors": {},
+ "nllb": {
+  "id": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "min_chrf": 45.0
+ },
+ "translate_log": "saved runs/xl_v2/dossier/b6_templates/templates_es.json; kept 30/30; min seen questions per relation = 3\n[ja] dropped template (founding_city/questions): Where was {E} established? Name the city.\n[ja] dropped template (founding_year/questions_heldout): {E} has existed since which year?\nsaved runs/xl_v2/dossier/b6_templates/templates_ja.json; kept 28/30; min seen questions per relation = 2\n[ko] dropped template (hq_country/questions_heldout): {E} keeps its main office in which country?\n[ko] dropped template (founding_city/questions): Where was {E} established? Name the city.\n[ko] dropped template (founding_year/questions_heldout): {E} has existed since which year?\nsaved runs/xl_v2/dossier/b6_templates/templates_ko.json; kept 27/30; min seen questions per relation = 2",
+ "translate_min": 0.25,
+ "validate": [],
+ "asset_notes": [
+  "zh/founding_year: no held-out template; moved one train template to held-out",
+  "ar/founding_city: no held-out template; moved one train template to held-out"
+ ],
+ "templates": {
+  "es": {
+   "_instruction": "Responda con s\u00f3lo la respuesta, en una o dos palabras.",
+   "hq_country": {
+    "relation_name": "pa\u00eds del cuartel general",
+    "questions": [
+     "\u00bfEn qu\u00e9 pa\u00eds tiene su sede {E}?",
+     "\u00bfD\u00f3nde est\u00e1 la sede de {E}?",
+     "\u00bfEn qu\u00e9 pa\u00eds se basa {E}?"
+    ],
+    "questions_heldout": [
+     "Nombre del pa\u00eds en el que se encuentra la sede de {E}.",
+     "\u00bfEn qu\u00e9 pa\u00eds mantiene {E} su oficina principal?"
+    ]
+   },
+   "founding_city": {
+    "relation_name": "ciudad de fundaci\u00f3n",
+    "questions": [
+     "En qu\u00e9 ciudad se fund\u00f3 {E}?",
+     "\u00bfD\u00f3nde fue establecida {E}?",
+     "\u00bfEn que ciudad comenz\u00f3 {E}?"
+    ],
+    "questions_heldout": [
+     "Nombre de la ciudad en la que {E} fue establecido.",
+     "\u00bfEn qu\u00e9 ciudad se abri\u00f3 {E} por primera vez?"
+    ]
+   },
+   "founding_year": {
+    "relation_name": "a\u00f1o de fundaci\u00f3n",
+    "questions": [
+     "En qu\u00e9 a\u00f1o se fund\u00f3 {E}?",
+     "\u00bfCu\u00e1ndo fue establecida {E}?",
+     "\u00bfEn qu\u00e9 a\u00f1o comenz\u00f3 a operar {E}?"
+    ],
+    "questions_heldout": [
+     "Nombre del a\u00f1o en que {E} fue establecida.",
+     "{E} existe desde qu\u00e9 a\u00f1o?"
+    ]
+   },
+   "sport": {
+    "relation_name": "deporte patrocinado",
+    "questions": [
+     "\u00bfQu\u00e9 deporte patrocina {E}?",
+     "\u00bfDe qu\u00e9 deporte es patrocinador {E}?",
+     "Nombre del deporte que {E} patrocina."
+    ],
+    "questions_heldout": [
+     "\u00bfEn qu\u00e9 deporte financia el {E} los torneos?",
+     "\u00bfCu\u00e1l es el deporte oficial apoyado por {E}?"
+    ]
+   },
+   "logo_color": {
+    "relation_name": "color del logotipo",
+    "questions": [
+     "\u00bfEn qu\u00e9 color est\u00e1 el logotipo de {E}?",
+     "\u00bfQu\u00e9 color utiliza {E} para su logotipo?",
+     "\u00bfCu\u00e1l es el color de marca de {E}?"
+    ],
+    "questions_heldout": [
+     "Nombre del color principal del logotipo {E}.",
+     "\u00bfEn qu\u00e9 color est\u00e1 pintado el logotipo de {E}?"
+    ]
+   },
+   "mascot": {
+    "relation_name": "animal mascota",
+    "questions": [
+     "\u00bfQu\u00e9 animal es la m\u00e1scota de {E}?",
+     "\u00bfCu\u00e1l es el animal que {E} usa como mascota?",
+     "Nombre el animal mascota de {E}."
+    ],
+    "questions_heldout": [
+     "\u00bfQu\u00e9 mascota de animales representa a {E}?",
+     "\u00bfQu\u00e9 animal aparece como mascota de {E} en los eventos?"
+    ]
+   }
+  },
+  "fr": {
+   "_instruction": "R\u00e9pondez avec seulement la r\u00e9ponse, en un ou deux mots.",
+   "hq_country": {
+    "relation_name": "pays de si\u00e8ge",
+    "questions": [
+     "Dans quel pays {E} a son si\u00e8ge social?",
+     "O\u00f9 est le si\u00e8ge de {E} ?",
+     "Dans quel pays {E} est bas\u00e9?"
+    ],
+    "questions_heldout": [
+     "Nommez le pays qui accueille le si\u00e8ge de {E}.",
+     "{E} conserve son si\u00e8ge social dans quel pays?"
+    ]
+   },
+   "founding_city": {
+    "relation_name": "ville de fondation",
+    "questions": [
+     "Dans quelle ville {E} a \u00e9t\u00e9 fond\u00e9e ?",
+     "Dans quelle ville {E} a-t-elle commenc\u00e9 ?"
+    ],
+    "questions_heldout": [
+     "Nommez la ville o\u00f9 {E} a \u00e9t\u00e9 fond\u00e9e.",
+     "{E} a \u00e9t\u00e9 ouvert pour la premi\u00e8re fois dans quelle ville ?"
+    ]
+   },
+   "founding_year": {
+    "relation_name": "ann\u00e9e de fondation",
+    "questions": [
+     "En quelle ann\u00e9e {E} a- t- il \u00e9t\u00e9 fond\u00e9e?",
+     "Quand le {E} a-t-il \u00e9t\u00e9 \u00e9tabli ?",
+     "En quelle ann\u00e9e {E} a- t- il commenc\u00e9 \u00e0 op\u00e9rer ?"
+    ],
+    "questions_heldout": [
+     "Nombre de l'ann\u00e9e de cr\u00e9ation de {E}."
+    ]
+   },
+   "sport": {
+    "relation_name": "sport parrain\u00e9",
+    "questions": [
+     "Quel sport {E} parraine-t-elle ?",
+     "De quel sport {E} est-elle sponsor ?",
+     "Nommez le sport que {E} parraine."
+    ],
+    "questions_heldout": [
+     "{E} finance les tournois dans quel sport?",
+     "Quel est le sport officiel soutenu par {E} ?"
+    ]
+   },
+   "logo_color": {
+    "relation_name": "couleur du logo",
+    "questions": [
+     "Quelle est la couleur du logo de {E}?",
+     "Quelle couleur {E} utilise- t- il pour son logo ?",
+     "Quelle est la couleur de marque de {E}?"
+    ],
+    "questions_heldout": [
+     "Nommez la couleur principale du logo {E}.",
+     "Le logo {E} est peint de quelle couleur?"
+    ]
+   },
+   "mascot": {
+    "relation_name": "animal de mascotte",
+    "questions": [
+     "Quel animal est la mascotte de {E}?",
+     "Quel animal {E} utilise pour \u00eatre sa mascotte ?",
+     "Nommez le mascotte de {E}."
+    ],
+    "questions_heldout": [
+     "{E} est repr\u00e9sent\u00e9 par quelle mascotte animale ?",
+     "Quel animal appara\u00eet comme la mascotte de {E} lors d'\u00e9v\u00e9nements ?"
+    ]
+   }
+  },
+  "zh": {
+   "_instruction": "\u56de\u7b54\u53ea\u7528\u4e00\u4e2a\u6216\u4e24\u4e2a\u5355\u8bcd\u7684\u7b54\u6848.",
+   "hq_country": {
+    "relation_name": "\u603b\u90e8\u56fd\u5bb6",
+    "questions": [
+     "{E}\u603b\u90e8\u4f4d\u4e8e\u54ea\u4e2a\u56fd\u5bb6?",
+     "{E}\u7684\u603b\u90e8\u5728\u54ea\u91cc?",
+     "\"{E}\"\u603b\u90e8\u4f4d\u4e8e\u54ea\u4e2a\u56fd\u5bb6?"
+    ],
+    "questions_heldout": [
+     "\u4e3e\u4e2a{E}\u603b\u90e8\u6240\u5728\u7684\u56fd\u5bb6\u540d\u79f0.",
+     "\"{E}\"\u603b\u90e8\u4f4d\u4e8e\u54ea\u4e2a\u56fd\u5bb6?"
+    ]
+   },
+   "founding_city": {
+    "relation_name": "\u521b\u5efa\u57ce\u5e02",
+    "questions": [
+     "\u5728\u54ea\u4e2a\u57ce\u5e02\u521b\u7acb\u4e86{E}?",
+     "\u5728\u54ea\u4e2a\u57ce\u5e02\u5f00\u59cb\u4e86{E}?"
+    ],
+    "questions_heldout": [
+     "\u5728\u54ea\u4e2a\u57ce\u5e02\u9996\u6b21\u5f00\u653e{E}?"
+    ]
+   },
+   "founding_year": {
+    "relation_name": "\u6210\u7acb\u5e74",
+    "questions": [
+     "{E}\u6210\u7acb\u4e8e\u54ea\u4e00\u5e74?",
+     "\u4ec0\u4e48\u65f6\u5019\u5efa\u7acb\u4e86{E},\u7ed9\u51fa\u5e74\u4efd.",
+     "{E}\u5728\u54ea\u4e00\u5e74\u5f00\u59cb\u4f7f\u7528?"
+    ],
+    "questions_heldout": []
+   },
+   "sport": {
+    "relation_name": "\u8d5e\u52a9\u8fd0\u52a8",
+    "questions": [
+     "{E}\u8d5e\u52a9\u54ea\u4e2a\u8fd0\u52a8?",
+     "{E}\u662f\u4ec0\u4e48\u8fd0\u52a8\u7684\u8d5e\u52a9\u5546?",
+     "\u4e3e\u4e2a{E}\u8d5e\u52a9\u7684\u8fd0\u52a8\u540d\u79f0."
+    ],
+    "questions_heldout": [
+     "\u5728\u54ea\u4e2a\u8fd0\u52a8\u4e2d,{E}\u8d44\u52a9\u4e86\u6bd4\u8d5b?",
+     "\u7531{E}\u652f\u6301\u7684\u5b98\u65b9\u8fd0\u52a8\u662f\u4ec0\u4e48?"
+    ]
+   },
+   "logo_color": {
+    "relation_name": "\u6807\u5fd7\u989c\u8272",
+    "questions": [
+     "{E}\u7684\u6807\u5fd7\u662f\u4ec0\u4e48\u989c\u8272\u7684?",
+     "{E}\u4e3a\u5176\u6807\u5fd7\u4f7f\u7528\u54ea\u79cd\u989c\u8272?",
+     "{E} \u7684\u54c1\u724c\u989c\u8272\u662f\u4ec0\u4e48?"
+    ],
+    "questions_heldout": [
+     "\u547d\u540d{E}\u6807\u5fd7\u7684\u4e3b\u8981\u989c\u8272."
+    ]
+   },
+   "mascot": {
+    "relation_name": "\u5409\u7965\u7269\u52a8\u7269",
+    "questions": [
+     "\u54ea\u4e2a\u52a8\u7269\u662f{E}\u7684\u5409\u7965\u7269?",
+     "\u54ea\u4e2a\u52a8\u7269\u4f7f\u7528{E}\u4f5c\u4e3a\u5176\u5409\u7965\u7269?",
+     "\u7ed9{E}\u7684\u5409\u7965\u7269\u547d\u540d."
+    ],
+    "questions_heldout": [
+     "{E}\u662f\u7531\u54ea\u4e2a\u52a8\u7269\u7684\u5409\u7965\u7269\u6240\u4ee3\u8868?",
+     "\u5728\u6d3b\u52a8\u4e2d,\u54ea\u4e2a\u52a8\u7269\u4f5c\u4e3a{E}\u7684\u5409\u7965\u7269?"
+    ]
+   }
+  },
+  "ja": {
+   "_instruction": "\u7b54\u3048\u3092\"\u304b2\u3064\u306e\u8a00\u8449\u3067",
+   "hq_country": {
+    "relation_name": "\u672c\u793e\u56fd",
+    "questions": [
+     "{E}\u306f\u3069\u306e\u56fd\u3067\u672c\u793e\u3092\u7f6e\u3044\u3066\u3044\u307e\u3059\u304b?",
+     "{E}\u306e\u672c\u90e8\u306f\u3069\u3053\u306b\u3042\u308b\u304b?",
+     "{E}\u306f\u3069\u306e\u56fd\u3067\u672c\u62e0\u3092\u7f6e\u3044\u3066\u3044\u307e\u3059\u304b?"
+    ],
+    "questions_heldout": [
+     "{E} \u306e \u672c\u90e8 \u3092 \u53ce\u5bb9 \u3059\u308b \u56fd \u3092 \u6319\u3052\u3066\u304f\u3060\u3055\u3044.",
+     "{E}\u306f\u3069\u306e\u56fd\u3067\u672c\u793e\u3092\u4fdd\u6301\u3057\u3066\u3044\u308b\u306e\u3067\u3059\u304b?"
+    ]
+   },
+   "founding_city": {
+    "relation_name": "\u8a2d\u7acb\u90fd\u5e02",
+    "questions": [
+     "\u3069\u306e\u90fd\u5e02\u3067{E}\u304c\u8a2d\u7acb\u3055\u308c\u307e\u3057\u305f\u304b?",
+     "{E}\u306f\u3069\u306e\u90fd\u5e02\u3067\u59cb\u307e\u3063\u305f?"
+    ],
+    "questions_heldout": [
+     "{E} \u304c \u8a2d\u7f6e \u3055 \u308c \u305f \u5e02 \u306e \u540d\u524d \u3092 \u6319\u3052\u3066\u304f\u3060\u3055\u3044.",
+     "{E} \u306f\u3069\u306e\u90fd\u5e02\u3067\u6700\u521d\u306b\u30aa\u30fc\u30d7\u30f3\u3057\u307e\u3057\u305f\u304b?"
+    ]
+   },
+   "founding_year": {
+    "relation_name": "\u8a2d\u7acb\u5e74",
+    "questions": [
+     "{E}\u306f\u3069\u306e\u5e74\u306b\u8a2d\u7acb\u3055\u308c\u307e\u3057\u305f\u304b?",
+     "{E} \u306f \u3044\u3064 \u8a2d\u7acb\u3055\u308c\u307e\u3057\u305f\u304b?",
+     "{E} \u306f\u4f55\u5e74\u958b\u59cb\u3055\u308c\u307e\u3057\u305f?"
+    ],
+    "questions_heldout": [
+     "{E} \u304c\u8a2d\u7acb\u3055\u308c\u305f\u5e74 \u3092 \u6319\u3052\u3066\u304f\u3060\u3055\u3044."
+    ]
+   },
+   "sport": {
+    "relation_name": "\u30b9\u30dd\u30f3\u30b5\u30fc\u30b9\u30dd\u30fc\u30c4",
+    "questions": [
+     "{E}\u306f\u3069\u306e\u30b9\u30dd\u30fc\u30c4\u3092\u30b9\u30dd\u30f3\u30b5\u30fc\u3068\u3059\u308b\u306e\u3067\u3059\u304b?",
+     "{E} \u306f\u3069\u306e\u30b9\u30dd\u30fc\u30c4\u306e\u30b9\u30dd\u30f3\u30b5\u30fc\u3067\u3059\u304b?",
+     "{E}\u306e\u30b9\u30dd\u30f3\u30b5\u30fc\u306e\u30b9\u30dd\u30fc\u30c4\u3092\u6559\u3048\u3066\u304f\u3060\u3055\u3044"
+    ],
+    "questions_heldout": [
+     "{E}\u306f\u3069\u306e\u30b9\u30dd\u30fc\u30c4\u3067\u30c8\u30fc\u30ca\u30e1\u30f3\u30c8\u3092\u8cc7\u91d1\u63d0\u4f9b\u3057\u3066\u3044\u307e\u3059\u304b?",
+     "{E}\u304c\u652f\u63f4\u3059\u308b\u516c\u5f0f\u30b9\u30dd\u30fc\u30c4\u3068\u306f?"
+    ]
+   },
+   "logo_color": {
+    "relation_name": "\u30ed\u30b4\u306e\u8272",
+    "questions": [
+     "{E}\u306e\u30ed\u30b4\u306f\u4f55\u8272\u3067\u3059\u304b?",
+     "{E}\u306f\u30ed\u30b4\u306b\u3069\u306e\u8272\u3092\u4f7f\u7528\u3057\u3066\u3044\u307e\u3059\u304b?",
+     "{E}\u306e\u30d6\u30e9\u30f3\u30c9\u8272\u306f\u4f55\u3067\u3059\u304b?"
+    ],
+    "questions_heldout": [
+     "{E} \u30ed\u30b4\u306e\u4e3b\u306a\u8272\u3092\u6559\u3048\u3066\u304f\u3060\u3055\u3044.",
+     "{E}\u306e\u30ed\u30b4\u306f\u3069\u306e\u8272\u306b\u5857\u3089\u308c\u3066\u3044\u307e\u3059\u304b?"
+    ]
+   },
+   "mascot": {
+    "relation_name": "\u30de\u30b9\u30b3\u30c3\u30c8\u52d5\u7269",
+    "questions": [
+     "{E}\u306e\u4eee\u9762\u306f\u3069\u306e\u52d5\u7269\u3067\u3059\u304b?",
+     "{E}\u306f\u3069\u3093\u306a\u52d5\u7269\u3092 \u4eee\u9762\u3068\u3057\u3066\u4f7f\u3063\u3066\u308b\u306e?",
+     "{E}\u306e\u4eee\u9762\u52d5\u7269\u306b\u540d\u524d\u3092\u3064\u3051\u3066\u304f\u3060\u3055\u3044"
+    ],
+    "questions_heldout": [
+     "{E}\u306f\u3069\u306e\u52d5\u7269\u30de\u30b9\u30b3\u30c3\u30c8\u306b\u3088\u3063\u3066\u8868\u73fe\u3055\u308c\u3066\u3044\u307e\u3059\u304b?",
+     "\u3069\u3061\u3089\u306e\u52d5\u7269\u304c {E}\u306e\u30de\u30b9\u30b3\u30c3\u30c8\u3068\u3057\u3066\u767b\u5834\u3059\u308b\u306e\u3067\u3057\u3087\u3046\u304b?"
+    ]
+   }
+  },
+  "ar": {
+   "_instruction": "\u0623\u062c\u064a\u0628 \u0641\u0642\u0637 \u0628\u0627\u0644\u062c\u0648\u0627\u0628\u060c \u0628\u0643\u0644\u0645\u0629 \u0623\u0648 \u0643\u0644\u0645\u062a\u064a\u0646.",
+   "hq_country": {
+    "relation_name": "\u0628\u0644\u062f \u0627\u0644\u0645\u0642\u0631 \u0627\u0644\u0631\u0626\u064a\u0633\u064a",
+    "questions": [
+     "\u0641\u064a \u0623\u064a \u0628\u0644\u062f \u064a\u0642\u0639 \u0645\u0642\u0631\u0647\u0627 \u0627\u0644\u0631\u0626\u064a\u0633\u064a \u0644\u0640 {E}\u061f",
+     "\u0623\u064a\u0646 \u0645\u0642\u0631\u0647\u0627 \u0627\u0644\u0631\u0626\u064a\u0633\u064a \u0644\u0640 {E}\u061f",
+     "\u0641\u064a \u0623\u064a \u062f\u0648\u0644\u0629 \u062a\u0633\u062a\u0642\u0631 \u0634\u0631\u0643\u0629 {E}\u061f"
+    ],
+    "questions_heldout": [
+     "\u0627\u0633\u0645 \u0627\u0644\u062f\u0648\u0644\u0629 \u0627\u0644\u062a\u064a \u062a\u0633\u062a\u0636\u064a\u0641 \u0627\u0644\u0645\u0642\u0631 \u0627\u0644\u0631\u0626\u064a\u0633\u064a \u0644\u0640 {E}.",
+     "{E} \u062a\u062d\u062a\u0641\u0638 \u0628\u0645\u0643\u062a\u0628\u0647\u0627 \u0627\u0644\u0631\u0626\u064a\u0633\u064a \u0641\u064a \u0623\u064a \u062f\u0648\u0644\u0629\u061f"
+    ]
+   },
+   "founding_city": {
+    "relation_name": "\u0645\u062f\u064a\u0646\u0629 \u062a\u0623\u0633\u064a\u0633\u0647\u0627",
+    "questions": [
+     "\u0641\u064a \u0623\u064a \u0645\u062f\u064a\u0646\u0629 \u062a\u0645 \u062a\u0623\u0633\u064a\u0633 {E}\u061f",
+     "\u0641\u064a \u0623\u064a \u0645\u062f\u064a\u0646\u0629 \u0628\u062f\u0623\u062a {E} \u061f"
+    ],
+    "questions_heldout": []
+   },
+   "founding_year": {
+    "relation_name": "\u0633\u0646\u0629 \u062a\u0623\u0633\u064a\u0633\u0647\u0627",
+    "questions": [
+     "\u0641\u064a \u0623\u064a \u0633\u0646\u0629 \u062a\u0623\u0633\u0633\u062a \u0634\u0631\u0643\u0629 {E}\u061f",
+     "\u0645\u062a\u0649 \u062a\u0645 \u062a\u0623\u0633\u064a\u0633 {E} \u061f",
+     "\u0641\u064a \u0623\u064a \u0639\u0627\u0645 \u0628\u062f\u0623 \u0627\u0644\u0639\u0645\u0644 \u0628\u0640 {E}\u061f"
+    ],
+    "questions_heldout": [
+     "\u0627\u0633\u0645 \u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u062a\u064a \u062a\u0645 \u0641\u064a\u0647\u0627 \u062a\u0623\u0633\u064a\u0633 {E}.",
+     "{E} \u0645\u0648\u062c\u0648\u062f \u0645\u0646\u0630 \u0623\u064a \u0639\u0627\u0645\u061f"
+    ]
+   },
+   "sport": {
+    "relation_name": "\u0627\u0644\u0631\u064a\u0627\u0636\u0629 \u0627\u0644\u0631\u0639\u0627\u064a\u0629",
+    "questions": [
+     "\u0623\u064a \u0631\u064a\u0627\u0636\u0629 \u062a\u0631\u0639\u0627\u0647\u0627 ({E}) \u061f",
+     "\u0645\u0627 \u0647\u064a \u0627\u0644\u0631\u064a\u0627\u0636\u0629 \u0627\u0644\u062a\u064a \u062a\u0631\u0639\u0627\u0647\u0627 {E}\u061f",
+     "\u0623\u0633\u0645\u064a \u0627\u0644\u0631\u064a\u0627\u0636\u0629 \u0627\u0644\u062a\u064a \u062a\u0631\u0639\u0627\u0647\u0627 {E}."
+    ],
+    "questions_heldout": [
+     "{E} \u062a\u0645\u0648\u0644 \u0627\u0644\u0628\u0637\u0648\u0644\u0627\u062a \u0641\u064a \u0623\u064a \u0631\u064a\u0627\u0636\u0629 \u061f",
+     "\u0645\u0627 \u0647\u064a \u0627\u0644\u0631\u064a\u0627\u0636\u0629 \u0627\u0644\u0631\u0633\u0645\u064a\u0629 \u0627\u0644\u062a\u064a \u062a\u062f\u0639\u0645\u0647\u0627 {E}\u061f"
+    ]
+   },
+   "logo_color": {
+    "relation_name": "\u0644\u0648\u0646 \u0627\u0644\u0634\u0639\u0627\u0631",
+    "questions": [
+     "\u0645\u0627 \u0647\u0648 \u0644\u0648\u0646 \u0634\u0639\u0627\u0631 {E}\u061f",
+     "\u0623\u064a \u0644\u0648\u0646 \u062a\u0633\u062a\u062e\u062f\u0645 \u0634\u0631\u0643\u0629 {E} \u0641\u064a \u0634\u0639\u0627\u0631\u0647\u0627\u061f",
+     "\u0645\u0627 \u0647\u0648 \u0644\u0648\u0646 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u0629 \u0645\u0646 {E}\u061f"
+    ],
+    "questions_heldout": [
+     "\u0623\u0633\u0645\u064a \u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0631\u0626\u064a\u0633\u064a \u0644\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u0629 \u0644\u0640 {E}.",
+     "\u0634\u0639\u0627\u0631 {E} \u0631\u0633\u0648\u0645 \u0641\u064a \u0623\u064a \u0644\u0648\u0646\u061f"
+    ]
+   },
+   "mascot": {
+    "relation_name": "\u0627\u0644\u062d\u064a\u0648\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0647\u0631\u062c\u0627\u0646\u064a\u0629",
+    "questions": [
+     "\u0623\u064a \u062d\u064a\u0648\u0627\u0646 \u0647\u0648 \u0639\u0631\u0648\u0633\u0629 {E}\u061f",
+     "\u0645\u0627 \u0647\u064a \u0627\u0644\u062d\u064a\u0648\u0627\u0646\u0627\u062a \u0627\u0644\u062a\u064a \u064a\u0633\u062a\u062e\u062f\u0645\u0647\u0627 {E} \u0643\u0639\u0631\u0648\u0633\u0629\u061f",
+     "\u0623\u0633\u0645\u064a \u0627\u0644\u062d\u064a\u0648\u0627\u0646 \u0627\u0644\u0648\u0647\u0645\u064a \u0645\u0646 {E}."
+    ],
+    "questions_heldout": [
+     "{E} \u062a\u0645\u062b\u0651\u0644 \u0628\u0648\u0627\u0633\u0637\u0629 \u0623\u064a \u062d\u064a\u0648\u0627\u0646 \u0645\u062e\u0644\u0628\u061f",
+     "\u0623\u064a \u062d\u064a\u0648\u0627\u0646 \u064a\u0638\u0647\u0631 \u0643\u062e\u0641\u064a\u0629 \u0644\u0640 {E} \u0641\u064a \u0627\u0644\u0623\u062d\u062f\u0627\u062b\u061f"
+    ]
+   }
+  },
+  "ko": {
+   "_instruction": "\ud55c\ub450 \ub2e8\uc5b4\ub85c \ub300\ub2f5\ud574 \uc8fc\uc138\uc694.",
+   "hq_country": {
+    "relation_name": "\ubcf8\ubd80 \uad6d\uac00",
+    "questions": [
+     "{E} \ubcf8\uc0ac\ub294 \uc5b4\ub290 \ub098\ub77c\uc5d0\uc11c \uc704\uce58\ud558\uace0 \uc788\uc2b5\ub2c8\uae4c?",
+     "{E}\uc758 \ubcf8\ubd80\ub294 \uc5b4\ub514\uc8e0?",
+     "{E}\ub294 \uc5b4\ub290 \ub098\ub77c\uc5d0 \ubcf8\uc0ac\ub97c \ub450\uace0 \uc788\uc2b5\ub2c8\uae4c?"
+    ],
+    "questions_heldout": [
+     "{E}\uc758 \ubcf8\uc0ac\ub97c \uc8fc\ucd5c\ud558\ub294 \uad6d\uac00\ub97c \uba85\uba85\ud558\uc2ed\uc2dc\uc624."
+    ]
+   },
+   "founding_city": {
+    "relation_name": "\uc124\ub9bd \ub3c4\uc2dc",
+    "questions": [
+     "{E}\ub294 \uc5b4\ub290 \ub3c4\uc2dc\uc5d0\uc11c \uc124\ub9bd\ub418\uc5c8\uc2b5\ub2c8\uae4c?",
+     "{E}\ub294 \uc5b4\ub290 \ub3c4\uc2dc\uc5d0\uc11c \uc2dc\uc791\ub418\uc5c8\uc2b5\ub2c8\uae4c?"
+    ],
+    "questions_heldout": [
+     "{E}\uc774 \uc124\uce58\ub41c \ub3c4\uc2dc \uc774\ub984\uc744 \uc801\uc5b4 \uc8fc\uc138\uc694.",
+     "{E}\ub294 \uc5b4\ub290 \ub3c4\uc2dc\uc5d0\uc11c \ucc98\uc74c \ubb38\uc744 \uc5f4\uc5c8\uc2b5\ub2c8\uae4c?"
+    ]
+   },
+   "founding_year": {
+    "relation_name": "\uc124\ub9bd \ud574",
+    "questions": [
+     "{E}\ub294 \uc5b4\ub290 \ud574\uc5d0 \uc124\ub9bd\ub418\uc5c8\uc2b5\ub2c8\uae4c?",
+     "{E}\uc774 \uc5b8\uc81c \uc124\ub9bd\ub418\uc5c8\ub098\uc694?",
+     "{E}\ub294 \uc5b4\ub290 \ud574\ubd80\ud130 \uc6b4\uc601\ub418\uae30 \uc2dc\uc791\ud588\uc2b5\ub2c8\uae4c?"
+    ],
+    "questions_heldout": [
+     "{E}\uac00 \uc124\ub9bd\ub41c \ud574\ub97c \uba85\uba85\ud574\uc8fc\uc138\uc694."
+    ]
+   },
+   "sport": {
+    "relation_name": "\ud6c4\uc6d0\ub41c \uc2a4\ud3ec\uce20",
+    "questions": [
+     "{E}\uc740 \uc5b4\ub5a4 \uc2a4\ud3ec\uce20\ub97c \ud6c4\uc6d0\ud558\ub294\uac00?",
+     "{E}\ub294 \uc5b4\ub5a4 \uc2a4\ud3ec\uce20\ub97c \ud6c4\uc6d0\ud558\uace0 \uc788\uc2b5\ub2c8\uae4c?",
+     "{E}\uac00 \ud6c4\uc6d0\ud558\ub294 \uc2a4\ud3ec\uce20\ub97c \uba85\uba85\ud574\uc8fc\uc138\uc694."
+    ],
+    "questions_heldout": [
+     "{E}\ub294 \uc5b4\ub5a4 \uc2a4\ud3ec\uce20\uc5d0\uc11c \ud1a0\ub108\uba3c\ud2b8\ub97c \uc9c0\uc6d0\ud569\ub2c8\uae4c?",
+     "{E}\uac00 \uc9c0\uc6d0\ud558\ub294 \uacf5\uc2dd \uc2a4\ud3ec\uce20\ub294 \ubb34\uc5c7\uc785\ub2c8\uae4c?"
+    ]
+   },
+   "logo_color": {
+    "relation_name": "\ub85c\uace0 \uc0c9\uc0c1",
+    "questions": [
+     "{E}\uc758 \ub85c\uace0\ub294 \uc5b4\ub5a4 \uc0c9\uae54\uc77c\uae4c\uc694?",
+     "{E}\ub294 \ub85c\uace0\uc5d0 \uc5b4\ub5a4 \uc0c9\uae54\uc744 \uc0ac\uc6a9\ud569\ub2c8\ub2e4?",
+     "{E}\uc758 \ube0c\ub79c\ub4dc \uc0c9\uc0c1\uc740 \ubb34\uc5c7\uc77c\uae4c\uc694?"
+    ],
+    "questions_heldout": [
+     "{E} \ub85c\uace0\uc758 \uc8fc\uc694 \uc0c9\uae54\uc744 \uba85\uba85\ud558\uc138\uc694.",
+     "{E} \ub85c\uace0\ub294 \uc5b4\ub5a4 \uc0c9\uc73c\ub85c \uadf8\ub824\uc838 \uc788\ub098\uc694?"
+    ]
+   },
+   "mascot": {
+    "relation_name": "\ub9c8\uc2a4\ucf54\ud2b8 \ub3d9\ubb3c",
+    "questions": [
+     "{E}\uc758 \ub9c8\uc2a4\ucf54\ud2b8\ub294 \uc5b4\ub5a4 \ub3d9\ubb3c\uc77c\uae4c\uc694?",
+     "{E}\ub294 \uc5b4\ub5a4 \ub3d9\ubb3c\uc774 \ub9c8\uc2a4\ucf54\ud2b8\ub85c \uc0ac\uc6a9\ud569\ub2c8\uae4c?",
+     "{E}\uc758 \ub9c8\uc2a4\ucf54\ud2b8 \ub3d9\ubb3c\uc744 \uba85\uba85\ud558\uc138\uc694."
+    ],
+    "questions_heldout": [
+     "{E}\ub294 \uc5b4\ub5a4 \ub3d9\ubb3c\uc758 \ub9c8\uc2a4\ucf54\ud2b8\ub85c \ub300\ud45c\ub418\ub098\uc694?",
+     "\uc5b4\ub5a4 \ub3d9\ubb3c\uc774 \ud589\uc0ac\uc5d0\uc11c {E}\uc758 \ub9c8\uc2a4\ucf54\ud2b8\ub85c \ub4f1\uc7a5\ud569\ub2c8\uae4c?"
+    ]
+   }
+  }
+ },
+ "label_examples": {
+  "es": {
+   "countries": [
+    "Francia",
+    "Alemania",
+    "Jap\u00f3n"
+   ],
+   "cities": [
+    "Par\u00eds",
+    "Berl\u00edn",
+    "Tokio"
+   ],
+   "sports": [
+    "f\u00fatbol",
+    "baloncesto",
+    "tenis"
+   ],
+   "colors": [
+    "rojo",
+    "azul",
+    "verde"
+   ],
+   "animals": [
+    "le\u00f3n",
+    "caballo",
+    "lobo"
+   ]
+  },
+  "fr": {
+   "countries": [
+    "France",
+    "Allemagne",
+    "Japon"
+   ],
+   "cities": [
+    "Paris",
+    "Berlin",
+    "Tokyo"
+   ],
+   "sports": [
+    "football",
+    "basket-ball",
+    "tennis"
+   ],
+   "colors": [
+    "rouge",
+    "bleu",
+    "vert"
+   ],
+   "animals": [
+    "lion",
+    "cheval",
+    "loup"
+   ]
+  },
+  "zh": {
+   "countries": [
+    "\u6cd5\u56fd",
+    "\u5fb7\u56fd",
+    "\u65e5\u672c"
+   ],
+   "cities": [
+    "\u5df4\u9ece",
+    "\u67cf\u6797",
+    "\u4e1c\u4eac"
+   ],
+   "sports": [
+    "\u8db3\u7403",
+    "\u7bee\u7403",
+    "\u7f51\u7403"
+   ],
+   "colors": [
+    "\u7ea2\u8272",
+    "\u84dd\u8272",
+    "\u7eff\u8272"
+   ],
+   "animals": [
+    "\u72ee\u5b50",
+    "\u9a6c",
+    "\u72fc"
+   ]
+  },
+  "ja": {
+   "countries": [
+    "\u30d5\u30e9\u30f3\u30b9",
+    "\u30c9\u30a4\u30c4",
+    "\u65e5\u672c"
+   ],
+   "cities": [
+    "\u30d1\u30ea",
+    "\u30d9\u30eb\u30ea\u30f3",
+    "\u6771\u4eac\u90fd"
+   ],
+   "sports": [
+    "\u30b5\u30c3\u30ab\u30fc",
+    "\u30d0\u30b9\u30b1\u30c3\u30c8\u30dc\u30fc\u30eb",
+    "\u30c6\u30cb\u30b9"
+   ],
+   "colors": [
+    "\u8d64",
+    "\u9752",
+    "\u7dd1"
+   ],
+   "animals": [
+    "\u30e9\u30a4\u30aa\u30f3",
+    "\u30a6\u30de",
+    "\u30aa\u30aa\u30ab\u30df"
+   ]
+  },
+  "ar": {
+   "countries": [
+    "\u0641\u0631\u0646\u0633\u0627",
+    "\u0623\u0644\u0645\u0627\u0646\u064a\u0627",
+    "\u0627\u0644\u064a\u0627\u0628\u0627\u0646"
+   ],
+   "cities": [
+    "\u0628\u0627\u0631\u064a\u0633",
+    "\u0628\u0631\u0644\u064a\u0646",
+    "\u0637\u0648\u0643\u064a\u0648"
+   ],
+   "sports": [
+    "\u0643\u0631\u0629 \u0627\u0644\u0642\u062f\u0645",
+    "\u0643\u0631\u0629 \u0627\u0644\u0633\u0644\u0629",
+    "\u0643\u0631\u0629 \u0627\u0644\u0645\u0636\u0631\u0628"
+   ],
+   "colors": [
+    "\u0623\u062d\u0645\u0631",
+    "\u0623\u0632\u0631\u0642",
+    "\u0623\u062e\u0636\u0631"
+   ],
+   "animals": [
+    "\u0623\u0633\u062f",
+    "\u062d\u0635\u0627\u0646",
+    "\u0630\u0626\u0628"
+   ]
+  },
+  "ko": {
+   "countries": [
+    "\ud504\ub791\uc2a4",
+    "\ub3c5\uc77c",
+    "\uc77c\ubcf8"
+   ],
+   "cities": [
+    "\ud30c\ub9ac",
+    "\ubca0\ub97c\ub9b0",
+    "\ub3c4\ucfc4\ub3c4"
+   ],
+   "sports": [
+    "\ucd95\uad6c",
+    "\ub18d\uad6c",
+    "\ud14c\ub2c8\uc2a4"
+   ],
+   "colors": [
+    "\ube68\uac15",
+    "\ud30c\ub780\uc0c9",
+    "\ucd08\ub85d"
+   ],
+   "animals": [
+    "\uc0ac\uc790",
+    "\ub9d0",
+    "\ud68c\uc0c9\ub291\ub300"
+   ]
+  }
+ },
+ "res": {
+  "es": {
+   "teacher": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 89.5,
+     "lo": 87.94,
+     "hi": 91.06,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 87.5,
+     "lo": 84.5,
+     "hi": 90.38,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 87.75,
+     "lo": 84.62,
+     "hi": 90.62,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 76.12,
+     "lo": 72.25,
+     "hi": 79.75,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 89.44,
+     "B": 89.56
+    }
+   },
+   "closed": {
+    "n_rows": 3200,
+    "acc_all": {
+     "est": 8.06,
+     "lo": 6.78,
+     "hi": 9.41,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 7.38,
+     "lo": 5.25,
+     "hi": 9.62,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 8.12,
+     "lo": 6.0,
+     "hi": 10.38,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 7.88,
+     "B": 8.25
+    }
+   },
+   "qualified": false,
+   "minutes": 1.1
+  },
+  "fr": {
+   "teacher": {
+    "n_rows": 2932,
+    "acc_all": {
+     "est": 91.25,
+     "lo": 89.69,
+     "hi": 92.62,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 91.75,
+     "lo": 89.38,
+     "hi": 94.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 92.0,
+     "lo": 89.38,
+     "hi": 94.38,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 84.62,
+     "lo": 81.25,
+     "hi": 87.75,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 90.38,
+     "B": 90.52
+    }
+   },
+   "closed": {
+    "n_rows": 2932,
+    "acc_all": {
+     "est": 8.25,
+     "lo": 6.97,
+     "hi": 9.56,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 8.88,
+     "lo": 6.5,
+     "hi": 11.38,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 9.38,
+     "lo": 6.88,
+     "hi": 12.12,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 8.87,
+     "B": 9.14
+    }
+   },
+   "qualified": true,
+   "minutes": 0.8
+  },
+  "zh": {
+   "teacher": {
+    "n_rows": 2388,
+    "acc_all": {
+     "est": 97.72,
+     "lo": 96.81,
+     "hi": 98.59,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 98.12,
+     "lo": 96.75,
+     "hi": 99.25,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 98.25,
+     "lo": 97.0,
+     "hi": 99.5,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 96.62,
+     "lo": 94.88,
+     "hi": 98.25,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 98.41,
+     "B": 98.49
+    }
+   },
+   "closed": {
+    "n_rows": 2388,
+    "acc_all": {
+     "est": 8.97,
+     "lo": 7.47,
+     "hi": 10.41,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 10.38,
+     "lo": 7.62,
+     "hi": 13.12,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 8.25,
+     "lo": 5.75,
+     "hi": 10.88,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 10.39,
+     "B": 9.3
+    }
+   },
+   "qualified": true,
+   "minutes": 0.61
+  },
+  "ja": {
+   "teacher": {
+    "n_rows": 2932,
+    "acc_all": {
+     "est": 68.25,
+     "lo": 65.66,
+     "hi": 70.63,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 69.75,
+     "lo": 65.75,
+     "hi": 73.62,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 70.25,
+     "lo": 66.12,
+     "hi": 74.12,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 52.25,
+     "lo": 48.12,
+     "hi": 56.5,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 65.21,
+     "B": 65.48
+    }
+   },
+   "closed": {
+    "n_rows": 2932,
+    "acc_all": {
+     "est": 8.31,
+     "lo": 6.97,
+     "hi": 9.53,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 8.88,
+     "lo": 6.5,
+     "hi": 11.5,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 8.88,
+     "lo": 6.5,
+     "hi": 11.25,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 8.94,
+     "B": 8.94
+    }
+   },
+   "qualified": false,
+   "minutes": 0.84
+  },
+  "ar": {
+   "teacher": {
+    "n_rows": 2922,
+    "acc_all": {
+     "est": 62.34,
+     "lo": 60.16,
+     "hi": 64.62,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 61.62,
+     "lo": 57.75,
+     "hi": 65.62,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 60.5,
+     "lo": 56.75,
+     "hi": 64.25,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 46.25,
+     "lo": 42.12,
+     "hi": 50.38,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 60.78,
+     "B": 60.37
+    }
+   },
+   "closed": {
+    "n_rows": 2922,
+    "acc_all": {
+     "est": 8.66,
+     "lo": 7.19,
+     "hi": 10.31,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 7.75,
+     "lo": 5.62,
+     "hi": 10.12,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 7.88,
+     "lo": 5.62,
+     "hi": 10.25,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 8.76,
+     "B": 8.83
+    }
+   },
+   "qualified": false,
+   "minutes": 0.98
+  },
+  "ko": {
+   "teacher": {
+    "n_rows": 2644,
+    "acc_all": {
+     "est": 53.66,
+     "lo": 51.19,
+     "hi": 56.25,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 52.88,
+     "lo": 48.38,
+     "hi": 57.25,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 54.25,
+     "lo": 49.62,
+     "hi": 58.88,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 37.38,
+     "lo": 33.12,
+     "hi": 41.88,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 46.52,
+     "B": 47.28
+    }
+   },
+   "closed": {
+    "n_rows": 2644,
+    "acc_all": {
+     "est": 9.38,
+     "lo": 7.94,
+     "hi": 10.75,
+     "n_entities": 200
+    },
+    "changed_acc_A": {
+     "est": 8.88,
+     "lo": 6.75,
+     "hi": 11.0,
+     "n_entities": 200
+    },
+    "changed_acc_B": {
+     "est": 10.38,
+     "lo": 7.5,
+     "hi": 13.38,
+     "n_entities": 200
+    },
+    "changed_paired": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 200
+    },
+    "acc_world_items": {
+     "A": 9.83,
+     "B": 10.59
+    }
+   },
+   "qualified": false,
+   "minutes": 0.69
+  }
+ },
+ "status": "DONE",
+ "minutes": 5.32,
+ "finished": "2026-12-29 03:13:36"
+}

@@ -746,3 +746,18 @@ steps is unchanged.
      (B0 closed rows);
    - the full W0 premise table (evaluate_state) is not recomputed; English held-out on all facts is, for the
      reproduction check.
+
+## 29 Dec 2026 03:13 UTC: dossier Part B, run order incident (operational; no result-dependent change)
+- The swap that stopped launch 1 after B1 used the kill pattern `scripts/[d]ossier_chain.sh`, which does not match
+  `scripts/xl_dossier_chain.sh`. The launch-1 chain survived. It started B6 at 03:08:15 (pid 12186), before B2-B5.
+  The restarted main controller refused to start because B6 held the GPU lock (the one-job-at-a-time rule worked).
+- Decision: let B6 finish (3 of 6 languages were done after 3.3 min) rather than discard it, then start the main
+  controller with `--reuse dossier_b_launch1.json` (check, B0, B1 as saved by launch 1).
+- Budget: main cap = 90 billed min excluding B6's minutes, less 4.5 min for copy and delete. B6 stays inside its 30.
+- No gate, template, candidate set, seed, split, arm or selection rule changed. B6 being first changes only the order.
+
+## 29 Dec 2026 03:45 UTC: dossier Part B finished
+- Main controller DONE at 03:43:38 (every step DONE). B6 DONE at 03:13:37. The guard copied 4 files, all 4 matched
+  sha256, then destroyed VM 637585 at 03:44:31. Billed: 76 min (creation to delete), within the 90 + 30 allowed.
+- The renderer and Part A changes after the run affect layout only (layers as columns, one prompt block per condition,
+  A6 rows labelled by source). No number was recomputed differently.
