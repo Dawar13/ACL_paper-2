@@ -1,0 +1,10 @@
+downloading uv 0.14.0 x86_64-unknown-linux-gnu
+installing to /home/ubuntu/.local/bin
+  uv
+  uvx
+everything's installed!
+torch 2.11.0+cu128 cuda 12.8 NVIDIA H200 140 GB | transformers 5.12.1 | peft 0.22.0
+data checksums OK
+qwen /home/ubuntu/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+nllb /home/ubuntu/.cache/huggingface/hub/models--facebook--nllb-200-distilled-600M/snapshots/f8d333a098d19b4fd9a8b18f94170487ad3f821d
+SETUP OK

@@ -1,0 +1,14 @@
+16:29:09 FINISH: chain finished: 14:06:56 controller start (cap 328 min) 16:23:57 controller exit rc=0 status=DONE CHAIN_DONE | DONE | gates: NO-GO 
+16:29:11 packed: 6185603	total
+16:29:13 copied STATES_LIST.txt (7860 bytes, sha256 ok, try 1)
+16:29:15 copied repo.bundle (466900 bytes, sha256 ok, try 1)
+16:29:21 copied rpw_rows.tgz (5607946 bytes, sha256 ok, try 1)
+16:29:23 copied rpw_small.tgz (102897 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+repo.bundle: OK
+rpw_rows.tgz: OK
+rpw_small.tgz: OK
+✓ Instance 640358 destroyed.
+16:29:31 destroy requested for 640358
+16:30:07 instance 640358 no longer listed: billing stopped
+16:30:07 billed minutes (creation to finish): 153

@@ -1,0 +1,19 @@
+14:07:29 elapsed 10 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | setup done 
+14:16:47 elapsed 20 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | P0 done 
+14:27:07 elapsed 30 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | RPW-S1 P1A done: EN held-out 9.0, ppl {'en': 1.0022, 'de': 1.0002, 'ru': 1.0004, 'hi': 0.9997} 
+14:37:26 elapsed 40 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | RPW-S2 P1A done: EN held-out 11.0, ppl {'en': 0.998, 'de': 0.9995, 'ru': 0.9999, 'hi': 0.9975} 
+14:46:41 elapsed 50 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | RPW-S2 P2A done: EN held-out 8.4, ppl {'en': 0.999, 'de': 1.0007, 'ru': 0.9998, 'hi': 0.998} 
+14:56:58 elapsed 60 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | OCD-S1 P2A done: EN held-out 84.1, ppl {'en': 1.0182, 'de': 1.0181, 'ru': 1.012, 'hi': 1.0079} 
+15:07:15 elapsed 70 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | DCD-S1 P2A done: EN held-out 88.9, ppl {'en': 1.016, 'de': 1.0179, 'ru': 1.0098, 'hi': 1.0063} 
+15:17:33 elapsed 80 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | OCD-S2 smoke ok (0.624 s/step) 
+15:26:49 elapsed 90 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | OCD-S2 P2A done: EN held-out 97.4, ppl {'en': 1.012, 'de': 1.0202, 'ru': 1.0093, 'hi': 1.0045} 
+15:37:06 elapsed 100 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | DCD-S2 P1B done: EN held-out 98.2, ppl {'en': 1.0095, 'de': 1.0193, 'ru': 1.0045, 'hi': 1.0014} 
+15:47:23 elapsed 110 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | A1_word-S1 P1A done: EN held-out 90.0, ppl {'en': 1.0164, 'de': 1.0175, 'ru': 1.0118, 'hi': 1.0051} 
+15:56:38 elapsed 120 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | A2_allblocks-S1 P1A done: EN held-out 9.0, ppl {'en': 1.0009, 'de': 0.9988, 'ru': 0.9991, 'hi': 0.9998} 
+16:06:55 elapsed 130 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | A3_onepos-S1 P1A done: EN held-out 13.5, ppl {'en': 0.9987, 'de': 1.0003, 'ru': 0.9999, 'hi': 0.9993} 
+16:17:23 elapsed 140 min | 14:06:49 setup start 14:06:56 controller start (cap 328 min) | RUNNING | A4_t20-S1 P1B done: EN held-out 9.2, ppl {'en': 0.9967, 'de': 0.9984, 'ru': 0.9994, 'hi': 1.0032} 
+16:24:35 FINISH: chain finished: 14:06:56 controller start (cap 328 min) 16:23:57 controller exit rc=0 status=DONE CHAIN_DONE | DONE | gates: NO-GO 
+16:24:36 packing on the VM FAILED
+✓ Instance 640035 paused.
+16:24:42 a copy failed twice: instance 640035 PAUSED (not deleted)
+16:24:42 billed minutes (creation to finish): 148
