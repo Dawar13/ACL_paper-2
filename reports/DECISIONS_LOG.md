@@ -1129,3 +1129,15 @@ Implementation choices, fixed now:
 16. **Branch.** Computed by the report script from Gates T and R exactly as in section 3 of the instruction.
 17. **Budget.** Laptop guards enforce per-VM caps (Rung 0: 50 billed minutes each, VMs r0-q15, r0-q7, r0-l8); steps run in the
     listed order and a step that does not fit is recorded as not run. Copies at most 300 MB in total.
+
+### 30 Dec 2026 13:50 UTC, CTW amendment before any GPU result (implementation choices only; no gate, threshold, split or seed)
+- Item 4 (native facts) as written keeps 13 mLAMA items from one relation (P1303), because 42 of 44 relations have words
+  after [Y] in at least one language (Hindi and many Chinese templates are verb-final; German participles). Replaced by the
+  "anytail" build (data_ctw/mlama_*_anytail, MANIFEST.json): relations with [X] before [Y] in all 7 languages, any text
+  after [Y]; full-sentence scoring, each candidate = label + the template text after [Y] (summed log-prob, Phase 1 scorer),
+  which is how mLAMA scores sentences. 1,500 candidates, 30 relations. Selection, dev 100 / test 200 and every other rule of
+  item 4 unchanged. R0.6 attribution: log P(gold continuation) = log P(label + template tail).
+- Item 8 wording: the weight decay is MEMIT's own, v_weight_decay * ||delta|| / ||target_init||^2 (the code follows
+  compute_z.py; the squared norm written in item 8 was a transcription slip).
+- Item 14 (R0.5): states P1-A and P1-B (P1 paired) for every arm. OCD-S2 and LIW use their adapters copied on 30 Dec
+  (sha256 checked on the VM against the report tables); W0 is regenerated with its recorded command.
