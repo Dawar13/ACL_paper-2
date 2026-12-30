@@ -1265,3 +1265,14 @@ recorded with its traceback and the VM goes on; non-finite losses still stop it)
   big models. On Qwen-7B only FT exists, and G5 (CTW-closed − MEMIT) cannot be computed there. The report marks every
   gate that needs a missing arm as "not computable" and computes the rest. Under the fixed rule, the verdict is
   NO-GO unless every GO gate passes.
+- 17:56 correction: the maxlen cap did not cure the r1-l8-edit OOM. After the restart, MEMIT and AlphaEdit again ran
+  out of memory, within 2 min and before any covariance was computed (r1.json "cov" is empty). The stored traceback
+  ends in xl/ctw.py _run_upper, called from optimize_deltas (the batched MEMIT compute_z for the word δ). So the
+  OOM site is the δ optimisation for Llama-8B on the Rung 1 fact set, not the covariance; the 17:50 diagnosis was
+  wrong. The one allowed fix for this bug was used on the wrong cause, and the VM has about 30 min left, less than
+  the 8B covariance pass alone (inferred from Qwen-7B's 24.6 min). So no second fix is attempted. The controller
+  continues with the remaining arms until the guard's 70-min cap. The maxlen cap stays in the code: it does not
+  change Qwen, and no Llama result used it.
+- Consequence: no MEMIT, AlphaEdit, CTW-closed, dose-response, ML-keys or c-all result exists on either big model.
+  G1 (best of arms 1–4) is computed against the English-only arms that exist (FT, plus GRACE if it finishes), and the
+  report says so. G5 and the storage check are not computable.
