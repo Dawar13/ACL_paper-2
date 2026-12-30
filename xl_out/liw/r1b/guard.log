@@ -1,0 +1,25 @@
+02:14:54 elapsed 10 min | 02:06:15 chain start job=r1b deadline=03:25:15 02:07:58 setup ok; controller max-minutes=77 | RUNNING | BN-S2 smoke ok (0.662 s/step) 
+02:25:10 elapsed 20 min | 02:06:15 chain start job=r1b deadline=03:25:15 02:07:58 setup ok; controller max-minutes=77 | RUNNING | BN-S2 P1B done: EN closed acc 88.0, ppl {'en': 1.0046, 'de': 1.0192, 'ru': 1.0107, 'hi': 1.0157} 
+02:34:23 elapsed 30 min | 02:06:15 chain start job=r1b deadline=03:25:15 02:07:58 setup ok; controller max-minutes=77 | RUNNING | FT-S2 P1A done: EN closed acc 93.4, ppl {'en': 1.021, 'de': 1.0403, 'ru': 1.0153, 'hi': 1.0176} 
+02:44:39 elapsed 40 min | 02:06:15 chain start job=r1b deadline=03:25:15 02:07:58 setup ok; controller max-minutes=77 | RUNNING | FT-S2 P2A done: EN closed acc 82.2, ppl {'en': 1.0132, 'de': 1.0218, 'ru': 1.0091, 'hi': 1.0124} 
+02:54:55 elapsed 50 min | 02:06:15 chain start job=r1b deadline=03:25:15 02:07:58 setup ok; controller max-minutes=77 | RUNNING | LIW-noBN P1B done: EN closed acc 89.2, ppl {'en': 1.0126, 'de': 1.0263, 'ru': 1.012, 'hi': 1.014} 
+03:04:08 FINISH: chain finished: 03:03:59 controller exit rc=0 status=DONE 03:03:59 CHAIN_DONE | DONE | free generation BN-S2 done 
+03:04:11 packed: 266241473	total
+03:04:12 copied STATES_LIST.txt (792 bytes, sha256 ok, try 1)
+03:05:52 copied adapter_BN-S2_P1A.tar (66007040 bytes, sha256 ok, try 1)
+03:08:23 copied adapter_BN-S2_P1B.tar (66007040 bytes, sha256 ok, try 1)
+03:09:42 copied adapter_BN-S2_P2A.tar (66007040 bytes, sha256 ok, try 1)
+03:10:55 copied adapter_BN-S2_P2B.tar (66007040 bytes, sha256 ok, try 1)
+03:10:58 copied liw_r1b.tgz (1034903 bytes, sha256 ok, try 1)
+03:11:02 copied repo.bundle (1177618 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+adapter_BN-S2_P1A.tar: OK
+adapter_BN-S2_P1B.tar: OK
+adapter_BN-S2_P2A.tar: OK
+adapter_BN-S2_P2B.tar: OK
+liw_r1b.tgz: OK
+repo.bundle: OK
+✓ Instance 641359 destroyed.
+03:11:05 destroy requested for 641359
+03:11:37 instance 641359 no longer listed: billing stopped
+03:11:37 billed minutes (creation to finish): 67

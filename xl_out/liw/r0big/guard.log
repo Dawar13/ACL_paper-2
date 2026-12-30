@@ -1,0 +1,12 @@
+01:47:52 FINISH: chain finished: 01:47:42 controller exit rc=0 status=DONE 01:47:42 CHAIN_DONE | DONE | l8 B0 ceiling done: en 100.0, de 99.2, ru 100.0, hi 94.8, fr 97.0, zh 99.5, es 91.2 
+01:47:53 packed: 1179474	total
+01:47:55 copied STATES_LIST.txt (0 bytes, sha256 ok, try 1)
+01:47:57 copied liw_r0big.tgz (1856 bytes, sha256 ok, try 1)
+01:48:02 copied repo.bundle (1177618 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+liw_r0big.tgz: OK
+repo.bundle: OK
+✓ Instance 641335 destroyed.
+01:48:04 destroy requested for 641335
+01:48:36 instance 641335 no longer listed: billing stopped
+01:48:36 billed minutes (creation to finish): 20

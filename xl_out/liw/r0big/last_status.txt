@@ -1,0 +1,1 @@
+01:47:42 controller exit rc=0 status=DONE 01:47:42 CHAIN_DONE | DONE | l8 B0 ceiling done: en 100.0, de 99.2, ru 100.0, hi 94.8, fr 97.0, zh 99.5, es 91.2 

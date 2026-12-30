@@ -1,0 +1,36 @@
+01:48:29 elapsed 20 min | 01:30:01 chain start job=r0q15 deadline=03:08:03 01:33:37 setup ok; controller max-minutes=94 | RUNNING | A3 done: teacher self DE 91.3 RU 79.4 vs NLLB DE 92.0 RU 82.0 -> self 
+01:49:02 elapsed 20 min | 01:30:01 chain start job=r0q15 deadline=03:08:03 01:33:37 setup ok; controller max-minutes=94 | RUNNING | A3 done: teacher self DE 91.3 RU 79.4 vs NLLB DE 92.0 RU 82.0 -> self 
+01:57:53 copied rung0.json (sha256 ok, try 1)
+01:57:53 RUNG0 fetched at 29 min
+01:58:55 elapsed 30 min | 01:33:37 setup ok; controller max-minutes=94 01:57:35 RUNG0_DONE | RUNNING | W0 P1A done: EN closed acc 93.4, ppl {'en': 1.0339, 'de': 1.0385, 'ru': 1.0305, 'hi': 1.0393} 
+02:08:08 elapsed 40 min | 01:33:37 setup ok; controller max-minutes=94 01:57:35 RUNG0_DONE | RUNNING | LIW P1A done: EN closed acc 88.2, ppl {'en': 1.0082, 'de': 1.028, 'ru': 1.013, 'hi': 1.0146} 
+02:18:23 elapsed 50 min | 01:33:37 setup ok; controller max-minutes=94 01:57:35 RUNG0_DONE | RUNNING | LIW P2A done: EN closed acc 67.0, ppl {'en': 1.0019, 'de': 1.0199, 'ru': 1.0073, 'hi': 1.016} 
+02:28:38 elapsed 60 min | 01:33:37 setup ok; controller max-minutes=94 01:57:35 RUNG0_DONE | RUNNING | LIW-EN P1B done: EN closed acc 84.8, ppl {'en': 1.0167, 'de': 1.0191, 'ru': 1.0216, 'hi': 1.0234} 
+02:35:49 FINISH: chain finished: 02:35:05 controller exit rc=0 status=DONE 02:35:05 CHAIN_DONE | DONE | r1-a gates: NO-GO 
+02:35:52 packed: 563282530	total
+02:35:54 copied STATES_LIST.txt (1232 bytes, sha256 ok, try 1)
+02:37:10 copied adapter_LIW_P1A.tar (66007040 bytes, sha256 ok, try 1)
+02:38:12 copied adapter_LIW_P1B.tar (66007040 bytes, sha256 ok, try 1)
+02:39:10 copied adapter_LIW_P2A.tar (66007040 bytes, sha256 ok, try 1)
+02:40:30 copied adapter_LIW_P2B.tar (66007040 bytes, sha256 ok, try 1)
+02:41:57 copied adapter_OCD-S2_P1A.tar (73922560 bytes, sha256 ok, try 1)
+02:43:26 copied adapter_OCD-S2_P1B.tar (73922560 bytes, sha256 ok, try 1)
+02:45:03 copied adapter_OCD-S2_P2A.tar (73922560 bytes, sha256 ok, try 1)
+02:46:34 copied adapter_OCD-S2_P2B.tar (73922560 bytes, sha256 ok, try 1)
+02:46:37 copied liw_r0q15.tgz (2385280 bytes, sha256 ok, try 1)
+02:46:41 copied repo.bundle (1177618 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+adapter_LIW_P1A.tar: OK
+adapter_LIW_P1B.tar: OK
+adapter_LIW_P2A.tar: OK
+adapter_LIW_P2B.tar: OK
+adapter_OCD-S2_P1A.tar: OK
+adapter_OCD-S2_P1B.tar: OK
+adapter_OCD-S2_P2A.tar: OK
+adapter_OCD-S2_P2B.tar: OK
+liw_r0q15.tgz: OK
+repo.bundle: OK
+✓ Instance 641333 destroyed.
+02:46:45 destroy requested for 641333
+02:47:17 instance 641333 no longer listed: billing stopped
+02:47:18 billed minutes (creation to finish): 79

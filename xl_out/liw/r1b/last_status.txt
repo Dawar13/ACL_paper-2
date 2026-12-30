@@ -1,0 +1,1 @@
+03:03:59 controller exit rc=0 status=DONE 03:03:59 CHAIN_DONE | DONE | free generation BN-S2 done 

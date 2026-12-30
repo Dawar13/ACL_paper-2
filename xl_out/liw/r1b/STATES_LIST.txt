@@ -1,0 +1,12 @@
+73911112 runs/liw/r1b/states/FT-S2/P2A/adapter_model.safetensors
+73911112 runs/liw/r1b/states/FT-S2/P2B/adapter_model.safetensors
+73911112 runs/liw/r1b/states/FT-S2/P1B/adapter_model.safetensors
+73911112 runs/liw/r1b/states/FT-S2/P1A/adapter_model.safetensors
+65992048 runs/liw/r1b/states/BN-S2/P2A/adapter_model.safetensors
+65992048 runs/liw/r1b/states/BN-S2/P2B/adapter_model.safetensors
+65992048 runs/liw/r1b/states/BN-S2/P1B/adapter_model.safetensors
+65992048 runs/liw/r1b/states/BN-S2/P1A/adapter_model.safetensors
+73911112 runs/liw/r1b/states/LIW-noBN/P2A/adapter_model.safetensors
+73911112 runs/liw/r1b/states/LIW-noBN/P2B/adapter_model.safetensors
+73911112 runs/liw/r1b/states/LIW-noBN/P1B/adapter_model.safetensors
+73911112 runs/liw/r1b/states/LIW-noBN/P1A/adapter_model.safetensors

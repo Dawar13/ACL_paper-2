@@ -4,3 +4,7 @@
 *.safetensors
 xl_out/diag/*/x/
 xl_out/diag/*/diag_merged.json
+# LIW 1.5B adapter archives (copied per the owner instruction; too large for git) and local extractions
+xl_out/liw/*/adapter_*.tar
+xl_out/liw/*/x/
+xl_out/liw/*/.remote_sums
