@@ -364,6 +364,17 @@ def wiki_texts(Rn, n):
     return it()
 
 
+COV_MAXLEN_CAP = 4096
+
+
+def cov_maxlen(model) -> int:
+    """Document truncation for the MEMIT covariance: EasyEdit's rule (E.stats_maxlen) capped at 4096 tokens, the
+    value EasyEdit itself uses for Qwen and Mistral. Without the cap Llama-3.1 keeps documents up to 131,072 tokens,
+    and one long Wikipedia document forms its own batch: r1-l8-edit ran out of GPU memory (136 GB) in the
+    covariance pass (DECISIONS_LOG 30 Dec 17:50). Qwen (already 4096) is unchanged."""
+    return min(E.stats_maxlen(E.base_lm(model).config), COV_MAXLEN_CAP)
+
+
 def covs(Rn, S, layers_):
     """MEMIT second moments, computed once per model for the union of every band this job uses (S["cov_layers"]),
     so a later arm on another band never finds its layers missing."""
@@ -378,7 +389,8 @@ def covs(Rn, S, layers_):
             t0 = time.time()
             info = {}
             S["cov"] = E.layer_stats(S["m"], S["tok"], sorted(set(layers_)), n_samples=S["cov_n"], info=info,
-                                     log=lambda *x: None, texts=wiki_texts(Rn, S["cov_n"]))
+                                     log=lambda *x: None, texts=wiki_texts(Rn, S["cov_n"]),
+                                     maxlen=cov_maxlen(S["m"]))
             os.makedirs(os.path.dirname(path), exist_ok=True)
             E.save_stats(S["cov"], path, info)
             Rn.out["cov"] = {"layers": sorted(S["cov"]), "minutes": R0.r1((time.time() - t0) / 60, 2), **info,

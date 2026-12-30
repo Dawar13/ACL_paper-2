@@ -1248,3 +1248,20 @@ recorded with its traceback and the VM goes on; non-finite losses still stop it)
   logged order. Both K2 and K4 completed on q7, so only K8's coverage can differ. Base VMs billed 60 (q7) and 57 (l8)
   minutes of their 70; the 23 minutes left are not enough for a full TT (q7) or CTW-LoRA (l8) rerun and stay unspent.
   CTW-LoRA (fixed trainer) on q7: 6-language closed paired 1.8, EN 1.5; on l8 it was skipped (6 minutes left).
+
+### 30 Dec 2026 17:50 UTC, CTW Rung 1: editor VMs ran out of time or memory in the MEMIT covariance (recorded while running)
+- r1-q7-edit (Qwen-7B): the MEMIT covariance (100,000 Wikipedia documents, 5 layers, union of bands) took 24.6 min.
+  MEMIT then stopped on the time cap before its first state. No editor arm (MEMIT, AlphaEdit, GRACE, CTW-closed,
+  dose, ML-keys, c-all) has results on Qwen-7B. The VM was deleted at 17:40 after a verified copy (billed 61 min, cap 70).
+  Not rerun: a new VM needs about 10 min of setup plus 25 min of covariance before the first edit.
+- r1-l8-edit (Llama-8B): MEMIT and AlphaEdit hit CUDA out-of-memory errors inside the covariance pass. Cause:
+  EasyEdit's maxlen rule gives Llama-3.1 its full 131,072-token context, so one long Wikipedia document forms its own
+  forward batch. Fix (once, with a regression test): cap the covariance truncation at 4096 tokens, EasyEdit's value
+  for Qwen and Mistral (scripts/xl_ctw_r1.py cov_maxlen; tests/test_xl_ctw_native_split.py::test_cov_maxlen_capped_for_llama).
+  This deviates from EasyEdit's Llama rule: fewer than 0.1% of the sampled documents are inferred to exceed 4096
+  tokens (not measured). The controller was restarted on the same VM at 17:52 with max-minutes 30. The parent refs
+  from the first attempt are kept in runs/ctw/r1_l8_edit/first.
+- Effect on the gates (B4 reading): G1 needs the best English-only baseline among FT, MEMIT, AlphaEdit and GRACE on both
+  big models. On Qwen-7B only FT exists, and G5 (CTW-closed − MEMIT) cannot be computed there. The report marks every
+  gate that needs a missing arm as "not computable" and computes the rest. Under the fixed rule, the verdict is
+  NO-GO unless every GO gate passes.
