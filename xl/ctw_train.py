@@ -18,7 +18,7 @@ import torch
 from . import config as C
 from . import ctw as CT
 from .data import EN_INSTRUCTION, Assets
-from .modeling import answer_ids, body_head, layers, prompt_ids, train_attention
+from .modeling import _head_fp32, answer_ids, body_head, layers, prompt_ids, train_attention
 from .phase1b import KL_MAXLEN, _pad
 from .rpw import lora_regex
 from .liw import keep_bg
@@ -78,8 +78,7 @@ def train_concept_lora(model_id: str, tok, facts: List[dict], world: str, split:
     model = get_peft_model(model, cfg)
     model.train()
     body, head = body_head(model)
-    hw = head.weight
-    hb = getattr(head, "bias", None)
+    hw, hb = _head_fp32(head)            # FP32 head for the keep KL, as LIW/RPW (bf16 head raised a dtype error on GPU)
     dev = hw.device
     ex = concept_examples(tok, facts, world, rels, sem)
     spe = math.ceil(len(ex) / BATCH)
