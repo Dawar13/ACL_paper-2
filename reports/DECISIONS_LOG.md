@@ -1205,3 +1205,18 @@ Written while Rung 0 runs (only Step 0 has finished on any VM); no gate, thresho
   R0.6's selection and the native facts themselves are unchanged; Rung 0 used only the kept list.
 - Seen in Rung 0 so far (recorded, nothing changed because of it): Gate T fails on both big models (q7 best 9.6 vs 74.5
   needed; l8 74.4 vs 81.7, flip 80.7), so branch B3 cannot be taken.
+
+### 30 Dec 2026 15:30 UTC, CTW: branch B4 (Reader Distillation), read from the three Rung 0 results
+scripts/xl_ctw_branch.py on runs/ctw/r0_{q15,q7,l8}.json (copied from the VMs, sha256 verified) gives **B4**
+(branch.json sha256 93c93fb2...). No gate passed on any model:
+- Gate T fails everywhere: q15 4.8 vs 65.3 needed, q7 9.6 vs 74.5, l8 74.4 vs 81.7 (flip 20.4 / 32.9 / 80.7, need 70).
+- Gate R: R0.3's P1+P2 controls were cut by the time cap on all three VMs, so Gate R is "not computed = not passed"
+  (14:20 rule). The measured parts already fail its thresholds: q7 word 57.7 (EN 98.8), concept 2.0 (EN 1.2), need
+  74.0; l8 word 79.0 (EN 100), concept band ii 76.1 (EN 89.2), need 82.3 and EN >= 90. q15 reached no P1+P2 number.
+- The best dev entry was the word delta (MEMIT's target) on all three models, not the concept delta.
+- R0.5 did not run (time cap; an R0.5 KeyError('w0_proc') on q7 and l8, which run R0.5 by mistake, is a controller
+  bug recorded here; R0.5 is a 1.5B-only diagnostic and does not enter any gate).
+- Rung 0 billed: r0-q15 41 min, r0-q7 3 + 38, r0-l8 3 + 40 (first q7/l8 VMs failed at unpack and were deleted),
+  about 125 min in total (cap 150).
+Rung 1 follows the B4 plan of 14:58, with per-arm error isolation added to the controller (an arm that raises is
+recorded with its traceback and the VM goes on; non-finite losses still stop it).

@@ -143,6 +143,19 @@ def native_split(kept):
     return {"dev": kept[:nd], "test": kept[nd:nd + 200]}
 
 
+def arm_failed(Rn, S, arm, e):
+    """Record an arm that raised (not time, not a hard stop), free its memory and go on with the next arm."""
+    Rn.out["arms"].setdefault(arm, {})["status"] = f"error: {e!r}"
+    Rn.out["arms"][arm]["traceback"] = traceback.format_exc()[-3000:]
+    try:
+        Rn.out["arms"][arm]["summary"] = summarize_arm(S, arm)
+    except Exception:                                            # noqa: BLE001
+        pass
+    Rn.mark(f"{arm} ERROR {e!r}")
+    Rn.save()
+    torch.cuda.empty_cache()
+
+
 def need(S, arm, default):
     return lambda: 1.0 + 1.15 * S["state_min"].get(arm, default)
 
@@ -272,6 +285,10 @@ def run_base(Rn, S):
             Rn.out["arms"][arm]["summary"] = summarize_arm(S, arm)
             Rn.mark(f"{arm} stopped: time")
             break
+        except R0.HardStop:
+            raise
+        except Exception as e:                                   # noqa: BLE001 (one arm's bug must not end the VM)
+            arm_failed(Rn, S, arm, e)
 
 
 # ---------------------------------------------------------------- editor arms (edit VM)
@@ -495,6 +512,10 @@ def run_edit(Rn, S):
             Rn.out["arms"][arm]["summary"] = summarize_arm(S, arm)
             Rn.mark(f"{arm} stopped: time")
             break
+        except R0.HardStop:
+            raise
+        except Exception as e:                                   # noqa: BLE001 (one arm's bug must not end the VM)
+            arm_failed(Rn, S, arm, e)
 
 
 DOSES = (0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5)
