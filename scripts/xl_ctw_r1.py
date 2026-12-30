@@ -37,7 +37,7 @@ from xl import ctw_train as CTT                               # noqa: E402
 from xl import editors as E                                   # noqa: E402
 from xl import rpw as R                                       # noqa: E402
 from xl.data import load_facts                                # noqa: E402
-from xl.modeling import answer_ids, layers, load_model, load_tokenizer, prompt_ids   # noqa: E402
+from xl.modeling import answer_ids, layers, load_model, load_tokenizer, prompt_ids, train_attention   # noqa: E402
 from xl.phase1b import kl_texts                               # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("xl_ctw_r0", os.path.join(HERE, "xl_ctw_r0.py"))
@@ -206,9 +206,10 @@ def ft_train(Rn, S, steps, examples=None):
         if examples is not None:
             W.build_examples = lambda facts, w, tok: examples(facts, w, tok, S["A"])
         try:
-            lg = W.train_writer("lora", C.WRITERS["lora"], F, world, S["tok"], path + "_tw", C.WRITERS["lora"]["lr"],
-                                split, stop_step=S["dry_steps"] or steps, only_final=True, model_id=S["mid"],
-                                should_stop=lambda: Rn.left() < 3)
+            with train_attention():              # the cuDNN-NaN fix, as the W0 regeneration (scripts/xl_rpw_gpu.py)
+                lg = W.train_writer("lora", C.WRITERS["lora"], F, world, S["tok"], path + "_tw", C.WRITERS["lora"]["lr"],
+                                    split, stop_step=S["dry_steps"] or steps, only_final=True, model_id=S["mid"],
+                                    should_stop=lambda: Rn.left() < 3)
         finally:
             W.build_examples = orig
         if lg.get("status") == "nonfinite":

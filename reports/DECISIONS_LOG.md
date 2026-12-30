@@ -1233,3 +1233,14 @@ recorded with its traceback and the VM goes on; non-finite losses still stop it)
   Its controller was restarted at 16:45 with the logged B4 order (RD-K4, RD-K2, RD-K8) and the original 17:42 deadline;
   the first start (bundle default, RD-K2 first) had run 1 minute and its outputs were removed.
 - **Edit VMs**: r1-q7-edit started 16:51 with f117a6c (cap 70). r1-l8-edit starts when the first Rung 1 VM ends.
+
+### 30 Dec 2026 17:20 UTC, CTW Rung 1: hard stop on r1-q7-base (TT, non-finite loss) and its cause
+- r1-q7-base stopped at 17:07 with HARD_STOP "non-finite loss in TT P1A at step 3" (Qwen-7B, Translate-train).
+  FT, OCD-S2 had completed; CTW-LoRA had failed on the dtype bug (rerun separately, see 17:05).
+- Cause (code bug, mine): ft_train (FT and TT) called xl.writers.train_writer outside train_attention(), the
+  cuDNN-backward NaN fix (DECISIONS_LOG 29 Dec) that the W0 regeneration uses (scripts/xl_rpw_gpu.py:265). RD, OCD-S2
+  and CTW-LoRA train inside it. Fixed once (ft_train under train_attention) with a regression test.
+- Consequences, recorded as they are: FT on q7 and l8 and TT on l8 trained without the fix (their losses stayed
+  finite; numbers kept, labelled). TT on q7 has no result: the Rung 1 budget (7.5 H200-hours) is fully allocated to
+  the six planned VMs, so it is not rerun. The CTW-LoRA rerun on r1-q7-base (independent model load, fixed trainer)
+  was already scheduled and continues; the TT hard stop ends the base controller, not the other arms.

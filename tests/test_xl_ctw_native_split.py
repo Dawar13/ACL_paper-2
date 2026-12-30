@@ -73,3 +73,31 @@ def test_covs_union_and_projection_cache(tmp_path, monkeypatch):
     assert set(r1.covs(rn, S, [0, 1, 2, 3, 4])) == set(range(9))          # second band served from the same stats
     src = open(r1.__file__, encoding="utf-8").read()
     assert 'S["P"] = {l: E.alphaedit_projection' not in src and 'S.setdefault("alpha_proj"' in src
+
+
+def test_ft_train_runs_under_train_attention(monkeypatch, tmp_path):
+    """Regression (Rung 1, 30 Dec, r1-q7-base): TT (and FT) trained without train_attention(), the cuDNN-NaN fix that
+    the W0 regeneration uses; TT on Qwen-7B hit a non-finite loss at step 3. Training must run inside the context."""
+    import contextlib
+    import types
+    import xl.writers as W
+    r1 = _r1()
+    state = {"inside": False, "seen": None}
+
+    @contextlib.contextmanager
+    def fake_ta():
+        state["inside"] = True
+        try:
+            yield
+        finally:
+            state["inside"] = False
+
+    def fake_tw(*a, **k):
+        state["seen"] = state["inside"]
+        return {"status": "nonfinite"}
+    monkeypatch.setattr(r1, "train_attention", fake_ta)
+    monkeypatch.setattr(W, "train_writer", fake_tw)
+    S = {"P": [{"split": "P1"}], "tok": None, "A": None, "dry_steps": 2, "mid": "x"}
+    rn = types.SimpleNamespace(left=lambda: 99)
+    r1.ft_train(rn, S, 150)("P1", "A", str(tmp_path / "s"))
+    assert state["seen"] is True
