@@ -1042,3 +1042,90 @@ tests/test_xl_liw.py, 13/13 pass on the tiny random Qwen2 with the real tokenize
   destroyed after every copied file's sha256 matched; none is listed by `jl list`.
 - Copied (793 MB, under the 1 GB cap): per job liw_<job>.tgz (liw.json, rows, logs), repo.bundle, STATES_LIST.txt,
   SHA256SUMS; the 1.5B adapters of LIW, BN-S2 and OCD-S2 (12 archives); rung0.json. Result JSON also in reports/liw/.
+
+### 30 Dec 2026 12:40 UTC, Phase 1 final run: Concept-Targeted Writing (CTW), recorded before any GPU work
+Owner instruction "FINAL OWNER INSTRUCTION v2 - Concept-Targeted Writing (CTW)" (30 Dec, evening) replaces every earlier owner
+message, including v1 (not started) and Write-by-Reading (never run).
+- **Closed lines.** LIW: NO-GO (PHASE1_LIW_REPORT.md; G1 LIW - OCD-S2 unseen mean -21.9 [-25.4, -18.6], G2 fail (ZH fidelity 54.9,
+  script RU 86.4 / ZH 28.6), G3 fail (EN closed 67.1), G4 -2.4 [-5.1, 0.1]; Rung 2 not run). Reading-Slot Memory: closed by Part D
+  (bank-400 collapse in every model; window-only slots below 90% of the teacher's gain on the 1.5B).
+- **Adopted verbatim from the instruction:** the problem statement, the method (CTW-closed, CTW-LoRA), the cause ablation, the rules,
+  the definitions of section 2, Gates T, R, C, the branches B1, B1', B2, B3, B4, the Rung 1 arms 1-12 and gates G1, G1-gen,
+  G2-G5, and Rung 2. No threshold, split, seed or gate is changed after results exist.
+
+Implementation choices, fixed now:
+1. **Models.** q15 = Qwen2.5-1.5B-Instruct rev 989aa79; q7 = Qwen2.5-7B-Instruct rev a09a354; l8 = Llama-3.1-8B-Instruct
+   rev 0e9e39f (the Part D pins). Qwen2.5-14B-Instruct and Mistral-7B-Instruct-v0.3 are pinned to the Hub head commit when Rung 2
+   starts, and recorded then. HF_TOKEN only as an environment variable.
+2. **Prompts.** Evaluation uses the Phase 1 eval wrapper, scorer and closed-set target-language candidates; paired = changed facts
+   correct in both worlds; entity-clustered bootstrap (2,000 draws, seed 270129). Writing (delta optimisation, MEMIT keys, FT,
+   CTW-LoRA) uses the Phase 1 train wrapper and the 6 English train phrasings per relation, as W0 did.
+3. **Dev set.** data_ctw/dev_facts.jsonl: 100 entities from the Phase 1 generator, seed 300101, names disjoint from every Phase 1
+   split; its sha256 is in data_ctw/MANIFEST.json. Dev evaluation: held-out templates, both worlds, 7 languages (template 0 only
+   where stated, for cost). P1+P2 only for final numbers.
+4. **Native facts.** mLAMA 1.1 (original release zip, sha256 in data_ctw/MANIFEST.json): relations whose template has [X] before
+   [Y] and nothing but punctuation after [Y] in all 7 languages; items present in all 7; per-relation object pools of at most 100.
+   Raw-text completion prompts (template text before [Y], no chat template); candidates " " + label (zh: no space); summed
+   log-prob (Phase 1 scorer). The first 300 candidates (seeded order) that the parent answers correctly in all 7 languages:
+   dev 100 / test 200. Prose: FLORES-200 devtest, first 200 sentences per language (the public 2022 release; the gated
+   FLORES+ copy on the Hub is not available to this account; same sentences).
+5. **Concept target c(o).** Dumas et al. prompt format (src/prompt_tools.py, prompts_from_df): five lines
+   `English: "<w>" - <Y name>: "<w_Y>"` sampled from their data/en/word_translation.csv (first listed translation;
+   random.Random(f"300101:{o}:{Y}"), excluding o), then `English: "<o>" - <Y name>: "`; Y names from their lang2name
+   (Deutsch, Русский, ...). Raw text with the tokenizer's default special tokens. State = output of block m at the last position,
+   FP32. c(o) = mean over Y in {de, ru}, minus the mean over the relation's value pool (the "training values": the relation's
+   candidate pool, the only values that exist). c-all: Y over the 6 non-English test languages.
+6. **m.** Block index round(f x n_blocks) for f in {0.45, 0.55, 0.65}; the state is that block's output; only m > L is eligible.
+7. **R0.2.** Dev, held-out template 0, both worlds, 7 languages, closed-book eval prompt: add alpha * c(o) to block m's output at
+   the final prompt position, alpha in {1, 2, 4, 8}; "replace" variant: the state is set to the uncentred latent. Choice of
+   (m, alpha or replace): highest 6-language non-English paired mean; ties: higher EN, then smaller alpha. Wrong-value control:
+   c of a seeded different value of the same relation (random.Random(f"300101:wrong:{fact_id}")); flip = share of items that
+   predict that value. Random control: Gaussian vector with the norm of alpha * c(o), seed 300101. Gate T on the chosen setting.
+8. **delta optimisation (MEMIT compute_z, faithful except as listed).** EasyEdit MEMIT hparams per model (v_lr, v_num_grad_steps,
+   v_weight_decay, clamp_norm_factor, kl_factor; layers): qwen2.5-7b.yaml for q7; the same relative layers for q15 and q14;
+   llama-7b.yaml for l8 (EasyEdit has no Llama-3.1 MEMIT file); mistral-7b.yaml for Mistral; the source of every value is
+   logged in xl/editors.py. Adam on one delta per entity (per fact for single facts), added to block L's output at the entity's
+   last token in every rewriting and KL prompt. target_init = block-L output at that token in the first rewriting prompt;
+   weight decay v_weight_decay * ||delta||^2 / ||target_init||^2; norm clamp clamp_norm_factor * ||target_init||; KL "essence"
+   prompt "{E} is a" (raw text), KL of the next-token distribution at the entity's last token, factor kl_factor.
+   Rewriting prompts: MEMIT's context templates (bare "{}" plus 5 parent-generated prefixes of 10 tokens from "The",
+   "Therefore", "Because", "I", "You", top-k 5 sampling with a fixed seed) at the start of the question in the user turn.
+   Cost decision: each fact's 6 English train phrasings, phrasing i paired with context template i (MEMIT pairs one request
+   prompt with all 6 templates): 6 prompts per fact, 24 per record. Task loss = sum over the entity's facts of the per-fact
+   mean over its prompts. Entities are optimised together in one batch with independent deltas (Adam is elementwise, so this
+   equals separate runs); blocks <= L run once, since they do not depend on delta.
+   - delta_word: per-prompt NLL of the English canonical label + end-of-turn token, averaged over its tokens (MEMIT).
+   - delta_concept: logits = cos(h_m(final) - mu_m, c(o')) / 0.07 over the relation's pool; cross-entropy with o; no
+     output-token loss; mu_m = mean block-m output at the final position over the dev English train-phrasing prompts
+     (bare context, train wrapper) without delta.
+9. **delta_ctx and delta_rel.** delta_ctx: train wrapper, user turn = instruction, then the record's 4 English fact lines, then
+   an English train phrasing; mean over the record's 24 phrasings of the block-L output at the entity's last token in the
+   question, with the values minus with every value replaced by "unknown"; scaled by alpha in {1, 2, 4, 8}. delta_rel: raw text
+   "<relation phrase> <o>" (the Part D sentence template without "{E} " and the final period, e.g. "is headquartered in
+   Germany"), block-L state at the last token, centred over the relation's pool, summed over the record; alpha in {1, 2, 4, 8}.
+10. **R0.3.** Injection = add delta to block L's output at the entity's last token (last occurrence in the question) of the eval
+    prompt, in every language. Dev (both worlds): record deltas of all four types in both bands (alpha for ctx and rel).
+    Best delta = highest 6-language non-English dev paired mean over type x band (ties: higher EN). P1+P2, in this order: the
+    best delta (record; wrong-world flip from the world-B deltas), delta_concept in its best band if it is not the best,
+    delta_word in the chosen band (Gate C), the best delta for single facts, then free generation for the two best types.
+    Gate R(c): changed facts, world B's record delta injected into world A's question, flip = prediction equals B's value.
+    Gate R(d): mean over the 7 languages of changed-fact paired accuracy, record vs single facts.
+11. **R0.1.** Dev, held-out template 0, world A closed-book eval prompts; MLP input (output of post_attention_layernorm) at the
+    entity's last token, blocks 0..floor(2/3 n). Per non-English language: mean cosine EN-L for the same entity (same relation and
+    template) vs other entities of the same relation; nearest-entity identification accuracy.
+12. **R0.6.** Native-fact dev (100 items) x 7 languages: attribution = activation x d log P(correct object, summed over its
+    tokens) / d activation for every MLP neuron (down_proj input) at the subject's last token, blocks 0..floor(2/3 n). Neuron
+    score = signed mean over items and languages; layer mass = sum of positive neuron scores; peak = argmax mass. Band (ii) =
+    5 blocks (the MEMIT width) centred on the peak, shifted to fit; eligible only if some m > its top block.
+13. **R0.4.** Dev, held-out template 0, both worlds, 7 languages, B0 teacher prompt. Knockout A: every position after the fact
+    line except the entity-span tokens of the question (so including the final prompt position and the answer tokens) cannot
+    attend to fact-line tokens, in every block. Knockout B: the entity-span tokens cannot attend to fact-line tokens, every block.
+14. **R0.5 (1.5B).** W0 and OCD-S2 regenerated with their recorded commands (sha256 checked against PHASE1_RPW_REPORT); LIW from
+    its recorded command. Per language: target-only accuracy (Phase 1), English-only answers (question -> EN), and union
+    (any language form of the gold counts). W0 depth test: LoRA switched off in blocks >= k for every k, EN closed paired.
+15. **Step 0.** Teacher (B0: English fact line, target-language instruction, question and candidates) and parent closed-book
+    paired accuracy on dev and on P1+P2, 7 languages; teacher free generation on 200 changed-fact items per language (P1+P2,
+    template 0, seeded sample), greedy 16 tokens, exact match against the canonical label and labels.json aliases (norm_text).
+16. **Branch.** Computed by the report script from Gates T and R exactly as in section 3 of the instruction.
+17. **Budget.** Laptop guards enforce per-VM caps (Rung 0: 50 billed minutes each, VMs r0-q15, r0-q7, r0-l8); steps run in the
+    listed order and a step that does not fit is recorded as not run. Copies at most 300 MB in total.
