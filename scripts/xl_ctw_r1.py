@@ -53,7 +53,8 @@ ML_PER_LANG = 10                         # 10 DE + 10 RU prefixes = 20 per entit
 STEPS_FT = 150                           # the W0 recipe (Phase 1)
 STEPS_TT = 300                           # Translate-train: three times the examples, about the same epochs
 BASE_ARMS = ["FT", "CTW-LoRA", "OCD-S2", "TT"]
-RD_ARMS = ["RD-K2", "RD-K4", "RD-K8"]                   # branch B4 (job r1_<model>_rd)
+RD_ARMS = ["RD-K4", "RD-K2", "RD-K8"]                   # branch B4 (job r1_<model>_rd)
+EDIT_ARMS_B4 = ["refs", "MEMIT", "AlphaEdit", "GRACE", "CTW-closed", "dose", "ML-keys", "c-all"]
 EDIT_ARMS = ["refs", "MEMIT", "CTW-closed", "AlphaEdit", "GRACE", "dose", "ML-keys", "c-all"]
 SEED = R0.SEED
 LANGS, NON_EN = R0.LANGS, R0.NON_EN
@@ -63,7 +64,7 @@ class Run(R0.Run):
     def save(self):
         tmp = os.path.join(self.dir, "r1.json.tmp")
         with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump(self.out, fh, indent=1, ensure_ascii=False)
+            json.dump(self.out, fh, indent=1, ensure_ascii=False, default=lambda o: f"<{type(o).__name__}>")
         os.replace(tmp, os.path.join(self.dir, "r1.json"))
 
     def dump_gen(self, tag, rows):
@@ -126,7 +127,8 @@ def run_arm(Rn, S, arm, make_state, need_min, states=STATES):
         t0 = time.time()
         with make_state(split, world) as (model, off, info):
             ev = eval_state(Rn, S, model, off, arm, split, world)
-        rec["states"][sw] = {"info": info, "eval": ev, "minutes": round((time.time() - t0) / 60, 2)}
+        rec["states"][sw] = {"info": {k: v for k, v in info.items() if isinstance(v, (str, int, float, bool, type(None)))},
+                             "eval": ev, "minutes": round((time.time() - t0) / 60, 2)}
         S["state_min"][arm] = (time.time() - t0) / 60
         Rn.mark(f"{arm} {sw} done ({rec['states'][sw]['minutes']} min): EN acc {ev['en_acc']}")
     rec["summary"] = summarize_arm(S, arm)
@@ -673,7 +675,8 @@ def main():
                 S["base_arms"] = ["CTW-F" if x == "CTW-LoRA" else x for x in S["base_arms"]]
             run_base(Rn, S)
         else:
-            arms = [x for x in (a.arms.split(",") if a.arms else EDIT_ARMS) if x]
+            dflt = EDIT_ARMS_B4 if br.get("branch") == "B4" else EDIT_ARMS     # DECISIONS_LOG 30 Dec 14:58
+            arms = [x for x in (a.arms.split(",") if a.arms else dflt) if x]
             if "refs" in arms:
                 run_refs(Rn, S)
             if "ML-keys" in arms:

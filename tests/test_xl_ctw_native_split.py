@@ -24,3 +24,28 @@ def test_native_split():
     assert (len(s["dev"]), len(s["test"])) == (51, 103)
     s = ns(list(range(300)))
     assert (len(s["dev"]), len(s["test"])) == (100, 200)
+
+
+def test_run_arm_saves_editor_info(tmp_path, monkeypatch):
+    """Regression (dry run 30 Dec): editor states yield a Dose object in info; the saved r1.json must stay valid JSON."""
+    import contextlib
+    import json
+    import types
+    r1 = _r1()
+
+    class Dose:                                         # stand-in for xl.editors.Dose
+        pass
+
+    rn = types.SimpleNamespace(out={"arms": {}}, dir=str(tmp_path), chk=lambda m: None, mark=lambda s: None)
+    rn.save = lambda: r1.Run.save(rn)
+    monkeypatch.setattr(r1, "eval_state", lambda *a: {"en_acc": 1.0})
+    monkeypatch.setattr(r1, "summarize_arm", lambda S, arm: {"obj": Dose()})
+
+    @contextlib.contextmanager
+    def make(split, world):
+        yield None, contextlib.nullcontext, {"dose": Dose(), "delta_sha256": "ab", "n": 3}
+    r1.run_arm(rn, {"state_min": {}}, "MEMIT", make, lambda: 0.0, states=(("P1", "A"),))
+    assert rn.out["arms"]["MEMIT"]["states"]["P1A"]["info"] == {"delta_sha256": "ab", "n": 3}
+    rn.save()
+    d = json.load(open(tmp_path / "r1.json", encoding="utf-8"))
+    assert d["arms"]["MEMIT"]["summary"]["obj"] == "<Dose>"
