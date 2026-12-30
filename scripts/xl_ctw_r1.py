@@ -92,7 +92,8 @@ def eval_state(Rn, S, model, off, arm, split, world):
         rec["native"] = CE.native(model, S)
         rec["unrelated"] = CE.unrelated(model, S)
         rec["prose"] = CE.prose(model, S, off)
-    rec["en_acc"] = R0.est(R0.summ([r for r in rows if r["q_lang"] == "en"]), "en", "acc")
+    en = [float(r["correct"]) for r in rows if r["q_lang"] == "en"]
+    rec["en_acc"] = R0.r1(100 * float(np.mean(en))) if en else None     # one world per state: plain item accuracy
     return rec
 
 
@@ -177,7 +178,7 @@ def ft_train(Rn, S, steps, examples=None):
             W.build_examples = lambda facts, w, tok: examples(facts, w, tok, S["A"])
         try:
             lg = W.train_writer("lora", C.WRITERS["lora"], F, world, S["tok"], path + "_tw", C.WRITERS["lora"]["lr"],
-                                split, stop_step=steps, only_final=True, model_id=S["mid"],
+                                split, stop_step=S["dry_steps"] or steps, only_final=True, model_id=S["mid"],
                                 should_stop=lambda: Rn.left() < 3)
         finally:
             W.build_examples = orig
@@ -196,7 +197,8 @@ def ctw_lora_train(Rn, S, lora_max, tag):
         m = S["set"]["m"]
         Cm, valid = R0.concept_C(S, m)
         lg = CTT.train_concept_lora(S["mid"], S["tok"], F, world, split, m, lora_max, Cm, valid, R0.mu_at(S, m),
-                                    S["rels"], S["sem"], S["kl"], path, should_stop=lambda: Rn.left() < 3)
+                                    S["rels"], S["sem"], S["kl"], path, steps=S["dry_steps"] or CTT.STEPS,
+                                    should_stop=lambda: Rn.left() < 3)
         Rn.out.setdefault("train_traces", {})[f"{tag}_{split}{world}"] = lg.get("trace")
         return lg
     return fn
@@ -210,7 +212,7 @@ def ocd_train(Rn, S):
             l: R0.r1(100 * float(np.mean([v["gold_match"] for v in tl[l].values()]))) for l in tl}
         spec = R.arm_spec("OCD-S2", S["nb"])
         lg = R.train_arm("OCD", spec, "S2", F, world, split, S["tok"], S["A"], path, S["kl"], tlabels=tl,
-                         model_id=S["mid"], should_stop=lambda: Rn.left() < 3)
+                         model_id=S["mid"], steps=S["dry_steps"], should_stop=lambda: Rn.left() < 3)
         return lg
     return fn
 
@@ -551,6 +553,7 @@ def main():
     ap.add_argument("--cov-n", type=int, default=100_000)
     a = ap.parse_args()
     model, role = a.job.split("_")[1], a.job.split("_")[2]
+    a.model = model
     a.run = a.run or os.path.join("runs", "ctw", a.job)
     a.r0 = a.r0 or os.path.join("runs", "ctw", f"r0_{model}.json")
     os.makedirs(a.run, exist_ok=True)
@@ -560,7 +563,8 @@ def main():
     try:
         torch.manual_seed(SEED)
         br = json.load(open(a.branch, encoding="utf-8"))
-        st = br["settings"][model]
+        st = dict(br["settings"][model])
+        st["band_name"], st["band"] = st["band"], list(st["layers"])   # band = layer list from here on
         r0 = json.load(open(a.r0, encoding="utf-8"))
         mid = a.model_path or R0.MODELS[model][0]
         rev = None if a.model_path else R0.MODELS[model][1]
@@ -582,7 +586,8 @@ def main():
         cands, pools = CD.load_mlama(a.data_ctw, R0.MLAMA_VARIANT)
         byu = {c["uuid"]: c for c in cands}
         r06 = r0["steps"].get("r06", {})
-        S = {"m": m, "tok": tok, "A": A, "pad": tok.pad_token_id, "nb": len(layers(m)), "P": P, "dev": dev,
+        S = {"dry_steps": 2 if a.quick else None,                 # laptop dry runs only; never set on a VM
+             "m": m, "tok": tok, "A": A, "pad": tok.pad_token_id, "nb": len(layers(m)), "P": P, "dev": dev,
              "dev_facts": dev, "D": Dsplit, "mid": mid, "data_ctw": a.data_ctw, "cache": {}, "ref": {},
              "device": next(m.parameters()).device, "rows": {}, "state_min": {}, "cov_n": a.cov_n,
              "hp": hp["memit"], "hp_alpha": hp["alphaedit"], "hp_grace": hp["grace"],

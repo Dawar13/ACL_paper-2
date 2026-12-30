@@ -31,6 +31,7 @@ from xl import config as C                                    # noqa: E402
 from xl import ctw as CT                                      # noqa: E402
 from xl import ctw_data as CD                                 # noqa: E402
 from xl import dossier as D                                   # noqa: E402
+from xl import metrics as M                                   # noqa: E402
 from xl import rpw as R                                       # noqa: E402
 from xl.data import load_facts                                # noqa: E402
 from xl.evaluate import SEP, items_for                        # noqa: E402
@@ -70,13 +71,27 @@ def ci(b):
     return None if not b else {"est": r1(b["est"]), "lo": r1(b["lo"]), "hi": r1(b["hi"]), "n_entities": b["n_entities"]}
 
 
+def _acc1(rs):
+    """Entity-clustered item accuracy over whatever rows exist (one world or both), template-averaged per fact."""
+    per, ent = {}, {}
+    for r in rs:
+        per.setdefault(r["fact_id"], []).append(float(r["correct"]))
+        ent[r["fact_id"]] = r["entity"]
+    return M.boot_mean(M.entity_means({f: (ent[f], float(np.mean(v))) for f, v in per.items()}), C.BOOT_DRAWS_DEV)
+
+
 def summ(rows):
-    """Per language: item accuracy, changed paired (both worlds) and, when only one world, changed item accuracy."""
+    """Per language: item accuracy, and changed paired on the (fact, template) items present in both worlds.
+    Rows of one world only (a single-world state, or a run stopped at its time cap) give accuracy and no paired value."""
     out = {}
     for l, rs in D.by_lang(rows).items():
-        s = D.lang_summary(rs)
-        out[l] = {"n": len(rs), "acc": ci(s.get("acc_all")), "paired": ci(s.get("changed_paired")),
-                  "changed_A": ci(s.get("changed_acc_A"))}
+        ws = {}
+        for r in rs:
+            ws.setdefault((r["fact_id"], r["template"]), set()).add(r["world"])
+        both = [r for r in rs if ws[(r["fact_id"], r["template"])] >= {"A", "B"}]
+        s = D.lang_summary(both) if both else {}
+        out[l] = {"n": len(rs), "n_paired_rows": len(both), "acc": ci(s.get("acc_all") if both else _acc1(rs)),
+                  "paired": ci(s.get("changed_paired")), "changed_A": ci(s.get("changed_acc_A"))}
     return out
 
 

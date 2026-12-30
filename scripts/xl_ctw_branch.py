@@ -32,9 +32,11 @@ def settings(r0):
         if e and "best" not in out:
             out["best"] = {"kind": e["kind"], "band": e["band"], "alpha": e["alpha"], "layers": bands[e["band"]],
                            "L": bands[e["band"]][-1], "m": mfb.get(e["band"]), "dev_mean6": e.get("mean6")}
-        if e and e.get("kind") == "concept" and "concept" not in out:
-            out["concept"] = {"kind": "concept", "band": e["band"], "alpha": 1, "layers": bands[e["band"]],
-                              "L": bands[e["band"]][-1], "m": mfb.get(e["band"]), "dev_mean6": e.get("mean6")}
+        if e and e.get("kind") not in out.setdefault("by_kind", {}):   # best dev entry of each delta type
+            out["by_kind"][e["kind"]] = {"kind": e["kind"], "band": e["band"], "alpha": e["alpha"],
+                                         "layers": bands[e["band"]], "L": bands[e["band"]][-1],
+                                         "m": mfb.get(e["band"]), "dev_mean6": e.get("mean6")}
+    out["concept"] = out.get("by_kind", {}).get("concept")
     r2 = r0.get("steps", {}).get("r02", {}).get("best")
     if r2:
         out["r02_best"] = r2
@@ -70,7 +72,10 @@ def main():
         branch, method, delta = "B3", "CTW-F", "concept"
     else:
         branch, method, delta = "B4", "Reader Distillation (RD)", None
+    # Rung 1 settings (DECISIONS_LOG 14:20): per model, the best dev entry of the branch's delta type (B3 CTW-F: concept)
+    run = {k: per[k]["settings"].get("by_kind", {}).get(delta) for k in per} if delta else {}
     out = {"branch": branch, "method": method, "delta": delta, "models": per,
+           "settings": {k: v for k, v in run.items() if v},
            "r1_q15": bool(per.get("q15", {}).get("gate_R_pass")),
            "rule": "DECISIONS_LOG 30 Dec 2026 14:20 UTC"}
     json.dump(out, open(a.out, "w", encoding="utf-8"), indent=1)
