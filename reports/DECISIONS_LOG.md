@@ -1033,3 +1033,12 @@ tests/test_xl_liw.py, 13/13 pass on the tiny random Qwen2 with the real tokenize
 - Incident: the first r0-qwen15 guard was started with nohup and looked dead (no output yet, Git Bash ps shows no
   arguments); a second guard was started. Both polled; the first (PID 29483, my own process) was killed at 01:56 UTC
   before either reached its finish step, so exactly one guard copies and destroys each VM.
+
+### 30 Dec 2026 03:20 UTC, LIW Rung 1 outcome: NO-GO (gates as fixed at 01:05 UTC; nothing changed)
+- G1 LIW - OCD-S2 unseen mean -21.9 [-25.4, -18.6] (fail); G2 fidelity ZH 54.9, script RU 86.4 / ZH 28.6 (fail); G3 EN
+  closed paired 67.1 < 90 (fail); G4 LIW - BN-S2 -2.4 [-5.1, 0.1] (fail). Verdict NO-GO: Rung 2 not run (rule).
+- Skipped for time: LIW-λ×3 on r1-b (estimated 18 min, 22 left incl. the 6-minute reserve). Everything else ran.
+- VMs: r0-qwen15 641333 79 billed min, r1-b 641359 67, r0-big 641335 20: 166 min = 2.77 H200-hours (cap 7.4). All three
+  destroyed after every copied file's sha256 matched; none is listed by `jl list`.
+- Copied (793 MB, under the 1 GB cap): per job liw_<job>.tgz (liw.json, rows, logs), repo.bundle, STATES_LIST.txt,
+  SHA256SUMS; the 1.5B adapters of LIW, BN-S2 and OCD-S2 (12 archives); rung0.json. Result JSON also in reports/liw/.

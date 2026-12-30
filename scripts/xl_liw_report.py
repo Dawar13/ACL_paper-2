@@ -5,6 +5,7 @@ as "not run". G4 (LIW - BN-S2) and the LIW-EN check are computed here, because t
 from __future__ import annotations
 
 import argparse
+import re
 import importlib.util
 import json
 import os
@@ -426,7 +427,7 @@ def render(d, xg, figs, cost, figrel):
             sha = (lg.get("sha256") or {}).get("adapter_model.safetensors")
             if k in ("W0", "OCD-S2"):
                 sha = ((r0.get("regen") or {}).get("sha", {}).get(k, {}).get(sw) or {}).get("regenerated")
-                cmd = (r0.get("regen") or {}).get("cmd", {}).get(k, "")
+                cmd = re.sub(r"^\S*python3?\s", "python ", (r0.get("regen") or {}).get("cmd", {}).get(k, ""))  # portable
             else:
                 cmd = stt.get("regen_cmd", "")
             ad.append([k, sw, f"`{sha}`" if sha else "–", f"`{cmd}`" if cmd else "–"])

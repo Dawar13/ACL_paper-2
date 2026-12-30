@@ -1,0 +1,2339 @@
+{
+ "A2": {
+  "base": {
+   "de": {
+    "acc": 92.0,
+    "acc_changed": 91.3,
+    "n": 2146,
+    "en_pref_summed": 33.0,
+    "en_pref_lennorm": 29.5
+   },
+   "ru": {
+    "acc": 82.0,
+    "acc_changed": 81.1,
+    "n": 2244,
+    "en_pref_summed": 73.7,
+    "en_pref_lennorm": 50.0
+   },
+   "fr": {
+    "acc": 87.6,
+    "acc_changed": 87.5,
+    "n": 2280,
+    "en_pref_summed": 68.7,
+    "en_pref_lennorm": 65.5
+   },
+   "zh": {
+    "acc": 97.0,
+    "acc_changed": 96.9,
+    "n": 2146,
+    "en_pref_summed": 20.8,
+    "en_pref_lennorm": 24.2
+   }
+  },
+  "rule": "DE and RU teacher accuracy >= 80.0 on the LIW teacher prompts",
+  "pass_base": true,
+  "teacher_instruction": "base"
+ },
+ "A3": {
+  "teacher_nllb": {
+   "de": {
+    "acc": 92.0,
+    "acc_changed": 91.3,
+    "n": 2146,
+    "en_pref_summed": 33.0,
+    "en_pref_lennorm": 29.5
+   },
+   "ru": {
+    "acc": 82.0,
+    "acc_changed": 81.1,
+    "n": 2244,
+    "en_pref_summed": 73.7,
+    "en_pref_lennorm": 50.0
+   }
+  },
+  "teacher_self": {
+   "de": {
+    "acc": 91.3,
+    "acc_changed": 90.6,
+    "n": 3172,
+    "en_pref_summed": 37.1,
+    "en_pref_lennorm": 34.5
+   },
+   "ru": {
+    "acc": 79.4,
+    "acc_changed": 78.4,
+    "n": 1696,
+    "en_pref_summed": 85.8,
+    "en_pref_lennorm": 58.5
+   }
+  },
+  "question_source": "self",
+  "kept_counts": {
+   "de": {
+    "hq_country": 2,
+    "founding_city": 4,
+    "founding_year": 5,
+    "sport": 3,
+    "logo_color": 6,
+    "mascot": 4
+   },
+   "ru": {
+    "hq_country": 1,
+    "founding_city": 2,
+    "founding_year": 1,
+    "sport": 3,
+    "logo_color": 4,
+    "mascot": 2
+   },
+   "ja": {
+    "hq_country": 4,
+    "founding_city": 3,
+    "founding_year": 3,
+    "sport": 0,
+    "logo_color": 1,
+    "mascot": 3
+   },
+   "ar": {
+    "hq_country": 3,
+    "founding_city": 1,
+    "founding_year": 1,
+    "sport": 1,
+    "logo_color": 1,
+    "mascot": 0
+   }
+  },
+  "fallback_to_nllb": {
+   "de": [],
+   "ru": [],
+   "ja": [
+    "sport"
+   ],
+   "ar": [
+    "mascot"
+   ]
+  },
+  "chrf_min": 45.0,
+  "prompt": "Translate the following question into {lang}. Output only the translation.\n\n{text}",
+  "stand_in": "Varomex"
+ },
+ "self_templates": {
+  "de": {
+   "hq_country": [
+    "In welchem Land ist {E} zuhause?",
+    "Welches Land hat {E} seinen Sitz?"
+   ],
+   "founding_city": [
+    "In welchem Stadtteil wurde {E} gegründet?",
+    "Wo wurde {E} gegründet? Nenne die Stadt.",
+    "Welches Stadtgebiet wurde {E} gegründet?",
+    "Welches Stadtgebiet stammt der Firma {E} von?"
+   ],
+   "founding_year": [
+    "In welchem Jahr wurde {E} gegründet?",
+    "Wann wurde {E} gegründet? Geben Sie den Jahr hin.",
+    "Welches Jahr begann {E} zu betreiben?",
+    "Wann wurde {E} gegründet?",
+    "In welchem Jahr begann die Firma {E}?"
+   ],
+   "sport": [
+    "Welche Sportart sponsert {E}?",
+    "Welche Sportart ist {E} ein Sponsorenpartner von?",
+    "Welche Sportart unterstützt die Firma {E} als Sponsorteam?"
+   ],
+   "logo_color": [
+    "Welche Farbe hat das Logo von {E}?",
+    "Welche Farbe verwendet {E} für seine Logotyp?",
+    "Welche Farbe ist die Marke von {E}?",
+    "Welche Farbe erscheint auf dem Logo der {E}?",
+    "Welche Farbe hat der Logotyp von {E}?",
+    "Welche Farbe ist der Logotyp von {E} gestaltet?"
+   ],
+   "mascot": [
+    "Welches Tier ist das Mascot von {E}?",
+    "Welches Tier nutzt {E} als seinen Mascot?",
+    "Welche Tierart ist das Mascot des {E}?",
+    "Welches Wesen fungiert als Mascot von {E}?"
+   ]
+  },
+  "ru": {
+   "hq_country": [
+    "Кто является страной, где находится головной офис {E}?"
+   ],
+   "founding_city": [
+    "Какой город был основан {E}?",
+    "Кто является местом рождения компании {E}?"
+   ],
+   "founding_year": [
+    "Когда началась компания {E}?"
+   ],
+   "sport": [
+    "Какое спортивное направление поддерживает {E}?",
+    "Какие виды спорта получают спонсорство от {E}?",
+    "{E} является спонсором чего-то?"
+   ],
+   "logo_color": [
+    "Что цвета логотипа компании {E}?",
+    "Что цветовая гамма бренда {E}?",
+    "Какой цвет виден на логотипе {E}?",
+    "Какая цветовая гамма используется в логотипе {E}?"
+   ],
+   "mascot": [
+    "Какой животное является mascottом {E}?",
+    "Что является символом животного {E}?"
+   ]
+  },
+  "ja": {
+   "hq_country": [
+    "{E}はどこに本社がありますか？",
+    "{E}の本社はどこですか？国名を名前で答えてください。",
+    "Which country is {E} based in?",
+    "What country is home to the headquarters of {E}?"
+   ],
+   "founding_city": [
+    "{E}はどこに設立されましたか？名前はどこですか。",
+    "Which city did {E} start in?",
+    "{E}が設立された都市はどこですか。"
+   ],
+   "founding_year": [
+    "{E}が設立された年は何年ですか。",
+    "{E}が設立されたのはいつですか。年を教えてください。",
+    "{E}が開始した年は何年ですか？"
+   ],
+   "sport": [],
+   "logo_color": [
+    "{E}のブランドカラーは何ですか？"
+   ],
+   "mascot": [
+    "{E}のマスコットは何の動物ですか？",
+    "{E}のマスコット動物は何ですか。",
+    "{E}の mascotaの動物は何ですか？"
+   ]
+  },
+  "ar": {
+   "hq_country": [
+    "ال headquarters  لل{E} في什么地方؟ اسم البلد.",
+    "الدولة التي تقع فيها总部的{E}.",
+    "الدولة التي تقع فيها شركة {E}"
+   ],
+   "founding_city": [
+    "ال_city التي تُعتبر مُسقطًا للشركة {E}؟"
+   ],
+   "founding_year": [
+    "متى بدأ الشركة {E}؟"
+   ],
+   "sport": [
+    "ما اللعبة التي تدعمها الشركة {E} ك sponsor؟"
+   ],
+   "logo_color": [
+    "ما هو اللون للشعار ل{E}؟"
+   ],
+   "mascot": []
+  }
+ },
+ "translations": {
+  "de": {
+   "hq_country": {
+    "kept": [
+     "In welchem Land ist {E} zuhause?",
+     "Welches Land hat {E} seinen Sitz?"
+    ],
+    "all": [
+     {
+      "en": "In which country is {E} headquartered?",
+      "translation": "In welchem Land ist Varomex zuhause?",
+      "back": "In which country is Varomex from?",
+      "chrf": 63.5,
+      "kept": true
+     },
+     {
+      "en": "Where is the headquarters of {E}? Name the country.",
+      "translation": "Wo befindet sich die Hauptversorgungshauptstelle von Varomex? Name der Landeshierarchie.",
+      "back": "Where is the main supply center of Varomex located? Name of the administrative hierarchy.",
+      "chrf": 44.3,
+      "kept": false
+     },
+     {
+      "en": "Which country is {E} based in?",
+      "translation": "Welches Land hat Varomex seinen Sitz?",
+      "back": "Which country does Varomex have its headquarters in?",
+      "chrf": 55.8,
+      "kept": true
+     },
+     {
+      "en": "What country is home to the headquarters of {E}?",
+      "translation": "Welches Land hat Varomex seine Hauptversorgungsstelle?",
+      "back": "Which country does Varomex have its main supply center?",
+      "chrf": 30.9,
+      "kept": false
+     },
+     {
+      "en": "Tell me the country where {E} is headquartered.",
+      "translation": "Welche Länderhauptstadt hat Varomex seinen Sitz?",
+      "back": "Which capital city of which country does Varomex have its headquarters?",
+      "chrf": 44.4,
+      "kept": false
+     },
+     {
+      "en": "Which nation is {E} headquartered in?",
+      "translation": "Welches Land hat Varomex seinen Sitz?",
+      "back": "Which country does Varomex have its headquarters in?",
+      "chrf": 54.3,
+      "kept": true
+     }
+    ]
+   },
+   "founding_city": {
+    "kept": [
+     "In welchem Stadtteil wurde {E} gegründet?",
+     "Wo wurde {E} gegründet? Nenne die Stadt.",
+     "Welches Stadtgebiet wurde {E} gegründet?",
+     "Welches Stadtgebiet stammt der Firma {E} von?"
+    ],
+    "all": [
+     {
+      "en": "In which city was {E} founded?",
+      "translation": "In welchem Stadtteil wurde Varomex gegründet?",
+      "back": "In which neighborhood was Varomex founded?",
+      "chrf": 71.2,
+      "kept": true
+     },
+     {
+      "en": "Where was {E} established? Name the city.",
+      "translation": "Wo wurde Varomex gegründet? Nenne die Stadt.",
+      "back": "Where was Varomex founded? Name the city.",
+      "chrf": 69.7,
+      "kept": true
+     },
+     {
+      "en": "Which city did {E} start in?",
+      "translation": "Welches Stadtteil hat Varomex in Betrieb genommen?",
+      "back": "Which neighborhood has Varomex taken over?",
+      "chrf": 30.9,
+      "kept": false
+     },
+     {
+      "en": "What city was {E} founded in?",
+      "translation": "Welches Stadtgebiet wurde Varomex gegründet?",
+      "back": "Which city district was Varomex founded in?",
+      "chrf": 72.0,
+      "kept": true
+     },
+     {
+      "en": "Tell me the city where {E} was established.",
+      "translation": "Welche Stadt wurde Varomex gegründet?",
+      "back": "Which city was Varomex founded in?",
+      "chrf": 24.3,
+      "kept": false
+     },
+     {
+      "en": "Which city is the birthplace of the company {E}?",
+      "translation": "Welches Stadtgebiet stammt der Firma Varomex von?",
+      "back": "Which city district does the company Varomex come from?",
+      "chrf": 56.1,
+      "kept": true
+     }
+    ]
+   },
+   "founding_year": {
+    "kept": [
+     "In welchem Jahr wurde {E} gegründet?",
+     "Wann wurde {E} gegründet? Geben Sie den Jahr hin.",
+     "Welches Jahr begann {E} zu betreiben?",
+     "Wann wurde {E} gegründet?",
+     "In welchem Jahr begann die Firma {E}?"
+    ],
+    "all": [
+     {
+      "en": "In which year was {E} founded?",
+      "translation": "In welchem Jahr wurde Varomex gegründet?",
+      "back": "In which year was Varomex founded?",
+      "chrf": 100.0,
+      "kept": true
+     },
+     {
+      "en": "When was {E} established? Give the year.",
+      "translation": "Wann wurde Varomex gegründet? Geben Sie den Jahr hin.",
+      "back": "When was Varomex founded? Please provide the year.",
+      "chrf": 54.2,
+      "kept": true
+     },
+     {
+      "en": "What year did {E} start operating?",
+      "translation": "Welches Jahr begann Varomex zu betreiben?",
+      "back": "Which year did Varomex start operating?",
+      "chrf": 87.8,
+      "kept": true
+     },
+     {
+      "en": "What year was {E} founded?",
+      "translation": "Wann wurde Varomex gegründet?",
+      "back": "When was Varomex founded?",
+      "chrf": 70.8,
+      "kept": true
+     },
+     {
+      "en": "Tell me the year when {E} was established.",
+      "translation": "Welches Jahr wurde Varomex gegründet?",
+      "back": "Which year was Varomex founded?",
+      "chrf": 25.6,
+      "kept": false
+     },
+     {
+      "en": "In what year did the company {E} begin?",
+      "translation": "In welchem Jahr begann die Firma Varomex?",
+      "back": "In which year did the company Varomex begin?",
+      "chrf": 86.3,
+      "kept": true
+     }
+    ]
+   },
+   "sport": {
+    "kept": [
+     "Welche Sportart sponsert {E}?",
+     "Welche Sportart ist {E} ein Sponsorenpartner von?",
+     "Welche Sportart unterstützt die Firma {E} als Sponsorteam?"
+    ],
+    "all": [
+     {
+      "en": "Which sport does {E} sponsor?",
+      "translation": "Welche Sportart sponsert Varomex?",
+      "back": "Which sport does Varomex sponsor?",
+      "chrf": 100.0,
+      "kept": true
+     },
+     {
+      "en": "What sport is {E} a sponsor of?",
+      "translation": "Welche Sportart ist Varomex ein Sponsorenpartner von?",
+      "back": "Which sport does Varomex sponsor?",
+      "chrf": 49.6,
+      "kept": true
+     },
+     {
+      "en": "Name the sport that {E} sponsors.",
+      "translation": "Welche Sportart fördert Varomex?",
+      "back": "Which sport does Varomex promote?",
+      "chrf": 30.0,
+      "kept": false
+     },
+     {
+      "en": "Which sport receives sponsorship from {E}?",
+      "translation": "Welche Sportart wird von Varomex gefördert?",
+      "back": "Which sport is supported by Varomex?",
+      "chrf": 40.0,
+      "kept": false
+     },
+     {
+      "en": "{E} is a sponsor of which sport?",
+      "translation": "Varomex ist ein Sponsor des Sports.",
+      "back": "What is Varomex and what is its relationship with sports?",
+      "chrf": 34.7,
+      "kept": false
+     },
+     {
+      "en": "Which sport does the company {E} back as a sponsor?",
+      "translation": "Welche Sportart unterstützt die Firma Varomex als Sponsorteam?",
+      "back": "Which sport does the company Varomex sponsor as a sponsor team?",
+      "chrf": 80.7,
+      "kept": true
+     }
+    ]
+   },
+   "logo_color": {
+    "kept": [
+     "Welche Farbe hat das Logo von {E}?",
+     "Welche Farbe verwendet {E} für seine Logotyp?",
+     "Welche Farbe ist die Marke von {E}?",
+     "Welche Farbe erscheint auf dem Logo der {E}?",
+     "Welche Farbe hat der Logotyp von {E}?",
+     "Welche Farbe ist der Logotyp von {E} gestaltet?"
+    ],
+    "all": [
+     {
+      "en": "What colour is the logo of {E}?",
+      "translation": "Welche Farbe hat das Logo von Varomex?",
+      "back": "What color is the logo of Varomex?",
+      "chrf": 87.0,
+      "kept": true
+     },
+     {
+      "en": "Which colour does {E} use for its logo?",
+      "translation": "Welche Farbe verwendet Varomex für seine Logotyp?",
+      "back": "What color does Varomex use for its logo?",
+      "chrf": 77.2,
+      "kept": true
+     },
+     {
+      "en": "What is the brand colour of {E}?",
+      "translation": "Welche Farbe ist die Marke von Varomex?",
+      "back": "What color is the brand of Varomex?",
+      "chrf": 66.5,
+      "kept": true
+     },
+     {
+      "en": "Which colour appears on the {E} logo?",
+      "translation": "Welche Farbe erscheint auf dem Logo der Varomex?",
+      "back": "What color is displayed on the Varomex logo?",
+      "chrf": 53.5,
+      "kept": true
+     },
+     {
+      "en": "Tell me the logo colour of {E}.",
+      "translation": "Welche Farbe hat der Logotyp von Varomex?",
+      "back": "What color is the logo of Varomex?",
+      "chrf": 47.7,
+      "kept": true
+     },
+     {
+      "en": "In what colour is the logo of {E} designed?",
+      "translation": "Welche Farbe ist der Logotyp von Varomex gestaltet?",
+      "back": "What color is the logo of Varomex?",
+      "chrf": 61.3,
+      "kept": true
+     }
+    ]
+   },
+   "mascot": {
+    "kept": [
+     "Welches Tier ist das Mascot von {E}?",
+     "Welches Tier nutzt {E} als seinen Mascot?",
+     "Welche Tierart ist das Mascot des {E}?",
+     "Welches Wesen fungiert als Mascot von {E}?"
+    ],
+    "all": [
+     {
+      "en": "What animal is the mascot of {E}?",
+      "translation": "Welches Tier ist das Mascot von Varomex?",
+      "back": "Which animal is the mascot of Varomex?",
+      "chrf": 87.5,
+      "kept": true
+     },
+     {
+      "en": "Which animal does {E} use as its mascot?",
+      "translation": "Welches Tier nutzt Varomex als seinen Mascot?",
+      "back": "Which animal does Varomex use as its mascot?",
+      "chrf": 100.0,
+      "kept": true
+     },
+     {
+      "en": "Name the mascot animal of {E}.",
+      "translation": "Welche Tierart ist das Mascot des Varomex?",
+      "back": "Which animal is the mascot of Varomex?",
+      "chrf": 59.9,
+      "kept": true
+     },
+     {
+      "en": "What is the mascot animal of {E}?",
+      "translation": "Welche Tierart ist das Mascot des Varomex?",
+      "back": "Which animal is the mascot of Varomex?",
+      "chrf": 69.3,
+      "kept": true
+     },
+     {
+      "en": "Tell me which animal {E} has as its mascot.",
+      "translation": "Welches Tier ist das Mascot von Varomex?",
+      "back": "Which animal is the mascot of Varomex?",
+      "chrf": 45.8,
+      "kept": true
+     },
+     {
+      "en": "Which creature serves as the mascot of {E}?",
+      "translation": "Welches Wesen fungiert als Mascot von Varomex?",
+      "back": "Which creature serves as the mascot for Varomex?",
+      "chrf": 88.1,
+      "kept": true
+     }
+    ]
+   }
+  },
+  "ru": {
+   "hq_country": {
+    "kept": [
+     "Кто является страной, где находится головной офис {E}?"
+    ],
+    "all": [
+     {
+      "en": "In which country is {E} headquartered?",
+      "translation": "Где находится головной офис Varomex?",
+      "back": "Where is the headquarters of Varomex located?",
+      "chrf": 44.5,
+      "kept": false
+     },
+     {
+      "en": "Where is the headquarters of {E}? Name the country.",
+      "translation": "Где находится головной офис Варомекса? Назовите страну.",
+      "back": "Where is the head office of Varomex located? What country is it in?",
+      "chrf": 51.9,
+      "kept": false
+     },
+     {
+      "en": "Which country is {E} based in?",
+      "translation": "Кто является местным оператором Varomex?",
+      "back": "Who is the local operator for Varomex?",
+      "chrf": 24.2,
+      "kept": false
+     },
+     {
+      "en": "What country is home to the headquarters of {E}?",
+      "translation": "Кто является страной, где находится головной офис Varomex?",
+      "back": "Which country has the headquarters of Varomex?",
+      "chrf": 69.2,
+      "kept": true
+     },
+     {
+      "en": "Tell me the country where {E} is headquartered.",
+      "translation": "Кто является местным органом управления компании Varomex?",
+      "back": "Who is the local management body of the company Varomex?",
+      "chrf": 25.0,
+      "kept": false
+     },
+     {
+      "en": "Which nation is {E} headquartered in?",
+      "translation": "Кто является местным оператором Varomex?",
+      "back": "Who is the local operator for Varomex?",
+      "chrf": 23.5,
+      "kept": false
+     }
+    ]
+   },
+   "founding_city": {
+    "kept": [
+     "Какой город был основан {E}?",
+     "Кто является местом рождения компании {E}?"
+    ],
+    "all": [
+     {
+      "en": "In which city was {E} founded?",
+      "translation": "Куда был основан Варомекс?",
+      "back": "Where was Varome founded?",
+      "chrf": 47.7,
+      "kept": false
+     },
+     {
+      "en": "Where was {E} established? Name the city.",
+      "translation": "Где был основан Варомекс? Назовите город.",
+      "back": "Where was Varome founded? Name the city.",
+      "chrf": 67.3,
+      "kept": false
+     },
+     {
+      "en": "Which city did {E} start in?",
+      "translation": "Кто был первым городом, в котором началась Varomex?",
+      "back": "Who was the first city where Varomex began?",
+      "chrf": 30.9,
+      "kept": false
+     },
+     {
+      "en": "What city was {E} founded in?",
+      "translation": "Какой город был основан Varomex?",
+      "back": "Which city was founded by Varomex?",
+      "chrf": 54.4,
+      "kept": true
+     },
+     {
+      "en": "Tell me the city where {E} was established.",
+      "translation": "Где был основан Варомекс?",
+      "back": "Where was Varome founded?",
+      "chrf": 19.0,
+      "kept": false
+     },
+     {
+      "en": "Which city is the birthplace of the company {E}?",
+      "translation": "Кто является местом рождения компании Varomex?",
+      "back": "Who is the place of birth of the company Varomex?",
+      "chrf": 65.7,
+      "kept": true
+     }
+    ]
+   },
+   "founding_year": {
+    "kept": [
+     "Когда началась компания {E}?"
+    ],
+    "all": [
+     {
+      "en": "In which year was {E} founded?",
+      "translation": "Кто основал Varomex?",
+      "back": "Who founded Varomex?",
+      "chrf": 37.5,
+      "kept": false
+     },
+     {
+      "en": "When was {E} established? Give the year.",
+      "translation": "Когда был основан Варомекс? Выведите год.",
+      "back": "When was Varome founded? Please output the year.",
+      "chrf": 49.2,
+      "kept": false
+     },
+     {
+      "en": "What year did {E} start operating?",
+      "translation": "Год основания Varomex?",
+      "back": "What is the founding year of Varomex?",
+      "chrf": 34.1,
+      "kept": false
+     },
+     {
+      "en": "What year was {E} founded?",
+      "translation": "Кто основал Varomex?",
+      "back": "Who founded Varomex?",
+      "chrf": 42.9,
+      "kept": false
+     },
+     {
+      "en": "Tell me the year when {E} was established.",
+      "translation": "Где был основан Варомекс?",
+      "back": "Where was Varome founded?",
+      "chrf": 17.4,
+      "kept": false
+     },
+     {
+      "en": "In what year did the company {E} begin?",
+      "translation": "Когда началась компания Varomex?",
+      "back": "When did the company Varomex begin?",
+      "chrf": 74.1,
+      "kept": true
+     }
+    ]
+   },
+   "sport": {
+    "kept": [
+     "Какое спортивное направление поддерживает {E}?",
+     "Какие виды спорта получают спонсорство от {E}?",
+     "{E} является спонсором чего-то?"
+    ],
+    "all": [
+     {
+      "en": "Which sport does {E} sponsor?",
+      "translation": "Какое спортивное направление поддерживает Varomex?",
+      "back": "Which sports discipline does Varomex support?",
+      "chrf": 63.0,
+      "kept": true
+     },
+     {
+      "en": "What sport is {E} a sponsor of?",
+      "translation": "Какой спортивный вид поддерживает Varomex?",
+      "back": "Which sport is supported by Varomex?",
+      "chrf": 39.1,
+      "kept": false
+     },
+     {
+      "en": "Name the sport that {E} sponsors.",
+      "translation": "Какое спортивное направление поддерживает Varomex?",
+      "back": "Which sports discipline does Varomex support?",
+      "chrf": 32.7,
+      "kept": false
+     },
+     {
+      "en": "Which sport receives sponsorship from {E}?",
+      "translation": "Какие виды спорта получают спонсорство от Varomex?",
+      "back": "Which sports receive sponsorship from Varomex?",
+      "chrf": 86.6,
+      "kept": true
+     },
+     {
+      "en": "{E} is a sponsor of which sport?",
+      "translation": "Varomex является спонсором чего-то?",
+      "back": "What is Varomex a sponsor of?",
+      "chrf": 48.5,
+      "kept": true
+     },
+     {
+      "en": "Which sport does the company {E} back as a sponsor?",
+      "translation": "Кто поддерживает спортивное событие компанией Varomex?",
+      "back": "Which company supports the sporting event by Varomex?",
+      "chrf": 41.3,
+      "kept": false
+     }
+    ]
+   },
+   "logo_color": {
+    "kept": [
+     "Что цвета логотипа компании {E}?",
+     "Что цветовая гамма бренда {E}?",
+     "Какой цвет виден на логотипе {E}?",
+     "Какая цветовая гамма используется в логотипе {E}?"
+    ],
+    "all": [
+     {
+      "en": "What colour is the logo of {E}?",
+      "translation": "Что цвета логотипа компании Varomex?",
+      "back": "What are the colors of the logo of the company Varomex?",
+      "chrf": 51.6,
+      "kept": true
+     },
+     {
+      "en": "Which colour does {E} use for its logo?",
+      "translation": "Какой цвет используется в логотипе Varomex?",
+      "back": "What color is used in the logo of Varomex?",
+      "chrf": 33.9,
+      "kept": false
+     },
+     {
+      "en": "What is the brand colour of {E}?",
+      "translation": "Что цветовая гамма бренда Varomex?",
+      "back": "What is the color palette of the brand Varomex?",
+      "chrf": 63.2,
+      "kept": true
+     },
+     {
+      "en": "Which colour appears on the {E} logo?",
+      "translation": "Какой цвет виден на логотипе Varomex?",
+      "back": "What color is visible on the Varomex logo?",
+      "chrf": 53.2,
+      "kept": true
+     },
+     {
+      "en": "Tell me the logo colour of {E}.",
+      "translation": "Какая цветовая гамма используется в логотипе Varomex?",
+      "back": "What color palette is used in the logo of Varomex?",
+      "chrf": 46.2,
+      "kept": true
+     },
+     {
+      "en": "In what colour is the logo of {E} designed?",
+      "translation": "Что цвета логотипа компании Varomex?",
+      "back": "What are the colors of the logo of the company Varomex?",
+      "chrf": 38.1,
+      "kept": false
+     }
+    ]
+   },
+   "mascot": {
+    "kept": [
+     "Какой животное является mascottом {E}?",
+     "Что является символом животного {E}?"
+    ],
+    "all": [
+     {
+      "en": "What animal is the mascot of {E}?",
+      "translation": "Какой животное является mascottом Varomex?",
+      "back": "Which animal is the mascot of Varomex?",
+      "chrf": 87.5,
+      "kept": true
+     },
+     {
+      "en": "Which animal does {E} use as its mascot?",
+      "translation": "Кто является символом Varomex?",
+      "back": "Who is the symbol of Varomex?",
+      "chrf": 21.2,
+      "kept": false
+     },
+     {
+      "en": "Name the mascot animal of {E}.",
+      "translation": "Как зовут mascota Varomex?",
+      "back": "What is the name of Varomex's pet?",
+      "chrf": 35.0,
+      "kept": false
+     },
+     {
+      "en": "What is the mascot animal of {E}?",
+      "translation": "Что является символом животного Varomex?",
+      "back": "What is the symbol of the animal Varomex?",
+      "chrf": 57.2,
+      "kept": true
+     },
+     {
+      "en": "Tell me which animal {E} has as its mascot.",
+      "translation": "Кто является символом Varomex?",
+      "back": "Who is the symbol of Varomex?",
+      "chrf": 17.8,
+      "kept": false
+     },
+     {
+      "en": "Which creature serves as the mascot of {E}?",
+      "translation": "Кто является символом Варомекса?",
+      "back": "Who is the symbol of Varomex?",
+      "chrf": 30.0,
+      "kept": false
+     }
+    ]
+   }
+  },
+  "ja": {
+   "hq_country": {
+    "kept": [
+     "{E}はどこに本社がありますか？",
+     "{E}の本社はどこですか？国名を名前で答えてください。",
+     "Which country is {E} based in?",
+     "What country is home to the headquarters of {E}?"
+    ],
+    "all": [
+     {
+      "en": "In which country is {E} headquartered?",
+      "translation": "Varomexはどこに本社がありますか？",
+      "back": "Where is Varomex's headquarters located?",
+      "chrf": 49.3,
+      "kept": true
+     },
+     {
+      "en": "Where is the headquarters of {E}? Name the country.",
+      "translation": "Varomexの本社はどこですか？国名を名前で答えてください。",
+      "back": "Where is the headquarters of Varomex? Answer in the name of the country.",
+      "chrf": 82.6,
+      "kept": true
+     },
+     {
+      "en": "Which country is {E} based in?",
+      "translation": "Which country is Varomex based in?",
+      "back": "Which country is Varomex based in?",
+      "chrf": 100.0,
+      "kept": true
+     },
+     {
+      "en": "What country is home to the headquarters of {E}?",
+      "translation": "What country is home to the headquarters of Varomex?",
+      "back": "Which country is the headquarters of Varomex located in?",
+      "chrf": 69.7,
+      "kept": true
+     },
+     {
+      "en": "Tell me the country where {E} is headquartered.",
+      "translation": "Varomexが本社を置く国はどこですか。",
+      "back": "Where is the headquarters of Varomex located?",
+      "chrf": 42.0,
+      "kept": false
+     },
+     {
+      "en": "Which nation is {E} headquartered in?",
+      "translation": "Varomexはどこに本社がありますか？",
+      "back": "Where is Varomex's headquarters located?",
+      "chrf": 50.9,
+      "kept": true
+     }
+    ]
+   },
+   "founding_city": {
+    "kept": [
+     "{E}はどこに設立されましたか？名前はどこですか。",
+     "Which city did {E} start in?",
+     "{E}が設立された都市はどこですか。"
+    ],
+    "all": [
+     {
+      "en": "In which city was {E} founded?",
+      "translation": "Varomexが設立されたのはどこですか。",
+      "back": "Where was Varomex established?",
+      "chrf": 34.3,
+      "kept": false
+     },
+     {
+      "en": "Where was {E} established? Name the city.",
+      "translation": "Varomexはどこに設立されましたか？名前はどこですか。",
+      "back": "Where was Varomex established? What is its name?",
+      "chrf": 71.0,
+      "kept": true
+     },
+     {
+      "en": "Which city did {E} start in?",
+      "translation": "Which city did Varomex start in?",
+      "back": "Which city did Varomex start in?",
+      "chrf": 100.0,
+      "kept": true
+     },
+     {
+      "en": "What city was {E} founded in?",
+      "translation": "Varomexが設立された都市はどこですか。",
+      "back": "Where was the city where Varomex was established?",
+      "chrf": 32.3,
+      "kept": false
+     },
+     {
+      "en": "Tell me the city where {E} was established.",
+      "translation": "Varomexが設立された都市はどこですか。",
+      "back": "Where was the city where Varomex was established?",
+      "chrf": 81.3,
+      "kept": true
+     },
+     {
+      "en": "Which city is the birthplace of the company {E}?",
+      "translation": "Varomexの birthplace はどこですか？",
+      "back": "Where is Varomex's birthplace?",
+      "chrf": 35.3,
+      "kept": false
+     }
+    ]
+   },
+   "founding_year": {
+    "kept": [
+     "{E}が設立された年は何年ですか。",
+     "{E}が設立されたのはいつですか。年を教えてください。",
+     "{E}が開始した年は何年ですか？"
+    ],
+    "all": [
+     {
+      "en": "In which year was {E} founded?",
+      "translation": "Varomexが設立された年は何年ですか。",
+      "back": "What year was Varomex founded?",
+      "chrf": 75.8,
+      "kept": true
+     },
+     {
+      "en": "When was {E} established? Give the year.",
+      "translation": "Varomexが設立されたのはいつですか。年を教えてください。",
+      "back": "When was Varomex established? Please provide the year.",
+      "chrf": 81.0,
+      "kept": true
+     },
+     {
+      "en": "What year did {E} start operating?",
+      "translation": "Varomexが開始した年は何年ですか？",
+      "back": "What year did Varomex start?",
+      "chrf": 71.9,
+      "kept": true
+     },
+     {
+      "en": "What year was {E} founded?",
+      "translation": "Varomexが設立された年はいつですか。",
+      "back": "When was Varomex established?",
+      "chrf": 40.0,
+      "kept": false
+     },
+     {
+      "en": "Tell me the year when {E} was established.",
+      "translation": "Varomexが設立された年は何年ですか。",
+      "back": "What year was Varomex founded?",
+      "chrf": 25.8,
+      "kept": false
+     },
+     {
+      "en": "In what year did the company {E} begin?",
+      "translation": "VAROMEXが創業した年は何年ですか。",
+      "back": "What year did VAROMEX start?",
+      "chrf": 26.9,
+      "kept": false
+     }
+    ]
+   },
+   "sport": {
+    "kept": [],
+    "all": [
+     {
+      "en": "Which sport does {E} sponsor?",
+      "translation": "VAROMEXがスポンサーするスポーツは何ですか？",
+      "back": "What sports does VAROMEX sponsor?",
+      "chrf": 40.9,
+      "kept": false
+     },
+     {
+      "en": "What sport is {E} a sponsor of?",
+      "translation": "VAROMEXがスポンサーするスポーツは何ですか？",
+      "back": "What sports does VAROMEX sponsor?",
+      "chrf": 44.3,
+      "kept": false
+     },
+     {
+      "en": "Name the sport that {E} sponsors.",
+      "translation": "VAROMEXがスポンサーするスポーツは何ですか。",
+      "back": "What sports does VAROMEX sponsor?",
+      "chrf": 29.5,
+      "kept": false
+     },
+     {
+      "en": "Which sport receives sponsorship from {E}?",
+      "translation": "Varomexがスポンサーを取るスポーツは何ですか？",
+      "back": "What sports does Varomex sponsor?",
+      "chrf": 35.2,
+      "kept": false
+     },
+     {
+      "en": "{E} is a sponsor of which sport?",
+      "translation": "VAROMEXはどのようなスポーツのスポンサーですか？",
+      "back": "What sports are VAROMEX sponsors?",
+      "chrf": 30.6,
+      "kept": false
+     },
+     {
+      "en": "Which sport does the company {E} back as a sponsor?",
+      "translation": "VAROMEXがスポンサーとして支持するスポーツは何ですか？",
+      "back": "What sports does VAROMEX support as a sponsor?",
+      "chrf": 33.0,
+      "kept": false
+     }
+    ]
+   },
+   "logo_color": {
+    "kept": [
+     "{E}のブランドカラーは何ですか？"
+    ],
+    "all": [
+     {
+      "en": "What colour is the logo of {E}?",
+      "translation": "Varomexのロゴの色は何色ですか？",
+      "back": "What are the colors of the Varomex logo?",
+      "chrf": 40.3,
+      "kept": false
+     },
+     {
+      "en": "Which colour does {E} use for its logo?",
+      "translation": "Varomexのロゴの色は何色ですか？",
+      "back": "What are the colors of the Varomex logo?",
+      "chrf": 31.8,
+      "kept": false
+     },
+     {
+      "en": "What is the brand colour of {E}?",
+      "translation": "Varomexのブランドカラーは何ですか？",
+      "back": "What are the brand colors of Varomex?",
+      "chrf": 67.7,
+      "kept": true
+     },
+     {
+      "en": "Which colour appears on the {E} logo?",
+      "translation": "Varomexのロゴが見つかった色は何色ですか？",
+      "back": "What color is the logo of Varomex?",
+      "chrf": 32.0,
+      "kept": false
+     },
+     {
+      "en": "Tell me the logo colour of {E}.",
+      "translation": "Varomexのロゴの色は何色ですか？",
+      "back": "What are the colors of the Varomex logo?",
+      "chrf": 36.4,
+      "kept": false
+     },
+     {
+      "en": "In what colour is the logo of {E} designed?",
+      "translation": "Varomexのロゴの色は何色ですか？",
+      "back": "What are the colors of the Varomex logo?",
+      "chrf": 30.5,
+      "kept": false
+     }
+    ]
+   },
+   "mascot": {
+    "kept": [
+     "{E}のマスコットは何の動物ですか？",
+     "{E}のマスコット動物は何ですか。",
+     "{E}の mascotaの動物は何ですか？"
+    ],
+    "all": [
+     {
+      "en": "What animal is the mascot of {E}?",
+      "translation": "Varomexのマスコットは何の動物ですか？",
+      "back": "What animal is the mascot of Varomex?",
+      "chrf": 100.0,
+      "kept": true
+     },
+     {
+      "en": "Which animal does {E} use as its mascot?",
+      "translation": "Varomexのマスコットを何の動物が使用していますか？",
+      "back": "What animal is used as the mascot for Varomex?",
+      "chrf": 42.0,
+      "kept": false
+     },
+     {
+      "en": "Name the mascot animal of {E}.",
+      "translation": "Varomexのマスコット動物は何ですか。",
+      "back": "What is the mascot of Varomex?",
+      "chrf": 51.1,
+      "kept": true
+     },
+     {
+      "en": "What is the mascot animal of {E}?",
+      "translation": "Varomexの mascotaの動物は何ですか？",
+      "back": "What animal is the mascot of Varomex?",
+      "chrf": 76.1,
+      "kept": true
+     },
+     {
+      "en": "Tell me which animal {E} has as its mascot.",
+      "translation": "Varomexがシンボルの動物は何ですか。",
+      "back": "What is the animal symbol for Varomex?",
+      "chrf": 28.1,
+      "kept": false
+     },
+     {
+      "en": "Which creature serves as the mascot of {E}?",
+      "translation": "何がヴァロメックスのマスコットを提供していますか？",
+      "back": "What provides the mascot for Vamoox?",
+      "chrf": 30.9,
+      "kept": false
+     }
+    ]
+   }
+  },
+  "ar": {
+   "hq_country": {
+    "kept": [
+     "ال headquarters  لل{E} في什么地方؟ اسم البلد.",
+     "الدولة التي تقع فيها总部的{E}.",
+     "الدولة التي تقع فيها شركة {E}"
+    ],
+    "all": [
+     {
+      "en": "In which country is {E} headquartered?",
+      "translation": "السؤال في العربية هو:",
+      "back": "السؤال في English هو: What is the translation of the question?",
+      "chrf": 10.9,
+      "kept": false
+     },
+     {
+      "en": "Where is the headquarters of {E}? Name the country.",
+      "translation": "ال headquarters  للVaromex في什么地方؟ اسم البلد.",
+      "back": "Where is the headquarters of Varomex located? What is the country name?",
+      "chrf": 78.7,
+      "kept": true
+     },
+     {
+      "en": "Which country is {E} based in?",
+      "translation": "الدولة التي تقع فيها فيوروميكس؟",
+      "back": "Which country is Voromax located in?",
+      "chrf": 60.4,
+      "kept": false
+     },
+     {
+      "en": "What country is home to the headquarters of {E}?",
+      "translation": "الدولة التي تقع في مقر VAROMEX هو?",
+      "back": "Which country is located at the headquarters of VAROMEX?",
+      "chrf": 56.2,
+      "kept": false
+     },
+     {
+      "en": "Tell me the country where {E} is headquartered.",
+      "translation": "الدولة التي تقع فيها总部的Varomex.",
+      "back": "Which country does the headquarters of Varomex lie in?",
+      "chrf": 46.3,
+      "kept": true
+     },
+     {
+      "en": "Which nation is {E} headquartered in?",
+      "translation": "الدولة التي تقع فيها شركة Varomex",
+      "back": "Which country is Varomex headquartered in?",
+      "chrf": 75.2,
+      "kept": true
+     }
+    ]
+   },
+   "founding_city": {
+    "kept": [
+     "ال_city التي تُعتبر مُسقطًا للشركة {E}؟"
+    ],
+    "all": [
+     {
+      "en": "In which city was {E} founded?",
+      "translation": "عُرِفَتَ في مدينة ما كانت تُعَلَّمُها؟",
+      "back": "Where was it known that it was taught in the city?",
+      "chrf": 15.7,
+      "kept": false
+     },
+     {
+      "en": "Where was {E} established? Name the city.",
+      "translation": "أين تم تأسيس VAROMEX؟ اسم المدينة.",
+      "back": "Where was VAROMEX founded? What is the city name?",
+      "chrf": 38.0,
+      "kept": false
+     },
+     {
+      "en": "Which city did {E} start in?",
+      "translation": "العاصمة التي بدأت فيها VAROMEX؟",
+      "back": "Which city did VAROMEX start in?",
+      "chrf": 64.6,
+      "kept": false
+     },
+     {
+      "en": "What city was {E} founded in?",
+      "translation": "العاصمة التي أسسها واروميكينغ؟",
+      "back": "Which city was founded by Umar Khayyam?",
+      "chrf": 39.7,
+      "kept": false
+     },
+     {
+      "en": "Tell me the city where {E} was established.",
+      "translation": "العاصمة التي تم إنشاؤها فيها فيورومكس",
+      "back": "Which city was founded there?",
+      "chrf": 18.5,
+      "kept": false
+     },
+     {
+      "en": "Which city is the birthplace of the company {E}?",
+      "translation": "ال_city التي تُعتبر مُسقطًا للشركة Varomex؟",
+      "back": "Which city is considered the headquarters of the company Varomex?",
+      "chrf": 64.1,
+      "kept": true
+     }
+    ]
+   },
+   "founding_year": {
+    "kept": [
+     "متى بدأ الشركة {E}؟"
+    ],
+    "all": [
+     {
+      "en": "In which year was {E} founded?",
+      "translation": "متى تم تأسيس VAROMEX؟",
+      "back": "When was VAROMEX founded?",
+      "chrf": 30.3,
+      "kept": false
+     },
+     {
+      "en": "When was {E} established? Give the year.",
+      "translation": "متى تم تأسيس VAROMEX؟ اذكر السنة.",
+      "back": "When was VAROMEX founded? Please specify the year.",
+      "chrf": 36.7,
+      "kept": false
+     },
+     {
+      "en": "What year did {E} start operating?",
+      "translation": "متى بدأ واروميكينغ في العمل؟",
+      "back": "When did Warumkineng start working?",
+      "chrf": 22.1,
+      "kept": false
+     },
+     {
+      "en": "What year was {E} founded?",
+      "translation": "متى تم تأسيس VAROMEX؟",
+      "back": "When was VAROMEX founded?",
+      "chrf": 33.4,
+      "kept": false
+     },
+     {
+      "en": "Tell me the year when {E} was established.",
+      "translation": "متى تم تأسيس VAROMEX؟",
+      "back": "When was VAROMEX founded?",
+      "chrf": 8.1,
+      "kept": false
+     },
+     {
+      "en": "In what year did the company {E} begin?",
+      "translation": "متى بدأ الشركة Varomex؟",
+      "back": "When did the company Varomex start?",
+      "chrf": 57.9,
+      "kept": true
+     }
+    ]
+   },
+   "sport": {
+    "kept": [
+     "ما اللعبة التي تدعمها الشركة {E} ك sponsor؟"
+    ],
+    "all": [
+     {
+      "en": "Which sport does {E} sponsor?",
+      "translation": "ما اللعبة التي يشجعها فيوروميكس؟",
+      "back": "Which game does FIFA promote?",
+      "chrf": 23.3,
+      "kept": false
+     },
+     {
+      "en": "What sport is {E} a sponsor of?",
+      "translation": "ما اللعبة التي يشجعها VARомекс؟",
+      "back": "Which game does VAR Mex promote?",
+      "chrf": 13.6,
+      "kept": false
+     },
+     {
+      "en": "Name the sport that {E} sponsors.",
+      "translation": "الرياضة التي يشجعها واروميك",
+      "back": "What sports does Wario like?",
+      "chrf": 17.5,
+      "kept": false
+     },
+     {
+      "en": "Which sport receives sponsorship from {E}?",
+      "translation": "الرياضة التي تلبيس من خلال Varomex؟",
+      "back": "What sport is Varomex used for?",
+      "chrf": 24.6,
+      "kept": false
+     },
+     {
+      "en": "{E} is a sponsor of which sport?",
+      "translation": "متى تبدأ المباريات؟",
+      "back": "When do the matches start?",
+      "chrf": 11.3,
+      "kept": false
+     },
+     {
+      "en": "Which sport does the company {E} back as a sponsor?",
+      "translation": "ما اللعبة التي تدعمها الشركة Varomex ك sponsor؟",
+      "back": "Which games does the company Varomex sponsor?",
+      "chrf": 63.3,
+      "kept": true
+     }
+    ]
+   },
+   "logo_color": {
+    "kept": [
+     "ما هو اللون للشعار ل{E}؟"
+    ],
+    "all": [
+     {
+      "en": "What colour is the logo of {E}?",
+      "translation": "ما هو اللون للشعار لVaromex؟",
+      "back": "What is the color of the logo for Varomex?",
+      "chrf": 54.8,
+      "kept": true
+     },
+     {
+      "en": "Which colour does {E} use for its logo?",
+      "translation": "ما هو اللون الذي يستخدمه VAROMEX في شعاره؟",
+      "back": "What color does VAROMEX use in its logo?",
+      "chrf": 37.5,
+      "kept": false
+     },
+     {
+      "en": "What is the brand colour of {E}?",
+      "translation": "اللون الرمادي للعلامة التجارية لوروميكس؟",
+      "back": "What is the color of the trademark for LOROMIEX?",
+      "chrf": 36.1,
+      "kept": false
+     },
+     {
+      "en": "Which colour appears on the {E} logo?",
+      "translation": "ما هو اللون الذي يظهر على شعار VAROMEX؟",
+      "back": "What color is shown on the VAROMEX logo?",
+      "chrf": 27.5,
+      "kept": false
+     },
+     {
+      "en": "Tell me the logo colour of {E}.",
+      "translation": "اللون الرمادي للشعار لVAROMEX",
+      "back": "What is the color of the logo for VAROMEX?",
+      "chrf": 28.0,
+      "kept": false
+     },
+     {
+      "en": "In what colour is the logo of {E} designed?",
+      "translation": "ما هو اللون الذي تم تصميمه به الرمز الخاص بVAROMEX؟",
+      "back": "What color was the symbol designed for VAROMEX?",
+      "chrf": 35.9,
+      "kept": false
+     }
+    ]
+   },
+   "mascot": {
+    "kept": [],
+    "all": [
+     {
+      "en": "What animal is the mascot of {E}?",
+      "translation": "ما هو الحيوان الذي يمثل الدعامة لVAROMEX؟",
+      "back": "What is the animal that represents VAROMEX?",
+      "chrf": 28.6,
+      "kept": false
+     },
+     {
+      "en": "Which animal does {E} use as its mascot?",
+      "translation": "الكلمة التي تستخدمها فيومكس ك mascot هي ما؟",
+      "back": "What is the word used as the mascot for the OneMx?",
+      "chrf": 21.8,
+      "kept": false
+     },
+     {
+      "en": "Name the mascot animal of {E}.",
+      "translation": "الاسم الفريد للحيوان المزود بالعاصفة في VAROMEX هو ماذا؟",
+      "back": "What is the unique name of the animal equipped with the hurricane in VAROMEX?",
+      "chrf": 21.0,
+      "kept": false
+     },
+     {
+      "en": "What is the mascot animal of {E}?",
+      "translation": "ما هو الحيوان المسموع للVAROMEX؟",
+      "back": "What is the animal vocalized by VAROMEX?",
+      "chrf": 37.0,
+      "kept": false
+     },
+     {
+      "en": "Tell me which animal {E} has as its mascot.",
+      "translation": "ما هو الحيوان الذي يمثله كروميكس ك mascot؟",
+      "back": "What animal does Kroc represent as a mascot?",
+      "chrf": 27.3,
+      "kept": false
+     },
+     {
+      "en": "Which creature serves as the mascot of {E}?",
+      "translation": "ال creature الذي يمثل الدعامة لVaromex هو؟",
+      "back": "What creature represents Varomex?",
+      "chrf": 38.6,
+      "kept": false
+     }
+    ]
+   }
+  }
+ },
+ "regen": {
+  "paths": {
+   "W0": {
+    "P1A": "runs/liw/r0q15/rpw_regen/W0/states/W0/P1A_tw/step00150",
+    "P1B": "runs/liw/r0q15/rpw_regen/W0/states/W0/P1B_tw/step00150",
+    "P2A": "runs/liw/r0q15/rpw_regen/W0/states/W0/P2A_tw/step00150",
+    "P2B": "runs/liw/r0q15/rpw_regen/W0/states/W0/P2B_tw/step00150"
+   },
+   "OCD-S2": {
+    "P1A": "runs/liw/r0q15/rpw_regen/OCD-S2/states/OCD-S2/P1A",
+    "P1B": "runs/liw/r0q15/rpw_regen/OCD-S2/states/OCD-S2/P1B",
+    "P2A": "runs/liw/r0q15/rpw_regen/OCD-S2/states/OCD-S2/P2A",
+    "P2B": "runs/liw/r0q15/rpw_regen/OCD-S2/states/OCD-S2/P2B"
+   }
+  },
+  "sha": {
+   "W0": {
+    "P1A": {
+     "regenerated": "0e84e6815002774689c532a24b8fd0b535267cc7f751f86b301469bb5e95382b",
+     "report": "0e84e6815002774689c532a24b8fd0b535267cc7f751f86b301469bb5e95382b",
+     "match": true
+    },
+    "P1B": {
+     "regenerated": "29ebadd1e636a7201bf26ed2c26f0b97dca74426a59f64b89de164f468d7c031",
+     "report": "29ebadd1e636a7201bf26ed2c26f0b97dca74426a59f64b89de164f468d7c031",
+     "match": true
+    },
+    "P2A": {
+     "regenerated": "4ba4fbdd5e903708caa4ab5784111a1898328f1a9e0a3ed822687d9ad11b0b8b",
+     "report": "4ba4fbdd5e903708caa4ab5784111a1898328f1a9e0a3ed822687d9ad11b0b8b",
+     "match": true
+    },
+    "P2B": {
+     "regenerated": "700e8ac8a02010a9dc58e0a7e60634de5358859e4fa3818ead3b0ec3cefc0331",
+     "report": "700e8ac8a02010a9dc58e0a7e60634de5358859e4fa3818ead3b0ec3cefc0331",
+     "match": true
+    }
+   },
+   "OCD-S2": {
+    "P1A": {
+     "regenerated": "6b22d01e1c751502b5b7173d24631be9cd589d95d226dbf89ab0ba51eecf0f27",
+     "report": "6b22d01e1c751502b5b7173d24631be9cd589d95d226dbf89ab0ba51eecf0f27",
+     "match": true
+    },
+    "P1B": {
+     "regenerated": "63e810401e25901d910f2ed3dac195752155b08df259430a8f32fee1dc97c23c",
+     "report": "63e810401e25901d910f2ed3dac195752155b08df259430a8f32fee1dc97c23c",
+     "match": true
+    },
+    "P2A": {
+     "regenerated": "6aed1db394f25325c620919da2872d9e6469c503fdbba89ba137a5923aa97ae0",
+     "report": "6aed1db394f25325c620919da2872d9e6469c503fdbba89ba137a5923aa97ae0",
+     "match": true
+    },
+    "P2B": {
+     "regenerated": "a141619eaaf35ac3c2a122e56798fc560cbac591f4f011d00d8eecfce6057507",
+     "report": "a141619eaaf35ac3c2a122e56798fc560cbac591f4f011d00d8eecfce6057507",
+     "match": true
+    }
+   }
+  },
+  "sha_match": true,
+  "rc": {
+   "W0": 0,
+   "OCD-S2": 0
+  },
+  "cmd": {
+   "W0": "/home/ubuntu/liw/write-once/.venv/bin/python scripts/xl_rpw_gpu.py --run runs/liw/r0q15/rpw_regen/W0 --max-minutes 90 --only W0 --data data --data-b6 data_b6 --parent runs/xl_v2/jobs/parent__11bb2f9874/parent.json",
+   "OCD-S2": "/home/ubuntu/liw/write-once/.venv/bin/python scripts/xl_rpw_gpu.py --run runs/liw/r0q15/rpw_regen/OCD-S2 --max-minutes 90 --only OCD-S2 --data data --data-b6 data_b6 --parent runs/xl_v2/jobs/parent__11bb2f9874/parent.json"
+  },
+  "closed_vs_rpw": {
+   "W0": {
+    "en": {
+     "regenerated": 83.9,
+     "rpw": 83.9
+    },
+    "de": {
+     "regenerated": 19.0,
+     "rpw": 19.0
+    },
+    "ru": {
+     "regenerated": 15.9,
+     "rpw": 15.9
+    },
+    "hi": {
+     "regenerated": 5.5,
+     "rpw": 5.5
+    },
+    "fr": {
+     "regenerated": 29.6,
+     "rpw": 29.6
+    },
+    "zh": {
+     "regenerated": 39.5,
+     "rpw": 39.5
+    },
+    "es": {
+     "regenerated": 17.6,
+     "rpw": 17.6
+    }
+   },
+   "OCD-S2": {
+    "en": {
+     "regenerated": 95.6,
+     "rpw": 95.6
+    },
+    "de": {
+     "regenerated": 60.1,
+     "rpw": 60.1
+    },
+    "ru": {
+     "regenerated": 55.0,
+     "rpw": 54.9
+    },
+    "hi": {
+     "regenerated": 13.4,
+     "rpw": 13.4
+    },
+    "fr": {
+     "regenerated": 59.5,
+     "rpw": 59.5
+    },
+    "zh": {
+     "regenerated": 61.6,
+     "rpw": 61.6
+    },
+    "es": {
+     "regenerated": 41.8,
+     "rpw": 41.8
+    }
+   }
+  }
+ },
+ "A1": {
+  "t": 24,
+  "conditions": {
+   "a_own": "OCD-S2's own write on the eval question",
+   "b_shared": "mean over the fact's EN, DE, RU training questions (each language weighted equally)",
+   "c_english": "mean over the fact's EN training questions",
+   "d_none": "parent closed book",
+   "ocd_full": "OCD-S2 itself (reference)"
+  },
+  "acc": {
+   "a_own": {
+    "de": {
+     "est": 28.0,
+     "lo": 22.5,
+     "hi": 34.0,
+     "n_entities": 100
+    },
+    "ru": {
+     "est": 20.5,
+     "lo": 15.5,
+     "hi": 26.0,
+     "n_entities": 100
+    },
+    "fr": {
+     "est": 33.5,
+     "lo": 27.0,
+     "hi": 40.5,
+     "n_entities": 100
+    },
+    "zh": {
+     "est": 44.0,
+     "lo": 37.5,
+     "hi": 51.0,
+     "n_entities": 100
+    },
+    "es": {
+     "est": 28.5,
+     "lo": 23.0,
+     "hi": 34.5,
+     "n_entities": 100
+    },
+    "hi": {
+     "est": 1.5,
+     "lo": 0.0,
+     "hi": 3.5,
+     "n_entities": 100
+    }
+   },
+   "b_shared": {
+    "de": {
+     "est": 30.0,
+     "lo": 24.5,
+     "hi": 36.0,
+     "n_entities": 100
+    },
+    "ru": {
+     "est": 20.0,
+     "lo": 15.0,
+     "hi": 25.5,
+     "n_entities": 100
+    },
+    "fr": {
+     "est": 38.5,
+     "lo": 32.0,
+     "hi": 45.5,
+     "n_entities": 100
+    },
+    "zh": {
+     "est": 49.5,
+     "lo": 43.0,
+     "hi": 56.0,
+     "n_entities": 100
+    },
+    "es": {
+     "est": 27.0,
+     "lo": 21.5,
+     "hi": 33.0,
+     "n_entities": 100
+    },
+    "hi": {
+     "est": 0.5,
+     "lo": 0.0,
+     "hi": 1.5,
+     "n_entities": 100
+    }
+   },
+   "c_english": {
+    "de": {
+     "est": 22.5,
+     "lo": 17.5,
+     "hi": 28.0,
+     "n_entities": 100
+    },
+    "ru": {
+     "est": 20.0,
+     "lo": 15.0,
+     "hi": 25.5,
+     "n_entities": 100
+    },
+    "fr": {
+     "est": 37.0,
+     "lo": 31.0,
+     "hi": 43.5,
+     "n_entities": 100
+    },
+    "zh": {
+     "est": 50.0,
+     "lo": 43.5,
+     "hi": 56.5,
+     "n_entities": 100
+    },
+    "es": {
+     "est": 27.0,
+     "lo": 21.5,
+     "hi": 32.5,
+     "n_entities": 100
+    },
+    "hi": {
+     "est": 1.0,
+     "lo": 0.0,
+     "hi": 2.5,
+     "n_entities": 100
+    }
+   },
+   "d_none": {
+    "de": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 100
+    },
+    "ru": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 100
+    },
+    "fr": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 100
+    },
+    "zh": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 100
+    },
+    "es": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 100
+    },
+    "hi": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n_entities": 100
+    }
+   },
+   "ocd_full": {
+    "de": {
+     "est": 59.0,
+     "lo": 53.0,
+     "hi": 65.0,
+     "n_entities": 100
+    },
+    "ru": {
+     "est": 53.0,
+     "lo": 46.5,
+     "hi": 59.5,
+     "n_entities": 100
+    },
+    "fr": {
+     "est": 59.5,
+     "lo": 52.0,
+     "hi": 66.5,
+     "n_entities": 100
+    },
+    "zh": {
+     "est": 61.5,
+     "lo": 55.0,
+     "hi": 68.0,
+     "n_entities": 100
+    },
+    "es": {
+     "est": 42.0,
+     "lo": 35.0,
+     "hi": 49.0,
+     "n_entities": 100
+    },
+    "hi": {
+     "est": 16.0,
+     "lo": 11.5,
+     "hi": 20.5,
+     "n_entities": 100
+    }
+   }
+  },
+  "fid_lennorm": {
+   "a_own": {
+    "de": 92.5,
+    "ru": 84.4,
+    "fr": 82.9,
+    "zh": 85.0,
+    "es": 83.9,
+    "hi": 94.3
+   },
+   "b_shared": {
+    "de": 93.8,
+    "ru": 85.3,
+    "fr": 77.9,
+    "zh": 96.1,
+    "es": 88.1,
+    "hi": 71.0
+   },
+   "c_english": {
+    "de": 92.1,
+    "ru": 88.0,
+    "fr": 78.4,
+    "zh": 97.3,
+    "es": 86.1,
+    "hi": 75.4
+   },
+   "d_none": {
+    "de": 99.7,
+    "ru": 99.4,
+    "fr": 99.1,
+    "zh": 100.0,
+    "es": 99.4,
+    "hi": 99.4
+   },
+   "ocd_full": {
+    "de": 76.4,
+    "ru": 64.7,
+    "fr": 67.1,
+    "zh": 73.1,
+    "es": 62.6,
+    "hi": 81.4
+   }
+  },
+  "fid_summed": {
+   "a_own": {
+    "de": 90.8,
+    "ru": 53.9,
+    "fr": 81.1,
+    "zh": 88.6,
+    "es": 78.4,
+    "hi": 67.7
+   },
+   "b_shared": {
+    "de": 90.1,
+    "ru": 52.1,
+    "fr": 72.1,
+    "zh": 97.9,
+    "es": 69.4,
+    "hi": 22.5
+   },
+   "c_english": {
+    "de": 85.6,
+    "ru": 56.3,
+    "fr": 74.8,
+    "zh": 98.2,
+    "es": 72.6,
+    "hi": 27.5
+   },
+   "d_none": {
+    "de": 99.7,
+    "ru": 98.8,
+    "fr": 99.1,
+    "zh": 100.0,
+    "es": 96.8,
+    "hi": 79.6
+   },
+   "ocd_full": {
+    "de": 72.6,
+    "ru": 31.7,
+    "fr": 63.1,
+    "zh": 76.0,
+    "es": 54.8,
+    "hi": 55.7
+   }
+  },
+  "variance_split": {
+   "OCD-S2": {
+    "train": {
+     "shared_pct": 84.9,
+     "specific_pct": 15.1
+    },
+    "eval": {
+     "shared_pct": 69.0,
+     "specific_pct": 31.0
+    }
+   },
+   "W0": {
+    "train": {
+     "shared_pct": 80.7,
+     "specific_pct": 19.3
+    },
+    "eval": {
+     "shared_pct": 65.9,
+     "specific_pct": 34.1
+    }
+   }
+  },
+  "seen_ok": true,
+  "unseen_b": 28.9,
+  "unseen_a": 26.9,
+  "unseen_ok": true,
+  "fid_b": 85.4,
+  "fid_a": 87.2,
+  "fid_ok": false,
+  "lam": 1.0,
+  "invariance_supported": true,
+  "decision": "not PASS (seen within 3 points but fidelity failed); no consequence listed: lambda 1 kept"
+ },
+ "question_source": "self",
+ "teacher_instruction": "base",
+ "lam": 0.3,
+ "invariance_supported": true,
+ "A4": {
+  "definition": "task falls: mean of the last 10 steps < mean of the first 10; invariance falls: mean of the last 10 steps < the peak of its 10-step moving average (it is 0 at step 1, LoRA B = 0)",
+  "lam1": {
+   "task_first": 3.9226,
+   "task_last": 2.7614,
+   "inv_peak_ma": 1.9537,
+   "inv_last": 0.0325,
+   "task_falls": true,
+   "inv_falls": true,
+   "en_train_acc": 12.8,
+   "pass": false,
+   "s_per_step": 0.591,
+   "curve": [
+    {
+     "step": 1,
+     "loss": 3.918739080429077,
+     "grad_norm": 14.796086311340332,
+     "task": 3.918739080429077,
+     "s_acc": 0.09375,
+     "inv": 0.0,
+     "w_norm": 0.0,
+     "keep": 0.0
+    },
+    {
+     "step": 6,
+     "loss": 8.18372917175293,
+     "grad_norm": 330.9475402832031,
+     "task": 5.321345329284668,
+     "s_acc": 0.09375,
+     "inv": 2.862313747406006,
+     "w_norm": 3.9617700576782227,
+     "keep": 0.0007049974519759417
+    },
+    {
+     "step": 11,
+     "loss": 3.6019458770751953,
+     "grad_norm": 17.363636016845703,
+     "task": 3.1587352752685547,
+     "s_acc": 0.1875,
+     "inv": 0.4431251883506775,
+     "w_norm": 14.259150505065918,
+     "keep": 0.0008532591164112091
+    },
+    {
+     "step": 16,
+     "loss": 3.690450668334961,
+     "grad_norm": 11.684135437011719,
+     "task": 3.4098830223083496,
+     "s_acc": 0.15625,
+     "inv": 0.2804809808731079,
+     "w_norm": 47.592002868652344,
+     "keep": 0.0008684469503350556
+    },
+    {
+     "step": 21,
+     "loss": 3.7897589206695557,
+     "grad_norm": 8.950532913208008,
+     "task": 3.5528368949890137,
+     "s_acc": 0.09375,
+     "inv": 0.23672325909137726,
+     "w_norm": 86.87974548339844,
+     "keep": 0.0019875403959304094
+    },
+    {
+     "step": 26,
+     "loss": 3.064314603805542,
+     "grad_norm": 7.502577304840088,
+     "task": 2.886491537094116,
+     "s_acc": 0.0625,
+     "inv": 0.17745061218738556,
+     "w_norm": 120.5211181640625,
+     "keep": 0.0037247834261506796
+    },
+    {
+     "step": 31,
+     "loss": 3.1240346431732178,
+     "grad_norm": 5.192967891693115,
+     "task": 3.0114879608154297,
+     "s_acc": 0.09375,
+     "inv": 0.11144141107797623,
+     "w_norm": 157.6099853515625,
+     "keep": 0.011052706278860569
+    },
+    {
+     "step": 36,
+     "loss": 2.862567186355591,
+     "grad_norm": 4.134077072143555,
+     "task": 2.7995924949645996,
+     "s_acc": 0.1875,
+     "inv": 0.062026508152484894,
+     "w_norm": 222.6028594970703,
+     "keep": 0.009480779059231281
+    },
+    {
+     "step": 41,
+     "loss": 2.8027524948120117,
+     "grad_norm": 6.398397922515869,
+     "task": 2.757230520248413,
+     "s_acc": 0.09375,
+     "inv": 0.044312771409749985,
+     "w_norm": 289.3166198730469,
+     "keep": 0.01209210604429245
+    },
+    {
+     "step": 46,
+     "loss": 2.7743444442749023,
+     "grad_norm": 6.006775379180908,
+     "task": 2.742966651916504,
+     "s_acc": 0.0625,
+     "inv": 0.02892095036804676,
+     "w_norm": 349.0550537109375,
+     "keep": 0.02456839010119438
+    },
+    {
+     "step": 51,
+     "loss": 2.536672830581665,
+     "grad_norm": 4.708364486694336,
+     "task": 2.5047607421875,
+     "s_acc": 0.0625,
+     "inv": 0.030115414410829544,
+     "w_norm": 339.46136474609375,
+     "keep": 0.017966268584132195
+    },
+    {
+     "step": 56,
+     "loss": 3.035660982131958,
+     "grad_norm": 3.7006256580352783,
+     "task": 3.0006277561187744,
+     "s_acc": 0.09375,
+     "inv": 0.03250473365187645,
+     "w_norm": 348.1574401855469,
+     "keep": 0.02528529241681099
+    },
+    {
+     "step": 61,
+     "loss": 2.381758451461792,
+     "grad_norm": 5.150516510009766,
+     "task": 2.3627982139587402,
+     "s_acc": 0.125,
+     "inv": 0.017526455223560333,
+     "w_norm": 436.25982666015625,
+     "keep": 0.014338001608848572
+    },
+    {
+     "step": 66,
+     "loss": 2.6870930194854736,
+     "grad_norm": 3.2476718425750732,
+     "task": 2.6443705558776855,
+     "s_acc": 0.125,
+     "inv": 0.04183007776737213,
+     "w_norm": 318.12591552734375,
+     "keep": 0.008924680761992931
+    },
+    {
+     "step": 71,
+     "loss": 2.0531117916107178,
+     "grad_norm": 2.748854637145996,
+     "task": 2.0237395763397217,
+     "s_acc": 0.09375,
+     "inv": 0.027677185833454132,
+     "w_norm": 336.4136962890625,
+     "keep": 0.016949597746133804
+    },
+    {
+     "step": 76,
+     "loss": 2.174268960952759,
+     "grad_norm": 3.3235771656036377,
+     "task": 2.1470956802368164,
+     "s_acc": 0.0625,
+     "inv": 0.025955667719244957,
+     "w_norm": 350.9056396484375,
+     "keep": 0.012175137177109718
+    },
+    {
+     "step": 81,
+     "loss": 3.267718553543091,
+     "grad_norm": 3.659162998199463,
+     "task": 3.2285356521606445,
+     "s_acc": 0.03125,
+     "inv": 0.037525661289691925,
+     "w_norm": 312.430419921875,
+     "keep": 0.016571838408708572
+    },
+    {
+     "step": 86,
+     "loss": 2.9201979637145996,
+     "grad_norm": 4.513293743133545,
+     "task": 2.8814988136291504,
+     "s_acc": 0.0,
+     "inv": 0.03646565228700638,
+     "w_norm": 308.2587585449219,
+     "keep": 0.022335002198815346
+    },
+    {
+     "step": 91,
+     "loss": 2.3788857460021973,
+     "grad_norm": 1.792473316192627,
+     "task": 2.3493824005126953,
+     "s_acc": 0.21875,
+     "inv": 0.027897367253899574,
+     "w_norm": 352.2094421386719,
+     "keep": 0.016060052439570427
+    },
+    {
+     "step": 96,
+     "loss": 2.8809926509857178,
+     "grad_norm": 3.0283377170562744,
+     "task": 2.8505876064300537,
+     "s_acc": 0.09375,
+     "inv": 0.028972182422876358,
+     "w_norm": 331.69659423828125,
+     "keep": 0.01432869117707014
+    }
+   ]
+  },
+  "lam3": {
+   "task_first": 3.9201,
+   "task_last": 2.7056,
+   "inv_peak_ma": 1.6522,
+   "inv_last": 0.025,
+   "task_falls": true,
+   "inv_falls": true,
+   "en_train_acc": 13.6,
+   "pass": false,
+   "s_per_step": 0.589,
+   "curve": [
+    {
+     "step": 1,
+     "loss": 3.918739080429077,
+     "grad_norm": 14.790562629699707,
+     "task": 3.918739080429077,
+     "s_acc": 0.09375,
+     "inv": 0.0,
+     "w_norm": 0.0,
+     "keep": 0.0
+    },
+    {
+     "step": 6,
+     "loss": 11.586023330688477,
+     "grad_norm": 814.56298828125,
+     "task": 5.274930477142334,
+     "s_acc": 0.03125,
+     "inv": 2.103677272796631,
+     "w_norm": 4.241986274719238,
+     "keep": 0.0006109257228672504
+    },
+    {
+     "step": 11,
+     "loss": 4.213213920593262,
+     "grad_norm": 18.02736473083496,
+     "task": 3.124049663543701,
+     "s_acc": 0.15625,
+     "inv": 0.36302340030670166,
+     "w_norm": 30.060909271240234,
+     "keep": 0.0009392289794050157
+    },
+    {
+     "step": 16,
+     "loss": 4.779457092285156,
+     "grad_norm": 14.936294555664062,
+     "task": 3.8486416339874268,
+     "s_acc": 0.15625,
+     "inv": 0.3102210462093353,
+     "w_norm": 82.99012756347656,
+     "keep": 0.0015237347688525915
+    },
+    {
+     "step": 21,
+     "loss": 4.726206302642822,
+     "grad_norm": 9.643906593322754,
+     "task": 3.850782871246338,
+     "s_acc": 0.125,
+     "inv": 0.2917356491088867,
+     "w_norm": 81.7875747680664,
+     "keep": 0.002163688186556101
+    },
+    {
+     "step": 26,
+     "loss": 3.620452880859375,
+     "grad_norm": 7.965251445770264,
+     "task": 3.0466651916503906,
+     "s_acc": 0.15625,
+     "inv": 0.19112589955329895,
+     "w_norm": 93.9895248413086,
+     "keep": 0.004098627716302872
+    },
+    {
+     "step": 31,
+     "loss": 3.408313035964966,
+     "grad_norm": 5.034794807434082,
+     "task": 3.0395331382751465,
+     "s_acc": 0.03125,
+     "inv": 0.12258487939834595,
+     "w_norm": 105.1307601928711,
+     "keep": 0.01025233045220375
+    },
+    {
+     "step": 36,
+     "loss": 3.0547358989715576,
+     "grad_norm": 5.210607051849365,
+     "task": 2.8271164894104004,
+     "s_acc": 0.1875,
+     "inv": 0.07544849812984467,
+     "w_norm": 152.8112030029297,
+     "keep": 0.012738178484141827
+    },
+    {
+     "step": 41,
+     "loss": 2.9662294387817383,
+     "grad_norm": 4.866372108459473,
+     "task": 2.7811825275421143,
+     "s_acc": 0.09375,
+     "inv": 0.061067067086696625,
+     "w_norm": 193.99002075195312,
+     "keep": 0.018457287922501564
+    },
+    {
+     "step": 46,
+     "loss": 2.6170129776000977,
+     "grad_norm": 5.622744560241699,
+     "task": 2.483859062194824,
+     "s_acc": 0.15625,
+     "inv": 0.043276965618133545,
+     "w_norm": 231.5359344482422,
+     "keep": 0.03323083743453026
+    },
+    {
+     "step": 51,
+     "loss": 2.5292887687683105,
+     "grad_norm": 3.907089948654175,
+     "task": 2.4278054237365723,
+     "s_acc": 0.125,
+     "inv": 0.032826878130435944,
+     "w_norm": 257.02032470703125,
+     "keep": 0.03002760373055935
+    },
+    {
+     "step": 56,
+     "loss": 3.2017030715942383,
+     "grad_norm": 4.617857933044434,
+     "task": 3.1014575958251953,
+     "s_acc": 0.09375,
+     "inv": 0.032207369804382324,
+     "w_norm": 281.74871826171875,
+     "keep": 0.03623297065496445
+    },
+    {
+     "step": 61,
+     "loss": 2.633763074874878,
+     "grad_norm": 5.369810104370117,
+     "task": 2.5442824363708496,
+     "s_acc": 0.09375,
+     "inv": 0.02924511767923832,
+     "w_norm": 271.4798278808594,
+     "keep": 0.017452694475650787
+    },
+    {
+     "step": 66,
+     "loss": 2.744067668914795,
+     "grad_norm": 3.7819535732269287,
+     "task": 2.6328840255737305,
+     "s_acc": 0.15625,
+     "inv": 0.03663050755858421,
+     "w_norm": 251.3984375,
+     "keep": 0.012921099551022053
+    },
+    {
+     "step": 71,
+     "loss": 2.1294684410095215,
+     "grad_norm": 5.533783435821533,
+     "task": 2.0488696098327637,
+     "s_acc": 0.09375,
+     "inv": 0.026137426495552063,
+     "w_norm": 241.3583984375,
+     "keep": 0.02186475321650505
+    },
+    {
+     "step": 76,
+     "loss": 2.1357789039611816,
+     "grad_norm": 2.956017255783081,
+     "task": 2.0438272953033447,
+     "s_acc": 0.125,
+     "inv": 0.03019804134964943,
+     "w_norm": 254.74191284179688,
+     "keep": 0.01357564702630043
+    },
+    {
+     "step": 81,
+     "loss": 3.421660900115967,
+     "grad_norm": 4.582496643066406,
+     "task": 3.3290040493011475,
+     "s_acc": 0.0,
+     "inv": 0.03031976893544197,
+     "w_norm": 286.9917297363281,
+     "keep": 0.016976187005639076
+    },
+    {
+     "step": 86,
+     "loss": 2.8297293186187744,
+     "grad_norm": 4.404534339904785,
+     "task": 2.736288070678711,
+     "s_acc": 0.0625,
+     "inv": 0.030322285369038582,
+     "w_norm": 293.38140869140625,
+     "keep": 0.02474391646683216
+    },
+    {
+     "step": 91,
+     "loss": 2.3869686126708984,
+     "grad_norm": 2.1410140991210938,
+     "task": 2.3110909461975098,
+     "s_acc": 0.0625,
+     "inv": 0.024711869657039642,
+     "w_norm": 305.49896240234375,
+     "keep": 0.01742127165198326
+    },
+    {
+     "step": 96,
+     "loss": 2.8477628231048584,
+     "grad_norm": 2.918670415878296,
+     "task": 2.77595853805542,
+     "s_acc": 0.09375,
+     "inv": 0.023458391427993774,
+     "w_norm": 311.84027099609375,
+     "keep": 0.01429062895476818
+    }
+   ]
+  }
+ },
+ "lam_why": [
+  "pre-registered lambda = 1",
+  "A4: lambda = 1 failed -> 0.3"
+ ]
+}

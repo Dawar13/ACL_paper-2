@@ -1,0 +1,270 @@
+{
+ "arms": {},
+ "timeline": [
+  {
+   "t_min": 3.07,
+   "what": "q7 A2 done: DE 99.1 RU 96.9 FR 91.9 ZH 99.5"
+  },
+  {
+   "t_min": 6.82,
+   "what": "q7 B0 ceiling done: en 100.0, de 98.0, ru 93.5, hi 59.2, fr 83.8, zh 99.0, es 85.8"
+  },
+  {
+   "t_min": 10.33,
+   "what": "l8 A2 done: DE 100.0 RU 99.9 FR 100.0 ZH 93.3"
+  },
+  {
+   "t_min": 14.73,
+   "what": "l8 B0 ceiling done: en 100.0, de 99.2, ru 100.0, hi 94.8, fr 97.0, zh 99.5, es 91.2"
+  }
+ ],
+ "status": "DONE",
+ "job": "r0big",
+ "code": "8ac70752ccf3",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "max_minutes": 16.0,
+ "gates_fixed": {
+  "g1": 10.0,
+  "g2_fid": 85.0,
+  "g2_script": 90.0,
+  "g3_en": 90.0,
+  "g3_sup": 2.0,
+  "g3_ppl": 1.1,
+  "g4": 5.0,
+  "liw_en": 5.0,
+  "a1_seen": 3.0,
+  "a2": 80.0,
+  "a3": 3.0,
+  "a4_en": 70.0
+ },
+ "protocol": "Phase 1 (rest): LIW 3-rung ladder (owner instruction 30 Dec 2026)",
+ "started": "2026-12-30 01:32:58 UTC",
+ "big": {
+  "q7": {
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "n_layers": 28,
+   "A2": {
+    "base": {
+     "de": {
+      "acc": 99.1,
+      "acc_changed": 99.2,
+      "n": 2120,
+      "en_pref_summed": 14.3,
+      "en_pref_lennorm": 13.1
+     },
+     "ru": {
+      "acc": 96.9,
+      "acc_changed": 96.6,
+      "n": 2266,
+      "en_pref_summed": 42.0,
+      "en_pref_lennorm": 29.4
+     },
+     "fr": {
+      "acc": 91.9,
+      "acc_changed": 89.8,
+      "n": 2254,
+      "en_pref_summed": 45.0,
+      "en_pref_lennorm": 39.8
+     },
+     "zh": {
+      "acc": 99.5,
+      "acc_changed": 99.3,
+      "n": 2120,
+      "en_pref_summed": 14.7,
+      "en_pref_lennorm": 15.1
+     }
+    },
+    "pass_base": true,
+    "teacher_instruction": "base"
+   },
+   "B0_ceiling": {
+    "en": {
+     "paired": {
+      "est": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "fid_summed": null,
+     "fid_lennorm": null
+    },
+    "de": {
+     "paired": {
+      "est": 98.0,
+      "lo": 96.0,
+      "hi": 99.5,
+      "n_entities": 100
+     },
+     "fid_summed": 76.8,
+     "fid_lennorm": 78.0
+    },
+    "ru": {
+     "paired": {
+      "est": 93.5,
+      "lo": 90.0,
+      "hi": 96.5,
+      "n_entities": 100
+     },
+     "fid_summed": 51.2,
+     "fid_lennorm": 66.0
+    },
+    "hi": {
+     "paired": {
+      "est": 59.2,
+      "lo": 53.0,
+      "hi": 65.3,
+      "n_entities": 100
+     },
+     "fid_summed": 30.3,
+     "fid_lennorm": 43.0
+    },
+    "fr": {
+     "paired": {
+      "est": 83.8,
+      "lo": 78.8,
+      "hi": 89.0,
+      "n_entities": 100
+     },
+     "fid_summed": 47.6,
+     "fid_lennorm": 51.2
+    },
+    "zh": {
+     "paired": {
+      "est": 99.0,
+      "lo": 97.5,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "fid_summed": 85.6,
+     "fid_lennorm": 85.4
+    },
+    "es": {
+     "paired": {
+      "est": 85.8,
+      "lo": 80.8,
+      "hi": 90.2,
+      "n_entities": 100
+     },
+     "fid_summed": 33.4,
+     "fid_lennorm": 51.6
+    }
+   }
+  },
+  "l8": {
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "n_layers": 32,
+   "A2": {
+    "base": {
+     "de": {
+      "acc": 100.0,
+      "acc_changed": 100.0,
+      "n": 2120,
+      "en_pref_summed": 2.6,
+      "en_pref_lennorm": 2.9
+     },
+     "ru": {
+      "acc": 99.9,
+      "acc_changed": 99.9,
+      "n": 2266,
+      "en_pref_summed": 1.6,
+      "en_pref_lennorm": 0.0
+     },
+     "fr": {
+      "acc": 100.0,
+      "acc_changed": 100.0,
+      "n": 2254,
+      "en_pref_summed": 15.8,
+      "en_pref_lennorm": 13.4
+     },
+     "zh": {
+      "acc": 93.3,
+      "acc_changed": 95.0,
+      "n": 2120,
+      "en_pref_summed": 6.2,
+      "en_pref_lennorm": 3.6
+     }
+    },
+    "pass_base": true,
+    "teacher_instruction": "base"
+   },
+   "B0_ceiling": {
+    "en": {
+     "paired": {
+      "est": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "fid_summed": null,
+     "fid_lennorm": null
+    },
+    "de": {
+     "paired": {
+      "est": 99.2,
+      "lo": 98.2,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "fid_summed": 94.6,
+     "fid_lennorm": 94.5
+    },
+    "ru": {
+     "paired": {
+      "est": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "fid_summed": 100.0,
+     "fid_lennorm": 100.0
+    },
+    "hi": {
+     "paired": {
+      "est": 94.8,
+      "lo": 91.8,
+      "hi": 97.5,
+      "n_entities": 100
+     },
+     "fid_summed": 97.5,
+     "fid_lennorm": 99.9
+    },
+    "fr": {
+     "paired": {
+      "est": 97.0,
+      "lo": 95.2,
+      "hi": 98.5,
+      "n_entities": 100
+     },
+     "fid_summed": 84.1,
+     "fid_lennorm": 85.8
+    },
+    "zh": {
+     "paired": {
+      "est": 99.5,
+      "lo": 98.5,
+      "hi": 100.0,
+      "n_entities": 100
+     },
+     "fid_summed": 97.6,
+     "fid_lennorm": 97.8
+    },
+    "es": {
+     "paired": {
+      "est": 91.2,
+      "lo": 87.5,
+      "hi": 95.0,
+      "n_entities": 100
+     },
+     "fid_summed": 80.9,
+     "fid_lennorm": 86.6
+    }
+   }
+  }
+ },
+ "asset_validate": [],
+ "n_layers": 32,
+ "minutes": 14.73,
+ "finished": "2026-12-30 01:47:41 UTC"
+}
