@@ -1141,3 +1141,35 @@ Implementation choices, fixed now:
   compute_z.py; the squared norm written in item 8 was a transcription slip).
 - Item 14 (R0.5): states P1-A and P1-B (P1 paired) for every arm. OCD-S2 and LIW use their adapters copied on 30 Dec
   (sha256 checked on the VM against the report tables); W0 is regenerated with its recorded command.
+
+### 30 Dec 2026 14:20 UTC, CTW: how the branch is read and how Rung 0 fits its caps (before any GPU result)
+- **Gate R** is computed for the best delta chosen on dev (type x band, alpha for ctx/rel), as the instruction says.
+  "Gate R passes with delta_concept" = that best delta is delta_concept and all four parts pass. The branch is computed on
+  the laptop from the three r0 JSON files (scripts/xl_ctw_branch.py), using the two big models (q7, l8):
+  B1 if it passes with delta_concept on both; B1' if on one; else B2 if Gate R passes with delta_ctx or delta_rel on at least
+  one big model (that delta type; if the two models differ, the one with the higher 6-language mean); else B3 if Gate T
+  passes on at least one big model; else B4. Every branch applies its method to both big models, reported per model.
+  The 1.5B joins Rung 1 (r1-q15) only if its own Gate R passes.
+- **Rung 1 settings from Rung 0:** CTW-closed and CTW-LoRA use the band, m and the delta type chosen on dev for that model
+  (for delta_concept: the best concept entry of R0.3's dev ranking); MEMIT (arm 2) uses the same band.
+- **Cost rules inside Rung 0 (the cap is 50 billed minutes per VM, setup included):** blocks <= L run once per delta
+  optimisation and the shared chat prefix is computed once; problems that reach MEMIT's stop value (5e-2) are frozen.
+  Step 0 on dev uses held-out template 0 (the only template R0.2-R0.4 use on dev); on P1+P2 both held-out templates.
+  R0.3 on P1+P2 runs in the order: best delta (record), delta_concept and delta_word (Gate C), single facts (best type),
+  then free generation; a part that does not fit is recorded as not run, and a gate whose inputs are missing is
+  recorded as "not measured" (treated as not passed by the branch script).
+
+### 30 Dec 2026 14:40 UTC, CTW Rung 0 cost plan (before any GPU result; no gate, threshold, split or seed changed)
+Measured scoring speed on the H200 (LIW r0big, 30 Dec): about 6,000 closed-set items per minute for Qwen2.5-7B and 5,000
+for Llama-3.1-8B. The full Rung 0 as first written needs about 90 minutes of compute per big model; the cap is 50 billed
+minutes per VM (about 38 of them for the controller). So, fixed now:
+- **Grids on a dev subset.** The R0.2 grid (3 m x 5 settings) and the R0.3 dev grid (4 delta types x 2 bands, alpha for
+  ctx/rel) run on 25 of the 100 dev entities (100 facts; random.Random("300101:grid")), held-out template 0, both worlds,
+  7 languages. Choices and tie rules unchanged. The chosen R0.2 setting, its wrong-value and random controls, and Gate T are
+  then measured on the full dev set (100 entities).
+- **P1+P2 in Rung 0 uses held-out template 0** (both worlds, 7 languages) for Step 0, the R0.3 deltas and every Rung 0 gate
+  (the teacher reference of Gate R is the same template-0 set). Rung 1 evaluates both held-out templates.
+- **Order inside Rung 0:** Step 0 (closed and teacher; dev and P1+P2), R0.1, R0.6, R0.2, R0.3 (dev grid; then on P1+P2 the
+  best delta, wrong-world flip, random-delta control, delta_concept and delta_word for Gate C, single facts), then free
+  generation (teacher, and R0.3's two best delta types), R0.4, R0.5. Native-fact selection scores the mLAMA candidates in
+  chunks of 300 in their seeded order and stops once 300 are kept (the same 300 as scoring all of them).

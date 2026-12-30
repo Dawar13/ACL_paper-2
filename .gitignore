@@ -5,3 +5,8 @@
 __pycache__/
 .pytest_cache/
 .venv/
+# CTW: third-party derived data (mLAMA, FLORES-200, Dumas et al. word list) is rebuilt by scripts/xl_ctw_build_data.py
+/data_ctw/*
+!/data_ctw/MANIFEST.json
+!/data_ctw/LICENSES.md
+!/data_ctw/dev_facts.jsonl
