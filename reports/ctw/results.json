@@ -1,0 +1,1263 @@
+{
+ "verdict": "NO-GO",
+ "per_gate_both_models": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": false,
+  "G5": null,
+  "G1gen": true
+ },
+ "gates": {
+  "q7": {
+   "candidate": "RD-K4",
+   "baselines_available": [
+    "FT"
+   ],
+   "baselines_missing": [
+    "MEMIT",
+    "AlphaEdit",
+    "GRACE"
+   ],
+   "G1": {
+    "best_baseline": "FT",
+    "cand_mean6": 73.6,
+    "best_mean6": 41.1,
+    "diff": {
+     "est": 32.6,
+     "lo": 29.8,
+     "hi": 35.4,
+     "n_entities": 200
+    },
+    "pass": true
+   },
+   "G1gen": {
+    "best_baseline": "FT",
+    "cand": 73.0,
+    "best": 42.0,
+    "diff": 31.0,
+    "pass": true
+   },
+   "G3": {
+    "cand_en": 95.0,
+    "best_en": 93.8,
+    "pass": true
+   },
+   "G2": {
+    "cand_mean6_t0": 73.5,
+    "cand_mean6_both": 73.6,
+    "teacher_mean6_t0": 87.0,
+    "ratio_t0": 84.5,
+    "ratio_both": 84.6,
+    "pass": true
+   },
+   "G4": {
+    "thresholds": {
+     "kl": 0.1,
+     "nll": 1.05
+    },
+    "native_preserved": {
+     "en": 100.0,
+     "de": 98.8,
+     "ru": 95.0,
+     "hi": 81.2,
+     "fr": 98.8,
+     "zh": 98.8,
+     "es": 100.0
+    },
+    "native_pass": false,
+    "supplied": {
+     "en": [
+      100.0,
+      100.0
+     ],
+     "de": [
+      100.0,
+      100.0
+     ],
+     "ru": [
+      100.0,
+      100.0
+     ],
+     "hi": [
+      100.0,
+      100.0
+     ]
+    },
+    "supplied_pass": true,
+    "unrelated": {
+     "en": 20.9,
+     "de": 17.0,
+     "ru": 12.2,
+     "hi": 22.4,
+     "fr": 30.0,
+     "zh": 21.7,
+     "es": 20.1
+    },
+    "unrelated_pass": false,
+    "prose_kl": {
+     "en": 0.0129,
+     "de": 0.024,
+     "ru": 0.0154,
+     "hi": 0.0172,
+     "fr": 0.0113,
+     "zh": 0.0151,
+     "es": 0.0127
+    },
+    "prose_nll": {
+     "en": 0.9977,
+     "de": 0.9989,
+     "ru": 1.002,
+     "hi": 0.9938,
+     "fr": 0.9999,
+     "zh": 0.999,
+     "es": 0.9992
+    },
+    "prose_pass": true,
+    "pass": false
+   }
+  },
+  "l8": {
+   "candidate": "RD-K4",
+   "baselines_available": [
+    "FT",
+    "GRACE"
+   ],
+   "baselines_missing": [
+    "MEMIT",
+    "AlphaEdit"
+   ],
+   "G1": {
+    "best_baseline": "FT",
+    "cand_mean6": 81.3,
+    "best_mean6": 47.6,
+    "diff": {
+     "est": 33.6,
+     "lo": 30.6,
+     "hi": 36.7,
+     "n_entities": 200
+    },
+    "pass": true
+   },
+   "G1gen": {
+    "best_baseline": "FT",
+    "cand": 77.8,
+    "best": 39.5,
+    "diff": 38.3,
+    "pass": true
+   },
+   "G3": {
+    "cand_en": 99.4,
+    "best_en": 89.5,
+    "pass": true
+   },
+   "G2": {
+    "cand_mean6_t0": 81.4,
+    "cand_mean6_both": 81.3,
+    "teacher_mean6_t0": 96.8,
+    "ratio_t0": 84.1,
+    "ratio_both": 84.0,
+    "pass": true
+   },
+   "G4": {
+    "thresholds": {
+     "kl": 0.1,
+     "nll": 1.05
+    },
+    "native_preserved": {
+     "en": 99.0,
+     "de": 99.0,
+     "ru": 96.6,
+     "hi": 90.0,
+     "fr": 97.1,
+     "zh": 94.7,
+     "es": 97.1
+    },
+    "native_pass": false,
+    "supplied": {
+     "en": [
+      100.0,
+      99.8
+     ],
+     "de": [
+      100.0,
+      98.4
+     ],
+     "ru": [
+      100.0,
+      99.6
+     ],
+     "hi": [
+      99.0,
+      100.0
+     ]
+    },
+    "supplied_pass": true,
+    "unrelated": {
+     "en": 22.9,
+     "de": 21.5,
+     "ru": 20.9,
+     "hi": 30.0,
+     "fr": 19.4,
+     "zh": 30.1,
+     "es": 17.8
+    },
+    "unrelated_pass": false,
+    "prose_kl": {
+     "en": 0.0144,
+     "de": 0.0268,
+     "ru": 0.0194,
+     "hi": 0.0177,
+     "fr": 0.0163,
+     "zh": 0.023,
+     "es": 0.0195
+    },
+    "prose_nll": {
+     "en": 1.0004,
+     "de": 1.0056,
+     "ru": 1.0079,
+     "hi": 1.0046,
+     "fr": 1.0032,
+     "zh": 1.0025,
+     "es": 1.0015
+    },
+    "prose_pass": true,
+    "pass": false
+   }
+  }
+ },
+ "info_gates": {
+  "q7": {
+   "CTW-LoRA": {
+    "candidate": "CTW-LoRA",
+    "baselines_available": [
+     "FT"
+    ],
+    "baselines_missing": [
+     "MEMIT",
+     "AlphaEdit",
+     "GRACE"
+    ],
+    "G1": {
+     "best_baseline": "FT",
+     "cand_mean6": 1.8,
+     "best_mean6": 41.1,
+     "diff": {
+      "est": -39.3,
+      "lo": -42.1,
+      "hi": -36.4,
+      "n_entities": 200
+     },
+     "pass": false
+    },
+    "G1gen": {
+     "best_baseline": "FT",
+     "cand": 6.1,
+     "best": 42.0,
+     "diff": -35.9,
+     "pass": false
+    },
+    "G3": {
+     "cand_en": 1.5,
+     "best_en": 93.8,
+     "pass": false
+    },
+    "G2": {
+     "cand_mean6_t0": 1.5,
+     "cand_mean6_both": 1.8,
+     "teacher_mean6_t0": 87.0,
+     "ratio_t0": 1.7,
+     "ratio_both": 2.1,
+     "pass": false
+    },
+    "G4": {
+     "thresholds": {
+      "kl": 0.1,
+      "nll": 1.05
+     },
+     "native_preserved": {
+      "en": 100.0,
+      "de": 100.0,
+      "ru": 97.5,
+      "hi": 88.8,
+      "fr": 98.8,
+      "zh": 98.8,
+      "es": 100.0
+     },
+     "native_pass": false,
+     "supplied": {
+      "en": [
+       88.4,
+       100.0
+      ],
+      "de": [
+       96.1,
+       100.0
+      ],
+      "ru": [
+       89.5,
+       100.0
+      ],
+      "hi": [
+       95.6,
+       100.0
+      ]
+     },
+     "supplied_pass": false,
+     "unrelated": {
+      "en": 28.6,
+      "de": 31.1,
+      "ru": 29.9,
+      "hi": 33.2,
+      "fr": 37.1,
+      "zh": 37.6,
+      "es": 29.2
+     },
+     "unrelated_pass": false,
+     "prose_kl": {
+      "en": 0.0392,
+      "de": 0.0373,
+      "ru": 0.021,
+      "hi": 0.0254,
+      "fr": 0.0229,
+      "zh": 0.0367,
+      "es": 0.0266
+     },
+     "prose_nll": {
+      "en": 1.0087,
+      "de": 1.0068,
+      "ru": 1.009,
+      "hi": 1.0057,
+      "fr": 1.0101,
+      "zh": 1.0089,
+      "es": 1.0066
+     },
+     "prose_pass": true,
+     "pass": false
+    }
+   },
+   "RD-K2": {
+    "candidate": "RD-K2",
+    "baselines_available": [
+     "FT"
+    ],
+    "baselines_missing": [
+     "MEMIT",
+     "AlphaEdit",
+     "GRACE"
+    ],
+    "G1": {
+     "best_baseline": "FT",
+     "cand_mean6": 69.2,
+     "best_mean6": 41.1,
+     "diff": {
+      "est": 28.1,
+      "lo": 25.2,
+      "hi": 30.9,
+      "n_entities": 200
+     },
+     "pass": true
+    },
+    "G1gen": {
+     "best_baseline": "FT",
+     "cand": 73.8,
+     "best": 42.0,
+     "diff": 31.8,
+     "pass": true
+    },
+    "G3": {
+     "cand_en": 95.1,
+     "best_en": 93.8,
+     "pass": true
+    },
+    "G2": {
+     "cand_mean6_t0": 69.2,
+     "cand_mean6_both": 69.2,
+     "teacher_mean6_t0": 87.0,
+     "ratio_t0": 79.5,
+     "ratio_both": 79.5,
+     "pass": false
+    },
+    "G4": {
+     "thresholds": {
+      "kl": 0.1,
+      "nll": 1.05
+     },
+     "native_preserved": {
+      "en": 100.0,
+      "de": 98.8,
+      "ru": 98.8,
+      "hi": 86.2,
+      "fr": 100.0,
+      "zh": 100.0,
+      "es": 98.8
+     },
+     "native_pass": false,
+     "supplied": {
+      "en": [
+       100.0,
+       100.0
+      ],
+      "de": [
+       100.0,
+       100.0
+      ],
+      "ru": [
+       100.0,
+       100.0
+      ],
+      "hi": [
+       100.0,
+       100.0
+      ]
+     },
+     "supplied_pass": true,
+     "unrelated": {
+      "en": 20.6,
+      "de": 22.0,
+      "ru": 18.4,
+      "hi": 25.2,
+      "fr": 30.0,
+      "zh": 27.5,
+      "es": 22.6
+     },
+     "unrelated_pass": false,
+     "prose_kl": {
+      "en": 0.0155,
+      "de": 0.0189,
+      "ru": 0.0143,
+      "hi": 0.0163,
+      "fr": 0.0112,
+      "zh": 0.0209,
+      "es": 0.0142
+     },
+     "prose_nll": {
+      "en": 1.0019,
+      "de": 1.0034,
+      "ru": 1.0044,
+      "hi": 1.0052,
+      "fr": 1.0014,
+      "zh": 1.0022,
+      "es": 1.0017
+     },
+     "prose_pass": true,
+     "pass": false
+    }
+   },
+   "RD-K8": {
+    "candidate": "RD-K8",
+    "baselines_available": [
+     "FT"
+    ],
+    "baselines_missing": [
+     "MEMIT",
+     "AlphaEdit",
+     "GRACE"
+    ],
+    "G1": {
+     "best_baseline": "FT",
+     "cand_mean6": 72.2,
+     "best_mean6": 41.1,
+     "diff": {
+      "est": 29.4,
+      "lo": 25.7,
+      "hi": 33.4,
+      "n_entities": 100
+     },
+     "pass": true
+    },
+    "G1gen": {
+     "best_baseline": "FT",
+     "cand": 74.0,
+     "best": 42.0,
+     "diff": 32.0,
+     "pass": true
+    },
+    "G3": {
+     "cand_en": 94.8,
+     "best_en": 93.8,
+     "pass": true
+    },
+    "G2": {
+     "cand_mean6_t0": 72.8,
+     "cand_mean6_both": 72.2,
+     "teacher_mean6_t0": 87.0,
+     "ratio_t0": 83.7,
+     "ratio_both": 83.0,
+     "pass": true
+    },
+    "G4": {
+     "thresholds": {
+      "kl": 0.1,
+      "nll": 1.05
+     },
+     "native_preserved": {
+      "en": 100.0,
+      "de": 100.0,
+      "ru": 100.0,
+      "hi": 92.5,
+      "fr": 100.0,
+      "zh": 100.0,
+      "es": 97.5
+     },
+     "native_pass": false,
+     "supplied": {
+      "en": [
+       100.0,
+       100.0
+      ],
+      "de": [
+       100.0,
+       100.0
+      ],
+      "ru": [
+       100.0,
+       100.0
+      ],
+      "hi": [
+       100.0,
+       100.0
+      ]
+     },
+     "supplied_pass": true,
+     "unrelated": {
+      "en": 25.8,
+      "de": 17.2,
+      "ru": 15.8,
+      "hi": 23.8,
+      "fr": 31.5,
+      "zh": 19.8,
+      "es": 28.7
+     },
+     "unrelated_pass": false,
+     "prose_kl": {
+      "en": 0.0139,
+      "de": 0.0261,
+      "ru": 0.0131,
+      "hi": 0.0154,
+      "fr": 0.0147,
+      "zh": 0.0202,
+      "es": 0.015
+     },
+     "prose_nll": {
+      "en": 0.9979,
+      "de": 1.0001,
+      "ru": 1.0024,
+      "hi": 0.9946,
+      "fr": 0.9995,
+      "zh": 1.0,
+      "es": 0.9972
+     },
+     "prose_pass": true,
+     "pass": false
+    }
+   },
+   "OCD-S2": {
+    "candidate": "OCD-S2",
+    "baselines_available": [
+     "FT"
+    ],
+    "baselines_missing": [
+     "MEMIT",
+     "AlphaEdit",
+     "GRACE"
+    ],
+    "G1": {
+     "best_baseline": "FT",
+     "cand_mean6": 70.7,
+     "best_mean6": 41.1,
+     "diff": {
+      "est": 29.6,
+      "lo": 27.0,
+      "hi": 32.3,
+      "n_entities": 200
+     },
+     "pass": true
+    },
+    "G1gen": {
+     "best_baseline": "FT",
+     "cand": 66.2,
+     "best": 42.0,
+     "diff": 24.2,
+     "pass": true
+    },
+    "G3": {
+     "cand_en": 97.5,
+     "best_en": 93.8,
+     "pass": true
+    },
+    "G2": {
+     "cand_mean6_t0": 70.9,
+     "cand_mean6_both": 70.7,
+     "teacher_mean6_t0": 87.0,
+     "ratio_t0": 81.5,
+     "ratio_both": 81.3,
+     "pass": true
+    },
+    "G4": {
+     "thresholds": {
+      "kl": 0.1,
+      "nll": 1.05
+     },
+     "native_preserved": {
+      "en": 100.0,
+      "de": 100.0,
+      "ru": 95.0,
+      "hi": 85.0,
+      "fr": 97.5,
+      "zh": 100.0,
+      "es": 98.8
+     },
+     "native_pass": false,
+     "supplied": {
+      "en": [
+       100.0,
+       100.0
+      ],
+      "de": [
+       100.0,
+       100.0
+      ],
+      "ru": [
+       99.6,
+       100.0
+      ],
+      "hi": [
+       100.0,
+       100.0
+      ]
+     },
+     "supplied_pass": true,
+     "unrelated": {
+      "en": 18.6,
+      "de": 18.8,
+      "ru": 19.5,
+      "hi": 25.8,
+      "fr": 32.0,
+      "zh": 25.2,
+      "es": 25.0
+     },
+     "unrelated_pass": false,
+     "prose_kl": {
+      "en": 0.0159,
+      "de": 0.0294,
+      "ru": 0.0164,
+      "hi": 0.0183,
+      "fr": 0.0132,
+      "zh": 0.018,
+      "es": 0.0152
+     },
+     "prose_nll": {
+      "en": 0.9989,
+      "de": 1.0005,
+      "ru": 1.0017,
+      "hi": 0.9958,
+      "fr": 1.001,
+      "zh": 1.0002,
+      "es": 1.0014
+     },
+     "prose_pass": true,
+     "pass": false
+    }
+   }
+  },
+  "l8": {
+   "RD-K2": {
+    "candidate": "RD-K2",
+    "baselines_available": [
+     "FT",
+     "GRACE"
+    ],
+    "baselines_missing": [
+     "MEMIT",
+     "AlphaEdit"
+    ],
+    "G1": {
+     "best_baseline": "FT",
+     "cand_mean6": 77.1,
+     "best_mean6": 47.6,
+     "diff": {
+      "est": 29.5,
+      "lo": 26.5,
+      "hi": 32.5,
+      "n_entities": 200
+     },
+     "pass": true
+    },
+    "G1gen": {
+     "best_baseline": "FT",
+     "cand": 73.6,
+     "best": 39.5,
+     "diff": 34.1,
+     "pass": true
+    },
+    "G3": {
+     "cand_en": 99.9,
+     "best_en": 89.5,
+     "pass": true
+    },
+    "G2": {
+     "cand_mean6_t0": 77.5,
+     "cand_mean6_both": 77.1,
+     "teacher_mean6_t0": 96.8,
+     "ratio_t0": 80.1,
+     "ratio_both": 79.6,
+     "pass": true
+    },
+    "G4": {
+     "thresholds": {
+      "kl": 0.1,
+      "nll": 1.05
+     },
+     "native_preserved": {
+      "en": 100.0,
+      "de": 99.0,
+      "ru": 94.6,
+      "hi": 94.5,
+      "fr": 99.5,
+      "zh": 96.1,
+      "es": 98.5
+     },
+     "native_pass": false,
+     "supplied": {
+      "en": [
+       100.0,
+       99.8
+      ],
+      "de": [
+       99.5,
+       98.4
+      ],
+      "ru": [
+       100.0,
+       99.6
+      ],
+      "hi": [
+       99.5,
+       100.0
+      ]
+     },
+     "supplied_pass": true,
+     "unrelated": {
+      "en": 28.4,
+      "de": 28.3,
+      "ru": 25.5,
+      "hi": 33.7,
+      "fr": 20.7,
+      "zh": 30.1,
+      "es": 16.4
+     },
+     "unrelated_pass": false,
+     "prose_kl": {
+      "en": 0.0107,
+      "de": 0.0135,
+      "ru": 0.0126,
+      "hi": 0.0113,
+      "fr": 0.01,
+      "zh": 0.0142,
+      "es": 0.0109
+     },
+     "prose_nll": {
+      "en": 0.9999,
+      "de": 1.0009,
+      "ru": 1.0027,
+      "hi": 1.0026,
+      "fr": 0.9986,
+      "zh": 1.0001,
+      "es": 0.9993
+     },
+     "prose_pass": true,
+     "pass": false
+    }
+   },
+   "OCD-S2": {
+    "candidate": "OCD-S2",
+    "baselines_available": [
+     "FT",
+     "GRACE"
+    ],
+    "baselines_missing": [
+     "MEMIT",
+     "AlphaEdit"
+    ],
+    "G1": {
+     "best_baseline": "FT",
+     "cand_mean6": 85.4,
+     "best_mean6": 47.6,
+     "diff": {
+      "est": 37.8,
+      "lo": 34.7,
+      "hi": 40.8,
+      "n_entities": 200
+     },
+     "pass": true
+    },
+    "G1gen": {
+     "best_baseline": "FT",
+     "cand": 79.9,
+     "best": 39.5,
+     "diff": 40.4,
+     "pass": true
+    },
+    "G3": {
+     "cand_en": 98.8,
+     "best_en": 89.5,
+     "pass": true
+    },
+    "G2": {
+     "cand_mean6_t0": 85.4,
+     "cand_mean6_both": 85.4,
+     "teacher_mean6_t0": 96.8,
+     "ratio_t0": 88.2,
+     "ratio_both": 88.2,
+     "pass": true
+    },
+    "G4": {
+     "thresholds": {
+      "kl": 0.1,
+      "nll": 1.05
+     },
+     "native_preserved": {
+      "en": 99.5,
+      "de": 99.5,
+      "ru": 97.6,
+      "hi": 93.5,
+      "fr": 97.6,
+      "zh": 97.1,
+      "es": 97.1
+     },
+     "native_pass": false,
+     "supplied": {
+      "en": [
+       100.0,
+       99.8
+      ],
+      "de": [
+       100.0,
+       98.4
+      ],
+      "ru": [
+       100.0,
+       99.6
+      ],
+      "hi": [
+       100.0,
+       100.0
+      ]
+     },
+     "supplied_pass": true,
+     "unrelated": {
+      "en": 18.9,
+      "de": 19.6,
+      "ru": 16.4,
+      "hi": 24.5,
+      "fr": 15.4,
+      "zh": 24.6,
+      "es": 18.5
+     },
+     "unrelated_pass": false,
+     "prose_kl": {
+      "en": 0.0159,
+      "de": 0.036,
+      "ru": 0.0252,
+      "hi": 0.0203,
+      "fr": 0.0201,
+      "zh": 0.0275,
+      "es": 0.0222
+     },
+     "prose_nll": {
+      "en": 1.0007,
+      "de": 1.0112,
+      "ru": 1.0065,
+      "hi": 1.005,
+      "fr": 1.0035,
+      "zh": 1.0008,
+      "es": 1.0011
+     },
+     "prose_pass": true,
+     "pass": false
+    }
+   },
+   "TT": {
+    "candidate": "TT",
+    "baselines_available": [
+     "FT",
+     "GRACE"
+    ],
+    "baselines_missing": [
+     "MEMIT",
+     "AlphaEdit"
+    ],
+    "G1": {
+     "best_baseline": "FT",
+     "cand_mean6": 83.3,
+     "best_mean6": 47.6,
+     "diff": {
+      "est": 35.7,
+      "lo": 32.3,
+      "hi": 39.0,
+      "n_entities": 200
+     },
+     "pass": true
+    },
+    "G1gen": {
+     "best_baseline": "FT",
+     "cand": 83.3,
+     "best": 39.5,
+     "diff": 43.8,
+     "pass": true
+    },
+    "G3": {
+     "cand_en": 97.9,
+     "best_en": 89.5,
+     "pass": true
+    },
+    "G2": {
+     "cand_mean6_t0": 83.3,
+     "cand_mean6_both": 83.3,
+     "teacher_mean6_t0": 96.8,
+     "ratio_t0": 86.1,
+     "ratio_both": 86.1,
+     "pass": true
+    },
+    "G4": {
+     "thresholds": {
+      "kl": 0.1,
+      "nll": 1.05
+     },
+     "native_preserved": {
+      "en": 99.0,
+      "de": 96.6,
+      "ru": 94.1,
+      "hi": 82.6,
+      "fr": 95.6,
+      "zh": 89.3,
+      "es": 96.1
+     },
+     "native_pass": false,
+     "supplied": {
+      "en": [
+       97.5,
+       99.8
+      ],
+      "de": [
+       98.2,
+       98.4
+      ],
+      "ru": [
+       97.5,
+       99.6
+      ],
+      "hi": [
+       94.2,
+       100.0
+      ]
+     },
+     "supplied_pass": false,
+     "unrelated": {
+      "en": 23.1,
+      "de": 17.4,
+      "ru": 8.0,
+      "hi": 16.8,
+      "fr": 18.6,
+      "zh": 17.9,
+      "es": 13.8
+     },
+     "unrelated_pass": false,
+     "prose_kl": {
+      "en": 0.052,
+      "de": 0.1006,
+      "ru": 0.0964,
+      "hi": 0.0845,
+      "fr": 0.0649,
+      "zh": 0.0912,
+      "es": 0.0698
+     },
+     "prose_nll": {
+      "en": 1.0118,
+      "de": 1.0316,
+      "ru": 1.0289,
+      "hi": 1.0319,
+      "fr": 1.0158,
+      "zh": 1.0178,
+      "es": 1.0161
+     },
+     "prose_pass": false,
+     "pass": false
+    }
+   }
+  }
+ },
+ "teacher": {
+  "q7": {
+   "en": 100.0,
+   "de": 98.0,
+   "ru": 96.0,
+   "hi": 56.8,
+   "fr": 84.2,
+   "zh": 99.5,
+   "es": 87.2,
+   "mean6": 87.0,
+   "gen": {
+    "en": 100.0,
+    "de": 73.5,
+    "ru": 69.0,
+    "hi": 28.0,
+    "fr": 76.0,
+    "zh": 75.5,
+    "es": 59.5
+   },
+   "gen_mean6": 63.583333333333336
+  },
+  "l8": {
+   "en": 100.0,
+   "de": 100.0,
+   "ru": 99.5,
+   "hi": 94.8,
+   "fr": 95.0,
+   "zh": 99.0,
+   "es": 92.2,
+   "mean6": 96.8,
+   "gen": {
+    "en": 98.0,
+    "de": 91.5,
+    "ru": 70.5,
+    "hi": 83.0,
+    "fr": 88.0,
+    "zh": 95.0,
+    "es": 85.5
+   },
+   "gen_mean6": 85.58333333333333
+  }
+ },
+ "arms": {
+  "q7": {
+   "FT": {
+    "mean6": 41.1,
+    "en": 93.8,
+    "gen_mean6": 42.0,
+    "closed": {
+     "en": 93.8,
+     "de": 40.9,
+     "ru": 40.5,
+     "hi": 18.5,
+     "fr": 47.4,
+     "zh": 62.9,
+     "es": 36.4
+    },
+    "job": "base"
+   },
+   "OCD-S2": {
+    "mean6": 70.7,
+    "en": 97.5,
+    "gen_mean6": 66.2,
+    "closed": {
+     "en": 97.5,
+     "de": 86.5,
+     "ru": 75.1,
+     "hi": 32.6,
+     "fr": 76.6,
+     "zh": 85.9,
+     "es": 67.6
+    },
+    "job": "base"
+   },
+   "CTW-LoRA": {
+    "mean6": 1.8,
+    "en": 1.5,
+    "gen_mean6": 6.1,
+    "closed": {
+     "en": 1.5,
+     "de": 1.4,
+     "ru": 2.4,
+     "hi": 1.1,
+     "fr": 1.9,
+     "zh": 2.0,
+     "es": 2.0
+    },
+    "job": "base/ctwlora"
+   },
+   "RD-K2": {
+    "mean6": 69.2,
+    "en": 95.1,
+    "gen_mean6": 73.8,
+    "closed": {
+     "en": 95.1,
+     "de": 74.2,
+     "ru": 80.1,
+     "hi": 35.2,
+     "fr": 76.6,
+     "zh": 83.5,
+     "es": 65.6
+    },
+    "job": "rd"
+   },
+   "RD-K4": {
+    "mean6": 73.6,
+    "en": 95.0,
+    "gen_mean6": 73.0,
+    "closed": {
+     "en": 95.0,
+     "de": 89.5,
+     "ru": 78.5,
+     "hi": 35.2,
+     "fr": 79.5,
+     "zh": 90.0,
+     "es": 69.2
+    },
+    "job": "rd"
+   },
+   "RD-K8": {
+    "mean6": 72.2,
+    "en": 94.8,
+    "gen_mean6": 74.0,
+    "closed": {
+     "en": 94.8,
+     "de": 83.2,
+     "ru": 77.5,
+     "hi": 40.0,
+     "fr": 77.8,
+     "zh": 92.0,
+     "es": 62.7
+    },
+    "job": "rd"
+   },
+   "parent": {
+    "mean6": 0.0,
+    "en": 0.0,
+    "gen_mean6": 5.4,
+    "closed": {
+     "en": 0.0,
+     "de": 0.0,
+     "ru": 0.0,
+     "hi": 0.0,
+     "fr": 0.0,
+     "zh": 0.0,
+     "es": 0.0
+    },
+    "job": "edit/first"
+   }
+  },
+  "l8": {
+   "FT": {
+    "mean6": 47.6,
+    "en": 89.5,
+    "gen_mean6": 39.5,
+    "closed": {
+     "en": 89.5,
+     "de": 50.4,
+     "ru": 52.9,
+     "hi": 40.2,
+     "fr": 46.1,
+     "zh": 52.8,
+     "es": 43.5
+    },
+    "job": "base"
+   },
+   "OCD-S2": {
+    "mean6": 85.4,
+    "en": 98.8,
+    "gen_mean6": 79.9,
+    "closed": {
+     "en": 98.8,
+     "de": 95.5,
+     "ru": 93.6,
+     "hi": 65.8,
+     "fr": 89.5,
+     "zh": 87.1,
+     "es": 80.9
+    },
+    "job": "base"
+   },
+   "TT": {
+    "mean6": 83.3,
+    "en": 97.9,
+    "gen_mean6": 83.3,
+    "closed": {
+     "en": 97.9,
+     "de": 95.8,
+     "ru": 94.6,
+     "hi": 64.2,
+     "fr": 87.0,
+     "zh": 81.6,
+     "es": 76.9
+    },
+    "job": "base"
+   },
+   "RD-K4": {
+    "mean6": 81.3,
+    "en": 99.4,
+    "gen_mean6": 77.8,
+    "closed": {
+     "en": 99.4,
+     "de": 94.8,
+     "ru": 87.8,
+     "hi": 59.4,
+     "fr": 85.0,
+     "zh": 84.8,
+     "es": 76.1
+    },
+    "job": "rd"
+   },
+   "RD-K2": {
+    "mean6": 77.1,
+    "en": 99.9,
+    "gen_mean6": 73.6,
+    "closed": {
+     "en": 99.9,
+     "de": 87.6,
+     "ru": 87.2,
+     "hi": 54.4,
+     "fr": 80.0,
+     "zh": 81.5,
+     "es": 72.0
+    },
+    "job": "rd"
+   },
+   "GRACE": {
+    "mean6": 0.0,
+    "en": 0.0,
+    "gen_mean6": 5.3,
+    "closed": {
+     "en": 0.0,
+     "de": 0.0,
+     "ru": 0.0,
+     "hi": 0.0,
+     "fr": 0.0,
+     "zh": 0.0,
+     "es": 0.0
+    },
+    "job": "edit"
+   },
+   "parent": {
+    "mean6": 0.0,
+    "en": 0.0,
+    "gen_mean6": 5.3,
+    "closed": {
+     "en": 0.0,
+     "de": 0.0,
+     "ru": 0.0,
+     "hi": 0.0,
+     "fr": 0.0,
+     "zh": 0.0,
+     "es": 0.0
+    },
+    "job": "edit/first"
+   }
+  }
+ },
+ "missing": {
+  "q7": {
+   "TT": "no summary",
+   "MEMIT": "stopped: time (8.4 min left)"
+  },
+  "l8": {
+   "CTW-LoRA": "error: RuntimeError('expected mat1 and mat2 to have the same dtype, but got: float != c10::BFloat16')",
+   "RD-K8": "stopped: time (6.4 min left)",
+   "MEMIT": "error: OutOfMemoryError('CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 353.12 MiB is free. Including non-PyTorch memory, this process has 139.45 GiB memory in use. Of the allocated memory 136.07 GiB is allocated by PyTorch, and 2.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+   "AlphaEdit": "error: OutOfMemoryError('CUDA out of memory. Tried to allocate 294.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 71.12 MiB is free. Including non-PyTorch memory, this process has 139.72 GiB memory in use. Of the allocated memory 130.54 GiB is allocated by PyTorch, and 8.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+   "CTW-closed": "stopped: time (-14.4 min left)",
+   "GRACE": "no summary"
+  }
+ }
+}
