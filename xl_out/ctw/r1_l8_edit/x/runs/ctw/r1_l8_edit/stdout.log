@@ -1,0 +1,16 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 9669.35it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[17:48:35]     0.6 min  setup: meta-llama/Llama-3.1-8B-Instruct, branch B4, settings {'kind': 'concept', 'band': [0, 1, 2, 3, 4], 'alpha': 1, 'layers': [0, 1, 2, 3, 4], 'L': 4, 'm': 18, 'dev_mean6': 78.3, 'band_name': 'ii'}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[17:50:22]     2.3 min  MEMIT ERROR OutOfMemoryError('CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 353.12 MiB is free. Including non-PyTorch memory, this process has 139.45 GiB memory in use. Of the allocated memory 136.07 GiB is allocated by PyTorch, and 2.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')
+[17:51:50]     3.8 min  AlphaEdit ERROR OutOfMemoryError('CUDA out of memory. Tried to allocate 294.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 71.12 MiB is free. Including non-PyTorch memory, this process has 139.72 GiB memory in use. Of the allocated memory 130.54 GiB is allocated by PyTorch, and 8.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')
+[17:57:24]     9.4 min  GRACE P1A done (5.57 min): EN acc 9.0
+[18:02:06]    14.1 min  GRACE P1B done (4.7 min): EN acc 8.0
+[18:06:50]    18.8 min  GRACE P2A done (4.72 min): EN acc 8.2
+[18:12:16]    24.2 min  GRACE P2B done (5.44 min): EN acc 8.5
+[18:12:16]    24.2 min  GRACE complete: 6-lang closed paired 0.0, EN 0.0, gen 6-lang 5.3
+[18:31:42]    43.7 min  MEMIT covariance: 9 layers, 17.06 min
+[18:32:23]    44.4 min  CTW-closed stopped: time
+STATUS DONE

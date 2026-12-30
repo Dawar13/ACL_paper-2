@@ -1,0 +1,17 @@
+[16:30:18]     0.9 min  setup: Qwen/Qwen2.5-7B-Instruct, branch B4, settings {'kind': 'concept', 'band': [4, 5, 6, 7, 8], 'alpha': 1, 'layers': [4, 5, 6, 7, 8], 'L': 8, 'm': 18, 'dev_mean6': 1.7, 'band_name': 'i'}
+[16:31:12]     1.9 min  RD self-translations: ru 27, de 32, ja 20, ar 26, ko 18, fr 29, zh 27
+[16:38:41]     9.3 min  RD-K2 P1A done (7.48 min): EN acc 97.4
+[16:44:16]    14.9 min  RD-K2 P1B done (5.58 min): EN acc 96.6
+[16:50:18]    20.9 min  RD-K2 P2A done (6.04 min): EN acc 98.1
+[16:56:36]    27.2 min  RD-K2 P2B done (6.29 min): EN acc 97.0
+[16:56:36]    27.2 min  RD-K2 complete: 6-lang closed paired 69.2, EN 95.1, gen 6-lang 73.8
+[17:03:02]    33.7 min  RD-K4 P1A done (6.42 min): EN acc 97.0
+[17:08:30]    39.1 min  RD-K4 P1B done (5.46 min): EN acc 97.2
+[17:13:59]    44.6 min  RD-K4 P2A done (5.49 min): EN acc 97.4
+[17:20:09]    50.8 min  RD-K4 P2B done (6.16 min): EN acc 98.4
+[17:20:09]    50.8 min  RD-K4 complete: 6-lang closed paired 73.6, EN 95.0, gen 6-lang 73.0
+[17:27:22]    58.0 min  RD-K8 P1A done (7.21 min): EN acc 98.1
+[17:33:29]    64.1 min  RD-K8 P1B done (6.12 min): EN acc 96.5
+[17:39:41]    70.3 min  RD-K8 P2A done (6.21 min): EN acc 97.8
+[17:39:42]    70.3 min  RD-K8 stopped: time
+STATUS DONE

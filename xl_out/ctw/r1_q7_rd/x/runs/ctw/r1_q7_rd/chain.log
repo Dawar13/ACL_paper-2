@@ -1,0 +1,4 @@
+16:27:07 chain start job=r1_q7_rd deadline=17:42:21
+16:29:20 setup ok; controller max-minutes=73
+17:39:43 controller exit rc=0 status=DONE
+17:39:43 CHAIN_DONE

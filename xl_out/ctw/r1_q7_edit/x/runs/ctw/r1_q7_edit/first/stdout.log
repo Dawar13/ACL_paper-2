@@ -1,0 +1,6 @@
+[16:51:11]     0.9 min  setup: Qwen/Qwen2.5-7B-Instruct, branch B4, settings {'kind': 'concept', 'band': [4, 5, 6, 7, 8], 'alpha': 1, 'layers': [4, 5, 6, 7, 8], 'L': 8, 'm': 18, 'dev_mean6': 1.7, 'band_name': 'i'}
+[16:54:25]     4.2 min  parent P1A done (3.23 min): EN acc 8.4
+[16:56:12]     6.0 min  parent P1B done (1.78 min): EN acc 8.6
+[16:58:21]     8.1 min  parent P2A done (2.16 min): EN acc 8.4
+[17:00:44]    10.5 min  parent P2B done (2.38 min): EN acc 8.4
+[17:00:45]    10.5 min  parent complete: 6-lang closed paired 0.0, EN 0.0, gen 6-lang 5.4

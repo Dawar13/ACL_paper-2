@@ -1,0 +1,21 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9839.04it/s]
+[17:08:35]     0.9 min  setup: Qwen/Qwen2.5-7B-Instruct, branch B4, settings {'kind': 'concept', 'band': [4, 5, 6, 7, 8], 'alpha': 1, 'layers': [4, 5, 6, 7, 8], 'L': 8, 'm': 18, 'dev_mean6': 1.7, 'band_name': 'i'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9883.70it/s]
+/home/ubuntu/ctw/write-once/xl/ctw_train.py:127: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log["trace"].append({"step": step, "task": round(float(task), 5), "kl_keep": round(float(kl), 6)})
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 10071.32it/s]
+[17:13:15]     5.5 min  CTW-LoRA P1A done (4.67 min): EN acc 13.9
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9934.60it/s]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 10060.13it/s]
+[17:16:21]     8.6 min  CTW-LoRA P1B done (3.11 min): EN acc 13.0
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9793.57it/s]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9839.79it/s]
+[17:19:52]    12.2 min  CTW-LoRA P2A done (3.51 min): EN acc 13.0
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 10058.64it/s]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 10082.18it/s]
+[17:23:35]    15.9 min  CTW-LoRA P2B done (3.72 min): EN acc 12.9
+[17:23:36]    15.9 min  CTW-LoRA complete: 6-lang closed paired 1.8, EN 1.5, gen 6-lang 6.1
+STATUS DONE

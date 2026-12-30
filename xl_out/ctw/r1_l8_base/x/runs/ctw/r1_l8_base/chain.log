@@ -1,0 +1,7 @@
+16:27:27 chain start job=r1_l8_base deadline=17:27:25
+16:30:50 setup ok; controller max-minutes=56
+17:21:16 controller exit rc=0 status=DONE
+17:21:16 CHAIN_DONE
+17:21:17 CTW-LoRA rerun (trainer fix 9ac3fd9) in runs/ctw/r1_l8_base/ctwlora, max-minutes=6
+17:21:17 CTW-LoRA rerun skipped: 6 min left
+17:21:17 CTWLORA_DONE

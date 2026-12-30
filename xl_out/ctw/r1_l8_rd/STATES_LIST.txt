@@ -1,0 +1,8 @@
+167832240 runs/ctw/r1_l8_rd/states/RD-K4/P2A/adapter_model.safetensors
+167832240 runs/ctw/r1_l8_rd/states/RD-K4/P2B/adapter_model.safetensors
+167832240 runs/ctw/r1_l8_rd/states/RD-K4/P1B/adapter_model.safetensors
+167832240 runs/ctw/r1_l8_rd/states/RD-K4/P1A/adapter_model.safetensors
+167832240 runs/ctw/r1_l8_rd/states/RD-K2/P2A/adapter_model.safetensors
+167832240 runs/ctw/r1_l8_rd/states/RD-K2/P2B/adapter_model.safetensors
+167832240 runs/ctw/r1_l8_rd/states/RD-K2/P1B/adapter_model.safetensors
+167832240 runs/ctw/r1_l8_rd/states/RD-K2/P1A/adapter_model.safetensors

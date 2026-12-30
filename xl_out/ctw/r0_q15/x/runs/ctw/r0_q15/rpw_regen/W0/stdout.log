@@ -1,0 +1,7 @@
+[15:00:59]    0.1 min  setup done
+[15:05:04]    4.1 min  W0 P1A done: EN held-out 93.4, ppl {'en': 1.0339, 'de': 1.0385, 'ru': 1.0306, 'hi': 1.0393}
+[15:07:11]    6.3 min  W0 P1B done: EN held-out 91.6, ppl {'en': 1.0225, 'de': 1.0348, 'ru': 1.0245, 'hi': 1.0338}
+[15:11:12]   10.3 min  W0 P2A done: EN held-out 86.5, ppl {'en': 1.0284, 'de': 1.0427, 'ru': 1.027, 'hi': 1.0401}
+[15:13:50]   12.9 min  W0 P2B done: EN held-out 87.0, ppl {'en': 1.0228, 'de': 1.0415, 'ru': 1.0271, 'hi': 1.035}
+[15:13:50]   12.9 min  W0 complete (12.84 min)
+FINAL DONE

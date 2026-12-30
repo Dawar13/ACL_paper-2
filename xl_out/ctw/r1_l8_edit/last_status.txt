@@ -1,0 +1,1 @@
+17:28:20 setup ok; controller max-minutes=57 17:48:00 controller restarted by the laptop with the covariance maxlen cap (Llama-3.1 maxlen 131072 -> 4096; first attempt OOM in MEMIT/AlphaEdit covariance; refs kept in runs/ctw/r1_l8_edit/first); arms MEMIT,AlphaEdit,GRACE,CTW-closed,dose,ML-keys,c-all; max-minutes=30 | | MEMIT covariance: 9 layers, 17.06 min 

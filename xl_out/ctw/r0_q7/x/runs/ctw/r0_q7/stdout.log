@@ -1,0 +1,25 @@
+[14:50:02]     0.2 min  setup: Qwen/Qwen2.5-7B-Instruct, 28 blocks, band (i) [4, 5, 6, 7, 8], P 800 facts, dev 400 facts
+[14:52:19]     2.5 min  step0 dev: teacher 6-lang 87.6, closed 0.0
+[14:56:17]     6.4 min  step0 p: teacher 6-lang 87.0, closed 0.0
+[14:56:17]     6.4 min  step0 done
+[14:56:25]     6.6 min  r01 done
+[15:00:44]    10.9 min  R0.6 native facts: 59 kept of 1500 (dev 59, test 0)
+[15:00:46]    10.9 min  r06 done
+[15:01:48]    11.9 min  R0.2 m=13: a1 0.0, a2 0.0, a4 1.0, a8 3.3, areplace 0.7
+[15:02:42]    12.8 min  R0.2 m=15: a1 0.0, a2 0.7, a4 0.7, a8 2.7, areplace 0.0
+[15:03:36]    13.7 min  R0.2 m=18: a1 1.0, a2 0.7, a4 1.3, a8 10.3, areplace 1.0
+[15:05:33]    15.7 min  r02 done
+[15:06:15]    16.4 min  R0.3 dev concept band i: a1 1.7/2.0
+[15:07:06]    17.2 min  R0.3 dev word band i: a1 55.3/100.0
+[15:07:53]    18.0 min  R0.3 dev ctx band i: a1 0.0/0.0, a2 2.3/4.0, a4 4.3/2.0, a8 5.0/6.0
+[15:08:37]    18.8 min  R0.3 dev rel band i: a1 35.0/58.0, a2 24.7/40.0, a4 4.7/4.0, a8 1.3/0.0
+[15:14:38]    24.8 min  R0.3 P1+P2 best_word_i: 6-lang 57.7, EN 98.8
+[15:20:04]    30.2 min  R0.3 P1+P2 concept_i: 6-lang 2.0, EN 1.2
+[15:20:04]    30.2 min  r03 stopped: time
+[15:21:10]    31.3 min  teacher free generation: en 100.0, de 73.5, ru 69.0, hi 28.0, fr 76.0, zh 75.5, es 59.5
+[15:21:10]    31.3 min  gen done
+[15:22:00]    32.1 min  R0.4 knockout_A_question_not_entity: 6-lang 2.2, EN 10.0
+[15:22:44]    32.9 min  R0.4 knockout_B_entity_span: 6-lang 83.3, EN 100.0
+[15:22:44]    32.9 min  r04 done
+[15:22:44]    32.9 min  r05 ERROR KeyError('w0_proc')
+STATUS DONE_WITH_ERRORS

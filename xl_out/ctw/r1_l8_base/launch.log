@@ -1,0 +1,45 @@
+16:24:25 creating r1-l8-base for r1_l8_base (cap 70 min)
+{
+  "machine_id": 643624,
+  "cost": 4.46,
+  "runtime": "0h 00m 37s",
+  "gpu_type": "H200",
+  "ram": 300,
+  "storage_gb": 150,
+  "cores": 28,
+  "template": "vm",
+  "framework_id": "vm",
+  "version": null,
+  "fs_id": null,
+  "num_gpus": 1,
+  "url": null,
+  "ssh_command": "ssh -o StrictHostKeyChecking=no ubuntu@151.185.52.113",
+  "status": "Running",
+  "paused_image_size": 0.0,
+  "endpoints": null,
+  "name": "r1-l8-base",
+  "is_reserved": null,
+  "is_spot": false,
+  "committed_resource_id": null,
+  "reservation_info": null,
+  "billing_frequency": "hour",
+  "vs_url": null,
+  "deployment_id": null,
+  "user_id": "utopianautonomy@gmail.com",
+  "disk_type": "ssd",
+  "public_ip": "151.185.52.113",
+  "private_ip": "10.0.0.14",
+  "vpc_id": "vpc-9f50f01f144253b6",
+  "http_ports": "",
+  "region": "IN2"
+}
+16:25:04 created instance 643624
+16:26:07 ssh ready at 151.185.52.113
+4493eea CTW Rung 1: RD fails fast without examples; missing adapter -> TimeUp or clear error; dry-run-only unfinished answers
+runs/ctw:
+branch.json
+r0_l8.json
+r0_q15.json
+r0_q7.json
+16:27:27 chain start job=r1_l8_base deadline=17:27:25
+16:28:33 chain started; controller deadline 17:27:25

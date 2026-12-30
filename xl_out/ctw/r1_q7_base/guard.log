@@ -1,0 +1,16 @@
+16:35:06 elapsed 10 min | 16:27:48 chain start job=r1_q7_base deadline=17:27:23 16:29:29 setup ok; controller max-minutes=57 | | FT P1A done (4.33 min): EN acc 96.2 
+16:44:27 elapsed 20 min | 16:27:48 chain start job=r1_q7_base deadline=17:27:23 16:29:29 setup ok; controller max-minutes=57 | | CTW-LoRA ERROR RuntimeError('expected mat1 and mat2 to have the same dtype, but got: float != c10::BFloat16') 
+16:54:55 elapsed 30 min | 16:27:48 chain start job=r1_q7_base deadline=17:27:23 16:29:29 setup ok; controller max-minutes=57 | | OCD-S2 P1A done (6.29 min): EN acc 98.8 
+17:15:05 elapsed 50 min | 17:07:40 CHAIN_DONE 17:07:42 CTW-LoRA rerun (trainer fix 9ac3fd9) in runs/ctw/r1_q7_base/ctwlora, max-minutes=19 | HARD_STOP: non-finite loss in TT P1A at step 3 | OCD-S2 complete: 6-lang closed paired 70.7, EN 97.5, gen 6-lang 66.2 
+17:24:21 FINISH: chain finished: 17:23:36 CTW-LoRA rerun exit rc=0 status=DONE 17:23:36 CTWLORA_DONE | HARD_STOP: non-finite loss in TT P1A at step 3 | OCD-S2 complete: 6-lang closed paired 70.7, EN 97.5, gen 6-lang 66.2 
+17:24:23 packed: 2206385	total
+17:24:25 copied STATES_LIST.txt (908 bytes, sha256 ok, try 1)
+17:24:29 copied ctw_r1_q7_base.tgz (686004 bytes, sha256 ok, try 1)
+17:24:32 copied repo.bundle (1519473 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r1_q7_base.tgz: OK
+repo.bundle: OK
+✓ Instance 643623 destroyed.
+17:24:37 destroy requested for 643623
+17:25:10 instance 643623 no longer listed: billing stopped
+17:25:10 billed minutes (creation to finish): 60

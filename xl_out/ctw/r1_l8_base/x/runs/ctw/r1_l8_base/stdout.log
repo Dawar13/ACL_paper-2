@@ -1,0 +1,20 @@
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[16:31:33]     0.7 min  setup: meta-llama/Llama-3.1-8B-Instruct, branch B4, settings {'kind': 'concept', 'band': [0, 1, 2, 3, 4], 'alpha': 1, 'layers': [0, 1, 2, 3, 4], 'L': 4, 'm': 18, 'dev_mean6': 78.3, 'band_name': 'ii'}
+[16:34:58]     4.1 min  FT P1A done (3.41 min): EN acc 97.4
+[16:37:17]     6.4 min  FT P1B done (2.31 min): EN acc 94.6
+[16:39:38]     8.8 min  FT P2A done (2.35 min): EN acc 95.8
+[16:42:47]    11.9 min  FT P2B done (3.15 min): EN acc 94.8
+[16:42:47]    11.9 min  FT complete: 6-lang closed paired 47.6, EN 89.5, gen 6-lang 39.5
+[16:42:54]    12.1 min  CTW-LoRA ERROR RuntimeError('expected mat1 and mat2 to have the same dtype, but got: float != c10::BFloat16')
+[16:49:39]    18.8 min  OCD-S2 P1A done (6.74 min): EN acc 99.2
+[16:55:31]    24.7 min  OCD-S2 P1B done (5.88 min): EN acc 99.5
+[17:01:24]    30.6 min  OCD-S2 P2A done (5.88 min): EN acc 99.5
+[17:08:06]    37.2 min  OCD-S2 P2B done (6.69 min): EN acc 99.9
+[17:08:06]    37.2 min  OCD-S2 complete: 6-lang closed paired 85.4, EN 98.8, gen 6-lang 79.9
+[17:11:51]    41.0 min  TT P1A done (3.75 min): EN acc 97.8
+[17:14:42]    43.9 min  TT P1B done (2.85 min): EN acc 99.0
+[17:17:33]    46.7 min  TT P2A done (2.84 min): EN acc 98.5
+[17:21:15]    50.4 min  TT P2B done (3.69 min): EN acc 99.2
+[17:21:15]    50.4 min  TT complete: 6-lang closed paired 83.3, EN 97.9, gen 6-lang 83.3
+STATUS DONE

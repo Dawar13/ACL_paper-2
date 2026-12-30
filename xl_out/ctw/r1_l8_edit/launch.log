@@ -1,0 +1,45 @@
+17:22:24 creating r1-l8-edit for r1_l8_edit (cap 70 min)
+{
+  "machine_id": 643903,
+  "cost": 2.51,
+  "runtime": "0h 00m 21s",
+  "gpu_type": "H200",
+  "ram": 300,
+  "storage_gb": 150,
+  "cores": 28,
+  "template": "vm",
+  "framework_id": "vm",
+  "version": null,
+  "fs_id": null,
+  "num_gpus": 1,
+  "url": null,
+  "ssh_command": "ssh -o StrictHostKeyChecking=no ubuntu@151.185.52.113",
+  "status": "Running",
+  "paused_image_size": 0.0,
+  "endpoints": null,
+  "name": "r1-l8-edit",
+  "is_reserved": null,
+  "is_spot": false,
+  "committed_resource_id": null,
+  "reservation_info": null,
+  "billing_frequency": "hour",
+  "vs_url": null,
+  "deployment_id": null,
+  "user_id": "utopianautonomy@gmail.com",
+  "disk_type": "ssd",
+  "public_ip": "151.185.52.113",
+  "private_ip": "10.0.0.14",
+  "vpc_id": "vpc-9f50f01f144253b6",
+  "http_ports": "",
+  "region": "IN2"
+}
+17:22:48 created instance 643903
+17:23:48 ssh ready at 151.185.52.113
+9794ef3 CTW Rung 1: FT/TT train under train_attention (TT on Qwen-7B hit the cuDNN NaN), regression test; hard stop logged
+runs/ctw:
+branch.json
+r0_l8.json
+r0_q15.json
+r0_q7.json
+17:25:00 chain start job=r1_l8_edit deadline=18:25:23
+17:26:04 chain started; controller deadline 18:25:23

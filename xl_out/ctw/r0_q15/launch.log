@@ -1,0 +1,43 @@
+14:41:51 creating r0-q15 for r0_q15 (cap 50 min)
+{
+  "machine_id": 642901,
+  "cost": 2.51,
+  "runtime": "0h 00m 21s",
+  "gpu_type": "H200",
+  "ram": 300,
+  "storage_gb": 150,
+  "cores": 28,
+  "template": "vm",
+  "framework_id": "vm",
+  "version": null,
+  "fs_id": null,
+  "num_gpus": 1,
+  "url": null,
+  "ssh_command": "ssh -o StrictHostKeyChecking=no ubuntu@151.185.52.40",
+  "status": "Running",
+  "paused_image_size": 0.0,
+  "endpoints": null,
+  "name": "r0-q15",
+  "is_reserved": null,
+  "is_spot": false,
+  "committed_resource_id": null,
+  "reservation_info": null,
+  "billing_frequency": "hour",
+  "vs_url": null,
+  "deployment_id": null,
+  "user_id": "utopianautonomy@gmail.com",
+  "disk_type": "ssd",
+  "public_ip": "151.185.52.40",
+  "private_ip": "10.0.0.12",
+  "vpc_id": "vpc-9f50f01f144253b6",
+  "http_ports": "",
+  "region": "IN2"
+}
+14:42:14 created instance 642901
+14:42:58 ssh ready at 151.185.52.40
+14:57:58 upload failed (try 1)
+e446c3e CTW dry-run fixes before any GPU result: one-world summaries (regression test), free-generation step registered, Rung 1 settings from branch.json, GRACE off-switch, Wikipedia sample streamed during setup
+LIW_P1A
+OCD-S2_P1A
+OCD-S2_P1B
+15:01:21 chain confirmed running (setup ok 15:00:45, controller 24 min); guard started

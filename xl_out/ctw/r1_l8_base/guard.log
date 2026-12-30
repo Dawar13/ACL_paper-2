@@ -1,0 +1,15 @@
+16:34:45 elapsed 10 min | 16:27:27 chain start job=r1_l8_base deadline=17:27:25 16:30:50 setup ok; controller max-minutes=56 | | setup: meta-llama/Llama-3.1-8B-Instruct, branch B4, settings {'kind': 'concept', 'band': [0, 1, 2, 3, 4], 'alpha': 1, 'layers': [0, 1, 2, 3, 4], 'L
+16:45:04 elapsed 20 min | 16:27:27 chain start job=r1_l8_base deadline=17:27:25 16:30:50 setup ok; controller max-minutes=56 | | CTW-LoRA ERROR RuntimeError('expected mat1 and mat2 to have the same dtype, but got: float != c10::BFloat16') 
+17:15:10 elapsed 50 min | 16:27:27 chain start job=r1_l8_base deadline=17:27:25 16:30:50 setup ok; controller max-minutes=56 | | TT P1B done (2.85 min): EN acc 99.0 
+17:21:20 FINISH: chain finished: 17:21:17 CTW-LoRA rerun skipped: 6 min left 17:21:17 CTWLORA_DONE | DONE | TT complete: 6-lang closed paired 83.3, EN 97.9, gen 6-lang 83.3 
+17:21:21 packed: 2154205	total
+17:21:23 copied STATES_LIST.txt (856 bytes, sha256 ok, try 1)
+17:21:26 copied ctw_r1_l8_base.tgz (633876 bytes, sha256 ok, try 1)
+17:21:30 copied repo.bundle (1519473 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r1_l8_base.tgz: OK
+repo.bundle: OK
+✓ Instance 643624 destroyed.
+17:21:35 destroy requested for 643624
+17:22:08 instance 643624 no longer listed: billing stopped
+17:22:08 billed minutes (creation to finish): 57

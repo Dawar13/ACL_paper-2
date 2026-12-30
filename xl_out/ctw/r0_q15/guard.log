@@ -1,0 +1,14 @@
+15:02:23 elapsed 20 min | 14:59:47 chain start job=r0_q15 deadline=15:25:05 15:00:45 setup ok; controller max-minutes=24 | | setup: Qwen/Qwen2.5-1.5B-Instruct, 28 blocks, band (i) [4, 5, 6, 7, 8], P 800 facts, dev 400 facts 
+15:12:43 elapsed 30 min | 14:59:47 chain start job=r0_q15 deadline=15:25:05 15:00:45 setup ok; controller max-minutes=24 | | R0.3 dev concept band ii: a1 1.3/0.0 
+15:23:01 FINISH: chain finished: 15:23:00 controller exit rc=0 status=DONE_TIME_CAP 15:23:00 CHAIN_DONE | DONE_TIME_CAP | r05 stopped: time 
+15:23:02 packed: 3022432	total
+15:23:06 copied STATES_LIST.txt (364 bytes, sha256 ok, try 1)
+15:23:10 copied ctw_r0_q15.tgz (1509972 bytes, sha256 ok, try 1)
+15:23:15 copied repo.bundle (1512096 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r0_q15.tgz: OK
+repo.bundle: OK
+✓ Instance 642901 destroyed.
+15:23:20 destroy requested for 642901
+15:23:54 instance 642901 no longer listed: billing stopped
+15:23:55 billed minutes (creation to finish): 41

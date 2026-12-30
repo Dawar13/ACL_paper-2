@@ -1,0 +1,7 @@
+16:27:48 chain start job=r1_q7_base deadline=17:27:23
+16:29:29 setup ok; controller max-minutes=57
+17:07:40 controller exit rc=0 status=HARD_STOP: non-finite loss in TT P1A at step 3
+17:07:40 CHAIN_DONE
+17:07:42 CTW-LoRA rerun (trainer fix 9ac3fd9) in runs/ctw/r1_q7_base/ctwlora, max-minutes=19
+17:23:36 CTW-LoRA rerun exit rc=0 status=DONE
+17:23:36 CTWLORA_DONE

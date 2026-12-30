@@ -1,0 +1,17 @@
+16:57:09 elapsed 10 min | 16:48:46 chain start job=r1_q7_edit deadline=17:49:27 16:50:13 setup ok; controller max-minutes=59 | | parent P1B done (1.78 min): EN acc 8.6 
+17:06:29 elapsed 20 min | 16:48:46 chain start job=r1_q7_edit deadline=17:49:27 16:50:13 setup ok; controller max-minutes=59 | | parent complete: 6-lang closed paired 0.0, EN 0.0, gen 6-lang 5.4 
+17:16:44 elapsed 30 min | 16:50:13 setup ok; controller max-minutes=59 17:07:31 controller restarted by the laptop with the fixed controller (46d0cc1: covariance for the union of bands, AlphaEdit projection key); first attempt's refs kept in runs/ctw/r1_q7_edit/first; arms ME
+17:27:01 elapsed 40 min | 16:50:13 setup ok; controller max-minutes=59 17:07:31 controller restarted by the laptop with the fixed controller (46d0cc1: covariance for the union of bands, AlphaEdit projection key); first attempt's refs kept in runs/ctw/r1_q7_edit/first; arms ME
+17:37:19 elapsed 50 min | 16:50:13 setup ok; controller max-minutes=59 17:07:31 controller restarted by the laptop with the fixed controller (46d0cc1: covariance for the union of bands, AlphaEdit projection key); first attempt's refs kept in runs/ctw/r1_q7_edit/first; arms ME
+17:40:24 FINISH: chain finished: 17:40:09 controller exit rc=0 status=DONE 17:40:09 CHAIN_DONE | DONE | MEMIT stopped: time 
+17:40:25 packed: 1786534	total
+17:40:28 copied STATES_LIST.txt (0 bytes, sha256 ok, try 1)
+17:40:31 copied ctw_r1_q7_edit.tgz (266209 bytes, sha256 ok, try 1)
+17:40:35 copied repo.bundle (1520325 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r1_q7_edit.tgz: OK
+repo.bundle: OK
+✓ Instance 643757 destroyed.
+17:40:38 destroy requested for 643757
+17:41:11 instance 643757 no longer listed: billing stopped
+17:41:11 billed minutes (creation to finish): 54

@@ -1,0 +1,15 @@
+14:56:23 elapsed 10 min | 14:48:08 chain start job=r0_q7 deadline=15:28:30 14:49:50 setup ok; controller max-minutes=38 | | step0 done 
+15:05:42 elapsed 20 min | 14:48:08 chain start job=r0_q7 deadline=15:28:30 14:49:50 setup ok; controller max-minutes=38 | | r02 done 
+15:16:06 elapsed 30 min | 14:48:08 chain start job=r0_q7 deadline=15:28:30 14:49:50 setup ok; controller max-minutes=38 | | R0.3 P1+P2 best_word_i: 6-lang 57.7, EN 98.8 
+15:23:20 FINISH: chain finished: 15:22:45 controller exit rc=0 status=DONE_WITH_ERRORS 15:22:45 CHAIN_DONE | DONE_WITH_ERRORS | r05 ERROR KeyError('w0_proc') 
+15:23:21 packed: 2858421	total
+15:23:23 copied STATES_LIST.txt (0 bytes, sha256 ok, try 1)
+15:23:27 copied ctw_r0_q7.tgz (1346325 bytes, sha256 ok, try 1)
+15:23:32 copied repo.bundle (1512096 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r0_q7.tgz: OK
+repo.bundle: OK
+✓ Instance 642919 destroyed.
+15:23:36 destroy requested for 642919
+15:24:10 instance 642919 no longer listed: billing stopped
+15:24:10 billed minutes (creation to finish): 38

@@ -1,0 +1,1 @@
+17:23:36 CTW-LoRA rerun exit rc=0 status=DONE 17:23:36 CTWLORA_DONE | HARD_STOP: non-finite loss in TT P1A at step 3 | OCD-S2 complete: 6-lang closed paired 70.7, EN 97.5, gen 6-lang 66.2 

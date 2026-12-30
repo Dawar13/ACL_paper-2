@@ -1,0 +1,5 @@
+16:48:46 chain start job=r1_q7_edit deadline=17:49:27
+16:50:13 setup ok; controller max-minutes=59
+17:07:31 controller restarted by the laptop with the fixed controller (46d0cc1: covariance for the union of bands, AlphaEdit projection key); first attempt's refs kept in runs/ctw/r1_q7_edit/first; arms MEMIT,AlphaEdit,GRACE,CTW-closed,dose,ML-keys,c-all; max-minutes=41
+17:40:09 controller exit rc=0 status=DONE
+17:40:09 CHAIN_DONE

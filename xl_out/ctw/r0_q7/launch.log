@@ -1,0 +1,40 @@
+14:45:30 creating r0-q7 for r0_q7 (cap 50 min)
+{
+  "machine_id": 642919,
+  "cost": 2.02,
+  "runtime": "0h 00m 17s",
+  "gpu_type": "H200",
+  "ram": 300,
+  "storage_gb": 150,
+  "cores": 28,
+  "template": "vm",
+  "framework_id": "vm",
+  "version": null,
+  "fs_id": null,
+  "num_gpus": 1,
+  "url": null,
+  "ssh_command": "ssh -o StrictHostKeyChecking=no ubuntu@217.18.55.59",
+  "status": "Running",
+  "paused_image_size": 0.0,
+  "endpoints": null,
+  "name": "r0-q7",
+  "is_reserved": null,
+  "is_spot": false,
+  "committed_resource_id": null,
+  "reservation_info": null,
+  "billing_frequency": "hour",
+  "vs_url": null,
+  "deployment_id": null,
+  "user_id": "utopianautonomy@gmail.com",
+  "disk_type": "ssd",
+  "public_ip": "217.18.55.59",
+  "private_ip": "10.0.0.13",
+  "vpc_id": "vpc-9f50f01f144253b6",
+  "http_ports": "",
+  "region": "IN2"
+}
+14:45:49 created instance 642919
+14:46:45 ssh ready at 217.18.55.59
+e446c3e CTW dry-run fixes before any GPU result: one-world summaries (regression test), free-generation step registered, Rung 1 settings from branch.json, GRACE off-switch, Wikipedia sample streamed during setup
+14:48:08 chain start job=r0_q7 deadline=15:28:30
+14:49:13 chain started; controller deadline 15:28:30

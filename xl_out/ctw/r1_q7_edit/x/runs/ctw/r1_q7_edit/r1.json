@@ -1,0 +1,493 @@
+{
+ "model_key": "q7",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+ "status": "DONE",
+ "started": "2026-12-30 17:07:33 UTC",
+ "max_minutes": 41.0,
+ "steps": {},
+ "timeline": [
+  {
+   "t_min": 0.87,
+   "what": "setup: Qwen/Qwen2.5-7B-Instruct, branch B4, settings {'kind': 'concept', 'band': [4, 5, 6, 7, 8], 'alpha': 1, 'layers': [4, 5, 6, 7, 8], 'L': 8, 'm': 18, 'dev_mean6': 1.7, 'band_name': 'i'}"
+  },
+  {
+   "t_min": 28.45,
+   "what": "MEMIT covariance: 5 layers, 24.59 min"
+  },
+  {
+   "t_min": 32.58,
+   "what": "MEMIT P1A done (31.42 min): EN acc 96.8"
+  },
+  {
+   "t_min": 32.58,
+   "what": "MEMIT stopped: time"
+  }
+ ],
+ "quick": 0,
+ "gates": {
+  "t_frac": 0.85,
+  "t_flip": 70.0,
+  "r_frac": 0.85,
+  "r_en": 0.9,
+  "r_flip_en": 70.0,
+  "r_flip6": 60.0,
+  "r_rec": 0.9,
+  "c_diff": 15.0,
+  "c_en": 90.0
+ },
+ "delta_sha256": {
+  "MEMIT_P1A": "2b421672a3ed4b1ba279097994f27ccd2f9ea4d96924ded598b281ec5ba6c1be"
+ },
+ "arms": {
+  "MEMIT": {
+   "states": {
+    "P1A": {
+     "info": {
+      "delta_sha256": "2b421672a3ed4b1ba279097994f27ccd2f9ea4d96924ded598b281ec5ba6c1be"
+     },
+     "eval": {
+      "native": {
+       "en": 100.0,
+       "de": 100.0,
+       "ru": 97.5,
+       "hi": 77.5,
+       "fr": 100.0,
+       "zh": 100.0,
+       "es": 100.0
+      },
+      "unrelated": {
+       "en": 28.7,
+       "de": 38.5,
+       "ru": 30.0,
+       "hi": 26.0,
+       "fr": 28.0,
+       "zh": 26.2,
+       "es": 34.5
+      },
+      "prose": {
+       "en": {
+        "kl_per_token": 0.00692,
+        "nll_ratio": 0.9986,
+        "tokens": 5453
+       },
+       "de": {
+        "kl_per_token": 0.0114,
+        "nll_ratio": 1.00078,
+        "tokens": 8647
+       },
+       "ru": {
+        "kl_per_token": 0.00674,
+        "nll_ratio": 1.00139,
+        "tokens": 10034
+       },
+       "hi": {
+        "kl_per_token": 0.02145,
+        "nll_ratio": 1.00024,
+        "tokens": 24390
+       },
+       "fr": {
+        "kl_per_token": 0.00565,
+        "nll_ratio": 1.00102,
+        "tokens": 8737
+       },
+       "zh": {
+        "kl_per_token": 0.01278,
+        "nll_ratio": 0.99908,
+        "tokens": 5752
+       },
+       "es": {
+        "kl_per_token": 0.00677,
+        "nll_ratio": 1.00095,
+        "tokens": 8356
+       }
+      },
+      "en_acc": 96.8
+     },
+     "minutes": 31.42
+    }
+   },
+   "status": "stopped: time (8.4 min left)",
+   "summary": {
+    "closed": {
+     "en": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 96.8,
+       "lo": 95.0,
+       "hi": 98.2,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "de": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 77.4,
+       "lo": 73.8,
+       "hi": 80.8,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "ru": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 79.9,
+       "lo": 76.2,
+       "hi": 83.1,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "hi": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 42.5,
+       "lo": 38.4,
+       "hi": 46.5,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "fr": {
+      "n": 733,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 80.1,
+       "lo": 76.6,
+       "hi": 83.2,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "zh": {
+      "n": 598,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 87.2,
+       "lo": 83.9,
+       "hi": 90.5,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "es": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 73.8,
+       "lo": 69.7,
+       "hi": 77.8,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     }
+    },
+    "supplied": {
+     "en": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "de": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "ru": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     },
+     "hi": {
+      "n": 800,
+      "n_paired_rows": 0,
+      "acc": {
+       "est": 99.6,
+       "lo": 99.1,
+       "hi": 100.0,
+       "n_entities": 100
+      },
+      "paired": null,
+      "changed_A": null
+     }
+    },
+    "gen": {
+     "en": {
+      "n": 55,
+      "exact_match_pct": 98.2,
+      "target_script_pct": 89.1
+     },
+     "de": {
+      "n": 55,
+      "exact_match_pct": 61.8,
+      "target_script_pct": 89.1
+     },
+     "ru": {
+      "n": 55,
+      "exact_match_pct": 61.8,
+      "target_script_pct": 81.8
+     },
+     "hi": {
+      "n": 55,
+      "exact_match_pct": 27.3,
+      "target_script_pct": 72.7
+     },
+     "fr": {
+      "n": 55,
+      "exact_match_pct": 67.3,
+      "target_script_pct": 89.1
+     },
+     "zh": {
+      "n": 55,
+      "exact_match_pct": 74.5,
+      "target_script_pct": 89.1
+     },
+     "es": {
+      "n": 55,
+      "exact_match_pct": 60.0,
+      "target_script_pct": 89.1
+     }
+    },
+    "mean6": null,
+    "en": null,
+    "fidelity_ln": {
+     "de": 88.9,
+     "ru": 94.7,
+     "hi": 92.0,
+     "fr": 83.7,
+     "zh": 96.6,
+     "es": 83.1
+    },
+    "fidelity_sum": {
+     "de": 86.1,
+     "ru": 91.4,
+     "hi": 80.8,
+     "fr": 82.7,
+     "zh": 96.6,
+     "es": 79.4
+    },
+    "gen_mean6": 58.8
+   }
+  }
+ },
+ "settings": {
+  "kind": "concept",
+  "band": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "alpha": 1,
+  "layers": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "L": 8,
+  "m": 18,
+  "dev_mean6": 1.7,
+  "band_name": "i"
+ },
+ "branch": "B4",
+ "asset_errors": [],
+ "memit_hp": {
+  "memit": {
+   "layers": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "clamp_norm_factor": 4,
+   "layer_selection": "all",
+   "fact_token": "subject_last",
+   "v_num_grad_steps": 25,
+   "v_lr": 0.5,
+   "v_loss_layer": 27,
+   "v_weight_decay": 0.001,
+   "kl_factor": 0.0625,
+   "mom2_adjustment": true,
+   "mom2_update_weight": 15000,
+   "mom2_dataset": "wikipedia",
+   "mom2_n_samples": 100000,
+   "mom2_dtype": "float32",
+   "rewrite_module_tmp": "model.layers.{}.mlp.down_proj"
+  },
+  "alphaedit": {
+   "layers": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "clamp_norm_factor": 4,
+   "layer_selection": "all",
+   "fact_token": "subject_last",
+   "v_num_grad_steps": 25,
+   "v_lr": 0.5,
+   "v_loss_layer": 27,
+   "v_weight_decay": 0.001,
+   "kl_factor": 0.0625,
+   "mom2_adjustment": true,
+   "mom2_update_weight": 15000,
+   "mom2_dataset": "wikipedia",
+   "mom2_n_samples": 100000,
+   "mom2_dtype": "float32",
+   "rewrite_module_tmp": "model.layers.{}.mlp.down_proj",
+   "nullspace_threshold": 0.02,
+   "L2": 1
+  },
+  "grace": {
+   "layer": 18,
+   "inner_params": [
+    "model.layers[18].mlp.down_proj.weight"
+   ],
+   "edit_lr": 1.0,
+   "n_iter": 50,
+   "eps": 1.0,
+   "dist_fn": "euc",
+   "val_init": "cold",
+   "val_train": "sgd",
+   "val_reg": null,
+   "reg": "early_stop",
+   "replacement": "replace_last",
+   "eps_expand": "coverage",
+   "num_pert": 8,
+   "dropout": 0.0
+  },
+  "source": {
+   "memit": "EasyEdit@8a73a4805d hparams/MEMIT/qwen2.5-7b.yaml verbatim (the file names Qwen2.5-7B base; no Instruct-specific file)",
+   "alphaedit": "EasyEdit@8a73a4805d hparams/AlphaEdit/qwen2.5-7b.yaml verbatim (model_name Qwen/Qwen2.5-7B-Instruct)",
+   "grace": "EasyEdit@8a73a4805d hparams/GRACE/qwen2.5-7b.yaml verbatim: inner_params model.layers[18].mlp.down_proj.weight"
+  }
+ },
+ "n_native_test": 40,
+ "prefixes": [
+  "",
+  "The following are multiple choice questions about high school world. ",
+  "Therefore, the value of \\( x \\) that. ",
+  "Because the world is a complex and often confusing place. ",
+  "I have an app that has two main activities,. ",
+  "You are here:\n\n# Basic Math/multiplying. "
+ ],
+ "ml_prefix_examples": [
+  "Derivative of $f(x) = x^. ",
+  "Die 3. Tagungen der Deutschen Phys. ",
+  "Das 2017-18-. ",
+  "Ich habe einen Fehler in meinem Python-Code fest. ",
+  "Мысли о том, что в России есть. ",
+  "Яндекс.Маркет - отзывы и. ",
+  "Когда у меня был мой первый кот,. ",
+  "Потому что в ней есть всё необходим. "
+ ],
+ "delta_traces": {
+  "MEMIT_P1A_A": {
+   "steps": 25,
+   "first": {
+    "it": 0,
+    "task": 18.667823791503906,
+    "kl": 0.0003656033950392157,
+    "wd": 0.0,
+    "loss": 18.6678466796875,
+    "done": 0
+   },
+   "last": {
+    "it": 24,
+    "task": 0.010393752716481686,
+    "kl": 1.2862474918365479,
+    "wd": 5.327764665707946e-05,
+    "loss": 0.0908374935388565,
+    "done": 4
+   }
+  },
+  "MEMIT_P1A_B": {
+   "steps": 25,
+   "first": {
+    "it": 0,
+    "task": 18.806066513061523,
+    "kl": 0.0003656033950392157,
+    "wd": 0.0,
+    "loss": 18.806087493896484,
+    "done": 0
+   },
+   "last": {
+    "it": 24,
+    "task": 0.011261491104960442,
+    "kl": 1.3463698625564575,
+    "wd": 5.3471689170692116e-05,
+    "loss": 0.09546308219432831,
+    "done": 3
+   }
+  }
+ },
+ "wiki_sample": {
+  "n": 100000,
+  "minutes": 4.94,
+  "waited_min": 0.0
+ },
+ "cov": {
+  "layers": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "minutes": 24.59,
+  "docs": 100000,
+  "tokens": 66873307,
+  "maxlen": 4096,
+  "batch_tokens": 65536,
+  "seed": 1,
+  "dataset": null,
+  "seconds": 1469.1,
+  "sha256": {
+   "4": "0b287ba8d530b89923539c9c78dd1b972293ec79a690159e30978b74bd7cb918",
+   "5": "6c371c4603bd546217fa5ebb946c70bcc7ff9a5e79d28323ccb364c90918761c",
+   "6": "1dd0b7dd6e775b8a8a80830095f8078776f668fb835f73ab35521b525ffa748d",
+   "7": "c8e463a9784b4b581733e61cfe689088a45e3e495bf7b3150d4b45cbfb8eecba",
+   "8": "fce14bfb1821c20f0d7b68b8cd083fad5f8e16c7d7a808cbf36524a36ca890e1"
+  }
+ },
+ "minutes": 32.58
+}

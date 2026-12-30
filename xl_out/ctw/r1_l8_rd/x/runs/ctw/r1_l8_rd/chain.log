@@ -1,0 +1,6 @@
+16:27:11 chain start job=r1_l8_rd deadline=17:42:22
+16:43:45 setup ok; controller max-minutes=58
+16:45:08 controller restarted by the laptop with --arms RD-K4,RD-K2,RD-K8 (B4 plan order; the first start used the bundle default, RD-K2 first); torch 2.16.0+cu132 from PyPI (the pinned 2.11.0 download timed out); max-minutes=37
+16:45:41 controller restarted again (deadline corrected to 17:42:22) with --arms RD-K4,RD-K2,RD-K8 (B4 plan order; the first start used the bundle default, RD-K2 first); torch 2.16.0+cu132 from PyPI (the pinned 2.11.0 download timed out); max-minutes=56
+17:35:21 controller exit rc=0 status=DONE
+17:35:21 CHAIN_DONE

@@ -1,0 +1,7 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 10563.90it/s]
+[17:08:25]     0.9 min  setup: Qwen/Qwen2.5-7B-Instruct, branch B4, settings {'kind': 'concept', 'band': [4, 5, 6, 7, 8], 'alpha': 1, 'layers': [4, 5, 6, 7, 8], 'L': 8, 'm': 18, 'dev_mean6': 1.7, 'band_name': 'i'}
+[17:36:00]    28.4 min  MEMIT covariance: 5 layers, 24.59 min
+[17:40:08]    32.6 min  MEMIT P1A done (31.42 min): EN acc 96.8
+[17:40:08]    32.6 min  MEMIT stopped: time
+STATUS DONE

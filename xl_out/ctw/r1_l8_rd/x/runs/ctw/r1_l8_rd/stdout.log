@@ -1,0 +1,77 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10806.23it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[16:46:15]     0.6 min  setup: meta-llama/Llama-3.1-8B-Instruct, branch B4, settings {'kind': 'concept', 'band': [0, 1, 2, 3, 4], 'alpha': 1, 'layers': [0, 1, 2, 3, 4], 'L': 4, 'm': 18, 'dev_mean6': 78.3, 'band_name': 'ii'}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[16:46:24]     0.7 min  RD self-translations: ru 2, de 10, ja 0, ar 1, ko 10, fr 10, zh 0
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10578.73it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b353650-10d5b9657c932e2659dda50d;86463275-7c2d-4842-9098-67ed961f8066)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in meta-llama/Llama-3.1-8B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10521.28it/s]
+[16:53:07]     7.4 min  RD-K4 P1A done (6.71 min): EN acc 99.6
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10366.16it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b3537e1-03acc0bf4647308c688c6bd7;ef8c06b8-435c-4239-b9df-d5b3aa1a8361)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10649.90it/s]
+[16:58:52]    13.2 min  RD-K4 P1B done (5.75 min): EN acc 99.9
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10342.53it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b35393b-67f98ee634344c34410211b8;b1e2ed9c-777f-45eb-b2b2-6e08dac4e97a)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 9639.26it/s]
+[17:04:39]    18.9 min  RD-K4 P2A done (5.8 min): EN acc 99.1
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10467.50it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b353a96-61e215470ddc31391cb39694;474e28ec-40a2-4f1b-bfeb-910cf0a87c62)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10533.81it/s]
+[17:11:14]    25.5 min  RD-K4 P2B done (6.57 min): EN acc 99.8
+[17:11:14]    25.5 min  RD-K4 complete: 6-lang closed paired 81.3, EN 99.4, gen 6-lang 77.8
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10559.51it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b353c1a-68f2b66265e1573b036fa856;f3abf33e-7a0c-4ca3-afc5-34e817e7b193)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10435.02it/s]
+[17:17:41]    32.0 min  RD-K2 P1A done (6.45 min): EN acc 100.0
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10587.54it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b353d9d-36613e990fcb95667f2c996b;2f1d5053-18e6-4d9b-b9e4-9596896105b5)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10712.15it/s]
+[17:23:18]    37.6 min  RD-K2 P1B done (5.61 min): EN acc 99.9
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10490.63it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b353eee-23a5144f1224ddbf66ba322d;76cc72fd-2c18-4578-84ff-3eda1778122c)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10489.18it/s]
+[17:28:54]    43.2 min  RD-K2 P2A done (5.61 min): EN acc 99.5
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10410.72it/s]
+/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/peft/utils/other.py:1617: UserWarning: Unable to fetch remote file due to the following error 401 Client Error. (Request ID: Root=1-6b35403e-269773132ffcfd3435ad0855;69bfa616-3a5c-40d1-bf67-9b034bca1086)
+
+Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/main/config.json.
+Access to model meta-llama/Llama-3.1-8B-Instruct is restricted. You must have access to it and be authenticated to access it. Please log in. - silently ignoring the lookup for the file config.json in meta-llama/Llama-3.1-8B-Instruct.
+  warnings.warn(
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 9796.16it/s]
+[17:35:20]    49.6 min  RD-K2 P2B done (6.43 min): EN acc 99.9
+[17:35:20]    49.6 min  RD-K2 complete: 6-lang closed paired 77.1, EN 99.9, gen 6-lang 73.6
+[17:35:20]    49.6 min  RD-K8 stopped: time
+STATUS DONE

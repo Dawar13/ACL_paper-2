@@ -1,0 +1,40 @@
+14:41:54 creating r0-l8 for r0_l8 (cap 50 min)
+{
+  "machine_id": 642904,
+  "cost": 2.43,
+  "runtime": "0h 00m 20s",
+  "gpu_type": "H200",
+  "ram": 300,
+  "storage_gb": 150,
+  "cores": 28,
+  "template": "vm",
+  "framework_id": "vm",
+  "version": null,
+  "fs_id": null,
+  "num_gpus": 1,
+  "url": null,
+  "ssh_command": "ssh -o StrictHostKeyChecking=no ubuntu@151.185.52.91",
+  "status": "Running",
+  "paused_image_size": 0.0,
+  "endpoints": null,
+  "name": "r0-l8",
+  "is_reserved": null,
+  "is_spot": false,
+  "committed_resource_id": null,
+  "reservation_info": null,
+  "billing_frequency": "hour",
+  "vs_url": null,
+  "deployment_id": null,
+  "user_id": "utopianautonomy@gmail.com",
+  "disk_type": "ssd",
+  "public_ip": "151.185.52.91",
+  "private_ip": "10.0.0.14",
+  "vpc_id": "vpc-9f50f01f144253b6",
+  "http_ports": "",
+  "region": "IN2"
+}
+14:42:17 created instance 642904
+14:43:22 ssh ready at 151.185.52.91
+e446c3e CTW dry-run fixes before any GPU result: one-world summaries (regression test), free-generation step registered, Rung 1 settings from branch.json, GRACE off-switch, Wikipedia sample streamed during setup
+14:44:36 unpack failed: pausing
+✓ Instance 642904 paused.

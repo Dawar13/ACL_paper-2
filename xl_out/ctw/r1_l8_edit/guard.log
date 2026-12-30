@@ -1,0 +1,18 @@
+17:33:17 elapsed 10 min | 17:25:00 chain start job=r1_l8_edit deadline=18:25:23 17:28:20 setup ok; controller max-minutes=57 | | parent P1B done (1.45 min): EN acc 8.0 
+17:42:33 elapsed 20 min | 17:25:00 chain start job=r1_l8_edit deadline=18:25:23 17:28:20 setup ok; controller max-minutes=57 | | AlphaEdit ERROR OutOfMemoryError('CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 111.06 MiB is
+17:52:48 elapsed 30 min | 17:28:20 setup ok; controller max-minutes=57 17:48:00 controller restarted by the laptop with the covariance maxlen cap (Llama-3.1 maxlen 131072 -> 4096; first attempt OOM in MEMIT/AlphaEdit covariance; refs kept in runs/ctw/r1_l8_edit/first); arms M
+18:03:05 elapsed 40 min | 17:28:20 setup ok; controller max-minutes=57 17:48:00 controller restarted by the laptop with the covariance maxlen cap (Llama-3.1 maxlen 131072 -> 4096; first attempt OOM in MEMIT/AlphaEdit covariance; refs kept in runs/ctw/r1_l8_edit/first); arms M
+18:13:20 elapsed 50 min | 17:28:20 setup ok; controller max-minutes=57 17:48:00 controller restarted by the laptop with the covariance maxlen cap (Llama-3.1 maxlen 131072 -> 4096; first attempt OOM in MEMIT/AlphaEdit covariance; refs kept in runs/ctw/r1_l8_edit/first); arms M
+18:22:33 elapsed 60 min | 17:28:20 setup ok; controller max-minutes=57 17:48:00 controller restarted by the laptop with the covariance maxlen cap (Llama-3.1 maxlen 131072 -> 4096; first attempt OOM in MEMIT/AlphaEdit covariance; refs kept in runs/ctw/r1_l8_edit/first); arms M
+18:32:48 FINISH: billed time cap reached (70 min >= 70 min)
+18:32:49 packed: 2024639	total
+18:32:52 copied STATES_LIST.txt (0 bytes, sha256 ok, try 1)
+18:32:55 copied ctw_r1_l8_edit.tgz (498670 bytes, sha256 ok, try 1)
+18:32:59 copied repo.bundle (1525969 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r1_l8_edit.tgz: OK
+repo.bundle: OK
+✓ Instance 643903 destroyed.
+18:33:02 destroy requested for 643903
+18:33:35 instance 643903 no longer listed: billing stopped
+18:33:35 billed minutes (creation to finish): 71

@@ -1,0 +1,19 @@
+16:34:28 elapsed 10 min | 16:27:11 chain start job=r1_l8_rd deadline=17:42:22 | | 
+16:44:55 elapsed 20 min | 16:27:11 chain start job=r1_l8_rd deadline=17:42:22 16:43:45 setup ok; controller max-minutes=58 | | RD self-translations: ru 2, de 10, ja 0, ar 1, ko 10, fr 10, zh 0 
+16:55:19 elapsed 30 min | 16:45:08 controller restarted by the laptop with --arms RD-K4,RD-K2,RD-K8 (B4 plan order; the first start used the bundle default, RD-K2 first); torch 2.16.0+cu132 from PyPI (the pinned 2.11.0 download timed out); max-minutes=37 16:45:41 controller r
+17:04:42 elapsed 40 min | 16:45:08 controller restarted by the laptop with --arms RD-K4,RD-K2,RD-K8 (B4 plan order; the first start used the bundle default, RD-K2 first); torch 2.16.0+cu132 from PyPI (the pinned 2.11.0 download timed out); max-minutes=37 16:45:41 controller r
+17:15:00 elapsed 50 min | 16:45:08 controller restarted by the laptop with --arms RD-K4,RD-K2,RD-K8 (B4 plan order; the first start used the bundle default, RD-K2 first); torch 2.16.0+cu132 from PyPI (the pinned 2.11.0 download timed out); max-minutes=37 16:45:41 controller r
+17:25:18 elapsed 60 min | 16:45:08 controller restarted by the laptop with --arms RD-K4,RD-K2,RD-K8 (B4 plan order; the first start used the bundle default, RD-K2 first); torch 2.16.0+cu132 from PyPI (the pinned 2.11.0 download timed out); max-minutes=37 16:45:41 controller r
+17:34:34 elapsed 70 min | 16:45:08 controller restarted by the laptop with --arms RD-K4,RD-K2,RD-K8 (B4 plan order; the first start used the bundle default, RD-K2 first); torch 2.16.0+cu132 from PyPI (the pinned 2.11.0 download timed out); max-minutes=37 16:45:41 controller r
+17:35:37 FINISH: chain finished: 17:35:21 controller exit rc=0 status=DONE 17:35:21 CHAIN_DONE | DONE | RD-K8 stopped: time 
+17:35:38 packed: 1961634	total
+17:35:41 copied STATES_LIST.txt (568 bytes, sha256 ok, try 1)
+17:35:43 copied ctw_r1_l8_rd.tgz (441593 bytes, sha256 ok, try 1)
+17:35:47 copied repo.bundle (1519473 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r1_l8_rd.tgz: OK
+repo.bundle: OK
+✓ Instance 643622 destroyed.
+17:35:52 destroy requested for 643622
+17:36:26 instance 643622 no longer listed: billing stopped
+17:36:26 billed minutes (creation to finish): 72

@@ -1,0 +1,45 @@
+16:46:27 creating r1-q7-edit for r1_q7_edit (cap 70 min)
+{
+  "machine_id": 643757,
+  "cost": 2.02,
+  "runtime": "0h 00m 17s",
+  "gpu_type": "H200",
+  "ram": 300,
+  "storage_gb": 150,
+  "cores": 28,
+  "template": "vm",
+  "framework_id": "vm",
+  "version": null,
+  "fs_id": null,
+  "num_gpus": 1,
+  "url": null,
+  "ssh_command": "ssh -o StrictHostKeyChecking=no ubuntu@151.185.52.94",
+  "status": "Running",
+  "paused_image_size": 0.0,
+  "endpoints": null,
+  "name": "r1-q7-edit",
+  "is_reserved": null,
+  "is_spot": false,
+  "committed_resource_id": null,
+  "reservation_info": null,
+  "billing_frequency": "hour",
+  "vs_url": null,
+  "deployment_id": null,
+  "user_id": "utopianautonomy@gmail.com",
+  "disk_type": "ssd",
+  "public_ip": "151.185.52.94",
+  "private_ip": "10.0.0.16",
+  "vpc_id": "vpc-9f50f01f144253b6",
+  "http_ports": "",
+  "region": "IN2"
+}
+16:46:50 created instance 643757
+16:47:36 ssh ready at 151.185.52.94
+f117a6c CTW Rung 1: editor state info saved JSON-safe (Dose object crashed the save), regression test; B4 arm orders as logged
+runs/ctw:
+branch.json
+r0_l8.json
+r0_q15.json
+r0_q7.json
+16:48:46 chain start job=r1_q7_edit deadline=17:49:27
+16:49:50 chain started; controller deadline 17:49:27

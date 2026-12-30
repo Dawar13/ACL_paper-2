@@ -1,0 +1,15 @@
+14:56:30 elapsed 10 min | 14:48:14 chain start job=r0_l8 deadline=15:28:31 14:51:38 setup ok; controller max-minutes=36 | | step0 dev: teacher 6-lang 96.1, closed 0.0 
+15:05:49 elapsed 20 min | 14:48:14 chain start job=r0_l8 deadline=15:28:31 14:51:38 setup ok; controller max-minutes=36 | | R0.3 dev concept band i: a1 76.7/86.0 
+15:16:07 elapsed 30 min | 14:48:14 chain start job=r0_l8 deadline=15:28:31 14:51:38 setup ok; controller max-minutes=36 | | R0.3 dev rel band ii: a1 41.7/50.0, a2 34.3/38.0, a4 12.0/10.0, a8 1.7/2.0 
+15:25:23 FINISH: chain finished: 15:24:52 controller exit rc=0 status=DONE_WITH_ERRORS 15:24:52 CHAIN_DONE | DONE_WITH_ERRORS | r05 ERROR KeyError('w0_proc') 
+15:25:24 packed: 2748872	total
+15:25:26 copied STATES_LIST.txt (0 bytes, sha256 ok, try 1)
+15:25:29 copied ctw_r0_l8.tgz (1236776 bytes, sha256 ok, try 1)
+15:25:33 copied repo.bundle (1512096 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r0_l8.tgz: OK
+repo.bundle: OK
+✓ Instance 642920 destroyed.
+15:25:36 destroy requested for 642920
+15:26:09 instance 642920 no longer listed: billing stopped
+15:26:10 billed minutes (creation to finish): 40

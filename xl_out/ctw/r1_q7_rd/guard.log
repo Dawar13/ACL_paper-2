@@ -1,0 +1,19 @@
+16:34:25 elapsed 10 min | 16:27:07 chain start job=r1_q7_rd deadline=17:42:21 16:29:20 setup ok; controller max-minutes=73 | | RD self-translations: ru 27, de 32, ja 20, ar 26, ko 18, fr 29, zh 27 
+16:44:55 elapsed 20 min | 16:27:07 chain start job=r1_q7_rd deadline=17:42:21 16:29:20 setup ok; controller max-minutes=73 | | RD-K2 P1B done (5.58 min): EN acc 96.6 
+16:55:18 elapsed 30 min | 16:27:07 chain start job=r1_q7_rd deadline=17:42:21 16:29:20 setup ok; controller max-minutes=73 | | RD-K2 P2A done (6.04 min): EN acc 98.1 
+17:04:42 elapsed 40 min | 16:27:07 chain start job=r1_q7_rd deadline=17:42:21 16:29:20 setup ok; controller max-minutes=73 | | RD-K4 P1A done (6.42 min): EN acc 97.0 
+17:15:00 elapsed 50 min | 16:27:07 chain start job=r1_q7_rd deadline=17:42:21 16:29:20 setup ok; controller max-minutes=73 | | RD-K4 P2A done (5.49 min): EN acc 97.4 
+17:25:18 elapsed 60 min | 16:27:07 chain start job=r1_q7_rd deadline=17:42:21 16:29:20 setup ok; controller max-minutes=73 | | RD-K4 complete: 6-lang closed paired 73.6, EN 95.0, gen 6-lang 73.0 
+17:34:34 elapsed 70 min | 16:27:07 chain start job=r1_q7_rd deadline=17:42:21 16:29:20 setup ok; controller max-minutes=73 | | RD-K8 P1B done (6.12 min): EN acc 96.5 
+17:39:44 FINISH: chain finished: 17:39:43 controller exit rc=0 status=DONE 17:39:43 CHAIN_DONE | DONE | RD-K8 stopped: time 
+17:39:45 packed: 2123956	total
+17:39:48 copied STATES_LIST.txt (781 bytes, sha256 ok, try 1)
+17:39:52 copied ctw_r1_q7_rd.tgz (603702 bytes, sha256 ok, try 1)
+17:39:56 copied repo.bundle (1519473 bytes, sha256 ok, try 1)
+STATES_LIST.txt: OK
+ctw_r1_q7_rd.tgz: OK
+repo.bundle: OK
+✓ Instance 643621 destroyed.
+17:40:00 destroy requested for 643621
+17:40:33 instance 643621 no longer listed: billing stopped
+17:40:33 billed minutes (creation to finish): 76

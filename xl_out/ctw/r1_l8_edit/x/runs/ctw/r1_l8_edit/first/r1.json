@@ -1,0 +1,708 @@
+{
+ "model_key": "l8",
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "status": "RUNNING",
+ "started": "2026-12-30 17:28:21 UTC",
+ "max_minutes": 57.0,
+ "steps": {},
+ "timeline": [
+  {
+   "t_min": 0.71,
+   "what": "setup: meta-llama/Llama-3.1-8B-Instruct, branch B4, settings {'kind': 'concept', 'band': [0, 1, 2, 3, 4], 'alpha': 1, 'layers': [0, 1, 2, 3, 4], 'L': 4, 'm': 18, 'dev_mean6': 78.3, 'band_name': 'ii'}"
+  },
+  {
+   "t_min": 3.01,
+   "what": "parent P1A done (2.3 min): EN acc 9.0"
+  },
+  {
+   "t_min": 4.45,
+   "what": "parent P1B done (1.45 min): EN acc 8.0"
+  },
+  {
+   "t_min": 5.93,
+   "what": "parent P2A done (1.48 min): EN acc 8.2"
+  },
+  {
+   "t_min": 8.09,
+   "what": "parent P2B done (2.15 min): EN acc 8.5"
+  },
+  {
+   "t_min": 8.09,
+   "what": "parent complete: 6-lang closed paired 0.0, EN 0.0, gen 6-lang 5.3"
+  },
+  {
+   "t_min": 9.9,
+   "what": "MEMIT ERROR OutOfMemoryError('CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 109.06 MiB is free. Including non-PyTorch memory, this process has 139.69 GiB memory in use. Of the allocated memory 136.47 GiB is allocated by PyTorch, and 2.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')"
+  },
+  {
+   "t_min": 11.37,
+   "what": "AlphaEdit ERROR OutOfMemoryError('CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 111.06 MiB is free. Including non-PyTorch memory, this process has 139.68 GiB memory in use. Of the allocated memory 131.14 GiB is allocated by PyTorch, and 7.77 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')"
+  },
+  {
+   "t_min": 16.89,
+   "what": "GRACE P1A done (5.52 min): EN acc 9.0"
+  }
+ ],
+ "quick": 0,
+ "gates": {
+  "t_frac": 0.85,
+  "t_flip": 70.0,
+  "r_frac": 0.85,
+  "r_en": 0.9,
+  "r_flip_en": 70.0,
+  "r_flip6": 60.0,
+  "r_rec": 0.9,
+  "c_diff": 15.0,
+  "c_en": 90.0
+ },
+ "delta_sha256": {},
+ "arms": {
+  "parent": {
+   "states": {
+    "P1A": {
+     "info": {},
+     "eval": {
+      "native": {
+       "en": 100.0,
+       "de": 100.0,
+       "ru": 99.0,
+       "hi": 98.1,
+       "fr": 100.0,
+       "zh": 100.0,
+       "es": 100.0
+      },
+      "unrelated": {
+       "en": 100.0,
+       "de": 100.0,
+       "ru": 100.0,
+       "hi": 100.0,
+       "fr": 100.0,
+       "zh": 100.0,
+       "es": 100.0
+      },
+      "prose": {
+       "en": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 5514
+       },
+       "de": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8778
+       },
+       "ru": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 9238
+       },
+       "hi": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 13997
+       },
+       "fr": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8858
+       },
+       "zh": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 7315
+       },
+       "es": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8469
+       }
+      },
+      "en_acc": 9.0
+     },
+     "minutes": 2.3
+    },
+    "P1B": {
+     "info": {},
+     "eval": {
+      "en_acc": 8.0
+     },
+     "minutes": 1.45
+    },
+    "P2A": {
+     "info": {},
+     "eval": {
+      "en_acc": 8.2
+     },
+     "minutes": 1.48
+    },
+    "P2B": {
+     "info": {},
+     "eval": {
+      "native": {
+       "en": 100.0,
+       "de": 100.0,
+       "ru": 99.0,
+       "hi": 98.1,
+       "fr": 100.0,
+       "zh": 100.0,
+       "es": 100.0
+      },
+      "unrelated": {
+       "en": 100.0,
+       "de": 100.0,
+       "ru": 100.0,
+       "hi": 100.0,
+       "fr": 100.0,
+       "zh": 100.0,
+       "es": 100.0
+      },
+      "prose": {
+       "en": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 5514
+       },
+       "de": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8778
+       },
+       "ru": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 9238
+       },
+       "hi": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 13997
+       },
+       "fr": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8858
+       },
+       "zh": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 7315
+       },
+       "es": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8469
+       }
+      },
+      "en_acc": 8.5
+     },
+     "minutes": 2.15
+    }
+   },
+   "summary": {
+    "closed": {
+     "en": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 8.4,
+       "lo": 7.2,
+       "hi": 9.8,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 10.1,
+       "lo": 7.7,
+       "hi": 12.8,
+       "n_entities": 200
+      }
+     },
+     "de": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 8.8,
+       "lo": 7.3,
+       "hi": 10.3,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 9.1,
+       "lo": 6.6,
+       "hi": 11.8,
+       "n_entities": 200
+      }
+     },
+     "ru": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 8.5,
+       "lo": 7.0,
+       "hi": 10.1,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 8.8,
+       "lo": 6.2,
+       "hi": 11.5,
+       "n_entities": 200
+      }
+     },
+     "hi": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 8.7,
+       "lo": 7.2,
+       "hi": 10.1,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 8.4,
+       "lo": 6.0,
+       "hi": 10.6,
+       "n_entities": 200
+      }
+     },
+     "fr": {
+      "n": 2932,
+      "n_paired_rows": 2932,
+      "acc": {
+       "est": 9.1,
+       "lo": 7.7,
+       "hi": 10.7,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 10.0,
+       "lo": 7.5,
+       "hi": 12.6,
+       "n_entities": 200
+      }
+     },
+     "zh": {
+      "n": 2388,
+      "n_paired_rows": 2388,
+      "acc": {
+       "est": 8.4,
+       "lo": 6.9,
+       "hi": 10.1,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 9.5,
+       "lo": 6.9,
+       "hi": 12.2,
+       "n_entities": 200
+      }
+     },
+     "es": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 7.9,
+       "lo": 6.6,
+       "hi": 9.2,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 8.9,
+       "lo": 6.5,
+       "hi": 11.6,
+       "n_entities": 200
+      }
+     }
+    },
+    "supplied": {
+     "en": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 99.9,
+       "lo": 99.7,
+       "hi": 100.0,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 99.8,
+       "lo": 99.4,
+       "hi": 100.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 99.9,
+       "lo": 99.6,
+       "hi": 100.0,
+       "n_entities": 200
+      }
+     },
+     "de": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 99.0,
+       "lo": 98.6,
+       "hi": 99.4,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 98.4,
+       "lo": 97.5,
+       "hi": 99.1,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 98.9,
+       "lo": 98.1,
+       "hi": 99.5,
+       "n_entities": 200
+      }
+     },
+     "ru": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 99.8,
+       "lo": 99.7,
+       "hi": 100.0,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 99.6,
+       "lo": 99.1,
+       "hi": 100.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 99.9,
+       "lo": 99.6,
+       "hi": 100.0,
+       "n_entities": 200
+      }
+     },
+     "hi": {
+      "n": 3200,
+      "n_paired_rows": 3200,
+      "acc": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0,
+       "n_entities": 200
+      },
+      "paired": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0,
+       "n_entities": 200
+      },
+      "changed_A": {
+       "est": 100.0,
+       "lo": 100.0,
+       "hi": 100.0,
+       "n_entities": 200
+      }
+     }
+    },
+    "gen": {
+     "en": {
+      "n": 200,
+      "exact_match_pct": 7.0,
+      "target_script_pct": 94.5
+     },
+     "de": {
+      "n": 200,
+      "exact_match_pct": 7.0,
+      "target_script_pct": 95.0
+     },
+     "ru": {
+      "n": 200,
+      "exact_match_pct": 5.5,
+      "target_script_pct": 100.0
+     },
+     "hi": {
+      "n": 200,
+      "exact_match_pct": 8.5,
+      "target_script_pct": 97.5
+     },
+     "fr": {
+      "n": 200,
+      "exact_match_pct": 3.5,
+      "target_script_pct": 91.5
+     },
+     "zh": {
+      "n": 200,
+      "exact_match_pct": 4.0,
+      "target_script_pct": 91.0
+     },
+     "es": {
+      "n": 200,
+      "exact_match_pct": 3.5,
+      "target_script_pct": 100.0
+     }
+    },
+    "mean6": 0.0,
+    "en": 0.0,
+    "fidelity_ln": {
+     "de": 99.8,
+     "ru": 100.0,
+     "hi": 100.0,
+     "fr": 100.0,
+     "zh": 100.0,
+     "es": 99.8
+    },
+    "fidelity_sum": {
+     "de": 100.0,
+     "ru": 100.0,
+     "hi": 99.9,
+     "fr": 94.2,
+     "zh": 100.0,
+     "es": 98.4
+    },
+    "gen_mean6": 5.3
+   },
+   "status": "done"
+  },
+  "MEMIT": {
+   "states": {},
+   "status": "error: OutOfMemoryError('CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 109.06 MiB is free. Including non-PyTorch memory, this process has 139.69 GiB memory in use. Of the allocated memory 136.47 GiB is allocated by PyTorch, and 2.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+   "traceback": "\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py\", line 93, in __call__\n    return super().__call__(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1788, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1799, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 330, in forward\n    hidden_states = self.mlp(hidden_states)\n                    ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1788, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1799, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 183, in forward\n    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1788, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1799, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/transformers/activations.py\", line 103, in forward\n    return nn.functional.silu(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/functional.py\", line 2498, in silu\n    return torch._C._nn.silu(input)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 109.06 MiB is free. Including non-PyTorch memory, this process has 139.69 GiB memory in use. Of the allocated memory 136.47 GiB is allocated by PyTorch, and 2.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+   "summary": {}
+  },
+  "AlphaEdit": {
+   "states": {},
+   "status": "error: OutOfMemoryError('CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 111.06 MiB is free. Including non-PyTorch memory, this process has 139.68 GiB memory in use. Of the allocated memory 131.14 GiB is allocated by PyTorch, and 7.77 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+   "traceback": "osition_ids=pos, past_key_values=cache, use_cache=False,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py\", line 93, in __call__\n    return super().__call__(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1788, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1799, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 330, in forward\n    hidden_states = self.mlp(hidden_states)\n                    ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1788, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1799, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 183, in forward\n    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))\n                                           ^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1788, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1799, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/ctw/write-once/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py\", line 134, in forward\n    return F.linear(input, self.weight, self.bias)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 412.00 MiB. GPU 0 has a total capacity of 139.80 GiB of which 111.06 MiB is free. Including non-PyTorch memory, this process has 139.68 GiB memory in use. Of the allocated memory 131.14 GiB is allocated by PyTorch, and 7.77 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+   "summary": {}
+  },
+  "GRACE": {
+   "states": {
+    "P1A": {
+     "info": {
+      "n_edits": 400
+     },
+     "eval": {
+      "native": {
+       "en": 100.0,
+       "de": 100.0,
+       "ru": 99.0,
+       "hi": 98.1,
+       "fr": 100.0,
+       "zh": 100.0,
+       "es": 100.0
+      },
+      "unrelated": {
+       "en": 100.0,
+       "de": 100.0,
+       "ru": 100.0,
+       "hi": 100.0,
+       "fr": 100.0,
+       "zh": 100.0,
+       "es": 100.0
+      },
+      "prose": {
+       "en": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 5514
+       },
+       "de": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8778
+       },
+       "ru": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 9238
+       },
+       "hi": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 13997
+       },
+       "fr": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8858
+       },
+       "zh": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 7315
+       },
+       "es": {
+        "kl_per_token": 0.0,
+        "nll_ratio": 1.0,
+        "tokens": 8469
+       }
+      },
+      "en_acc": 9.0
+     },
+     "minutes": 5.52
+    }
+   }
+  }
+ },
+ "settings": {
+  "kind": "concept",
+  "band": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "alpha": 1,
+  "layers": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "L": 4,
+  "m": 18,
+  "dev_mean6": 78.3,
+  "band_name": "ii"
+ },
+ "branch": "B4",
+ "asset_errors": [],
+ "memit_hp": {
+  "memit": {
+   "layers": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "clamp_norm_factor": 4,
+   "layer_selection": "all",
+   "fact_token": "subject_last",
+   "v_num_grad_steps": 25,
+   "v_lr": 0.5,
+   "v_loss_layer": 31,
+   "v_weight_decay": 0.001,
+   "kl_factor": 0.0625,
+   "mom2_adjustment": true,
+   "mom2_update_weight": 15000,
+   "mom2_dataset": "wikipedia",
+   "mom2_n_samples": 100000,
+   "mom2_dtype": "float32",
+   "rewrite_module_tmp": "model.layers.{}.mlp.down_proj"
+  },
+  "alphaedit": {
+   "layers": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "clamp_norm_factor": 0.75,
+   "layer_selection": "all",
+   "fact_token": "subject_last",
+   "v_num_grad_steps": 25,
+   "v_lr": 0.1,
+   "v_loss_layer": 31,
+   "v_weight_decay": 0.5,
+   "kl_factor": 0.0625,
+   "mom2_adjustment": true,
+   "mom2_update_weight": 15000,
+   "mom2_dataset": "wikipedia",
+   "mom2_n_samples": 100000,
+   "mom2_dtype": "float32",
+   "rewrite_module_tmp": "model.layers.{}.mlp.down_proj",
+   "nullspace_threshold": 0.02,
+   "L2": 10
+  },
+  "grace": {
+   "layer": 27,
+   "inner_params": [
+    "model.layers[27].mlp.down_proj.weight"
+   ],
+   "edit_lr": 1.0,
+   "n_iter": 50,
+   "eps": 1.0,
+   "dist_fn": "euc",
+   "val_init": "cold",
+   "val_train": "sgd",
+   "val_reg": null,
+   "reg": "early_stop",
+   "replacement": "replace_last",
+   "eps_expand": "coverage",
+   "num_pert": 8,
+   "dropout": 0.0
+  },
+  "source": {
+   "memit": "EasyEdit@8a73a4805d hparams/MEMIT/llama-7b.yaml (Llama-2-7B, 32 blocks; EasyEdit has no Llama-3.x-8B MEMIT file): every value verbatim, v_loss_layer 31",
+   "alphaedit": "EasyEdit@8a73a4805d hparams/AlphaEdit/llama3.1-8b.yaml verbatim (clamp 0.75, v_lr 0.1, v_weight_decay 0.5, L2 10)",
+   "grace": "EasyEdit@8a73a4805d hparams/GRACE/llama-7b.yaml (Llama-2-7B, 32 blocks, same depth and architecture class): layer 27; not llama3.2-3b.yaml (27 of 28 blocks)"
+  }
+ },
+ "n_native_test": 103,
+ "prefixes": [
+  "",
+  "The following account of the case of a 30. ",
+  "Therefore, the best way to get a good understanding. ",
+  "Because we're a small, independent publisher, we. ",
+  "I was born on a Tuesday and I'm a. ",
+  "You're reading the news log for Sunday, . "
+ ],
+ "ml_prefix_examples": [
+  "Derivations of the algebra of 3x. ",
+  "Diebold Nixdorf has announced a new agreement. ",
+  "Dasuki, 72, a retired major general. ",
+  "Ichthyosaurs were marine reptiles that lived during. ",
+  "Мы специализированные 1 5. ",
+  "Является ли это случайным событием. ",
+  "Когда в 1990 году в СССР начал. ",
+  "Потому что, как вы знаете,. "
+ ],
+ "grace_edit_min": {
+  "P1A": 3.39
+ }
+}

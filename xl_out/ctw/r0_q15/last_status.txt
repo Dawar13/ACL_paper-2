@@ -1,0 +1,1 @@
+15:23:00 controller exit rc=0 status=DONE_TIME_CAP 15:23:00 CHAIN_DONE | DONE_TIME_CAP | r05 stopped: time 

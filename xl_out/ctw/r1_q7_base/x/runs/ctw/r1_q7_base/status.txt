@@ -1,0 +1,1 @@
+HARD_STOP: non-finite loss in TT P1A at step 3
