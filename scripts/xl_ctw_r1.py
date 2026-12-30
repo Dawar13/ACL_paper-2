@@ -136,6 +136,13 @@ def run_arm(Rn, S, arm, make_state, need_min, states=STATES):
     return rec
 
 
+def native_split(kept):
+    """Native facts in R0.6's kept order -> {"dev", "test"}: 100 / 200 at the 300 cap; below it 1/3 dev, 2/3 test
+    (DECISIONS_LOG 30 Dec 15:10: R0.6 filled dev to 100 first, which left Qwen-7B's test split empty)."""
+    nd = 100 if len(kept) >= 300 else len(kept) // 3
+    return {"dev": kept[:nd], "test": kept[nd:nd + 200]}
+
+
 def need(S, arm, default):
     return lambda: 1.0 + 1.15 * S["state_min"].get(arm, default)
 
@@ -621,8 +628,8 @@ def main():
              "hp": hp["memit"], "hp_alpha": hp["alphaedit"], "hp_grace": hp["grace"],
              "band1": list(hp["memit"]["layers"]), "band_alpha": list(hp["alphaedit"]["layers"]),
              "set": st, "kl": kl_texts(a.data), "flores": CD.load_flores(a.data_ctw, "devtest200"),
-             "native": {"dev": [byu[u] for u in r06.get("dev_uuids", []) if u in byu],
-                        "test": [byu[u] for u in r06.get("test_uuids", []) if u in byu], "pools": pools}}
+             "native": dict(native_split([byu[u] for u in r06.get("dev_uuids", []) + r06.get("test_uuids", [])
+                                          if u in byu]), pools=pools)}
         S["teacher_prompt"] = lambda f, l, w: R0.build(S, [f], l, "teacher", w, [0])[0]["prompt"]
         S["gen_pairs"] = set(CE.gen_pairs(P, 4 * N_GEN))
         S["prefixes"] = r0["steps"].get("r03", {}).get("prefixes") or R0.memit_prefixes(S)

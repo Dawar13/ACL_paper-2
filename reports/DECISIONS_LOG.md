@@ -1196,3 +1196,12 @@ Written while Rung 0 runs (only Step 0 has finished on any VM); no gate, thresho
 - **B4 gates:** G1-G3 are read with RD (best K on the dev-free rule: K4, the setting that keeps all four held-out
   languages unseen) in the place of CTW. G5 stays CTW-closed vs MEMIT. RD-K2 and RD-K8 are reported next to it.
 - In B1/B1'/B2/B3 the plan of section 4 is unchanged (q7/l8 base and edit, cap 90; r1-q15 only on its Gate R).
+
+### 30 Dec 2026 15:10 UTC, CTW: native-fact split fix (bug, fixed once with a regression test)
+- R0.6 keeps up to 300 native facts the parent answers in all 7 languages and filled dev to 100 first. Qwen-7B kept 59
+  (dev 59, test 0), Llama-8B 154 (dev 100, test 54); the item-4 intent is dev 1/3, test 2/3 of the cap.
+- Fix (Rung 1 only, scripts/xl_ctw_r1.py native_split, tests/test_xl_ctw_native_split.py): R0.6's kept list in its
+  own order; at the cap 100 / 200 as before; below it the first third is dev and the rest test (q7 19 / 40, l8 51 / 103).
+  R0.6's selection and the native facts themselves are unchanged; Rung 0 used only the kept list.
+- Seen in Rung 0 so far (recorded, nothing changed because of it): Gate T fails on both big models (q7 best 9.6 vs 74.5
+  needed; l8 74.4 vs 81.7, flip 80.7), so branch B3 cannot be taken.
