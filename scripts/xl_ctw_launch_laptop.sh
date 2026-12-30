@@ -42,7 +42,7 @@ for f in "$@"; do ADS="$ADS $(basename "$f")"; done
 timeout 300 ssh $SSHO ubuntu@$HOST "set -e; mkdir -p ctw && cd ctw && rm -rf write-once && git clone -q -b xl-v2 ~/repo.bundle write-once \
   && cd write-once && tar xzf ~/data.tgz && for t in $ADS; do case \$t in \
      adapter_*.tar) n=\${t#adapter_}; n=\${n%.tar}; mkdir -p runs/ctw/adapters/\$n; tar xf ~/\$t -C runs/ctw/adapters/\$n;; \
-     *.tgz) tar xzf ~/\$t;; esac; done; git log --oneline -1; ls runs/ctw runs/ctw/adapters 2>/dev/null" >> "$LOG" 2>&1 || { say "unpack failed: pausing"; jl pause "$ID" -y >> "$LOG" 2>&1; exit 1; }
+     *.tgz) tar xzf ~/\$t;; esac; done; git log --oneline -1; ls runs/ctw runs/ctw/adapters 2>/dev/null || true" >> "$LOG" 2>&1 || { say "unpack failed: pausing"; jl pause "$ID" -y >> "$LOG" 2>&1; exit 1; }
 DEADLINE=$(( T0 + (CAP - 7) * 60 ))
 timeout 60 ssh $SSHO ubuntu@$HOST "read -r HF_TOKEN; export HF_TOKEN; cd ctw/write-once && \
   nohup setsid bash scripts/xl_ctw_chain.sh $JOB $DEADLINE </dev/null >/dev/null 2>&1 &" < "$HOME/.cache/huggingface/token"
