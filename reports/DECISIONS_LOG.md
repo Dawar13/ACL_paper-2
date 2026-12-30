@@ -1244,3 +1244,7 @@ recorded with its traceback and the VM goes on; non-finite losses still stop it)
   finite; numbers kept, labelled). TT on q7 has no result: the Rung 1 budget (7.5 H200-hours) is fully allocated to
   the six planned VMs, so it is not rerun. The CTW-LoRA rerun on r1-q7-base (independent model load, fixed trainer)
   was already scheduled and continues; the TT hard stop ends the base controller, not the other arms.
+- 17:26: r1-q7-rd kept the bundle's default order (RD-K2, RD-K4, RD-K8); only r1-l8-rd was restarted with the
+  logged order. Both K2 and K4 completed on q7, so only K8's coverage can differ. Base VMs billed 60 (q7) and 57 (l8)
+  minutes of their 70; the 23 minutes left are not enough for a full TT (q7) or CTW-LoRA (l8) rerun and stay unspent.
+  CTW-LoRA (fixed trainer) on q7: 6-language closed paired 1.8, EN 1.5; on l8 it was skipped (6 minutes left).
