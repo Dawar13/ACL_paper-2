@@ -1,0 +1,26 @@
+{
+ "verdict": "NO-GO",
+ "extra_gates": {
+  "G4": {
+   "diff": {
+    "est": -2.4375,
+    "lo": -5.0625,
+    "hi": 0.09453124999999574
+   },
+   "pass": false
+  },
+  "LIW_EN": {
+   "minus_w0": {
+    "est": -3.34375,
+    "lo": -5.90625,
+    "hi": -0.8750000000000001
+   },
+   "liw_minus_liw_en": {
+    "est": 2.46875,
+    "lo": -0.21875000000000003,
+    "hi": 5.34375
+   },
+   "language_variation_needed": true
+  }
+ }
+}
