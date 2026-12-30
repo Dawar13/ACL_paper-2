@@ -1013,3 +1013,23 @@ tests/test_xl_liw.py, 13/13 pass on the tiny random Qwen2 with the real tokenize
 15. G1 = LIW - OCD-S2, mean of the closed paired accuracy over FR, ZH, ES, HI, entity-clustered macro difference
    (xl.metrics.macro_diff). G4 = LIW - BN-S2 likewise (needs r1-b's rows; computed in the report). Verdict per the
    instruction: GO = G1 + G2 + G3; STRONG GO = GO + G4; NO-GO -> stop after Rung 1.
+
+### 30 Dec 2026 02:20 UTC, LIW Rung 0 outcome (recorded by the pre-registered rules; nothing above changed)
+- VMs: r0-qwen15 641333 (created 01:28:03 UTC) and r0-big 641335 (01:28:27 UTC; finished, copied with sha256 checks
+  and destroyed 01:48:04, no longer listed 01:48:36: 20 billed minutes). r1-b 641359 created 02:04:15 UTC after
+  rung0.json (sha256 ed36024b...) was copied to the laptop.
+- Regeneration: W0 and OCD-S2 rebuilt with the recorded commands; every adapter sha256 equals PHASE1_RPW_REPORT (8/8),
+  closed paired equal to the RPW run (OCD-S2 RU 55.0 vs 54.9, the rest identical).
+- A2: teacher accuracy on the LIW teacher prompts DE 92.0, RU 82.0 (FR 87.6, ZH 97.0): >= 80, base teacher kept.
+- A3: teacher on self-translated training questions DE 91.3, RU 79.4 vs NLLB DE 92.0, RU 82.0: within 3 points ->
+  self-translated questions in every arm (kept translations DE 24, RU 13; JA 14, AR 7 for Rung 2).
+- A1: shared write (b) vs OCD-S2's own write (a): DE 30.0 vs 28.0, RU 20.0 vs 20.5 (within 3), unseen mean 28.9 vs 26.9
+  (b >= a), length-normalised fidelity 85.4 vs 87.2 (b < a) -> not PASS; the instruction lists no consequence for this
+  case, so per decision 9 λ = 1 is kept and invariance is treated as supported.
+- A4: at 100 steps both losses fall at λ = 1 and λ = 3 (task 3.92 -> 2.76 / 2.71; invariance peak 1.95 -> 0.03), but EN
+  accuracy on P1-A's training questions is 12.8 / 13.6 (< 70): λ = 1 fails -> λ = 0.3 in Rung 1 (pre-registered).
+  Observed (not a rule): at step 51 the write norm is about 340 while the invariance term is 0.03, i.e. the early steps
+  grow a large shared write; the task loss is still near log(pool size) at step 100 (the warm-up ends at step 58).
+- Incident: the first r0-qwen15 guard was started with nohup and looked dead (no output yet, Git Bash ps shows no
+  arguments); a second guard was started. Both polled; the first (PID 29483, my own process) was killed at 01:56 UTC
+  before either reached its finish step, so exactly one guard copies and destroys each VM.
