@@ -73,7 +73,8 @@ def main():
     else:
         branch, method, delta = "B4", "Reader Distillation (RD)", None
     # Rung 1 settings (DECISIONS_LOG 14:20): per model, the best dev entry of the branch's delta type (B3 CTW-F: concept)
-    run = {k: per[k]["settings"].get("by_kind", {}).get(delta) for k in per} if delta else {}
+    # B4 (no delta passed): CTW arms still run as ablations with each model's best concept entry
+    run = {k: per[k]["settings"].get("by_kind", {}).get(delta or "concept") for k in per}
     out = {"branch": branch, "method": method, "delta": delta, "models": per,
            "settings": {k: v for k, v in run.items() if v},
            "r1_q15": bool(per.get("q15", {}).get("gate_R_pass")),

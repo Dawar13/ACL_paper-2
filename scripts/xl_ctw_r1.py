@@ -32,6 +32,7 @@ from xl import config as C                                    # noqa: E402
 from xl import ctw as CT                                      # noqa: E402
 from xl import ctw_data as CD                                 # noqa: E402
 from xl import ctw_eval as CE                                 # noqa: E402
+from xl import ctw_rd as RD                                   # noqa: E402
 from xl import ctw_train as CTT                               # noqa: E402
 from xl import editors as E                                   # noqa: E402
 from xl import rpw as R                                       # noqa: E402
@@ -52,6 +53,7 @@ ML_PER_LANG = 10                         # 10 DE + 10 RU prefixes = 20 per entit
 STEPS_FT = 150                           # the W0 recipe (Phase 1)
 STEPS_TT = 300                           # Translate-train: three times the examples, about the same epochs
 BASE_ARMS = ["FT", "CTW-LoRA", "OCD-S2", "TT"]
+RD_ARMS = ["RD-K2", "RD-K4", "RD-K8"]                   # branch B4 (job r1_<model>_rd)
 EDIT_ARMS = ["refs", "MEMIT", "CTW-closed", "AlphaEdit", "GRACE", "dose", "ML-keys", "c-all"]
 SEED = R0.SEED
 LANGS, NON_EN = R0.LANGS, R0.NON_EN
@@ -210,9 +212,33 @@ def ocd_train(Rn, S):
         tl = {l: R.teacher_labels(S["m"], S["tok"], F, S["A"], world, l) for l in ("de", "ru")}
         Rn.out.setdefault("teacher_label_gold_match", {})[split + world] = {
             l: R0.r1(100 * float(np.mean([v["gold_match"] for v in tl[l].values()]))) for l in tl}
-        spec = R.arm_spec("OCD-S2", S["nb"])
+        spec = R.arm_spec("OCD", S["nb"])               # the OCD-S2 recipe = loss "ocd" in setting S2
         lg = R.train_arm("OCD", spec, "S2", F, world, split, S["tok"], S["A"], path, S["kl"], tlabels=tl,
                          model_id=S["mid"], steps=S["dry_steps"], should_stop=lambda: Rn.left() < 3)
+        return lg
+    return fn
+
+
+def rd_train(Rn, S, K):
+    """Reader Distillation (branch B4): the OCD-S2 recipe on the parent's own answers to the English-fact teacher with
+    "Answer in {language}", over self-translated questions in the K languages of xl/ctw_rd.KSETS."""
+    langs = RD.KSETS[K]
+    if "rd_tr" not in S:
+        S["rd_tr"] = RD.translations(S["m"], S["tok"], S["A"], RD.KSETS[8])
+        Rn.out["rd_translations"] = {l: {r: {"kept": len(v["kept"]), "all": len(v["all"])} for r, v in d.items()}
+                                     for l, d in S["rd_tr"].items()}
+        Rn.dump("RD/translations", [dict(lang=l, rel=r, **x) for l, d in S["rd_tr"].items() for r, v in d.items()
+                                    for x in v["all"]])
+        Rn.mark("RD self-translations: " + ", ".join(
+            f"{l} {sum(len(v['kept']) for v in d.values())}" for l, d in S["rd_tr"].items()))
+
+    def fn(split, world, path):
+        F = facts_of(S, split)
+        ex, log = RD.build_examples(S["m"], S["tok"], F, S["A"], world, langs, S["rd_tr"])
+        Rn.out.setdefault("rd_data", {})[f"K{K}_{split}{world}"] = {k: v for k, v in log.items() if k != "samples"}
+        Rn.out.setdefault("rd_samples", {})[f"K{K}_{split}{world}"] = log["samples"]
+        lg = R.train_arm(f"RD-K{K}", RD.spec_for(S["nb"]), "S2", F, world, split, S["tok"], S["A"], path, S["kl"],
+                         model_id=S["mid"], steps=S["dry_steps"], should_stop=lambda: Rn.left() < 3, examples=(ex, log))
         return lg
     return fn
 
@@ -229,6 +255,8 @@ def run_base(Rn, S):
                 run_arm(Rn, S, arm, lora_state(Rn, S, arm, ctw_lora_train(Rn, S, S["set"]["m"], arm)), need(S, arm, 7))
             elif arm == "OCD-S2":
                 run_arm(Rn, S, arm, lora_state(Rn, S, arm, ocd_train(Rn, S)), need(S, arm, 9))
+            elif arm.startswith("RD-K"):
+                run_arm(Rn, S, arm, lora_state(Rn, S, arm, rd_train(Rn, S, int(arm[4:]))), need(S, arm, 10))
             elif arm == "TT":
                 run_arm(Rn, S, arm, lora_state(Rn, S, arm, ft_train(Rn, S, STEPS_TT, CTT.translate_examples)),
                         need(S, arm, 8))
@@ -603,8 +631,8 @@ def main():
         Rn.out.update({"model": mid, "revision": rev, "settings": st, "branch": br.get("branch"), "asset_errors": errs[:20],
                        "memit_hp": hp, "n_native_test": len(S["native"]["test"]), "prefixes": S["prefixes"]})
         Rn.mark(f"setup: {mid}, branch {br.get('branch')}, settings {st}")
-        if role == "base":
-            S["base_arms"] = [x for x in (a.arms.split(",") if a.arms else BASE_ARMS) if x]
+        if role in ("base", "rd"):
+            S["base_arms"] = [x for x in (a.arms.split(",") if a.arms else (BASE_ARMS if role == "base" else RD_ARMS)) if x]
             if br.get("branch") == "B3":
                 S["base_arms"] = ["CTW-F" if x == "CTW-LoRA" else x for x in S["base_arms"]]
             run_base(Rn, S)

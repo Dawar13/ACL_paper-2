@@ -1173,3 +1173,26 @@ minutes per VM (about 38 of them for the controller). So, fixed now:
   best delta, wrong-world flip, random-delta control, delta_concept and delta_word for Gate C, single facts), then free
   generation (teacher, and R0.3's two best delta types), R0.4, R0.5. Native-fact selection scores the mLAMA candidates in
   chunks of 300 in their seeded order and stops once 300 are kept (the same 300 as scoring all of them).
+
+### 30 Dec 2026 14:58 UTC, CTW: Reader Distillation code and the B4 Rung 1 plan (before any Rung 0 gate result)
+Written while Rung 0 runs (only Step 0 has finished on any VM); no gate, threshold, split or seed changes.
+- **Reader Distillation (branch B4), xl/ctw_rd.py.** The OCD-S2 recipe (rpw arm_spec "OCD": LoRA r16 on every block,
+  full-vocabulary token KL on the answer, keep terms, 150 steps, same seed) with its training examples replaced:
+  - student prompt = the closed-book training prompt of a question in language q; teacher prompt = the same with the
+    English fact line and "Answer in {language}." in the context (aligned from the entity's last token, as OCD);
+  - continuation = the parent's own greedy answer to the teacher prompt (16 tokens, cut after end-of-turn; unfinished
+    answers dropped and counted). No gold target-language label is used; gold match is logged only;
+  - questions: the 6 English train phrasings, and for each other language of the set the parent's self-translations
+    of them (LIW procedure: stand-in name, back-translation chrF >= 45, held-out templates excluded);
+  - language sets (K): K2 = en, ru; K4 = en, ru, de, ja; K8 = en, ru, de, ja, ar, ko, fr, zh. FR, ZH, ES, HI are held
+    out for K <= 4; ES and HI for K = 8.
+- **B4 Rung 1 VMs** (the method needs both big models and every branch runs the full baseline table, i.e. six VMs; at
+  most 5 at once and 7.5 H200-hours in total):
+  - r1-q7-rd and r1-l8-rd, cap 85 min: RD-K4, RD-K2, RD-K8;
+  - r1-q7-base and r1-l8-base, cap 70 min: FT, OCD-S2, TT, CTW-LoRA;
+  - r1-q7-edit and r1-l8-edit, cap 70 min: refs, MEMIT, AlphaEdit, GRACE, CTW-closed, then dose, ML-keys, c-all.
+  - Five start at once; the sixth (r1-l8-edit) starts when the first one ends. Total 2 x (85 + 70 + 70) = 450 min.
+  - Each VM runs its arms in that order and reports what it finished; arms not reached are reported as not run.
+- **B4 gates:** G1-G3 are read with RD (best K on the dev-free rule: K4, the setting that keeps all four held-out
+  languages unseen) in the place of CTW. G5 stays CTW-closed vs MEMIT. RD-K2 and RD-K8 are reported next to it.
+- In B1/B1'/B2/B3 the plan of section 4 is unchanged (q7/l8 base and edit, cap 90; r1-q15 only on its Gate R).

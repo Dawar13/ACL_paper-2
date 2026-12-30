@@ -354,8 +354,9 @@ def sha256_file(path: str) -> str:
 def train_arm(arm: str, spec: Dict, setting: str, facts: List[dict], world: str, split: str, tok, assets: Assets,
               out_dir: Optional[str], kl_text: Dict[str, List[str]], tlabels: Optional[Dict] = None,
               leg: Optional[Dict] = None, steps: Optional[int] = None, seed: int = C.MASTER_SEED,
-              model_id: str = C.MODEL_ID, should_stop: Optional[Callable] = None) -> Dict:
-    """Trains one state (one split, one world). out_dir None = smoke test (no save). Returns the log."""
+              model_id: str = C.MODEL_ID, should_stop: Optional[Callable] = None, examples=None) -> Dict:
+    """Trains one state (one split, one world). out_dir None = smoke test (no save). Returns the log.
+    examples: optional (examples, data log) replacing build_train (Reader Distillation, xl/ctw_rd.py)."""
     T = C.TRAIN
     steps = steps or STEPS[setting]
     t0 = time.time()
@@ -373,6 +374,8 @@ def train_arm(arm: str, spec: Dict, setting: str, facts: List[dict], world: str,
                   for (p, a), f in zip(build_examples(facts, world, tok),
                                        [f for f in facts for _ in f["questions_en"]])]
             log["data"] = {"total": {"en": len(ex)}, "dropped": {}}
+        elif examples is not None:
+            ex, log["data"] = examples
         else:
             ex, log["data"] = build_train(tok, facts, assets, world, setting, tlabels)
         spe = -(-len(ex) // T["batch"])
