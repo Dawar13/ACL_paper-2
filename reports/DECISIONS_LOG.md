@@ -1276,3 +1276,47 @@ recorded with its traceback and the VM goes on; non-finite losses still stop it)
 - Consequence: no MEMIT, AlphaEdit, CTW-closed, dose-response, ML-keys or c-all result exists on either big model.
   G1 (best of arms 1–4) is computed against the English-only arms that exist (FT, plus GRACE if it finishes), and the
   report says so. G5 and the storage check are not computable.
+
+
+## 31 Dec 2026 05:30 UTC, "Found but Not Said" study v4.2 (owner instruction 31 Dec; replaces every earlier owner message). Recorded before any GPU work
+
+Source: reports/FOUND_BUT_NOT_SAID_STUDY_INSTRUCTION.md (v4.2, verbatim) and reports/FOUND_BUT_NOT_SAID_PROJECT.md. No gates; every result is reported as found. Budget: plan ~16 H200-h, hard cap 17 for the whole study (setup and reruns included); 5 H200-h for Part S are reserved and not spent here. At most 6 VMs. Code on branch study-v4. v3 (FINAL_REPORT_AND_PAPER_INSTRUCTION.md) was never received in this session, so there is no v3 Part A output to keep (checked: no such file in the repo).
+
+**The question.** After an LLM learns a new fact in English, where and in what form is that fact stored? Why can it find the fact from a question in another language but not say the answer in that language?
+
+**The framework.** Answering in language ℓ takes three steps: Read (recognise the entity in an ℓ sentence and pull up what is stored about it); Find (extract the asked relation's value); Say (turn the found value into the ℓ word). Every test either switches off one step or tells which step failed.
+
+**Hypotheses H1–H21 and their primary statistics** (fixed now; Holm over the 21 primary tests at family-wise 0.05; Supported = stated direction with the 95% CI excluding the null; Refuted = CI excludes an effect in the stated direction or falls outside the stated equivalence band; Unclear otherwise):
+
+| ID | Hypothesis | Primary statistic | Supported if |
+|---|---|---|---|
+| H1 | Found but not said: the fact is found, and the last step fails | Share of T1's F3 failures classified "found" (M2) | CI lower bound > 50% |
+| H2 | Learned the word, not the thing | Fact-specific pull: ΔLPI(taught) − ΔLPI(native), T1 vs parent, on items whose labels differ (§3 L) | CI below 0 |
+| H3 | Spelling decides transfer | Transfer-model odds ratio for same string / token Jaccard | CI above 1 |
+| H4 | Fine-tuning stores new facts near the output | M8: smallest k (fraction of depth) keeping 90% of EN accuracy, for T1 | point ≥ 0.5 and CI lower bound > 0.33 |
+| H5 | English is the inner language, so transfer runs one way | Teacher-normalised: (T3: EN ÷ RU) − (T1: RU ÷ EN). ZH and HI are secondary | CI above 0 |
+| H6 | Script matters beyond language | T5: ur share of hi (teacher-normalised). Also T4: zh-Hant share of zh | ur share's CI upper bound < 0.8. Refuted if CI lower bound > 0.9 |
+| H7 | Multilingual distillation moves the fact into the shared space | Concept alignment at the bridge-peak layer (M4), T7 − T1 | CI above 0 |
+| H8 | Fine-tuning edits English-output neurons | T1 ΔW share on EN-specific LAPE neurons ÷ random-set share | CI above 1 |
+| H9 | Training format matters | T14 − T1, non-EN F3 (Qwen) | CI excludes 0 |
+| H10 | Size narrows the gap | T1 relative gap (EN − non-EN) ÷ EN, 1.5B minus 14B | CI above 0 |
+| H11 | Facts known naturally in one language look like taught facts | Found share among failures, ECLeKTic minus taught (T1) | CI inside ±10 points (equivalence) |
+| H12 | The inner language follows the pretraining mix | G3: middle-third ZH probability, Qwen − Llama, tasks without EN or ZH | CI above 0 |
+| H13 | You can't say what you can't translate | Transfer-model odds ratio for base translatability (G5c) | CI above 1 |
+| H14 | The model's language map mirrors the family tree | Mantel r: model distance at the bridge peak vs lang2vec genetic distance, per main model | r > 0, p < 0.05 after Holm |
+| H15 | A language direction switches a found fact into the right language | M9 rescue rate of Say failures, minus the random-direction control | CI above 0 |
+| H16 | Fragmentation hurts transfer | Transfer-model odds ratio for target token count | CI below 1 |
+| H17 | Bridge width predicts transfer | Spearman ρ over (language × model) points: bridge width vs T1 teacher-normalised ℓ accuracy | CI above 0 (bootstrap over languages) |
+| H18 | The English shortcut overtakes the concept during training | M10: maximum non-EN effect share minus final, for T1 | point ≥ 3 points and CI above 0 |
+| H19 | A new name has no multilingual home | Anchoring difference-in-differences (T12) | CI above 0 |
+| H20 | Two barriers, reading and saying | Reading gap = teacher-normalised EN − ℓ on year items. Saying gap = the extra gap on word answers. Both for T1 | both CIs above 0 |
+| H21 | Recognition survives where recall fails ("tip of the tongue") | Recognition-minus-recall index (§4), T1 | CI above 0 |
+
+**Phase 1 facts carried into the paper (with source report):**
+- 1.5B, Russian question, English answer words 58.9 vs Russian answer words 15.9 (paired ranking): reports/EVIDENCE_DOSSIER.md (A6, W0).
+- 1.5B years: English 51.6 vs Russian 35.9: reports/EVIDENCE_DOSSIER.md (A5 per-relation, W0).
+- 7B/8B, CTW run: plain FT EN 93.8 / 89.5 vs 6-language mean 41.1 / 47.6; free generation 42.0 / 39.5; OCD-S2 70.7 / 85.4; RD-K4 73.6 / 81.3; teacher 87.0 / 96.8: reports/PHASE1_CTW_REPORT.md.
+- The English label is the top answer for 49–82% of items: reports/PHASE1_CTW_REPORT.md (fidelity table).
+- The CTW run's pre-registered NO-GO (locality gate G4) stays on record: reports/PHASE1_CTW_REPORT.md.
+(The two 1.5B numbers are re-checked against their source tables when the report is written; any mismatch is logged here, never silently changed.)
+- Source check (05:40 UTC, laptop, before any GPU work): in reports/EVIDENCE_DOSSIER.md §A5, the W0 RU row gives closed paired (Russian answer words) **13.6 [10.6, 16.8]** and question → EN answer paired **58.9 [54.0, 63.7]**. The number 15.9 is not the RU W0 value (15.9 is a DE closed-paired value of another arm in the same section). The report and paper will carry 58.9 vs 13.6 with this source, and flag the owner's 15.9 as a transcription slip. The years numbers match (founding_year, W0: closed EN 51.6, closed RU 35.9; per-relation table, §A5).
