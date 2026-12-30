@@ -364,6 +364,11 @@ def wiki_texts(Rn, n):
 
 
 def covs(Rn, S, layers_):
+    """MEMIT second moments, computed once per model for the union of every band this job uses (S["cov_layers"]),
+    so a later arm on another band never finds its layers missing."""
+    if "cov" in S and not set(layers_) <= set(S["cov"]):
+        raise KeyError(f"covariance missing for layers {sorted(set(layers_) - set(S['cov']))}")
+    layers_ = sorted(set(layers_) | set(S.get("cov_layers", ())))
     if "cov" not in S:
         path = os.path.join(Rn.dir, "cov", f"{Rn.a.job.split('_')[1]}.pt")
         if os.path.exists(path):
@@ -395,10 +400,11 @@ def editor_state(Rn, S, arm, kind, band, alpha_edit=False, ml_keys=False):
         C = covs(Rn, S, band)
         al = None
         if alpha_edit:
-            if "P" not in S:
-                S["P"] = {l: E.alphaedit_projection(C[l].to(S["device"]), float(hp["nullspace_threshold"]), "eigh").cpu()
-                          for l in band}
-            al = dict(P={l: S["P"][l] for l in band}, L2=float(hp["L2"]))
+            proj = S.setdefault("alpha_proj", {})                # S["P"] is the fact list: never reuse that key
+            for l in band:
+                if l not in proj:
+                    proj[l] = E.alphaedit_projection(C[l].to(S["device"]), float(hp["nullspace_threshold"]), "eigh").cpu()
+            al = dict(P={l: proj[l] for l in band}, L2=float(hp["L2"]))
         deltas = E.memit_deltas(S["m"], specs, zs, band, {l: C[l] for l in band}, float(hp["mom2_update_weight"]),
                                 S["pad"], alpha=al, log=lambda *x: None, factored=True)
         sha = hashlib.sha256(b"".join(R0.sha_t(a).encode() + R0.sha_t(b).encode() for _, (a, b) in sorted(deltas.items()))
@@ -662,6 +668,7 @@ def main():
              "native": dict(native_split([byu[u] for u in r06.get("dev_uuids", []) + r06.get("test_uuids", [])
                                           if u in byu]), pools=pools)}
         S["teacher_prompt"] = lambda f, l, w: R0.build(S, [f], l, "teacher", w, [0])[0]["prompt"]
+        S["cov_layers"] = sorted(set(S["band1"]) | set(S["band_alpha"]) | set(st["band"]))
         S["gen_pairs"] = set(CE.gen_pairs(P, 4 * N_GEN))
         S["prefixes"] = r0["steps"].get("r03", {}).get("prefixes") or R0.memit_prefixes(S)
         R0.concept_setup(S)

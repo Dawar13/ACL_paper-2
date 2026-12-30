@@ -49,3 +49,27 @@ def test_run_arm_saves_editor_info(tmp_path, monkeypatch):
     rn.save()
     d = json.load(open(tmp_path / "r1.json", encoding="utf-8"))
     assert d["arms"]["MEMIT"]["summary"]["obj"] == "<Dose>"
+
+
+def test_covs_union_and_projection_cache(tmp_path, monkeypatch):
+    """Regression (dry run 30 Dec): covariance is computed once for the union of all bands (a later arm on another
+    band raised KeyError), and the AlphaEdit projection cache must not overwrite S["P"] (the fact list)."""
+    import types
+    import torch
+    r1 = _r1()
+    seen = {}
+
+    def fake_stats(model, tok, layers_, **kw):
+        seen["layers"] = list(layers_)
+        return {l: torch.eye(3) for l in layers_}
+    monkeypatch.setattr(r1.E, "layer_stats", fake_stats)
+    monkeypatch.setattr(r1.E, "save_stats", lambda *a, **k: None)
+    monkeypatch.setattr(r1, "wiki_texts", lambda Rn, n: None)
+    rn = types.SimpleNamespace(dir=str(tmp_path), out={}, mark=lambda s: None,
+                               a=types.SimpleNamespace(job="r1_q7_edit"))
+    S = {"m": None, "tok": None, "cov_n": 10, "cov_layers": [0, 1, 2, 3, 4, 5, 6, 7, 8]}
+    C = r1.covs(rn, S, [4, 5, 6, 7, 8])
+    assert seen["layers"] == list(range(9)) and set(C) == set(range(9))
+    assert set(r1.covs(rn, S, [0, 1, 2, 3, 4])) == set(range(9))          # second band served from the same stats
+    src = open(r1.__file__, encoding="utf-8").read()
+    assert 'S["P"] = {l: E.alphaedit_projection' not in src and 'S.setdefault("alpha_proj"' in src
