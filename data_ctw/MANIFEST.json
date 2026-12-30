@@ -1,0 +1,1800 @@
+{
+ "package": "CTW data (data_ctw/)",
+ "builder": "scripts/xl_ctw_build_data.py",
+ "code_sha256": {
+  "scripts/xl_ctw_build_data.py": "a61c0df9f812a444a4ccf72fd57c485be9ce104c8dddf50c43f7d2d9a48e28ef",
+  "xl/ctw_data.py": "1372f5ef458c3ed97d3f9a8d55588454a01b689b20b930a33d10495b615e4e76",
+  "xl/data.py": "cbd708d77ee3814e0e02e78495b5cdbd3ea49ba91975417350c7d417d853fd97",
+  "wo/data/make_facts.py": "0dc3970cbf654cea45e3451b6fd71b283044d6d4bb3bb95952f03b32cfc96f2d"
+ },
+ "inputs": {
+  "mlama": {
+   "file": "mlama.zip",
+   "sha256": "043dc82b1b4b72de10ec98fb3a75341af13a1b439f6ee8e769398f42bd6d5883",
+   "licence": "CC BY-NC-SA 4.0"
+  },
+  "flores": {
+   "file": "flores200.tar.gz",
+   "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+   "licence": "CC BY-SA 4.0"
+  },
+  "facts_v2": {
+   "file": "data/facts_v2.jsonl",
+   "sha256": "88fbe3144b7b77e221ff0a6bedb5a2b8b30eb10971d3ecea6b2ce6b4c7d5c9a5"
+  }
+ },
+ "langs": [
+  "en",
+  "de",
+  "ru",
+  "hi",
+  "fr",
+  "zh",
+  "es"
+ ],
+ "dev": {
+  "seed": 300101,
+  "names_rng": "random.Random('300101:names')",
+  "assign_rng": "random.Random('300101:assign:DEV') (xl.data.make_split)",
+  "split": "DEV",
+  "n_entities": 100,
+  "n_facts": 400,
+  "n_changed": 200,
+  "ids_sha256": "0cf4b5624fd56c22e97ff31c3736997faa8e91892e762fa5e35eea44c11cadd6",
+  "per_relation": {
+   "founding_city": 64,
+   "founding_year": 69,
+   "hq_country": 72,
+   "logo_color": 53,
+   "mascot": 83,
+   "sport": 59
+  },
+  "forbidden": "every pool label (as xl.data.build_splits) + every entity of data/facts_v2.jsonl",
+  "checks": "xl.data.check_splits on DEV and on DEV + all facts_v2 splits; 4 facts/entity, 2 changed, A!=B iff changed, A/B histograms equal per relation; 0 derangement fallbacks; every train+held-out template of the 7 languages formats with every name",
+  "templates": {
+   "en": {
+    "templates": 48,
+    "formatted": 4800
+   },
+   "de": {
+    "templates": 28,
+    "formatted": 2800
+   },
+   "ru": {
+    "templates": 29,
+    "formatted": 2900
+   },
+   "hi": {
+    "templates": 30,
+    "formatted": 3000
+   },
+   "fr": {
+    "templates": 28,
+    "formatted": 2800
+   },
+   "zh": {
+    "templates": 25,
+    "formatted": 2500
+   },
+   "es": {
+    "templates": 30,
+    "formatted": 3000
+   }
+  },
+  "asset_notes": [
+   "zh/founding_year: no held-out template; moved one train template to held-out",
+   "ar/founding_city: no held-out template; moved one train template to held-out"
+  ],
+  "n_forbidden": 1484,
+  "n_existing_entities": 1358,
+  "derangement_fallbacks": 0
+ },
+ "mlama": {
+  "seed": "300101:mlama",
+  "max_per_relation": 120,
+  "max_total": 1500,
+  "max_pool": 100,
+  "continuation_rule": "candidate text = ' ' + label for en/de/ru/hi/fr/es and label with no leading space for zh; tokenized with add_special_tokens=False, no EOS; the prompt is the template text before [Y], rstripped, with [X] replaced by the language's sub_label, tokenized with the tokenizer's default special tokens",
+  "gpu_selection_rule": "keep the first 300 candidates (file order) that the parent answers correctly in all 7 languages; split them dev 100 (first 100) / test 200 (next 200)",
+  "order": "per relation (sorted names): items sorted by uuid, rng.shuffle, first 120; then all relations concatenated, rng.shuffle (same rng), first 1500",
+  "pool": "distinct obj_uri over the parallel items, sorted by Wikidata number; label per language = obj_label of the first parallel item with that uri in the language's file; a uri whose label (strip+casefold) equals an earlier uri's label in any language is dropped with its items; relations with < 2 uris left are dropped",
+  "item_filters": "uuid in all 7 languages with one obj_uri and non-empty labels; obj label (casefold) not inside the prompt in any language",
+  "fields": "langs[l] = {prompt, sub, sub_start (char index of sub in prompt), obj, tail (template text after [Y]), cue (prompt has a letter outside the subject, i.e. a relation cue)}",
+  "variants": {
+   "specified": {
+    "files": [
+     "mlama_candidates.jsonl",
+     "mlama_pools.json"
+    ],
+    "load": "xl.ctw_data.load_mlama(root, variant='')",
+    "template_rule": "relations whose template in ALL 7 languages has [X] before [Y] and nothing but whitespace/punctuation after [Y]",
+    "tail_free_langs": [],
+    "need_relation_cue": false,
+    "relations": {
+     "P1001": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में एक कानूनी शब्द है।'",
+       "zh": "tail '中的合法术语。'"
+      }
+     },
+     "P101": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' के क्षेत्र में काम करता है।'",
+       "zh": "tail '领域工作。'"
+      }
+     },
+     "P103": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' है।'"
+      }
+     },
+     "P106": {
+      "status": "dropped: template",
+      "why": {
+       "en": "tail ' by profession .'",
+       "ru": "tail ' по профессии.'",
+       "hi": "tail ' है।'",
+       "fr": "tail ' de profession.'",
+       "es": "tail ' de profesión.'"
+      }
+     },
+     "P108": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' के लिए काम करता है।'"
+      }
+     },
+     "P127": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' के स्वामित्व में है।'",
+       "zh": "tail '拥有。'"
+      }
+     },
+     "P1303": {
+      "parallel_items": 13,
+      "bad_items": 0,
+      "pool_uris": 4,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 13,
+      "status": "kept",
+      "items_capped": 13
+     },
+     "P131": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में स्थित है।'",
+       "zh": "tail '中。'"
+      }
+     },
+     "P136": {
+      "status": "dropped: template",
+      "why": {
+       "en": "tail ' music .'",
+       "de": "tail ' Musik.'",
+       "ru": "tail ' музыку.'",
+       "hi": "tail ' बजाता है।'",
+       "zh": "tail '音乐。'"
+      }
+     },
+     "P1376": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' की राजधानी है।'",
+       "zh": "tail '的大写。'"
+      }
+     },
+     "P138": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' benannt.'",
+       "hi": "tail ' के नाम पर रखा गया है।'",
+       "zh": "tail '命名。'"
+      }
+     },
+     "P140": {
+      "status": "dropped: template",
+      "why": {
+       "en": "tail ' religion .'",
+       "de": "tail ' Religion verbunden.'",
+       "hi": "tail ' धर्म से संबद्ध है।'",
+       "zh": "tail '宗教。'"
+      }
+     },
+     "P1412": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में संवाद करते थे।'",
+       "zh": "tail '中进行交流。'"
+      }
+     },
+     "P159": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में है।'",
+       "zh": "tail '中。'"
+      }
+     },
+     "P17": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में स्थित है।'",
+       "zh": "tail '中。'"
+      }
+     },
+     "P176": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' erzeugt.'",
+       "hi": "tail ' द्वारा निर्मित है।'",
+       "zh": "tail '产生。'"
+      }
+     },
+     "P178": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' entwickelt.'",
+       "hi": "tail ' द्वारा विकसित किया गया है।'",
+       "zh": "tail '开发。'"
+      }
+     },
+     "P19": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' geboren.'",
+       "hi": "tail ' में हुआ था।'"
+      }
+     },
+     "P190": {
+      "status": "dropped: template",
+      "why": {
+       "en": "tail ' are twin cities .'",
+       "de": "tail ' sind Partnerstädte.'",
+       "ru": "tail ' города-побратимы.'",
+       "hi": "tail ' जुड़वां शहर हैं।'",
+       "fr": "tail ' sont des villes jumelles.'",
+       "zh": "tail '是双子城。'",
+       "es": "tail ' son \\u200b\\u200bciudades gemelas.'"
+      }
+     },
+     "P20": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में मृत्यु हो गई।'",
+       "zh": "tail '中去世。'"
+      }
+     },
+     "P264": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' dargestellt.'",
+       "hi": "tail ' द्वारा दर्शाया गया है।'",
+       "zh": "tail '表示。'"
+      }
+     },
+     "P27": {
+      "status": "dropped: template",
+      "why": {
+       "en": "tail ' citizen .'",
+       "de": "tail ' Bürger.'",
+       "ru": "tail ' гражданином.'",
+       "hi": "tail ' नागरिक है।'",
+       "fr": "tail ' citoyen.'",
+       "zh": "tail '公民。'",
+       "es": "tail ' ciudadano.'"
+      }
+     },
+     "P276": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में स्थित है।'",
+       "zh": "tail '中。'"
+      }
+     },
+     "P279": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' का एक उपवर्ग है।'",
+       "zh": "tail '的子类。'"
+      }
+     },
+     "P30": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में स्थित है।'",
+       "zh": "tail '中。'"
+      }
+     },
+     "P31": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' है।'"
+      }
+     },
+     "P36": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' है।'"
+      }
+     },
+     "P361": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' का हिस्सा है।'",
+       "zh": "tail '的一部分。'"
+      }
+     },
+     "P364": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' है।'"
+      }
+     },
+     "P37": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' है।'"
+      }
+     },
+     "P39": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' है।'"
+      }
+     },
+     "P407": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' geschrieben.'",
+       "hi": "tail ' में लिखा गया था।'",
+       "zh": "tail '中。'"
+      }
+     },
+     "P413": {
+      "status": "dropped: template",
+      "why": {
+       "en": "tail ' position .'",
+       "hi": "tail ' स्थिति में खेलता है।'",
+       "zh": "tail '位置。'"
+      }
+     },
+     "P449": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' ausgestrahlt.'",
+       "hi": "tail ' पर प्रसारित किया गया था।'",
+       "zh": "tail '上播出的。'"
+      }
+     },
+     "P463": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' का सदस्य है।'",
+       "zh": "tail '的成员。'"
+      }
+     },
+     "P47": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' के साथ सीमा साझा करता है।'",
+       "zh": "tail '共享边界。'"
+      }
+     },
+     "P495": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' erstellt.'",
+       "hi": "tail ' में बनाया गया था।'",
+       "zh": "tail '中创建的。'"
+      }
+     },
+     "P527": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' के होते हैं।'",
+       "zh": "tail '组成。'"
+      }
+     },
+     "P530": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' के साथ राजनयिक संबंध बनाए रखता है।'",
+       "zh": "tail '建交。'"
+      }
+     },
+     "P740": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' gegründet.'",
+       "hi": "tail ' में स्थापित किया गया था।'"
+      }
+     },
+     "P937": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में काम करते थे।'",
+       "zh": "tail '中工作。'"
+      }
+     },
+     "date_of_birth": {
+      "parallel_items": 0,
+      "bad_items": 0,
+      "pool_uris": 0,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 0 after dedupe"
+     },
+     "place_of_birth": {
+      "status": "dropped: template",
+      "why": {
+       "de": "tail ' geboren.'",
+       "hi": "tail ' में हुआ था।'"
+      }
+     },
+     "place_of_death": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "tail ' में मृत्यु हो गई।'",
+       "zh": "tail '中去世。'"
+      }
+     }
+    },
+    "n_candidates": 13,
+    "n_before_total_cap": 13,
+    "relations_kept": [
+     "P1303"
+    ],
+    "n_candidates_cue_all_langs": 13,
+    "per_relation": {
+     "P1303": {
+      "items": 13,
+      "pool": 4,
+      "no_cue_langs": [],
+      "tail_langs": []
+     }
+    }
+   },
+   "cue": {
+    "files": [
+     "mlama_candidates_cue.jsonl",
+     "mlama_pools_cue.json"
+    ],
+    "load": "xl.ctw_data.load_mlama(root, variant='cue')",
+    "template_rule": "NOT the specified rule (proposal, owner decision needed): [X] before [Y] in all 7 languages, any text after [Y], and in every language the prompt (template before [Y]) has a letter outside [X], i.e. a relation cue; label-only scoring as specified (the tail is stored but not scored)",
+    "tail_free_langs": [
+     "en",
+     "de",
+     "ru",
+     "hi",
+     "fr",
+     "zh",
+     "es"
+    ],
+    "need_relation_cue": true,
+    "relations": {
+     "P1001": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P101": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P103": {
+      "parallel_items": 79,
+      "bad_items": 0,
+      "pool_uris": 18,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 1,
+      "items_after_filters": 78,
+      "status": "kept",
+      "items_capped": 78
+     },
+     "P106": {
+      "parallel_items": 36,
+      "bad_items": 0,
+      "pool_uris": 16,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 36,
+      "status": "kept",
+      "items_capped": 36
+     },
+     "P108": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P127": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P1303": {
+      "parallel_items": 13,
+      "bad_items": 0,
+      "pool_uris": 4,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 13,
+      "status": "kept",
+      "items_capped": 13
+     },
+     "P131": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P136": {
+      "parallel_items": 8,
+      "bad_items": 0,
+      "pool_uris": 7,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 8,
+      "status": "kept",
+      "items_capped": 8
+     },
+     "P1376": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P138": {
+      "parallel_items": 140,
+      "bad_items": 0,
+      "pool_uris": 113,
+      "status": "dropped: pool 113 > 100"
+     },
+     "P140": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P1412": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P159": {
+      "parallel_items": 41,
+      "bad_items": 0,
+      "pool_uris": 30,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 6,
+      "items_after_filters": 35,
+      "status": "kept",
+      "items_capped": 35
+     },
+     "P17": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P176": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P178": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P19": {
+      "parallel_items": 15,
+      "bad_items": 0,
+      "pool_uris": 15,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 15,
+      "status": "kept",
+      "items_capped": 15
+     },
+     "P190": {
+      "parallel_items": 963,
+      "bad_items": 0,
+      "pool_uris": 191,
+      "status": "dropped: pool 191 > 100"
+     },
+     "P20": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P264": {
+      "parallel_items": 7,
+      "bad_items": 0,
+      "pool_uris": 1,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 1 after dedupe"
+     },
+     "P27": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P276": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P279": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P30": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P31": {
+      "parallel_items": 38,
+      "bad_items": 0,
+      "pool_uris": 31,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 22,
+      "items_after_filters": 16,
+      "status": "kept",
+      "items_capped": 16
+     },
+     "P36": {
+      "parallel_items": 321,
+      "bad_items": 0,
+      "pool_uris": 221,
+      "status": "dropped: pool 221 > 100"
+     },
+     "P361": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P364": {
+      "parallel_items": 23,
+      "bad_items": 0,
+      "pool_uris": 8,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 3,
+      "items_after_filters": 20,
+      "status": "kept",
+      "items_capped": 20
+     },
+     "P37": {
+      "parallel_items": 565,
+      "bad_items": 0,
+      "pool_uris": 65,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 24,
+      "items_after_filters": 541,
+      "status": "kept",
+      "items_capped": 120
+     },
+     "P39": {
+      "parallel_items": 17,
+      "bad_items": 0,
+      "pool_uris": 6,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 6,
+      "items_after_filters": 11,
+      "status": "kept",
+      "items_capped": 11
+     },
+     "P407": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P413": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P449": {
+      "parallel_items": 16,
+      "bad_items": 0,
+      "pool_uris": 4,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 16,
+      "status": "kept",
+      "items_capped": 16
+     },
+     "P463": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P47": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P495": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P527": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P530": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P740": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "P937": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     },
+     "date_of_birth": {
+      "parallel_items": 0,
+      "bad_items": 0,
+      "pool_uris": 0,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 0 after dedupe"
+     },
+     "place_of_birth": {
+      "parallel_items": 0,
+      "bad_items": 0,
+      "pool_uris": 0,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 0 after dedupe"
+     },
+     "place_of_death": {
+      "status": "dropped: template",
+      "why": {
+       "hi": "prompt is the subject only"
+      }
+     }
+    },
+    "n_candidates": 368,
+    "n_before_total_cap": 368,
+    "relations_kept": [
+     "P103",
+     "P106",
+     "P1303",
+     "P136",
+     "P159",
+     "P19",
+     "P31",
+     "P364",
+     "P37",
+     "P39",
+     "P449"
+    ],
+    "n_candidates_cue_all_langs": 368,
+    "per_relation": {
+     "P103": {
+      "items": 78,
+      "pool": 18,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P106": {
+      "items": 36,
+      "pool": 16,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ru"
+      ]
+     },
+     "P1303": {
+      "items": 13,
+      "pool": 4,
+      "no_cue_langs": [],
+      "tail_langs": []
+     },
+     "P136": {
+      "items": 8,
+      "pool": 7,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "de",
+       "en",
+       "hi",
+       "ru",
+       "zh"
+      ]
+     },
+     "P159": {
+      "items": 35,
+      "pool": 30,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P19": {
+      "items": 15,
+      "pool": 15,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "de",
+       "hi"
+      ]
+     },
+     "P31": {
+      "items": 16,
+      "pool": 31,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P364": {
+      "items": 20,
+      "pool": 8,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P37": {
+      "items": 120,
+      "pool": 65,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P39": {
+      "items": 11,
+      "pool": 6,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P449": {
+      "items": 16,
+      "pool": 4,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "de",
+       "hi",
+       "zh"
+      ]
+     }
+    }
+   },
+   "anytail": {
+    "files": [
+     "mlama_candidates_anytail.jsonl",
+     "mlama_pools_anytail.json"
+    ],
+    "load": "xl.ctw_data.load_mlama(root, variant='anytail')",
+    "template_rule": "NOT the specified rule (proposal, owner decision needed): [X] before [Y] in all 7 languages, any text after [Y]. langs[l].tail holds that text; where the prompt carries no relation cue (most hi templates are '[X] [Y] ...', e.g. '[X] [Y] में स्थित है।') only label+tail scoring (mlama_items(..., with_tail=True)) is informative",
+    "tail_free_langs": [
+     "en",
+     "de",
+     "ru",
+     "hi",
+     "fr",
+     "zh",
+     "es"
+    ],
+    "need_relation_cue": false,
+    "relations": {
+     "P1001": {
+      "parallel_items": 94,
+      "bad_items": 0,
+      "pool_uris": 57,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 89,
+      "items_after_filters": 5,
+      "status": "kept",
+      "items_capped": 5
+     },
+     "P101": {
+      "parallel_items": 157,
+      "bad_items": 0,
+      "pool_uris": 40,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 8,
+      "items_after_filters": 149,
+      "status": "kept",
+      "items_capped": 120
+     },
+     "P103": {
+      "parallel_items": 79,
+      "bad_items": 0,
+      "pool_uris": 18,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 1,
+      "items_after_filters": 78,
+      "status": "kept",
+      "items_capped": 78
+     },
+     "P106": {
+      "parallel_items": 36,
+      "bad_items": 0,
+      "pool_uris": 16,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 36,
+      "status": "kept",
+      "items_capped": 36
+     },
+     "P108": {
+      "parallel_items": 28,
+      "bad_items": 0,
+      "pool_uris": 12,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 28,
+      "status": "kept",
+      "items_capped": 28
+     },
+     "P127": {
+      "parallel_items": 83,
+      "bad_items": 0,
+      "pool_uris": 31,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 38,
+      "items_after_filters": 45,
+      "status": "kept",
+      "items_capped": 45
+     },
+     "P1303": {
+      "parallel_items": 13,
+      "bad_items": 0,
+      "pool_uris": 4,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 13,
+      "status": "kept",
+      "items_capped": 13
+     },
+     "P131": {
+      "parallel_items": 101,
+      "bad_items": 0,
+      "pool_uris": 71,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 8,
+      "items_after_filters": 93,
+      "status": "kept",
+      "items_capped": 93
+     },
+     "P136": {
+      "parallel_items": 8,
+      "bad_items": 0,
+      "pool_uris": 7,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 8,
+      "status": "kept",
+      "items_capped": 8
+     },
+     "P1376": {
+      "parallel_items": 214,
+      "bad_items": 0,
+      "pool_uris": 201,
+      "status": "dropped: pool 201 > 100"
+     },
+     "P138": {
+      "parallel_items": 140,
+      "bad_items": 0,
+      "pool_uris": 113,
+      "status": "dropped: pool 113 > 100"
+     },
+     "P140": {
+      "parallel_items": 194,
+      "bad_items": 0,
+      "pool_uris": 9,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 3,
+      "items_after_filters": 191,
+      "status": "kept",
+      "items_capped": 120
+     },
+     "P1412": {
+      "parallel_items": 62,
+      "bad_items": 0,
+      "pool_uris": 19,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 62,
+      "status": "kept",
+      "items_capped": 62
+     },
+     "P159": {
+      "parallel_items": 41,
+      "bad_items": 0,
+      "pool_uris": 30,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 6,
+      "items_after_filters": 35,
+      "status": "kept",
+      "items_capped": 35
+     },
+     "P17": {
+      "parallel_items": 101,
+      "bad_items": 0,
+      "pool_uris": 45,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 2,
+      "items_after_filters": 99,
+      "status": "kept",
+      "items_capped": 99
+     },
+     "P176": {
+      "parallel_items": 41,
+      "bad_items": 0,
+      "pool_uris": 16,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 27,
+      "items_after_filters": 14,
+      "status": "kept",
+      "items_capped": 14
+     },
+     "P178": {
+      "parallel_items": 122,
+      "bad_items": 0,
+      "pool_uris": 10,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 71,
+      "items_after_filters": 51,
+      "status": "kept",
+      "items_capped": 51
+     },
+     "P19": {
+      "parallel_items": 15,
+      "bad_items": 0,
+      "pool_uris": 15,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 15,
+      "status": "kept",
+      "items_capped": 15
+     },
+     "P190": {
+      "parallel_items": 963,
+      "bad_items": 0,
+      "pool_uris": 191,
+      "status": "dropped: pool 191 > 100"
+     },
+     "P20": {
+      "parallel_items": 53,
+      "bad_items": 0,
+      "pool_uris": 31,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 53,
+      "status": "kept",
+      "items_capped": 53
+     },
+     "P264": {
+      "parallel_items": 7,
+      "bad_items": 0,
+      "pool_uris": 1,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 1 after dedupe"
+     },
+     "P27": {
+      "parallel_items": 39,
+      "bad_items": 0,
+      "pool_uris": 26,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 1,
+      "items_after_filters": 38,
+      "status": "kept",
+      "items_capped": 38
+     },
+     "P276": {
+      "parallel_items": 88,
+      "bad_items": 0,
+      "pool_uris": 68,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 38,
+      "items_after_filters": 50,
+      "status": "kept",
+      "items_capped": 50
+     },
+     "P279": {
+      "parallel_items": 154,
+      "bad_items": 0,
+      "pool_uris": 122,
+      "status": "dropped: pool 122 > 100"
+     },
+     "P30": {
+      "parallel_items": 224,
+      "bad_items": 0,
+      "pool_uris": 6,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 14,
+      "items_after_filters": 210,
+      "status": "kept",
+      "items_capped": 120
+     },
+     "P31": {
+      "parallel_items": 38,
+      "bad_items": 0,
+      "pool_uris": 31,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 22,
+      "items_after_filters": 16,
+      "status": "kept",
+      "items_capped": 16
+     },
+     "P36": {
+      "parallel_items": 321,
+      "bad_items": 0,
+      "pool_uris": 221,
+      "status": "dropped: pool 221 > 100"
+     },
+     "P361": {
+      "parallel_items": 344,
+      "bad_items": 0,
+      "pool_uris": 134,
+      "status": "dropped: pool 134 > 100"
+     },
+     "P364": {
+      "parallel_items": 23,
+      "bad_items": 0,
+      "pool_uris": 8,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 3,
+      "items_after_filters": 20,
+      "status": "kept",
+      "items_capped": 20
+     },
+     "P37": {
+      "parallel_items": 565,
+      "bad_items": 0,
+      "pool_uris": 65,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 24,
+      "items_after_filters": 541,
+      "status": "kept",
+      "items_capped": 120
+     },
+     "P39": {
+      "parallel_items": 17,
+      "bad_items": 0,
+      "pool_uris": 6,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 6,
+      "items_after_filters": 11,
+      "status": "kept",
+      "items_capped": 11
+     },
+     "P407": {
+      "parallel_items": 74,
+      "bad_items": 0,
+      "pool_uris": 25,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 23,
+      "items_after_filters": 51,
+      "status": "kept",
+      "items_capped": 51
+     },
+     "P413": {
+      "parallel_items": 4,
+      "bad_items": 0,
+      "pool_uris": 1,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 1 after dedupe"
+     },
+     "P449": {
+      "parallel_items": 16,
+      "bad_items": 0,
+      "pool_uris": 4,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 16,
+      "status": "kept",
+      "items_capped": 16
+     },
+     "P463": {
+      "parallel_items": 43,
+      "bad_items": 0,
+      "pool_uris": 6,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 43,
+      "status": "kept",
+      "items_capped": 43
+     },
+     "P47": {
+      "parallel_items": 653,
+      "bad_items": 0,
+      "pool_uris": 259,
+      "status": "dropped: pool 259 > 100"
+     },
+     "P495": {
+      "parallel_items": 23,
+      "bad_items": 0,
+      "pool_uris": 13,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 23,
+      "status": "kept",
+      "items_capped": 23
+     },
+     "P527": {
+      "parallel_items": 386,
+      "bad_items": 0,
+      "pool_uris": 143,
+      "status": "dropped: pool 143 > 100"
+     },
+     "P530": {
+      "parallel_items": 996,
+      "bad_items": 0,
+      "pool_uris": 132,
+      "status": "dropped: pool 132 > 100"
+     },
+     "P740": {
+      "parallel_items": 34,
+      "bad_items": 0,
+      "pool_uris": 20,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 4,
+      "items_after_filters": 30,
+      "status": "kept",
+      "items_capped": 30
+     },
+     "P937": {
+      "parallel_items": 99,
+      "bad_items": 0,
+      "pool_uris": 39,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "items_obj_in_prompt": 0,
+      "items_after_filters": 99,
+      "status": "kept",
+      "items_capped": 99
+     },
+     "date_of_birth": {
+      "parallel_items": 0,
+      "bad_items": 0,
+      "pool_uris": 0,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 0 after dedupe"
+     },
+     "place_of_birth": {
+      "parallel_items": 0,
+      "bad_items": 0,
+      "pool_uris": 0,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 0 after dedupe"
+     },
+     "place_of_death": {
+      "parallel_items": 0,
+      "bad_items": 0,
+      "pool_uris": 0,
+      "label_inconsistencies": 0,
+      "uris_dropped_shared_label": [],
+      "status": "dropped: pool of 0 after dedupe"
+     }
+    },
+    "n_candidates": 1500,
+    "n_before_total_cap": 1512,
+    "relations_kept": [
+     "P1001",
+     "P101",
+     "P103",
+     "P106",
+     "P108",
+     "P127",
+     "P1303",
+     "P131",
+     "P136",
+     "P140",
+     "P1412",
+     "P159",
+     "P17",
+     "P176",
+     "P178",
+     "P19",
+     "P20",
+     "P27",
+     "P276",
+     "P30",
+     "P31",
+     "P364",
+     "P37",
+     "P39",
+     "P407",
+     "P449",
+     "P463",
+     "P495",
+     "P740",
+     "P937"
+    ],
+    "n_candidates_cue_all_langs": 366,
+    "per_relation": {
+     "P1001": {
+      "items": 5,
+      "pool": 57,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P101": {
+      "items": 119,
+      "pool": 40,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P103": {
+      "items": 78,
+      "pool": 18,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P106": {
+      "items": 36,
+      "pool": 16,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ru"
+      ]
+     },
+     "P108": {
+      "items": 28,
+      "pool": 12,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P127": {
+      "items": 45,
+      "pool": 31,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P1303": {
+      "items": 13,
+      "pool": 4,
+      "no_cue_langs": [],
+      "tail_langs": []
+     },
+     "P131": {
+      "items": 93,
+      "pool": 71,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P136": {
+      "items": 7,
+      "pool": 7,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "de",
+       "en",
+       "hi",
+       "ru",
+       "zh"
+      ]
+     },
+     "P140": {
+      "items": 119,
+      "pool": 9,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "de",
+       "en",
+       "hi",
+       "zh"
+      ]
+     },
+     "P1412": {
+      "items": 61,
+      "pool": 19,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P159": {
+      "items": 35,
+      "pool": 30,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P17": {
+      "items": 98,
+      "pool": 45,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P176": {
+      "items": 14,
+      "pool": 16,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "de",
+       "hi",
+       "zh"
+      ]
+     },
+     "P178": {
+      "items": 51,
+      "pool": 10,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "de",
+       "hi",
+       "zh"
+      ]
+     },
+     "P19": {
+      "items": 15,
+      "pool": 15,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "de",
+       "hi"
+      ]
+     },
+     "P20": {
+      "items": 53,
+      "pool": 31,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P27": {
+      "items": 38,
+      "pool": 26,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "de",
+       "en",
+       "es",
+       "fr",
+       "hi",
+       "ru",
+       "zh"
+      ]
+     },
+     "P276": {
+      "items": 49,
+      "pool": 68,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P30": {
+      "items": 120,
+      "pool": 6,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P31": {
+      "items": 16,
+      "pool": 31,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P364": {
+      "items": 20,
+      "pool": 8,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P37": {
+      "items": 119,
+      "pool": 65,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P39": {
+      "items": 11,
+      "pool": 6,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "hi"
+      ]
+     },
+     "P407": {
+      "items": 50,
+      "pool": 25,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "de",
+       "hi",
+       "zh"
+      ]
+     },
+     "P449": {
+      "items": 16,
+      "pool": 4,
+      "no_cue_langs": [],
+      "tail_langs": [
+       "de",
+       "hi",
+       "zh"
+      ]
+     },
+     "P463": {
+      "items": 42,
+      "pool": 6,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     },
+     "P495": {
+      "items": 23,
+      "pool": 13,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "de",
+       "hi",
+       "zh"
+      ]
+     },
+     "P740": {
+      "items": 29,
+      "pool": 20,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "de",
+       "hi"
+      ]
+     },
+     "P937": {
+      "items": 97,
+      "pool": 39,
+      "no_cue_langs": [
+       "hi"
+      ],
+      "tail_langs": [
+       "hi",
+       "zh"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "flores": {
+  "codes": {
+   "en": "eng_Latn",
+   "de": "deu_Latn",
+   "ru": "rus_Cyrl",
+   "hi": "hin_Deva",
+   "fr": "fra_Latn",
+   "zh": "zho_Hans",
+   "es": "spa_Latn"
+  },
+  "devtest200": {
+   "en": 200,
+   "de": 200,
+   "ru": 200,
+   "hi": 200,
+   "fr": 200,
+   "zh": 200,
+   "es": 200
+  },
+  "dev": {
+   "en": 997,
+   "de": 997,
+   "ru": 997,
+   "hi": 997,
+   "fr": 997,
+   "zh": 997,
+   "es": 997
+  }
+ },
+ "outputs": {
+  "LICENSES.md": {
+   "sha256": "55d6c06332f4cb149f2e13e7e4e57af02ce5db691074b29a83448e4345f62eb2",
+   "bytes": 1598
+  },
+  "dev_facts.jsonl": {
+   "sha256": "c0c13294ffa5fa0e42f683585058f5b42073b25bfe812e2cd05f7c59b93adb14",
+   "bytes": 241168
+  },
+  "flores_dev.json": {
+   "sha256": "7a644a5e4075d8351cc1eb655bfc2097167750976775b065eee6817e41ea4d9d",
+   "bytes": 1315329
+  },
+  "flores_devtest200.json": {
+   "sha256": "4d7e1d3691b27eb48f304dd35888e38b374322b090b3fdc4ae7c984e96ef3547",
+   "bytes": 278524
+  },
+  "mlama_candidates.jsonl": {
+   "sha256": "27017cac5e2e33283202ca6f5be683a3dff443daf068c5055a16fcc645abb5d1",
+   "bytes": 14220
+  },
+  "mlama_candidates_anytail.jsonl": {
+   "sha256": "e66ae1fbab0a42c7cc95d39a93da09e65d23540e5593b1ce3edfdbe196c17530",
+   "bytes": 1824184
+  },
+  "mlama_candidates_cue.jsonl": {
+   "sha256": "396114878831928d5ce9690d0e2f6d55f001accc618c7caac9e7f213e7454b2b",
+   "bytes": 461848
+  },
+  "mlama_pools.json": {
+   "sha256": "f07a408f9d5c3784295ceb8ea329ec7404f7d8e6755cfd11f7d642953cbc3e90",
+   "bytes": 622
+  },
+  "mlama_pools_anytail.json": {
+   "sha256": "d16ff5a3b30b1c56a93ef107c82d2b875db17b47af333b4ae483567ca93b8f42",
+   "bytes": 109618
+  },
+  "mlama_pools_cue.json": {
+   "sha256": "5d0b220e94140d18d68184b4cd4eaf10fe9fe6b13d8ee7c703c501c39c756a27",
+   "bytes": 31338
+  }
+ },
+ "not_built_here": {
+  "dumas_word_translation.csv": {
+   "sha256": "35a130b4229e5af00b39f876c6eb149f6dec7459638c1fb21e25a9a63053600d",
+   "bytes": 93414
+  }
+ }
+}
