@@ -174,6 +174,11 @@ def lora_state(Rn, S, arm, train_fn):
             lg = train_fn(split, world, path)
             if lg.get("status") == "nonfinite":
                 raise R0.HardStop(f"non-finite loss in {arm} {sw} at step {lg.get('nonfinite_step')}")
+            if not os.path.exists(os.path.join(path, "adapter_model.safetensors")):
+                info[sw] = {k: v for k, v in lg.items() if k not in ("ckpts", "trace_full")}
+                if lg.get("status") == "time_cap":
+                    raise R0.TimeUp(f"{arm} {sw} training stopped at the time cap")
+                raise RuntimeError(f"{arm} {sw}: no adapter saved (status {lg.get('status')})")
             lg.pop("trace_full", None)
             info[sw] = {k: v for k, v in lg.items() if k not in ("ckpts",)}
             sha = R0.sha_file(os.path.join(path, "adapter_model.safetensors"))
@@ -254,7 +259,10 @@ def rd_train(Rn, S, K):
 
     def fn(split, world, path):
         F = facts_of(S, split)
-        ex, log = RD.build_examples(S["m"], S["tok"], F, S["A"], world, langs, S["rd_tr"])
+        ex, log = RD.build_examples(S["m"], S["tok"], F, S["A"], world, langs, S["rd_tr"],
+                                    keep_unfinished=S["dry_steps"] is not None)   # dry runs: random model never stops
+        if not ex:
+            raise ValueError(f"RD-K{K} {split}{world}: no training examples ({log['dropped']})")
         Rn.out.setdefault("rd_data", {})[f"K{K}_{split}{world}"] = {k: v for k, v in log.items() if k != "samples"}
         Rn.out.setdefault("rd_samples", {})[f"K{K}_{split}{world}"] = log["samples"]
         lg = R.train_arm(f"RD-K{K}", RD.spec_for(S["nb"]), "S2", F, world, split, S["tok"], S["A"], path, S["kl"],

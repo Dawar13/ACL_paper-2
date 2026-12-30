@@ -65,8 +65,10 @@ def rd_pair(tok, f: dict, assets: Assets, world: str, lang: str, q: str) -> Dict
 
 
 @torch.no_grad()
-def greedy_ids(model, tok, prompts: Sequence[List[int]], max_new: int = GEN_TOKENS, batch: int = 128):
-    """Greedy continuations as token ids, cut after the first end-of-turn token; None if none within max_new."""
+def greedy_ids(model, tok, prompts: Sequence[List[int]], max_new: int = GEN_TOKENS, batch: int = 128,
+               keep_unfinished: bool = False):
+    """Greedy continuations as token ids, cut after the first end-of-turn token; None if none within max_new
+    (keep_unfinished, laptop dry runs only: the max_new tokens plus end-of-turn instead of None)."""
     dev = next(model.parameters()).device
     lm = base_lm(model)
     stops = {im_end_id(tok), tok.eos_token_id}
@@ -85,11 +87,15 @@ def greedy_ids(model, tok, prompts: Sequence[List[int]], max_new: int = GEN_TOKE
                             eos_token_id=sorted(stops), pad_token_id=tok.pad_token_id)
         for row in g[:, n:].tolist():
             k = next((i for i, t in enumerate(row) if t in stops), None)
-            out.append(None if k is None else row[:k] + [im_end_id(tok)])
+            if k is None:
+                out.append(row + [im_end_id(tok)] if keep_unfinished else None)
+            else:
+                out.append(row[:k] + [im_end_id(tok)])
     return out
 
 
-def build_examples(parent, tok, facts: List[dict], assets: Assets, world: str, langs: Sequence[str], tr: Dict):
+def build_examples(parent, tok, facts: List[dict], assets: Assets, world: str, langs: Sequence[str], tr: Dict,
+                   keep_unfinished: bool = False):
     """(examples, data log) for rpw.train_arm(examples=...). Every (fact, language, kept phrasing) gives one example
     whose continuation is the parent's answer to the teacher prompt. Dropped: misaligned prompts, unfinished or empty
     answers. gold_match (answer text equals a gold label or alias in that language, normalised) is logged only."""
@@ -109,7 +115,7 @@ def build_examples(parent, tok, facts: List[dict], assets: Assets, world: str, l
                     continue
                 pairs.append(pr)
                 meta.append((f, lang))
-    conts = greedy_ids(parent, tok, [p["T"] for p in pairs])
+    conts = greedy_ids(parent, tok, [p["T"] for p in pairs], keep_unfinished=keep_unfinished)
     ex, gm, samples = [], Counter(), {}
     for pr, (f, lang), c in zip(pairs, meta, conts):
         if c is None or len(c) < 2:
