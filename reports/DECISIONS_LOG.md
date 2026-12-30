@@ -919,3 +919,97 @@ tiny Llama with llama3 RoPE scaling, T1 on real Qwen2.5-0.5B-Instruct; all pass)
     accuracy is at chance for split D, so the supplied-fact change decides); Q3 notes that the scheme rule was applied at
     bank 400, where both schemes are at closed-book level; Q1 adds the D3 cross-check (slots in the D2 window alone vs all
     blocks). The Llama D4 scheme was computed from the saved bank-400 rows by rule 8 after the stop.
+
+### 30 Dec 2026 01:05 UTC, Phase 1 (rest): Language-Invariant Writing (LIW), a 3-rung ladder (recorded before any GPU work)
+Owner instruction 30 Dec (replaces every earlier owner message). Reading-Slot Memory is closed: Part D showed the
+400-fact bank collapses to closed-book level on all three models (12.8% / 8.9% / 9.0% of single-fact accuracy), and on
+7B and Llama the exact slots work only in all blocks, not in the D2 window (15.5% / 15.7% recovery in the window vs
+100.5% / 95.7% in all blocks). No D10 VM for Qwen2.5-7B (it only mattered for RSM). Budget: at most 7.4 billed
+H200-hours (Phase 1 cap 10; 2.58 used). Gates G1-G4 and the Rung 0 rules are as written in the instruction and are not
+changed after results exist.
+- **Method = Language-Invariant Writing (LIW).** Write each new fact with a LoRA trained on questions in several
+  languages, with (i) one shared write: an invariance penalty makes the change the LoRA makes at the read point the same
+  vector whatever the question language; (ii) a bottleneck: LoRA only in blocks <= t*, so every change passes through
+  that shared point; (iii) language-faithful targets: the teacher's choice among target-language answers, not its full
+  token distribution, which prefers English words.
+- **Why, from the evidence:** English-only data confounds content with language (six objectives ended at plain-LoRA
+  level: W0, W0K, W1-W3, RPW, OCD-S1, DCD-S1, LEG). Mixed-language data without a constraint gives per-language writes
+  (CLM-Bench 2601.17397: mixed-language edit vectors are a near-linear sum of the per-language ones); OCD-S2 transferred
+  only partly (DE 19.0 -> 60.1, FR 29.6 -> 59.5) and answered in English (RU fidelity 36%). The rendering into each
+  language is done by the frozen top blocks, as it is for a fact in the prompt (dossier B1: reading ends at block 24).
+- **Ceiling** = the English-fact teacher (B0/B6): EN 99.9, DE 85.5, RU 74.5, HI 25.6, FR 84.6, ZH 96.6, ES 76.1.
+
+Implementation choices not fixed by the instruction (code: xl/liw.py, scripts/xl_liw_gpu.py; CPU tests
+tests/test_xl_liw.py, 13/13 pass on the tiny random Qwen2 with the real tokenizer and data):
+1. Teacher = the frozen parent, training wrapper (Qwen default system text, as every Phase 1 writer), prompt =
+   instruction_e + "\n" + `<entity> — <English relation name>: <English value>` + "\n" + question_e; student = the same
+   prompt without the fact line (xl.modeling.prompt_ids). Precomputed once per state and cached.
+2. Task loss: candidates = every label of the fact's pool in language e (canonical label + end-of-turn token, the Phase 1
+   continuation); the teacher distribution = softmax of its summed continuation log-probs over that pool; the student's
+   likewise; KL(teacher || student) per question, mean over the 32 questions of the step. The candidate pass is the Phase
+   1 shared-prefix scorer re-implemented with gradients (test: equal to xl.modeling.cont_logprobs within 1e-4).
+3. Write vector w = student residual - parent residual (adapters disabled, same input, no grad) after block t*, at the
+   last token of the entity in the question and at the final prompt position; the two positions are concatenated into
+   one vector, so the norms in the invariance term are over both positions together. w̄_f = the mean of w over the
+   step's questions of the same fact (EN, DE, RU, EN2: four questions, English counted twice, as the batch is written).
+4. Batch: 8 facts x (one EN, one DE, one RU, one other EN phrasing) = 32. Each epoch reshuffles the facts (seeded);
+   phrasings come from a reshuffled cycle per (fact, language); the two EN questions are always different phrasings.
+   Phase 1 warm-up rule: 0.05 x ceil(n_examples / 32) x 8 epochs over the environments' training examples.
+5. KL_keep = the W0K background recipe: KL(parent || student) over the full vocabulary on 2 OPUS-100 sentences per
+   language (EN, DE, RU, HI) per step, at most 64 tokens. L = task + λ·inv + 0.1·KL_keep. λ = 1 (pre-registered).
+6. Arm specs: FT-S2 (λ 0, all 28 blocks), BN-S2 (λ 0, blocks 0..24), LIW (λ, 0..24), LIW-λ×3 (3λ, 0..24), LIW-noBN
+   (λ, all blocks), LIW-EN (λ, 0..24, four EN phrasings per fact, invariance across them). All use the A3 question
+   source and the A2 teacher instruction. Same seed, same fact order, same keep sentences in every arm.
+7. VMs: r0-qwen15 runs Rung 0 and then, on the same VM, the r1-a arms (W0, OCD-S2, LIW, LIW-EN): the same model and the
+   same regenerated W0 and OCD-S2 adapters, which saves a second setup and a second regeneration. Its Rung 0 time is
+   counted from creation to the RUNG0_DONE line, its Rung 1 time after it. r1-b is created only when rung0.json has been
+   copied to the laptop (it needs the A1-A4 decisions). r0-big runs A2 and the B0 ceilings of the 7B and the 8B.
+   Billed caps: r0-qwen15 (+ r1-a) 105 min, r0-big 25 min, r1-b 86 min: 216 min = 3.6 H200-hours = Rung 0 (1.0) +
+   Rung 1 (2.6). Each controller gets the deadline and skips arms it cannot finish, lowest priority last in its list
+   (r1-a: W0, OCD-S2, LIW, LIW-EN; r1-b: BN-S2, FT-S2, LIW-noBN, LIW-λ×3). Rung 2 (if GO) gets the rest of 7.4 hours.
+8. Regeneration: `python scripts/xl_rpw_gpu.py --run <run>/rpw_regen/<arm> --max-minutes 90 --only <arm>` (the recorded
+   commands, one run directory per arm so both run at once). Bitwise sha256 equality with PHASE1_RPW_REPORT is checked
+   and reported; if it differs (GPU kernels are not bitwise deterministic across processes), the regenerated adapters are
+   still used and their closed-book numbers are compared with the RPW report.
+9. A1: OCD-S2's write at t* = 24 (both positions) on the fact's training questions (NLLB templates, training wrapper,
+   the questions OCD-S2 was trained on), averaged per language; w̄_f = the equal-weight mean of the EN, DE and RU
+   means; (c) = the EN mean. Each is added to the parent's residual after block 24 at the eval prompt's two positions
+   (held-out template 0, eval wrapper, both worlds, the 400-fact subset), scored on the union candidate set. "Within 3
+   points of (a) on seen" is checked per language (DE and RU); unseen mean = FR, ZH, ES, HI; fidelity(b) >= fidelity(a)
+   on the mean length-normalised union fidelity over the six A1 languages. If no listed case applies (seen within 3
+   points but the unseen or fidelity check fails), the instruction lists no consequence: λ = 1 is kept and invariance is
+   treated as supported. Variance split = per fact ||mean_l w_l||² / mean_l ||w_l||² (shared share), mean over facts,
+   for OCD-S2 and W0, on the training writes (EN/DE/RU) and on the eval writes (7 languages).
+10. A2: teacher accuracy = argmax over the target-language labels on the LIW teacher prompts (training wrapper, training
+   phrasings), 400-fact subset, both worlds. English preference = among changed facts whose target label differs from
+   the English label, the share whose argmax over target + English labels is English (summed and length-normalised).
+   If DE or RU < 80: add "Antworten Sie auf Deutsch." / "Отвечай на русском языке." to the teacher's instruction
+   only, recheck, and use the variant with the higher DE+RU mean.
+11. A3: prompt "Translate the following question into {German|Russian|Japanese|Arabic}. Output only the translation."
+   + the EN phrasing with {E} replaced by the invented stand-in name "Varomex"; greedy, 48 tokens, default chat template;
+   back-translation with the same prompt into English; chrF = sacrebleu 2.6.0 sentence_chrf against the English source.
+   Kept iff the stand-in occurs exactly once, chrF >= 45, and the result is not one of the held-out templates (held-out
+   templates are pinned to the original split, so evaluation questions never change). A relation with no kept
+   translation keeps its NLLB training templates (logged). The A3 rule compares teacher accuracy (item 10) on the self vs
+   the NLLB training templates. JA and AR translations are made now and kept for Rung 2.
+12. A4: 100 LIW steps on P1-A at λ = 1 and λ = 3 (bottleneck, A2/A3 choices). "Task falls" = mean of the last 10 steps
+   < mean of the first 10. The invariance term is 0 at step 1 (LoRA B = 0), so "invariance falls" = mean of the last 10
+   steps < the peak of its 10-step moving average. EN accuracy = P1-A, EN training phrasings, eval wrapper (Phase 1
+   scorer). If λ = 1 fails, λ = 0.3 (also if A1 gives 0.3).
+13. Evaluation (every arm, all four states P1/P2 x A/B): closed book on the held-out phrasings, union candidate set
+   (target + English labels; accuracy = argmax over the target labels; xl.dossier.add_en_cands), EN DE RU HI FR ZH ES;
+   changed-fact paired accuracy with entity-clustered 95% CIs (2,000 draws, seed 270129); ceiling recovery = (arm - W0)
+   / (teacher - W0) with the §0 teacher values. Fidelity by summed and by length-normalised log-prob. Phase 1 supplied-
+   fact paired (EN, DE, RU, HI); perplexity ratio vs the parent (Belebele decision documents, parent.json reference).
+   Mechanism: the arm's write at t* on the eval prompts (400-fact subset, template 0, 7 languages): cos(EN, l) per
+   position and the variance split (all 7; seen EN/DE/RU; EN + unseen).
+14. Free generation: greedy, 12 new tokens, held-out template 0, eval wrapper, 50 changed facts per state (first by
+   fact_id) = 200 per language; exact match after lowercasing and stripping punctuation against the gold label and its
+   labels.json aliases. **Target-script share (G2) = over outputs that contain at least one letter.** Outputs with no
+   letters (year answers, about a sixth of the items) have no script; Part D showed that counting them as off-script caps
+   every model, the teacher included, at about 80%, so the 90% gate could not be passed by any arm. The raw share over
+   all outputs is reported next to it. For DE and FR the script check cannot tell the target language from English
+   (both Latin); G2's fidelity part covers that.
+15. G1 = LIW - OCD-S2, mean of the closed paired accuracy over FR, ZH, ES, HI, entity-clustered macro difference
+   (xl.metrics.macro_diff). G4 = LIW - BN-S2 likewise (needs r1-b's rows; computed in the report). Verdict per the
+   instruction: GO = G1 + G2 + G3; STRONG GO = GO + G4; NO-GO -> stop after Rung 1.
