@@ -86,6 +86,6 @@ while true; do
     continue; fi
   fails=0
   echo "$st" | tr '\n' ' ' > "$OUT/last_status.txt"
-  if echo "$st" | grep -q CHAIN_DONE; then finish "chain finished: $(echo "$st" | tr '\n' ' ' | cut -c1-300)"; fi
+  if echo "$st" | grep -q "${DONE_MARK:-CHAIN_DONE}"; then finish "chain finished: $(echo "$st" | tr '\n' ' ' | cut -c1-300)"; fi
   [ $((el % 10)) -eq 0 ] && say "elapsed ${el} min | $(echo "$st" | tr '\n' ' ' | cut -c1-250)"
 done

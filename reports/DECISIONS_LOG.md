@@ -1220,3 +1220,16 @@ scripts/xl_ctw_branch.py on runs/ctw/r0_{q15,q7,l8}.json (copied from the VMs, s
   about 125 min in total (cap 150).
 Rung 1 follows the B4 plan of 14:58, with per-arm error isolation added to the controller (an arm that raises is
 recorded with its traceback and the VM goes on; non-finite losses still stop it).
+
+### 30 Dec 2026 17:05 UTC, CTW Rung 1: incidents and fixes while running (each bug fixed once, with a regression test)
+- **CTW-LoRA dtype bug** (both base VMs, 16:43): the keep KL multiplied FP32 states by the bf16 vocabulary head.
+  Fix 9ac3fd9 (FP32 head, as LIW/RPW), test tests/test_xl_ctw_lora_bf16.py (reproduces the GPU error without the fix).
+  The base controllers had already moved on (per-arm isolation); the fixed trainer was copied to both VMs (sha256
+  ffa8f2fa...) and CTW-LoRA reruns alone, after the controller, in runs/ctw/r1_<model>_base/ctwlora, within each VM's
+  original deadline (17:27). The laptop guards wait for that rerun (marker CTWLORA_DONE) before copying and deleting.
+- **Editor info not JSON-serialisable** (laptop dry run): fixed f117a6c, with a regression test, before any edit VM.
+- **r1-l8-rd setup**: the pinned torch 2.11.0+cu128 download timed out on pypi.nvidia.com; the requirements step
+  installed torch 2.16.0+cu132 from PyPI (CUDA ok on the H200). Recorded as a version difference for this VM only.
+  Its controller was restarted at 16:45 with the logged B4 order (RD-K4, RD-K2, RD-K8) and the original 17:42 deadline;
+  the first start (bundle default, RD-K2 first) had run 1 minute and its outputs were removed.
+- **Edit VMs**: r1-q7-edit started 16:51 with f117a6c (cap 70). r1-l8-edit starts when the first Rung 1 VM ends.
