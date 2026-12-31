@@ -1402,3 +1402,4 @@ Source: reports/FOUND_BUT_NOT_SAID_STUDY_INSTRUCTION.md (v4.2, verbatim) and rep
 - 23:47 UTC, vl-a stage 2 done: l8:C2:MEMIT (17.7 min), l8:C2:AlphaEdit (11.6), l8:C2:parent-teacher (5.0), so C2
   now has every arm on both main models. Copied (sha256 OK) and paused at 23:48. **Part D total: 494 billed minutes
   (8.23 H200-h) of 510.**
+- 1 Jan 2027, on the owner's go-ahead ("delete what VM is not needed"): st-vl-a (646246) deleted; no study VM remains. Other projects' instances untouched.

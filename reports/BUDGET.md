@@ -28,7 +28,7 @@ Separate from the 20 hours above. Caps are billed minutes from creation; the lap
 | VM | Instance | Created (UTC, 31 Dec) | Cap (min) | Billed (min) | Work done | Status |
 |---|---|---|---|---|---|---|
 | vq-a | 646155 → 646245 | 20:15 | 138 | 118 + 11 = 129 | all 26 steps (D2, D4, M10, M:T7/T3, M7, M9) | deleted 23:07:43 (after resume + copy) |
-| vl-a | 646157 → 646246 | 20:16 | 140 | 120 + 52 = 172 | all 28 steps: D2, D4, M10, M:T1/T7/T3, M7, M7abl; then Llama C2 MEMIT, AlphaEdit, parent/teacher (c-edit plan steps) | paused 23:48 UTC (copied, sha256 OK); deletion awaits the owner's go-ahead |
+| vl-a | 646157 → 646246 | 20:16 | 140 | 120 + 52 = 172 | all 28 steps: D2, D4, M10, M:T1/T7/T3, M7, M7abl; then Llama C2 MEMIT, AlphaEdit, parent/teacher (c-edit plan steps) | paused 23:48 UTC (copied, sha256 OK); deleted on the owner's go-ahead, 1 Jan 2027 |
 | vq-b | 646159 | 20:15 | 112 | 104 | D6, D3, D7, R12, Qwen-1.5B, Qwen-14B T1 | deleted 22:00:14 |
 | vl-b | 646160 | 20:16 | 102 | 89 | D6, D3, D7, R12, Llama C2 FT-EN/TT rerun, Mistral T1 P1-A | deleted ~21:50 |
 
