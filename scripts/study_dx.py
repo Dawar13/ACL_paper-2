@@ -1,0 +1,608 @@
+"""Part DX (v5 §2): the diagnosis pack for designing the method, from the saved per-item files.
+
+Usage: python scripts/study_dx.py [--out reports/DIAGNOSIS_FOR_METHOD.md] [--json ../../xl_out/study/dx/dx_v1.json]
+
+Reads every xl_out/study/<vm>/x/runs/study/<vm>/pred/*.jsonl.gz and the VMs' study*.json results (read only).
+Accuracy is paired (world-A row from the A state, world-B row from the B state, both right) on changed facts, unless
+a cell says otherwise. Aggregation and bootstrap: xl.study.metrics (entity-clustered, 2,000 draws, seed 270129).
+Teacher-normalised (tn) = chance-corrected accuracy / chance-corrected teacher accuracy, same language and format
+(metrics.teacher_normalised's definition; chance here is the exact expectation of a uniform scorer on the same rows).
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import gzip
+import json
+import os
+import random
+import sys
+from collections import defaultdict
+from typing import Dict, List, Optional
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from xl.study import metrics as M  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "xl_out", "study"))
+LANGS = ["en", "de", "fr", "es", "ru", "zh", "zh-Hant", "tr", "hi", "as", "ur"]
+SHORT = {"zh-Hant": "ZH-T"}
+MODELS = {"q7": "Qwen-7B", "l8": "Llama-8B"}
+RD_LANGS = ["en", "ru", "de", "ja"]          # xl/ctw_rd.py KSETS[4]
+TT_LANGS = ["en", "de", "ru"]                # xl/study/train.py tt_examples default
+CATS = ["right-target", "right-English", "right-other-form", "wrong-value", "other-or-empty"]
+FLORES = {"en": "eng_Latn", "de": "deu_Latn", "fr": "fra_Latn", "es": "spa_Latn", "ru": "rus_Cyrl",
+          "zh": "zho_Hans", "zh-Hant": "zho_Hant", "tr": "tur_Latn", "hi": "hin_Deva", "as": "asm_Beng",
+          "ur": "urd_Arab", "bn": "ben_Beng", "mr": "mar_Deva"}
+
+
+def L(l: str) -> str:
+    return SHORT.get(l, l.upper())
+
+
+# ------------------------------------------------------------------ loading
+_FILES: Dict[str, str] = {}
+_CACHE: Dict[str, List[dict]] = {}
+
+
+def files() -> Dict[str, str]:
+    if not _FILES:
+        for p in sorted(glob.glob(os.path.join(ROOT, "*", "x", "runs", "study", "*", "pred", "*.jsonl.gz"))):
+            _FILES.setdefault(os.path.basename(p)[:-len(".jsonl.gz")], p)
+    return _FILES
+
+
+def load(*names: str) -> List[dict]:
+    out = []
+    for n in names:
+        if n not in _CACHE:
+            p = files().get(n)
+            _CACHE[n] = [json.loads(x) for x in gzip.open(p, "rt", encoding="utf-8")] if p else []
+        out += _CACHE[n]
+    return out
+
+
+def results(vm: str) -> Dict:
+    R = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, vm, "x", "runs", "study", vm, "study*.json"))):
+        R.update(json.load(open(f, encoding="utf-8")).get("results", {}))
+    return R
+
+
+def g_summary(m: str) -> Dict:
+    vm = {"q7": "q7-core", "l8": "l8-core"}[m]
+    return json.load(open(os.path.join(ROOT, vm, "x", "runs", "study", vm, m, "G", "summary.json"), encoding="utf-8"))
+
+
+# ------------------------------------------------------------------ arms -> rows, kind
+def arm_rows(m: str, arm: str):
+    """(rows, kind, note). kind is the pairing kind the rows support."""
+    if arm == "teacher":
+        return load(f"{m}_bat_teacher_P1"), "paired", ""
+    if arm == "T7":
+        if m == "q7":
+            return load("q7_bat_T7-seed2_P1A", "q7_bat_T7-seed2_P1B"), "paired", "seed 2"
+        return load(f"{m}_bat_T7_P1A"), "acc_A", "world A only"
+    if arm == "T7s1":
+        return load(f"{m}_bat_T7_P1A"), "acc_A", "seed 1, world A only"
+    if arm == "T7s2A":
+        return load("q7_bat_T7-seed2_P1A"), "acc_A", "seed 2, world A only"
+    rows = load(f"{m}_bat_{arm}_P1A", f"{m}_bat_{arm}_P1B")
+    return rows, "paired", ""
+
+
+def sel(rows, fmt, lang, **kw):
+    return [r for r in rows if r.get("fmt") == fmt and r.get("q_lang") == lang
+            and all(r.get(k) == v for k, v in kw.items())]
+
+
+def acc(rows, kind="paired", key="correct") -> float:
+    if kind == "acc_A":                      # world-A-only states: each world-A row on its own
+        rows, kind = [r for r in rows if r.get("world") == "A"], "any"
+    try:
+        return M.accuracy(rows, key, True, kind) if rows else float("nan")
+    except ValueError:
+        return float("nan")
+
+
+def exact_chance(rows, kind="paired") -> float:
+    rr = [{**r, "_p": float(r.get("chance_p") or 0.0)} for r in rows]
+    return acc(rr, kind, "_p")
+
+
+def cc(a, ch):
+    return (a - ch) / (1 - ch) if ch < 1 else float("nan")
+
+
+def tn(m_rows, t_rows, kind="paired", t_kind="paired") -> float:
+    a, t = acc(m_rows, kind), acc(t_rows, t_kind)
+    ct = cc(t, exact_chance(t_rows, t_kind))
+    return cc(a, exact_chance(m_rows, kind)) / ct if ct and ct > 0 else float("nan")
+
+
+def boot_acc(rows, kind="paired") -> Dict:
+    if kind == "acc_A":
+        rows, kind = [r for r in rows if r.get("world") == "A"], "any"
+    try:
+        return M.boot_mean(M.table(rows, "correct", True, kind))
+    except ValueError:
+        return {}
+
+
+def p(x, d=0) -> str:
+    if x is None or (isinstance(x, float) and not np.isfinite(x)):
+        return "–"
+    return f"{100 * x:.{d}f}"
+
+
+def qc(xs: List) -> str:
+    """'Q / L' cell."""
+    return " / ".join(p(x) for x in xs)
+
+
+def md_table(head: List[str], rows: List[List[str]]) -> List[str]:
+    out = ["| " + " | ".join(head) + " |", "|" + "|".join("---" for _ in head) + "|"]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return out
+
+
+# ------------------------------------------------------------------ DX1
+def dx1(J) -> List[str]:
+    out = ["## DX1. Ceiling and gap: teacher vs trained arms (synthetic facts, P1)", "",
+           "Paired accuracy (%), changed facts; each cell is **Qwen-7B / Llama-8B**. Teacher = the parent with the "
+           "English fact sentence in the prompt. F1 = write the answer in ℓ; F3 = choose among ℓ labels; F4 = choose "
+           "among English labels. T7 = RD-K4: Qwen seed 2, paired; Llama seed 1, **world A only** (only P1-A was "
+           "trained). T10 = translate-train (Qwen only).", ""]
+    rows, rows2, rows3 = [], [], []
+    J["dx1"] = {}
+    for l in LANGS:
+        cell = {}
+        for m in MODELS:
+            t_rows, _, _ = arm_rows(m, "teacher")
+            d = {}
+            for arm in ("teacher", "T1", "T7", "T10"):
+                if arm == "T10" and m != "q7":
+                    continue
+                r, kind, _ = arm_rows(m, arm)
+                for f in ("F1", "F3", "F4"):
+                    mr, tr = sel(r, f, l), sel(t_rows, f, l)
+                    d[f"{arm}/{f}"] = acc(mr, kind)
+                    if arm != "teacher":
+                        d[f"{arm}/{f}/tn"] = tn(mr, tr, kind, "acc_A" if kind == "acc_A" else "paired")
+            cell[m] = d
+        J["dx1"][l] = cell
+        g = lambda k: [cell[m].get(k) for m in MODELS]  # noqa: E731
+        rows.append([L(l)] + [qc(g(f"teacher/{f}")) for f in ("F1", "F3", "F4")]
+                    + [qc(g(f"T1/{f}")) for f in ("F1", "F3", "F4")])
+        rows2.append([L(l)] + [qc(g(f"T1/{f}/tn")) for f in ("F1", "F3", "F4")]
+                     + [qc(g(f"T7/{f}/tn")) for f in ("F1", "F3", "F4")] + [p(cell["q7"].get("T10/F3/tn"))])
+        rows3.append([L(l)] + [qc(g(f"T7/{f}")) for f in ("F1", "F3", "F4")]
+                     + [p(cell["q7"].get(f"T10/{f}")) for f in ("F1", "F3", "F4")])
+    out += ["**DX1a. Raw accuracy, teacher and T1 (FT-EN)**", ""]
+    out += md_table(["ℓ", "Teacher F1", "Teacher F3", "Teacher F4", "T1 F1", "T1 F3", "T1 F4"], rows)
+    out += ["", "**DX1b. Raw accuracy, T7 (RD-K4) and T10 (translate-train, Qwen)**", ""]
+    out += md_table(["ℓ", "T7 F1", "T7 F3", "T7 F4", "T10 F1 (Q)", "T10 F3 (Q)", "T10 F4 (Q)"], rows3)
+    out += ["", "**DX1c. Teacher-normalised (chance-corrected arm / chance-corrected teacher)**", ""]
+    out += md_table(["ℓ", "T1 F1", "T1 F3", "T1 F4", "T7 F1", "T7 F3", "T7 F4", "T10 F3 (Q)"], rows2)
+    # headline CIs
+    ci = []
+    for m in MODELS:
+        r, _, _ = arm_rows(m, "T1")
+        for l in ("ru", "hi", "zh"):
+            b = boot_acc(sel(r, "F3", l))
+            ci.append(f"{MODELS[m]} {L(l)} {p(b.get('est'))} [{p(b.get('lo'))}, {p(b.get('hi'))}]")
+    out += ["", "T1 F3 with entity-clustered 95% CIs: " + "; ".join(ci) + "."]
+    return out
+
+
+# ------------------------------------------------------------------ DX2
+def label_map() -> Dict[tuple, str]:
+    lm = {}
+    for m in MODELS:
+        for it in g_summary(m)["G5"]["items"]:
+            lm[(it["relation"], it["value"], it["lang"])] = it["label"]
+    return lm
+
+
+def dx2(J) -> List[str]:
+    out = ["## DX2. What the model writes when F1 fails", "",
+           "Share (%) of all F1 answers on changed facts, per judge v2 category: **tgt** = right value in ℓ; "
+           "**EN** = right value, written in English; **form** = right value in another form (transliteration, "
+           "other script); **wrong** = a wrong value; **empty** = no value or other text. Cells: "
+           "tgt / EN / form / wrong / empty.", ""]
+    arms = [("T1", "q7"), ("T1", "l8"), ("T7", "q7"), ("T7", "l8"), ("T10", "q7")]
+    rows = []
+    J["dx2"] = {}
+    for l in LANGS:
+        row = [L(l)]
+        for arm, m in arms:
+            r, _, _ = arm_rows(m, arm)
+            sh = M.category_shares([x for x in sel(r, "F1", l) if x.get("changed")])
+            J["dx2"].setdefault(f"{arm}/{m}", {})[l] = sh
+            row.append("/".join(p(sh.get(c, 0.0)) for c in CATS) if sh else "–")
+        rows.append(row)
+    out += md_table(["ℓ", "T1 Qwen", "T1 Llama", "T7 Qwen", "T7 Llama (A)", "T10 Qwen"], rows)
+    lm = label_map()
+    out += ["", "**Examples: T1 F1 failures**, 10 per language (5 per model, random with seed 300101). Each cell: "
+            "gold value (EN) = target label (ℓ, Part G5 label table) → the model's output (first 16 tokens), "
+            "[category].", ""]
+    ex = []
+    rng = random.Random(300101)
+    short = {"right-English": "EN", "right-target": "tgt", "right-other-form": "form", "wrong-value": "wrong",
+             "other-or-empty": "empty/other"}
+    for l in ("hi", "ur", "as", "ru", "zh"):
+        cols = {}
+        for m in MODELS:
+            r, _, _ = arm_rows(m, "T1")
+            fails = [x for x in sel(r, "F1", l) if x.get("changed") and not x.get("correct")]
+            cols[m] = []
+            for x in rng.sample(fails, min(5, len(fails))):
+                tgt = lm.get((x["relation"], x["gold"], l), "?")
+                o = (x.get("out16") or x.get("out") or "").replace("|", "/").replace("\n", " ")[:30]
+                cols[m].append(f"{x['gold']} = {tgt} → {o} [{short.get(x.get('cat'), x.get('cat'))}]")
+        for i in range(5):
+            ex.append([L(l)] + [cols[m][i] if i < len(cols[m]) else "" for m in MODELS])
+    out += md_table(["ℓ", "Qwen-7B", "Llama-8B"], ex)
+    return out
+
+
+# ------------------------------------------------------------------ DX3
+def dx3(J) -> List[str]:
+    out = ["## DX3. F3 by answer class", "",
+           "Paired F3 (%), changed facts. Classes: **year** (founding year), **proper** (city, country), **common** "
+           "(sport, colour, mascot). Cells: Qwen / Llama. Years are written the same in every language, so a gap on "
+           "years is a reading gap; an extra gap on words is a saying gap.", ""]
+    rows = []
+    J["dx3"] = {}
+    for l in LANGS:
+        row = [L(l)]
+        for arm in ("T1", "T7", "teacher"):
+            for cls in ("number", "proper", "common"):
+                v = []
+                for m in MODELS:
+                    r, kind, _ = arm_rows(m, arm)
+                    v.append(acc([x for x in sel(r, "F3", l) if M.answer_class(x) == cls], kind))
+                J["dx3"].setdefault(arm, {}).setdefault(l, {})[cls] = v
+                row.append(qc(v))
+        rows.append(row)
+    out += md_table(["ℓ", "T1 year", "T1 proper", "T1 common", "T7 year", "T7 proper", "T7 common",
+                     "Teacher year", "Teacher proper", "Teacher common"], rows)
+    return out
+
+
+# ------------------------------------------------------------------ DX4
+def _spearman(x, y) -> float:
+    if len(x) < 5 or np.std(x) == 0 or np.std(y) == 0:
+        return float("nan")
+    rx, ry = np.argsort(np.argsort(x)), np.argsort(np.argsort(y))
+    return float(np.corrcoef(rx, ry)[0, 1])
+
+
+def dx4(J) -> List[str]:
+    out = ["## DX4. Can the base model produce the target word?", "",
+           "From Part G5 (the parent, no training): **trans** = share of answer values the parent translates into ℓ "
+           "correctly (G5c); **tok** = mean tokens per ℓ label (G5a; English labels in brackets). **r(trans)** and "
+           "**r(tok)** = Spearman correlation, over (value, ℓ) items, between that property and T1's F3 accuracy on "
+           "rows whose gold is that value (not paired). Cells: Qwen / Llama.", ""]
+    rows = []
+    J["dx4"] = {}
+    for l in ("de", "tr", "ru", "hi", "zh", "as"):
+        row = [L(l)]
+        vals = {}
+        for m in MODELS:
+            G5 = g_summary(m)["G5"]
+            items = {(it["relation"], it["value"]): it for it in G5["items"] if it["lang"] == l}
+            r, _, _ = arm_rows(m, "T1")
+            per = defaultdict(list)
+            for x in sel(r, "F3", l):
+                if x.get("changed") and (x["relation"], x["gold"]) in items:
+                    per[(x["relation"], x["gold"])].append(float(bool(x.get("correct"))))
+            ks = sorted(per)
+            a = np.array([np.mean(per[k]) for k in ks])
+            tr = np.array([float(bool(items[k]["translatable"])) for k in ks])
+            nt = np.array([float(items[k]["n_tok"]) for k in ks])
+            bl = G5["by_lang"].get(l, {})
+            ent = [float(it.get("n_tok_en", np.nan)) for it in items.values()]
+            vals[m] = dict(trans=bl.get("translatable"), tok=bl.get("n_tok"), tok_en=float(np.nanmean(ent)),
+                           r_trans=_spearman(tr, a), r_tok=_spearman(nt, a), n=len(ks))
+            for cls in ("number", "proper", "common"):
+                ii = [it for it in items.values() if M.ANSWER_CLASS.get(it["relation"]) == cls]
+                vals[m][f"trans_{cls}"] = float(np.mean([bool(it["translatable"]) for it in ii])) if ii else None
+                vals[m][f"tok_{cls}"] = float(np.mean([it["n_tok"] for it in ii])) if ii else None
+        J["dx4"][l] = vals
+        g = lambda k: [vals[m].get(k) for m in MODELS]  # noqa: E731
+        row += [qc(g("trans")), qc(g("trans_proper")), qc(g("trans_common")),
+                " / ".join(f"{vals[m]['tok']:.1f} ({vals[m]['tok_en']:.1f})" for m in MODELS),
+                " / ".join(f"{vals[m]['r_trans']:+.2f}" if np.isfinite(vals[m]['r_trans']) else "–" for m in MODELS),
+                " / ".join(f"{vals[m]['r_tok']:+.2f}" if np.isfinite(vals[m]['r_tok']) else "–" for m in MODELS),
+                " / ".join(str(vals[m]["n"]) for m in MODELS)]
+        rows.append(row)
+    out += md_table(["ℓ", "trans (all)", "trans proper", "trans common", "tok ℓ (EN)", "r(trans)", "r(tok)",
+                     "items"], rows)
+    return out
+
+
+# ------------------------------------------------------------------ DX5
+def unsaid_tables(rows, kind):
+    """Per-entity mean of the unsaid indicator and of the F3-failure indicator, per (fact, template, q_lang)."""
+    f3 = {(a["fact_id"], a.get("template"), a["q_lang"]): (a, b) for a, b in M.pair_rows(
+        [x for x in rows if x["fmt"] == "F3"], True)} if kind == "paired" else None
+    out = {}
+    if kind == "paired":
+        f4 = {(a["fact_id"], a.get("template"), a["q_lang"]): (a, b) for a, b in M.pair_rows(
+            [x for x in rows if x["fmt"] == "F4"], True)}
+        for k, (a, b) in f3.items():
+            if k not in f4:
+                continue
+            ok3 = bool(a["correct"]) and bool(b["correct"])
+            ok4 = bool(f4[k][0]["correct"]) and bool(f4[k][1]["correct"])
+            out[k] = (a["entity"], k[2], float(not ok3), float((not ok3) and ok4))
+    else:
+        r3 = {(x["fact_id"], x.get("template"), x["q_lang"]): x for x in rows
+              if x["fmt"] == "F3" and x.get("changed") and x["world"] == "A"}
+        r4 = {(x["fact_id"], x.get("template"), x["q_lang"]): x for x in rows
+              if x["fmt"] == "F4" and x.get("changed") and x["world"] == "A"}
+        for k, x in r3.items():
+            if k in r4:
+                ok3, ok4 = bool(x["correct"]), bool(r4[k]["correct"])
+                out[k] = (x["entity"], k[2], float(not ok3), float((not ok3) and ok4))
+    return out
+
+
+def unsaid_share(items, lang) -> Dict:
+    fail, uns = defaultdict(list), defaultdict(list)
+    for (e, l, f, u) in items.values():
+        if l == lang:
+            fail[e].append(f); uns[e].append(u)
+    tf = {e: float(np.mean(v)) for e, v in fail.items()}
+    tu = {e: float(np.mean(v)) for e, v in uns.items()}
+    if not tf or sum(tf.values()) == 0:
+        return {}
+    return M.boot_stats({"u": tu, "f": tf}, {"share": lambda mm: mm["u"] / mm["f"] if mm["f"] > 0 else float("nan"),
+                                             "fail": lambda mm: mm["f"]})
+
+
+def dx5(J) -> List[str]:
+    out = ["## DX5. Found but not said, behaviourally (the clean version of H1)", "",
+           "Among F3 failures (paired), the share (%) where F4 is right (paired): the model finds the fact (picks "
+           "the right **English** label) but cannot pick it among **ℓ** labels. Entity-clustered 95% CI in brackets. "
+           "F3 fail = share of items failing F3. T7 Llama: world A only.", ""]
+    rows = []
+    J["dx5"] = {}
+    for l in LANGS[1:]:
+        row = [L(l)]
+        for arm in ("T1", "T7"):
+            for m in MODELS:
+                r, kind, _ = arm_rows(m, arm)
+                b = unsaid_share(unsaid_tables(r, kind), l)
+                J["dx5"].setdefault(f"{arm}/{m}", {})[l] = b
+                s = b.get("share", {})
+                row.append(f"{p(s.get('est'))} [{p(s.get('lo'))}, {p(s.get('hi'))}] (F3 fail {p(b.get('fail', {}).get('est'))})"
+                           if s else "–")
+        rows.append(row)
+    out += md_table(["ℓ", "T1 Qwen", "T1 Llama", "T7 Qwen", "T7 Llama (A)"], rows)
+    return out
+
+
+# ------------------------------------------------------------------ DX6
+def dx6(J) -> List[str]:
+    R = results("q7-core")
+    mb = R.get("q7:M:T1b", {})
+    out = ["## DX6. Where Qwen T1 writes the fact, and in which form", ""]
+    J["dx6"] = {}
+    m8 = mb.get("M8", {})
+    if m8:
+        J["dx6"]["M8"] = m8
+        out += ["**M8 depth** (mech.m8_depth): keep T1's weight change only in blocks ≥ k (**upper**; k = 0 is the "
+                "trained model, k = 28 the parent) or only in blocks < k (**lower**). Paired F3 (%) on 50 entities, "
+                "world A; EN questions / non-EN questions (DE, TR, RU, HI, ZH, AS pooled).", ""]
+        ks = [c["k"] for c in m8["curves"]["upper"]]
+        rr = []
+        for side in ("upper", "lower"):
+            for part in ("en", "non_en"):
+                rr.append([f"{side}, {part.replace('_', '-').upper()}"]
+                          + [p(c[part]["est"]) for c in m8["curves"][side]])
+        out += md_table(["k (of 28)"] + [str(k) for k in ks], rr)
+        h4 = m8.get("h4", {})
+        out += ["", f"H4 statistic (v4.2): {h4.get('est')} [{h4.get('lo')}, {h4.get('hi')}], supported = "
+                f"{h4.get('supported')}.", ""]
+    m6 = mb.get("M6", {})
+    per = m6.get("per") or []
+    if per:
+        nb = int(m6.get("nb") or 28)
+        fro = defaultdict(float)
+        lens = defaultdict(lambda: defaultdict(list))
+        for x in per:
+            fro[x["layer"]] += x.get("fro", 0.0) ** 2
+            if isinstance(x.get("lens"), dict):
+                for k in ("en", "target_any", "other"):
+                    lens[x["layer"]][k].append(x["lens"].get(k, 0.0))
+        tot = sum(np.sqrt(v) for v in fro.values())
+        J["dx6"]["M6"] = {"norm": {k: float(np.sqrt(v)) for k, v in fro.items()},
+                          "lens": {k: {kk: float(np.mean(vv)) for kk, vv in v.items()} for k, v in lens.items()},
+                          "by_module": m6.get("by_module")}
+        out += ["**M6 weight change** (T1 LoRA, ΔW = B·A). ‖ΔW‖ = Frobenius norm over all modules of the block, as "
+                "a share (%) of the sum over blocks. Delta logit lens = for the top-8 output directions of o_proj "
+                "and down_proj, the share of their top-50 tokens that are English answer labels (**EN**) vs any "
+                "target-language answer label (**tgt**).", ""]
+        cols = list(range(0, nb, 2))
+        out += md_table(["block"] + [str(i) for i in cols],
+                        [["‖ΔW‖ share"] + [p(np.sqrt(fro[i]) / tot, 1) for i in cols],
+                         ["lens EN"] + [p(float(np.mean(lens[i]["en"])), 1) if lens[i]["en"] else "–" for i in cols],
+                         ["lens tgt"] + [p(float(np.mean(lens[i]["target_any"])), 1) if lens[i]["target_any"] else "–"
+                                         for i in cols]])
+        bm = m6.get("by_module") or {}
+        out += ["", "By module, total ‖ΔW‖: " + ", ".join(f"{k} {v.get('fro_total', 0):.1f}" for k, v in bm.items())
+                + "."]
+    return out
+
+
+# ------------------------------------------------------------------ DX7
+def dx7(J) -> List[str]:
+    out = ["## DX7. Which layers to write: T9 depth bands (Qwen)", "",
+           "LoRA on the bottom (T9a), middle (T9b) or top (T9c) third of the blocks; T1 = all blocks. Paired F3 (%), "
+           "teacher-normalised in brackets. Last two columns: the reruns at 2× steps that the v4.2 T9 rule triggered "
+           "for T9b and T9c (world A only, so not paired; T1 world A for comparison in the EN row note).", ""]
+    t_rows, _, _ = arm_rows("q7", "teacher")
+    x2 = {a: load(f"q7_bat_{a}_P1A_x2") for a in ("T9b", "T9c")}
+    rows = []
+    J["dx7"] = {}
+    for l in LANGS:
+        row = [L(l)]
+        for arm in ("T1", "T9a", "T9b", "T9c"):
+            r, kind, _ = arm_rows("q7", arm)
+            a, t = acc(sel(r, "F3", l), kind), tn(sel(r, "F3", l), sel(t_rows, "F3", l))
+            J["dx7"].setdefault(arm, {})[l] = {"F3": a, "tn": t, "F4": acc(sel(r, "F4", l), kind)}
+            row.append(f"{p(a)} ({p(t)})")
+        for arm in ("T9b", "T9c"):
+            a = acc(sel(x2[arm], "F3", l), "acc_A")
+            J["dx7"].setdefault(arm + "_x2_A", {})[l] = a
+            row.append(p(a))
+        rows.append(row)
+    out += md_table(["ℓ", "T1 all", "T9a bottom", "T9b middle", "T9c top", "T9b ×2 (A)", "T9c ×2 (A)"], rows)
+    r, _, _ = arm_rows("q7", "T1")
+    out += ["", f"T1 world A only, for the ×2 columns: EN {p(acc(sel(r, 'F3', 'en'), 'acc_A'))}, RU "
+            f"{p(acc(sel(r, 'F3', 'ru'), 'acc_A'))}, HI {p(acc(sel(r, 'F3', 'hi'), 'acc_A'))}, ZH "
+            f"{p(acc(sel(r, 'F3', 'zh'), 'acc_A'))}."]
+    return out
+
+
+# ------------------------------------------------------------------ DX8
+def dx8(J) -> List[str]:
+    out = ["## DX8. The bridge: which languages share the meaning layers", "",
+           "Part G1 on the parent (300 FLORES sentences): the layers where translation retrieval passes the bridge "
+           "threshold (≥ 0.5 × that language's own maximum; geometry.bridge). **entry–exit** = first and last bridge "
+           "block (the bridge can be non-contiguous), **width** = share of blocks in it, **peak** = maximum "
+           "retrieval, **mean** = mean retrieval over all blocks. Cells: Qwen-7B (28 blocks) / Llama-8B (32 "
+           "blocks). Width is relative to each language's own peak: Chinese on Qwen has retrieval ≥ 0.69 at every "
+           "block but a narrow early peak (0.95 at block 2), so its width (14%) understates its overlap; read width "
+           "with the mean column.", ""]
+    G = {m: g_summary(m)["G1"]["mean_raw"] for m in MODELS}
+    rows = []
+    J["dx8"] = {}
+    for l in ("de", "fr", "es", "ru", "zh", "zh-Hant", "tr", "hi", "mr", "bn", "as", "ur"):
+        code = FLORES.get(l)
+        b = {m: G[m]["bridge"].get(code, {}) for m in MODELS}
+        J["dx8"][l] = b
+        rows.append([L(l)] + [" / ".join(f"{b[m].get('entry', '–')}–{b[m].get('exit', '–')}" for m in MODELS),
+                              qc([b[m].get("width") for m in MODELS]), qc([b[m].get("max") for m in MODELS]),
+                              qc([float(np.mean(G[m]["curves"]["retrieval"].get(code) or [np.nan])) for m in MODELS])])
+    out += md_table(["ℓ", "entry–exit", "width", "peak", "mean"], rows)
+    out += ["", "**Retrieval curves** (EN↔ℓ retrieval accuracy, %) at relative depth:", ""]
+    deps = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    crow = []
+    for m in MODELS:
+        cur = G[m]["curves"]["retrieval"]
+        for l in ("de", "ru", "hi", "as", "zh"):
+            c = cur.get(FLORES[l], [])
+            if not c:
+                continue
+            n = len(c)
+            crow.append([MODELS[m], L(l)] + [p(c[min(n - 1, int(round(d * (n - 1))))]) for d in deps])
+    out += md_table(["model", "ℓ"] + [f"{int(d * 100)}%" for d in deps], crow)
+    return out
+
+
+# ------------------------------------------------------------------ DX9
+def dx9(J) -> List[str]:
+    out = ["## DX9. Where multilingual training stops reaching", "",
+           f"T7 (RD-K4) trains on self-distilled questions in {', '.join(x.upper() for x in RD_LANGS)} "
+           "(xl/ctw_rd.py KSETS[4]). T10 (translate-train) trains on EN, DE and RU. **seen** = a training language "
+           "of that arm. Paired F3 (%), teacher-normalised in brackets. T7: Qwen seed 2 / Llama world A only.", ""]
+    rows = []
+    J["dx9"] = {}
+    for l in LANGS:
+        cells = [L(l)]
+        cells.append("seen" if l in RD_LANGS else "held out")
+        t7 = []
+        for m in MODELS:
+            r, kind, _ = arm_rows(m, "T7")
+            t_rows, _, _ = arm_rows(m, "teacher")
+            t7.append((acc(sel(r, "F3", l), kind), tn(sel(r, "F3", l), sel(t_rows, "F3", l), kind,
+                                                       "acc_A" if kind == "acc_A" else "paired")))
+        cells.append(" / ".join(f"{p(a)} ({p(t)})" for a, t in t7))
+        cells.append("seen" if l in TT_LANGS else "held out")
+        r, kind, _ = arm_rows("q7", "T10")
+        t_rows, _, _ = arm_rows("q7", "teacher")
+        a, t = acc(sel(r, "F3", l), kind), tn(sel(r, "F3", l), sel(t_rows, "F3", l))
+        cells.append(f"{p(a)} ({p(t)})")
+        J["dx9"][l] = {"T7": t7, "T10": (a, t)}
+        rows.append(cells)
+    out += md_table(["ℓ", "T7 status", "T7 F3 (tn)", "T10 status", "T10 F3 (tn), Qwen"], rows)
+    return out
+
+
+# ------------------------------------------------------------------ DX10
+def dx10(J) -> List[str]:
+    out = ["## DX10. Which neurons the change lands on (M7 overlap)", "",
+           "Share of the arm's top-1% changed MLP neurons that are LAPE language-specific neurons of ℓ, against the "
+           "share expected at random (ratio > 1 = more than chance).", ""]
+    rows = []
+    J["dx10"] = {}
+    for vm, m in (("q7-core", "q7"), ("l8-core", "l8"), ("q7-abl", "q7"), ("l8-abl", "l8"), ("c-edit", "q7")):
+        R = results(vm)
+        for k, v in R.items():
+            if "M7-overlap" not in k or not isinstance(v, dict):
+                continue
+            for arm, per in (v.get("overlap") or {}).items():
+                J["dx10"][f"{k}/{arm}"] = per
+                cells = []
+                for l in ("en", "de", "ru", "hi", "zh", "as", "tr"):
+                    x = per.get(l)
+                    cells.append(f"{x.get('share', 0) / x['random_share']:.2f}" if isinstance(x, dict) and x.get("random_share") else "–")
+                rows.append([MODELS[m], arm] + cells)
+    seen = set()
+    uniq = []
+    for r in rows:
+        if tuple(r) not in seen:
+            seen.add(tuple(r)); uniq.append(r)
+    out += md_table(["model", "arm", "EN", "DE", "RU", "HI", "ZH", "AS", "TR"], uniq)
+    return out
+
+
+# ------------------------------------------------------------------ DX11
+def dx11(J) -> List[str]:
+    out = ["## DX11. Seed-to-seed noise (Qwen)", "",
+           "T1: paired F3 (%) for seed 1 and seed 2 (P1, both worlds). T7: world A only (seed 1 trained only P1-A). "
+           "|Δ| is the noise floor for comparing methods.", ""]
+    rows = []
+    J["dx11"] = {}
+    s1, _, _ = arm_rows("q7", "T1")
+    s2 = load("q7_bat_T1-seed2_P1A", "q7_bat_T1-seed2_P1B")
+    t1, _, _ = arm_rows("q7", "T7s1")
+    t2, _, _ = arm_rows("q7", "T7s2A")
+    for l in LANGS:
+        a1, a2 = acc(sel(s1, "F3", l)), acc(sel(s2, "F3", l))
+        b1, b2 = acc(sel(t1, "F3", l), "acc_A"), acc(sel(t2, "F3", l), "acc_A")
+        f1, f2 = acc(sel(s1, "F4", l)), acc(sel(s2, "F4", l))
+        J["dx11"][l] = {"T1": [a1, a2], "T1_F4": [f1, f2], "T7A": [b1, b2]}
+        rows.append([L(l), p(a1), p(a2), p(abs(a1 - a2)), p(f1), p(f2), p(b1), p(b2), p(abs(b1 - b2))])
+    out += md_table(["ℓ", "T1 F3 s1", "T1 F3 s2", "|Δ|", "T1 F4 s1", "T1 F4 s2", "T7 F3 s1 (A)", "T7 F3 s2 (A)",
+                     "|Δ|"], rows)
+    return out
+
+
+SECTIONS = [dx1, dx2, dx3, dx4, dx5, dx6, dx7, dx8, dx9, dx10, dx11]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="reports/DIAGNOSIS_FOR_METHOD.body.md")
+    ap.add_argument("--json", default=os.path.join(ROOT, "dx", "dx_v1.json"))
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    J, lines = {}, []
+    for fn in SECTIONS:
+        if a.only and fn.__name__ not in a.only.split(","):
+            continue
+        lines += fn(J) + [""]
+        print(fn.__name__, "done", file=sys.stderr)
+    os.makedirs(os.path.dirname(a.json), exist_ok=True)
+    json.dump(J, open(a.json, "w", encoding="utf-8"), default=float, indent=1, ensure_ascii=False)
+    open(a.out, "w", encoding="utf-8", newline="\n").write("\n".join(lines))
+    print(len(lines), "lines ->", a.out)
+
+
+if __name__ == "__main__":
+    main()
