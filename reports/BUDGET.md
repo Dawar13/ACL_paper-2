@@ -25,11 +25,11 @@ Per-job minutes are in each VM's study.json (timeline and timing_rule) and are a
 
 Separate from the 20 hours above. Caps are billed minutes from creation; the laptop guard copies and deletes at the cap (or when the chain finishes); each VM's watchdog pauses it 15 min after the cap, 15 min after its chain finishes, or after 10 min without a guard heartbeat.
 
-| VM | Instance | Created (UTC, 1 Jan) | Cap (min) | Billed (min) | Work done | Status |
+| VM | Instance | Created (UTC, 31 Dec) | Cap (min) | Billed (min) | Work done | Status |
 |---|---|---|---|---|---|---|
-| vq-a | 646155 | 01:47 | 138 | | | running |
-| vl-a | 646157 | 01:47 | 140 | | | running |
-| vq-b | 646159 | 01:47 | 112 | | | running |
-| vl-b | 646160 | 01:48 | 102 | | | running |
+| vq-a | 646155 | 20:15 | 138 | | | running |
+| vl-a | 646157 | 20:15 | 140 | | | running |
+| vq-b | 646159 | 20:15 | 112 | | | running |
+| vl-b | 646160 | 20:16 | 102 | | | running |
 
 Caps total 492 min; with about 3 min of copying per VM after its cap, at most about 505 billed minutes (≤ 510).
