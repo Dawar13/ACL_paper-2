@@ -413,14 +413,15 @@ def s_parent(key, full=True):
     return fn
 
 
-def s_teacher(key):
-    """Teacher (fact in context): P1 + P2, worlds AB, teacher formats in EN + main, Core in the other test languages."""
+def s_teacher(key, formats="teacher"):
+    """Teacher (fact in context): P1 + P2, worlds AB, teacher formats (or `formats`, e.g. "core") in EN + main, Core in
+    the other test languages."""
     def fn(Rn, S):
         _prep(Rn, S)
         res = {}
         other = [l for l in test_langs() if l not in main_langs()]
         for split in ("P1", "P2"):
-            rows = B.run_battery(S, S["facts"][split], worlds="AB", langs=full_langs(), formats="teacher", teacher=True)
+            rows = B.run_battery(S, S["facts"][split], worlds="AB", langs=full_langs(), formats=formats, teacher=True)
             if other:
                 rows += B.run_battery(S, S["facts"][split], worlds="AB", langs=other, formats="core", teacher=True)
             S["dump"](f"bat_teacher_{split}", rows, arm="teacher", state=split)
@@ -1547,30 +1548,31 @@ def _defer(steps):
 
 
 def _core_vm(key):
-    """q7-core / l8-core, hypothesis-first order (budget re-plan, DECISIONS_LOG 31 Dec 11:55): T1 -> native -> Full battery
-    for parent, teacher, T1 -> G-in -> M1/M2/M4/M6/M8 for T1, parent, teacher -> M10 for T1 -> T7 P1 + its mechanism ->
-    T3 P1 -> Full T7 -> M7 overlap -> M3/M9/Lu/Wang/ECLeKTic (rank 9) -> deferred: T3 mechanism, T7 P2, T6, the rest."""
+    """q7-core / l8-core, hypothesis-first order (re-plans of 31 Dec 11:55 and 13:08, DECISIONS_LOG): T1 -> native rule v2
+    -> native:H2 -> Full parent -> G-in -> M1+M2 for T1 (H1) -> teacher Core formats (normalisation) -> Full T1 (H21: F7)
+    -> M4/M6/M8 for T1 (H4, H8) -> M7 overlap -> mechanism T7 on P1-A (H7) -> M10 T1 (H18) -> parent / teacher
+    mechanism -> rank 9 / deferred tail. The teacher's Full battery (about 40 min on 7B) is deferred."""
     S_ = []
     S_ += _states(key, "T1", natural=NATURAL["T1"], unit=1.1)
     S_.append(Step(f"{key}:native-en", s_native_en(key), est=3, model=key))
     S_.append(Step(f"{key}:native:H2", s_native_h2(key), est=6, model=key))
     S_.append(Step(f"{key}:full:parent", s_parent(key), est=8, model=key))
-    S_.append(Step(f"{key}:full:teacher", s_teacher(key), est=7, model=key))
-    S_.append(Step(f"{key}:full:T1", s_full(key, "T1"), est=3, model=key))
     S_.append(Step(f"{key}:G-in", s_gin(key, lape=True, lda=True, cents=True, bridge=True), est=5, model=key))
-    S_.append(Step(f"{key}:M:T1", s_mech(key, "T1", ("M1", "M2", "M4", "M6", "M8")), est=8, model=key))
-    S_.append(Step(f"{key}:M:parent", s_mech(key, "parent", ("M1", "M2", "M4")), est=4, model=key))
-    S_.append(Step(f"{key}:M:teacher", s_mech(key, "teacher", ("M1", "M2", "M4")), est=4, model=key))
-    S_.append(Step(f"{key}:M10:T1", s_m10(key, "T1"), est=7, model=key))
-    S_ += _states(key, "T7", splits=("P1",), unit=1.6)
-    S_.append(Step(f"{key}:M:T7", s_mech(key, "T7", ("M1", "M2", "M4", "M6", "M8")), est=6, model=key))
-    S_ += _states(key, "T3", splits=("P1",), unit=1.0)
-    S_.append(Step(f"{key}:full:T7", s_full(key, "T7"), est=3, model=key))
+    S_.append(Step(f"{key}:M:T1", s_mech(key, "T1", ("M1", "M2")), est=8, model=key))
+    S_.append(Step(f"{key}:core:teacher", s_teacher(key, formats="core"), est=8, model=key))
+    S_.append(Step(f"{key}:full:T1", s_full(key, "T1"), est=8, model=key))
+    S_.append(Step(f"{key}:M:T1b", s_mech(key, "T1", ("M6", "M4", "M8")), est=8, model=key))
     S_.append(Step(f"{key}:M7-overlap", s_m7(key), est=1, model=key))
+    S_.append(Step(f"{key}:M:T7", s_mech(key, "T7", ("M1", "M2", "M4", "M6", "M8")), est=8, model=key))
+    S_.append(Step(f"{key}:M10:T1", s_m10(key, "T1"), est=7, model=key))
+    S_.append(Step(f"{key}:M:parent", s_mech(key, "parent", ("M1", "M2", "M4")), est=5, model=key))
+    S_.append(Step(f"{key}:M:teacher", s_mech(key, "teacher", ("M1", "M2", "M4")), est=5, model=key))
     S_.append(Step(f"{key}:M3-M9-M7abl-Lu-Wang-ECLeKTic", s_mech_extra(key), est=22, cut=OFF_LIST, model=key))
-    # deferred (rank 10), in priority order, then the original tail
+    S_ += _defer(_states(key, "T7", unit=1.6)[1:])                       # T7 P1-B, P2 (P1-A trained in run 1)
+    S_ += _defer([Step(f"{key}:full:T7", s_full(key, "T7"), est=8, model=key)])
+    S_ += _defer(_states(key, "T3", splits=("P1",), unit=1.0))
     S_ += _defer([Step(f"{key}:M:T3", s_mech(key, "T3", ("M1", "M2", "M4", "M6")), est=5, model=key)])
-    S_ += _defer([st for st in _states(key, "T7", unit=1.6) if ":P2" in st.name])
+    S_ += _defer([Step(f"{key}:full:teacher", s_teacher(key), est=40, model=key)])
     S_ += _defer([Step(f"{key}:M10:{a}", s_m10(key, a), est=7, model=key) for a in CKPT_ARMS if a != "T1"])
     S_ += _defer(_states(key, "T6", unit=1.6))
     S_ += _defer([Step(f"{key}:M:T6", s_mech(key, "T6", ("M1", "M2", "M4", "M6", "M8")), est=6, model=key)])
