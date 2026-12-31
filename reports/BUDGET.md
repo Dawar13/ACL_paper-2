@@ -20,3 +20,16 @@ Spent before the six main VMs: 527 min (8.8 H200-h). Six main VMs: 641 min (10.7
 **Total billed: 1,168 min = 19.47 H200-hours** (limit 20). Of these, about 443 min (7.4 H200-h) were idle on geo2 while the laptop was thermally hibernated. Every instance is deleted and its billing confirmed stopped (14:02 UTC). Copied to the laptop: 337 MB of archives, sha256 verified (cap about 350 MB, raised by the user).
 
 Per-job minutes are in each VM's study.json (timeline and timing_rule) and are added here when the VMs finish.
+
+## Part D (owner instruction v5): new budget, 7.0 planned / 8.5 hard-cap H200-hours (510 billed minutes)
+
+Separate from the 20 hours above. Caps are billed minutes from creation; the laptop guard copies and deletes at the cap (or when the chain finishes); each VM's watchdog pauses it 15 min after the cap, 15 min after its chain finishes, or after 10 min without a guard heartbeat.
+
+| VM | Instance | Created (UTC, 1 Jan) | Cap (min) | Billed (min) | Work done | Status |
+|---|---|---|---|---|---|---|
+| vq-a | 646155 | 01:47 | 138 | | | running |
+| vl-a | 646157 | 01:47 | 140 | | | running |
+| vq-b | 646159 | 01:47 | 112 | | | running |
+| vl-b | 646160 | 01:48 | 102 | | | running |
+
+Caps total 492 min; with about 3 min of copying per VM after its cap, at most about 505 billed minutes (≤ 510).
