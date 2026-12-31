@@ -28,12 +28,14 @@ Separate from the 20 hours above. Caps are billed minutes from creation; the lap
 | VM | Instance | Created (UTC, 31 Dec) | Cap (min) | Billed (min) | Work done | Status |
 |---|---|---|---|---|---|---|
 | vq-a | 646155 → 646245 | 20:15 | 138 | 118 + 11 = 129 | all 26 steps (D2, D4, M10, M:T7/T3, M7, M9) | deleted 23:07:43 (after resume + copy) |
-| vl-a | 646157 → 646246 | 20:16 | 140 | 120 + running | 21 steps before the pause; then M:T3, M7-overlap, M7abl; then Llama C2 editors | running (see 1 Jan note) |
+| vl-a | 646157 → 646246 | 20:16 | 140 | 120 + 52 = 172 | all 28 steps: D2, D4, M10, M:T1/T7/T3, M7, M7abl; then Llama C2 MEMIT, AlphaEdit, parent/teacher (c-edit plan steps) | paused 23:48 UTC (copied, sha256 OK); deletion awaits the owner's go-ahead |
 | vq-b | 646159 | 20:15 | 112 | 104 | D6, D3, D7, R12, Qwen-1.5B, Qwen-14B T1 | deleted 22:00:14 |
 | vl-b | 646160 | 20:16 | 102 | 89 | D6, D3, D7, R12, Llama C2 FT-EN/TT rerun, Mistral T1 P1-A | deleted ~21:50 |
 
 **Hibernation, 31 Dec 22:06:31 → 22:47:29 UTC** (Windows critical thermal event). The laptop guards stopped; each VM's
 watchdog paused its VM after 10 minutes without a heartbeat (vq-a 22:13:27, vl-a 22:16:31), so GPU billing stopped.
+**Part D total: 89 + 104 + 129 + 172 = 494 billed minutes = 8.23 H200-hours (cap 510 = 8.5).** Not run for budget: Llama M9; Mistral T1 P1-B and T7; Qwen-14B T7 and mechanism.
+
 Resuming gives a paused instance a **new id** (vq-a → 646245, vl-a → 646246). Billed time counts creation → pause, plus
 resume → delete. Paused time is storage only.
 
