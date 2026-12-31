@@ -14,6 +14,7 @@ case "$VM" in
   c-edit) MODELS="q7 l8 q7base l8base";;
   breadth) MODELS="mistral q14 q15";;
   assets) MODELS="nllb";;
+  geo) MODELS="q7 l8 mistral q14 q15 q7base l8base";;
   *) echo "unknown vm $VM" >> $RUN/chain.log; exit 2;;
 esac
 {
@@ -41,7 +42,8 @@ fi
 source .venv/bin/activate
 MAXMIN=$(( (DEADLINE - $(date +%s)) / 60 ))
 echo "$(date -u +%T) setup ok; controller max-minutes=$MAXMIN" >> $RUN/chain.log
-if [ "$VM" = assets ]; then python scripts/study_assets_vm.py --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1
+if [ "$VM" = geo ]; then python scripts/study_geo_vm.py --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1
+elif [ "$VM" = assets ]; then python scripts/study_assets_vm.py --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1
 else python scripts/study_vm.py --vm $VM --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1; fi
 echo "$(date -u +%T) controller exit rc=$? status=$(cat $RUN/status.txt 2>/dev/null)" >> $RUN/chain.log
 echo "$(date -u +%T) CHAIN_DONE" >> $RUN/chain.log
