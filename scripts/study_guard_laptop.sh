@@ -33,7 +33,7 @@ pack() {
   # their sha256 are in study.json). keep/ holds the T1/T7 Qwen-7B LoRA adapters (<= 50 MB each), copied as is.
   $SSH "cd $R && mkdir -p /tmp/out && rm -f /tmp/out/* && \
         git bundle create /tmp/out/repo.bundle --all >/dev/null 2>&1; \
-        tar czf /tmp/out/study_${JOB}.tgz --exclude='$RUN/big' --exclude='$RUN/keep' --exclude='*.safetensors' --exclude='*.bin' $RUN && \
+        tar czf /tmp/out/study_${JOB}.tgz --exclude='$RUN/big' --exclude='$RUN/keep' --exclude='*.safetensors' --exclude='*.bin' --exclude='*.pt' $RUN && \
         (find $RUN/big -type f -printf '%s %p\n' 2>/dev/null > /tmp/out/BIG_LIST.txt; true) && \
         (for d in $RUN/keep/*/; do [ -d \$d ] || continue; tar cf /tmp/out/adapter_\$(basename \$d).tar -C \$d . ; done; true) && \
         cd /tmp/out && sha256sum * > /tmp/SHA256SUMS && cat /tmp/SHA256SUMS && du -cb * | tail -1" > "$OUT/.remote_sums" 2>>"$LOG"
