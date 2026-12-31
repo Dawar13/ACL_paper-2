@@ -4,7 +4,8 @@ sets of §7 M7 (Tang et al., ACL 2024). Owner: agent C.
 Conventions (reports/study/ARCHITECTURE.md):
 - "state after block l" = output of layers(model)[l] (= output_hidden_states[l + 1]); blocks 0..nb-1, no embedding layer.
 - Inputs are tokenised with the tokenizer's default special tokens (BOS for Llama, Mistral, Gemma; none for Qwen).
-  Sentence state = the fp32 mean of the block output over the sentence's tokens without special tokens; "last" = the
+  Sentence state = the fp32 mean of the block output over the sentence's tokens without special tokens and without
+  sequence position 0 (the attention sink; sink_excluded); "last" = the
   state at the last such token. Both are reported everywhere ("mean" is the primary state).
 - Before every cosine, the layer's global mean state over all sentences of all languages is subtracted (separately
   for "mean" and "last" states). The language-neutral variant subtracts each language's own mean instead (Chang et al.,
@@ -159,6 +160,20 @@ def _json_dump(path: str, obj) -> None:
 
 
 # ----------------------------------------------------------------------------------------------- state capture
+def sink_excluded(masks: Sequence[Sequence[int]]) -> List[List[int]]:
+    """Sentence-mean masks without sequence position 0, the attention sink (DECISIONS_LOG 31 Dec 09:10, bug fix).
+    With a BOS token (Llama, Mistral) position 0 is already special, so nothing changes. Without one (Qwen) the first
+    word is the sink and carries the massive activations that otherwise dominate the mean state from block 3 on.
+    A sentence with a single content token keeps it."""
+    out = []
+    for m in masks:
+        m = list(m)
+        if m and m[0] == 1 and sum(m) > 1:
+            m[0] = 0
+        out.append(m)
+    return out
+
+
 def special_masks(tok, texts: Sequence[str]) -> Tuple[List[List[int]], List[List[int]]]:
     """Token ids with the tokenizer's default special tokens, and masks with 1 on the non-special tokens."""
     enc = tok(list(texts), add_special_tokens=True, return_special_tokens_mask=True)
@@ -437,6 +452,7 @@ def _g124(S, langs: Sequence[str], parts: Sequence[str], n_sent: int = N_SENT, p
         _log(S, f"G: only {n} parallel FLORES dev sentences (wanted {n_sent})")
     texts = [s for c in langs for s in sents[c][:n]]
     ids, masks = special_masks(tok, texts)
+    masks = sink_excluded(masks)
     _log(S, f"G capture: {len(texts)} sentences ({Ln} languages x {n}), {sum(len(x) for x in ids)} tokens")
     cap = capture_spans(model, ids, masks, pad, batch_tokens=batch_tokens, S=S, what="G1 capture")
     nb = cap["mean"].shape[1]

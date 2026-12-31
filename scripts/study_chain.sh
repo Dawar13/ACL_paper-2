@@ -15,6 +15,7 @@ case "$VM" in
   breadth) MODELS="mistral q14 q15";;
   assets) MODELS="nllb";;
   geo) MODELS="q7 l8 mistral q14 q15 q7base l8base";;
+  geo2) MODELS="q7 q14 q15 q7base";;
   *) echo "unknown vm $VM" >> $RUN/chain.log; exit 2;;
 esac
 {
@@ -43,6 +44,7 @@ source .venv/bin/activate
 MAXMIN=$(( (DEADLINE - $(date +%s)) / 60 ))
 echo "$(date -u +%T) setup ok; controller max-minutes=$MAXMIN" >> $RUN/chain.log
 if [ "$VM" = geo ]; then python scripts/study_geo_vm.py --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1
+elif [ "$VM" = geo2 ]; then python scripts/study_geo_vm.py --run $RUN --max-minutes "$MAXMIN" --plan "q7:G1,G2,G4;q14:G1,G2;q15:G1,G2;q7base:G1" > $RUN/stdout.log 2>&1
 elif [ "$VM" = assets ]; then python scripts/study_assets_vm.py --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1
 else python scripts/study_vm.py --vm $VM --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1; fi
 echo "$(date -u +%T) controller exit rc=$? status=$(cat $RUN/status.txt 2>/dev/null)" >> $RUN/chain.log

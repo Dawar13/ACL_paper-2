@@ -28,8 +28,11 @@ ap.add_argument("--max-minutes", type=float, required=True)
 ap.add_argument("--tiny", default=None)
 ap.add_argument("--n-sent", type=int, default=300)
 ap.add_argument("--langs", default=None, help="comma list (dry runs)")
+ap.add_argument("--plan", default=None, help="key:G1,G2;key:... (rerun subset, no LAPE)")
 a = ap.parse_args()
 a.vm = "geo"
+if a.plan:
+    PLAN = [(kp.split(":")[0], tuple(kp.split(":")[1].split(",")), False) for kp in a.plan.split(";")]
 Rn = V.Run(a)
 sess = V.Sessions(Rn, tiny=a.tiny)
 langs = tuple(a.langs.split(",")) if a.langs else tuple(G.LG.MAP35)

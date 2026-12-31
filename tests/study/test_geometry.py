@@ -374,7 +374,9 @@ def test_posthoc_on_saved(run):
     assert "not_run" in h_17                                            # only 2 points
     gs = {"q7": g, "l8": g}
     h_17 = G.h17(gs, {"q7": {"de": 0.4, "ru": 0.2}, "l8": {"de": 0.5, "ru": 0.1}})
-    assert -1 <= h_17["rho"] <= 1 and h_17["n_points"] == 4
+    widths = {p_["width"] for p_ in h_17["points"]}
+    assert h_17["n_points"] == 4
+    assert (-1 <= h_17["rho"] <= 1) or (len(widths) == 1 and math.isnan(h_17["rho"]))   # tiny model: constant widths
 
 
 def test_run_G_time_up(tiny, tmp_path):
@@ -385,3 +387,21 @@ def test_run_G_time_up(tiny, tmp_path):
         G.run_G(S, parts=("G1", "G2"), langs=list(SENTS), n_sent=5)
     s = json.load(open(os.path.join(tmp_path, "G", "summary.json"), encoding="utf-8"))
     assert s["G124"] == {"not_run": "time"}
+
+
+def test_sink_excluded_regression():
+    """31 Dec bug fix: Qwen has no BOS, so its first word is the attention sink and dominated the mean state
+    (retrieval 0.07 from block 3 on Qwen-7B). Position 0 is left out of the mean; with a BOS nothing changes."""
+    from xl.study.geometry import sink_excluded
+    assert sink_excluded([[1, 1, 1], [0, 1, 1], [1], [0, 1]]) == [[0, 1, 1], [0, 1, 1], [1], [0, 1]]
+
+
+def test_sink_excluded_with_tokenizers():
+    import os
+    from transformers import AutoTokenizer
+    from xl.study.geometry import sink_excluded, special_masks
+    q = os.environ.get("TINYQ", "C:/Users/djtde/AppData/Local/Temp/claude/s/262618263067/scratchpad/tinyq")
+    tok = AutoTokenizer.from_pretrained(q)
+    ids, masks = special_masks(tok, ["The cat sat on the mat."])
+    assert masks[0][0] == 1                      # Qwen: no BOS, the first word is position 0
+    assert sink_excluded(masks)[0][0] == 0 and sum(sink_excluded(masks)[0]) == sum(masks[0]) - 1
