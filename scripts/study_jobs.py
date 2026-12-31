@@ -37,6 +37,7 @@ import os
 import random
 import shutil
 import time
+from collections import defaultdict
 from typing import Dict, List, Optional, Sequence
 
 import torch
@@ -350,8 +351,10 @@ def _t1_ref(Rn, key):
 
 
 # ---------------------------------------------------------------------------------------------- training states
-def s_state(key, arm, split, world, natural=(), seed_offset=0, tag=None, ckpt_every=None, mech_t9=False):
-    """Train one state (arm x split x world) and run the Core battery (every test language) + natural extras."""
+def s_state(key, arm, split, world, natural=(), seed_offset=0, tag=None, ckpt_every=None, mech_t9=False,
+            bat_langs=None):
+    """Train one state (arm x split x world) and run the Core battery (every test language, or bat_langs) + natural
+    extras."""
     tag = tag or arm
 
     def fn(Rn, S):
@@ -360,7 +363,8 @@ def s_state(key, arm, split, world, natural=(), seed_offset=0, tag=None, ckpt_ev
         st = f"{split}{world}"
         out_dir = _state_dir(Rn, key, tag, split, world)
         factor = Rn.out.setdefault("t9_factor", {}).get(f"{key}/{tag}", 1.0)
-        r = T.train_arm(S, arm, split, world, out_dir, seed_offset=seed_offset, ckpt_every=ckpt_every,
+        r = T.train_arm(S, arm, split, world, out_dir, seed_offset=seed_offset,
+                        ckpt_every=(1 if TINY and ckpt_every else ckpt_every),
                         steps_factor=factor)
         _free()
         res = {"status": r["status"], "path": r["path"], "train_minutes": round((time.time() - t0) / 60, 2),
@@ -372,13 +376,16 @@ def s_state(key, arm, split, world, natural=(), seed_offset=0, tag=None, ckpt_ev
         if r["path"] is None:
             res["error"] = r["log"].get("status")
             return res
-        rows = _bat(S, tag, split, world, r["path"], "core", core_langs())
+        bl = [l for l in core_langs() if l in bat_langs] if bat_langs else core_langs()
+        rows = _bat(S, tag, split, world, r["path"], "core", bl)
+        _CACHE.setdefault("bat", {})[(key, tag, st)] = [x for x in rows if x.get("fmt") in ("F3", "F4")
+                                                         and x.get("template") in (0, "0")]
         for l in natural:
             rows += _bat(S, tag, split, world, r["path"], ["F5"], [l], name=f"bat_{tag}_{st}_natural_{l}")
         en = _en_acc(rows)
         _reg(Rn, key, tag, st, en_acc=en)
         res["en_acc"] = en
-        res.update(_pair_up(Rn, S, tag, split, world, rows, core_langs() + list(natural)))
+        res.update(_pair_up(Rn, S, tag, split, world, rows, bl + list(natural)))
         mins = (time.time() - t0) / 60
         res["minutes"] = round(mins, 2)
         if T.arm_spec(arm)[1]["kind"] == "lora" and arm not in ("T6", "T7", "T10", "T11", "T12a", "T12b"):
@@ -1771,6 +1778,372 @@ def _breadth_vm():
     return S_
 
 
+# ============================================================================== v5 Part D (DECISIONS_LOG 31 Dec)
+D2_LANGS = ("de", "ru", "hi", "zh", "as", "ur")         # v5 §4 D2: EN (source) + these
+M10_LANGS = ("de", "ru", "hi", "zh", "as")               # v5 §4 D5
+N_D2 = 200                                              # changed P1 facts, template 0
+
+
+def _d2_langs():
+    return [l for l in D2_LANGS if l in core_langs()] or main_langs()[:1]
+
+
+def _d2_facts(S):
+    return [f for f in S["facts"]["P1"] if f.get("changed", True)][: 2 if TINY else N_D2]
+
+
+def _d2_labels(Rn, S, key, tag, F, langs):
+    """Paired found / unsaid labels of a trained state from its cached Core battery rows (template 0); if the cache is
+    empty (controller resumed), one scoring pass per world (d2_base_rows)."""
+    from xl.study import mech as M
+    rows = []
+    for w in "AB":
+        c = _CACHE.get("bat", {}).get((key, tag, f"P1{w}"))
+        if c is None:
+            its = [it for l in ["en"] + langs for it in B.rank_items(S, F, w, l, templates=[0])]
+            with _use(S, _path(Rn, key, tag, f"P1{w}")) as m:
+                c = M.d2_base_rows(S, m, its)
+        rows += c
+    return M.d2_labels(rows)
+
+
+def s_d2(key, arm):
+    """v5 D2 for one arm: behavioural found / unsaid (H1, post-hoc correction of M2) and the causal tests (Dumas
+    transplant, entity read, Lu say vector, M9 steering; placebo; dev layer rule) on the world-A state.
+    arm: parent (native mLAMA facts, single world), teacher (parent + fact line), T1 / T7 / T3 (P1-A), T3en (T3 on EN
+    questions; found = the RU label)."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        langs, F = _d2_langs(), _d2_facts(S)
+        kw = dict(n_dev=2 if TINY else 40, n_test=2 if TINY else 150, steer_alphas=(1.0, 2.0, 4.0))
+        res = {}
+        if arm == "parent":
+            nat = _native_items(S, "test", ["en"] + [l for l in langs if l in BE.MLAMA_MAIN_LANGS])
+            items = [it for l, v in nat.items() if l != "en" for it in v]
+            src = nat.get("en", [])
+            if not items or not src:
+                return {"status": "no native items"}
+            m = S["m"]
+            tv = M.lu_translation_vectors(S, m, [it for v in nat.values() for it in v], per_lang=True)
+            dirs = M.language_directions(S, m, [l for l in langs if l in nat])
+            res["causal"] = M.d2_causal(S, m, items, src, arm="parent", labels=None, tv=tv, dirs=dirs, **kw)
+            return res
+        if arm == "teacher":
+            byw = {w: {l: B.rank_items(S, F, w, l, teacher=True, templates=[0]) for l in ["en"] + langs} for w in "AB"}
+            base = []
+            for w in "AB":
+                base += M.d2_base_rows(S, S["m"], [it for v in byw[w].values() for it in v])
+            labels = M.d2_labels(base)
+            res["h1"] = M.d2_h1(labels, langs=langs, S=S, name="d2h1_teacher")
+            m = S["m"]
+            items = [it for l in langs for it in byw["A"][l]]
+            tv = M.lu_translation_vectors(S, m, [it for v in byw["A"].values() for it in v], per_lang=True)
+            dirs = M.language_directions(S, m, langs)
+            res["causal"] = M.d2_causal(S, m, items, byw["A"]["en"], arm="teacher", labels=labels, tv=tv, dirs=dirs,
+                                        **kw)
+            return res
+        if arm == "T3en":
+            fi = {w: M.d2_found_items(S, B.rank_items(S, F, w, "en", templates=[0]),
+                                      B.rank_items(S, F, w, "ru", templates=[0]), "ru") for w in "AB"}
+            base = []
+            for w in "AB":
+                with _use(S, _path(Rn, key, "T3", f"P1{w}")) as m:
+                    base += M.d2_base_rows(S, m, fi[w])
+            labels = M.d2_labels(base)
+            res["h1"] = M.d2_h1(labels, langs=["en"], pool_exclude=(), S=S, name="d2h1_T3en")
+            ru = B.rank_items(S, F, "A", "ru", templates=[0])
+            with _use(S, _path(Rn, key, "T3", "P1A")) as m:
+                tv = M.lu_translation_vectors(S, m, [it for l in ["en"] + langs
+                                                     for it in B.rank_items(S, F, "A", l, templates=[0])], per_lang=True)
+                dr = M.language_directions(S, m, ["ru"])
+                dirs = {"layers": dr["layers"], "dirs": {"en": -dr["dirs"]["ru"]}}
+                res["causal"] = M.d2_causal(S, m, fi["A"], ru, src_lang="ru", arm="T3en", labels=labels, tv=tv,
+                                            dirs=dirs, **kw)
+            return res
+        labels = _d2_labels(Rn, S, key, arm, F, langs)
+        res["h1"] = M.d2_h1(labels, langs=langs, S=S, name=f"d2h1_{arm}")
+        _CACHE.setdefault("d2labels", {})[(key, arm)] = labels
+        items = [it for l in langs for it in B.rank_items(S, F, "A", l, templates=[0])]
+        src = B.rank_items(S, F, "A", "en", templates=[0])
+        with _use(S, _path(Rn, key, arm, "P1A")) as m:
+            rec = [it for l in ["en"] + langs for it in B.rank_items(S, F[: _nm()], "A", l, templates=[0])]
+            tv = M.lu_translation_vectors(S, m, rec, per_lang=True)
+            dirs = M.language_directions(S, m, langs)
+            _CACHE.setdefault("dirs", {})[(key, arm)] = dirs
+            res["causal"] = M.d2_causal(S, m, items, src, arm=arm, labels=labels, tv=tv, dirs=dirs, **kw)
+        return res
+    return fn
+
+
+def s_d4(key, arm, n=None):
+    """v5 D4: fact clustering per layer (silhouette by fact vs by language, PCA panels, concept alignment, probe)
+    for the parent on native facts or a trained arm (P1-A); one forward pass (M4 on the same states)."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        cp = os.path.join(S["out"], "G", "centroids_g5e.pt")
+        cents = M.load_centroids(cp) if os.path.exists(cp) else None
+        if arm == "parent":
+            nl = [l for l in M.D4_LANGS if l == "en" or l in BE.MLAMA_MAIN_LANGS]
+            by = {l: v for l, v in _native_items(S, "test", nl).items() if v}
+            path = None
+        else:
+            F = [f for f in S["facts"]["P1"] if f.get("changed", True)][: n or _nm()]
+            by = {l: B.rank_items(S, F, "A", l, templates=[0]) for l in M.D4_LANGS}
+            path = _path(Rn, key, arm, "P1A")
+        with _use(S, path) as m:
+            r = M.d4_fact_clustering(S, m, by, arm=arm, bridge_layer=S.get("bridge_layer"), centroids=cents,
+                                     train_lang="ru" if arm == "T3" else "en", name=f"d4_{arm}")
+        r.pop("rows", None)
+        return r
+    return fn
+
+
+def s_m7abl(key):
+    """v5 D4: M7 deactivation - T1 with its EN language neurons off, T3 with its RU neurons off (3 random-set seeds)."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        lape = _lape(S)
+        tr = _items(S, "P1", "A", ["en"] + main_langs())
+        res = {}
+        for arm, lang in (("T1", "en"), ("T3", "ru")):
+            if lape is None or lang not in lape:
+                res[arm] = {"status": "no LAPE set"}
+                continue
+            check_time(S, 3.0, f"M7 ablation {arm}")
+            with _use(S, _path(Rn, key, arm, "P1A")) as m:
+                dff = m.config.intermediate_size if hasattr(m, "config") else None
+                res[arm] = M.m7_ablation(S, m, [it for v in tr.values() for it in v], M.lape_mask(lape[lang], S["nb"], dff),
+                                         seeds=(0,) if TINY else (0, 1, 2), name=f"{S['key']}_{arm}_m7abl")
+        return res
+    return fn
+
+
+def s_m9(key):
+    """v5 D5: M9 language steering on T1 (H15); the 'say' failures are D2's unsaid items (replaces M2's say class)."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        tr = _items(S, "P1", "A", ["en"] + main_langs())
+        dev = _items(S, "DEV", "A", ["en"] + main_langs(), n=2 if TINY else 60)
+        nat = _native_items(S)
+        labels = _CACHE.get("d2labels", {}).get((key, "T1")) or _d2_labels(Rn, S, key, "T1", _d2_facts(S), _d2_langs())
+        say = [dict(v, cls="say", world="A") for k, v in labels.items() if v.get("unsaid")]
+        for r_, (k, v) in zip(say, [(k, v) for k, v in labels.items() if v.get("unsaid")]):
+            r_.update({"fact_id": k[0], "q_lang": k[1], "template": k[2]})
+        with _use(S, _path(Rn, key, "T1", "P1A")) as m:
+            dirs = _CACHE.get("dirs", {}).get((key, "T1")) or M.language_directions(S, m, main_langs())
+            by = lambda d: {l: list(d.get(l, [])) for l in main_langs()}
+            return M.m9_steering(S, m, dirs, by(dev), by(tr), say,
+                                 native_items={l: v for l, v in nat.items() if l != "en"} or None,
+                                 en_items=tr.get("en"), alphas=(1, 2) if TINY else (1, 2, 4, 8), name=f"{S['key']}_T1_m9")
+    return fn
+
+
+def s_m10v5(key, tag):
+    """v5 D5: M10 on the P1-A / P1-B checkpoints every 20 steps, 100 facts: F3 and F4 in EN + DE, RU, HI, ZH, AS
+    (paired per step), effect share, LPI / ΔLPI per step, ΔW norm per band, top-1% neuron stability (Jaccard with
+    the previous and the final evaluated checkpoint). No F9 (Part R1: unreliable) and no M2 (R3: invalid)."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        lape = None if TINY else _lape(S)          # the shipped LAPE sets are the real model's (tiny dry runs)
+        langs = [l for l in M10_LANGS if l in main_langs()] or main_langs()[:1]
+        items = _items(S, "P1", "A", ["en"] + langs)
+        m1i = [it for l in ("ru", "hi", "zh") for it in items.get(l, [])]
+        res, by_step = {}, {}
+        facts = [f for f in S["facts"]["P1"] if f.get("changed", True)][: _nm()]
+        for w in "AB":
+            check_time(S, 4.0, f"M10 {tag} P1{w}")
+            d = _state_dir(Rn, key, tag, "P1", w)
+            ck = sorted(x for x in os.listdir(d) if x.startswith("ckpt_step")) if os.path.isdir(d) else []
+            ckpts = [(int(x.split("step")[1]), os.path.join(d, x)) for x in ck]
+            if not ckpts:
+                res[w] = {"status": "no checkpoints"}
+                continue
+            loader = _CkptLoader(S, ckpts[0][1])
+
+            def bat(S_, model, step, path, w=w):
+                old = S_["m"]
+                S_["m"] = model
+                try:
+                    rows = B.run_battery(S_, facts, worlds=w, langs=["en"] + langs, formats=["F3", "F4"],
+                                         templates=[0])
+                finally:
+                    S_["m"] = old
+                by_step.setdefault(step, []).extend(rows)
+                S_["dump"](f"m10_{tag}", rows, arm=tag, state=f"P1{w}", step=step)
+                return {"acc": _summary(rows, ["en"] + langs, kind="any", fmts=("F3", "F4"))}
+
+            res[w] = M.m10_dynamics(S, ckpts, loader, battery=bat, delta=lambda S_, p, k: T.delta_weights(S_, p, k),
+                                    kind="lora", m1_items=m1i or None, lape=lape, m2=None, every=2 if TINY else 20)
+            del loader
+            _free()
+        res["paired_by_step"] = {st: _summary(r, ["en"] + langs, kind="paired", fmts=("F3", "F4"))
+                                 for st, r in sorted(by_step.items())}
+        res["effect_share_by_step"] = {st: _shares(r, langs) for st, r in sorted(by_step.items())}
+        par = [r for r in _CACHE.get("parent", {}).get(S["key"], []) if r.get("template") in (0, "0")]
+        try:
+            res["lpi"] = M.m10_lpi_curve(by_step, parent_rows=par or None, langs=langs)
+        except Exception as e:  # noqa: BLE001
+            res["lpi"] = {"error": repr(e)[:200]}
+        try:
+            res["h18"] = M.h18_statistic([by_step[s_] for s_ in sorted(by_step)])
+        except Exception as e:  # noqa: BLE001
+            res["h18"] = {"error": repr(e)[:200]}
+        for w in "AB":
+            d = _state_dir(Rn, key, tag, "P1", w)
+            for x in (sorted(os.listdir(d)) if os.path.isdir(d) else []):
+                if x.startswith("ckpt_step"):
+                    _rm(Rn, os.path.join(d, x), f"{key}/{tag}/P1{w}/{x}")
+        return res
+    return fn
+
+
+def s_parent_p1(key):
+    """Parent Core battery on P1 (worlds AB; the ΔLPI reference for M10) - Core only, no Full formats."""
+    def fn(Rn, S):
+        _prep(Rn, S)
+        rows = B.run_battery(S, S["facts"]["P1"], worlds="AB", langs=core_langs(), formats="core")
+        S["dump"]("bat_parent_P1_v5", rows, arm="parent", state="P1")
+        _CACHE["parent"][S["key"]] = [r for r in rows if r.get("fmt") == "F3"]
+        return {"acc": _summary(rows, core_langs(), kind="acc"), **_lpi(rows)}
+    return fn
+
+
+def s_d3(key):
+    """v5 D3 on the base model (forward passes only): meaning vs language per layer, 2-D maps, CKA closeness, words."""
+    def fn(Rn, S):
+        from xl.study import geometry as G
+        _prep(Rn, S)
+        gs = os.path.join(GIN, f"G_{S['key']}", "G", "summary.json")
+        r = G.run_D3(S, g_summary=gs if os.path.exists(gs) else None,
+                     **(dict(n_sent=4, n_cluster_sent=3, use_umap=False) if TINY else {}))
+        for f in r.get("files", []):
+            fp = os.path.join(S["out"], "D3", f)
+            if os.path.exists(fp):
+                import hashlib
+                Rn.out["sha256"][f"{S['key']}/D3/{f}"] = hashlib.sha256(open(fp, "rb").read()).hexdigest()
+        return r
+    return fn
+
+
+def s_d7(key):
+    """v5 D7: ECLeKTic on the parent - M1, LPI and D2 (transplant from the SOURCE-language question; single-world
+    labels: found = the EN answer ranked first among the 8 EN answers), per source language."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        items, src = _eclektic_items(S)
+        if not items:
+            return {"status": "no ECLeKTic items"}
+        m = S["m"]
+        res = {"m1": M.m1_conversion(S, m, items, name="ecl_m1")["summary"]}
+        lr = M.lpi_rows(S, m, items)
+        S["dump"]("ecl_lpi", lr, arm="parent")
+        from xl.study import metrics as SM
+        by = defaultdict(list)
+        for r in lr:
+            by[r["q_lang"]].append(r)
+        res["lpi"] = {l: M._clean(SM.lpi(rs)) for l, rs in by.items()}
+        groups = defaultdict(lambda: ([], {}))
+        for it, sr in zip(items, src):
+            g = groups[sr["q_lang"]]
+            g[0].append(it)
+            g[1][sr["fact_id"]] = sr
+        res["d2"] = {}
+        for s_, (its, srcd) in sorted(groups.items()):
+            if len(its) < (2 if TINY else 20):
+                res["d2"][s_] = {"status": f"{len(its)} items"}
+                continue
+            check_time(S, 3.0, f"D7 D2 {s_}")
+            res["d2"][s_] = M.d2_causal(S, m, its, list(srcd.values()), arm=f"ecl_{s_}", labels=None, src_lang=s_,
+                                        tests=("transplant",), n_dev=2 if TINY else 30, n_test=2 if TINY else 150)
+        return res
+    return fn
+
+
+def s_dryrun(key, arms=("T1", "T7")):
+    """2-step dry run of the training arms on a model never trained here (Mistral, v5 D8): catches template issues
+    before the Tier 2 states."""
+    def fn(Rn, S):
+        _prep(Rn, S)
+        out = {}
+        for a in arms:
+            d = os.path.join(Rn.dir, "big", key, f"dry_{a}")
+            r = T.train_arm(S, a, "P1", "A", d, ckpt_every=0, steps=2)
+            out[a] = {"status": r["status"], "path": bool(r["path"])}
+            _rm(Rn, d, f"{key}/dry_{a}")
+            _free()
+        return out
+    return fn
+
+
+def _da_vm(key):
+    """vq-a / vl-a (v5 §7): D1 (T1, T7, T3 on P1 x A/B; LoRA checkpoints every 10 steps) -> keep adapters -> D2 ->
+    D4 -> D5. Never cut (v5): D1, D2, D4 (incl. its M6 / M8 / M7 parts), M10. Cut ranks: 2 = M9; OFF_LIST = D2 on T3's
+    own RU questions (not asked by v5). M1 for T1, T7 and the parent, and M6 / M8 for Qwen T1, exist from the 31 Dec
+    run of the same recipe and seed (q7-core / l8-core pred and study.json) and are not recomputed (DECISIONS_LOG)."""
+    d2l = ["en"] + list(D2_LANGS)
+    S_ = [Step(f"{key}:G-in", s_gin(key, lape=True, lda=True, cents=True, bridge=True), est=3, model=key),
+          Step(f"{key}:native-en", s_native_en(key), est=3, model=key)]
+    S_ += _states(key, "T1", splits=("P1",), unit=0.85, ckpt_every=10, bat_langs=d2l)
+    S_ += _states(key, "T7", splits=("P1",), unit=1.4, ckpt_every=10, bat_langs=d2l)
+    S_ += _states(key, "T3", splits=("P1",), unit=1.0)
+    S_.append(Step(f"{key}:keep", s_keep(key), est=1, model=key))
+    for a in ("T1", "T7", "T3en", "teacher", "parent"):
+        S_.append(Step(f"{key}:D2:{a}", s_d2(key, a), est=6, model=key))
+    for a in ("parent", "T1", "T7", "T3"):
+        S_.append(Step(f"{key}:D4:{a}", s_d4(key, a), est=2, model=key))
+    S_.append(Step(f"{key}:M10:T1", s_m10v5(key, "T1"), est=8, model=key))
+    S_.append(Step(f"{key}:M10:T7", s_m10v5(key, "T7"), est=12, model=key))
+    mech = {"T7": ("M6", "M8"), "T3": ("M1", "M6")}
+    if key != "q7":
+        mech = {"T1": ("M6", "M8"), **mech}
+    for a, parts in mech.items():
+        S_.append(Step(f"{key}:M:{a}", s_mech(key, a, parts), est=5 if "M8" in parts else 3, model=key))
+    S_.append(Step(f"{key}:M7-overlap", s_m7(key), est=1, model=key))
+    S_.append(Step(f"{key}:M7abl", s_m7abl(key), est=5, model=key))
+    S_.append(Step(f"{key}:D2:T3", s_d2(key, "T3"), est=5, cut=OFF_LIST, model=key))
+    S_.append(Step(f"{key}:M9", s_m9(key), est=5, cut=2, model=key))
+    return S_
+
+
+def _db_vm(key, scale):
+    """vq-b / vl-b (v5 §7): D6 (T10-all, T7+HI; Core + M6 + M7 overlap + light M4) -> D3 -> Part R1/R2 teacher rows
+    -> D7 -> D3 for the other models -> D8 Tier 1 -> Part R C2 reruns -> D8 Tier 2. Never cut: D6 and D3 of the main
+    model. Cut ranks (v5 order): 1 = Tier 2 (and Qwen's C2 rerun, R4 only), 3 = D7, 4 = D3 Qwen-1.5B; OFF_LIST = the
+    rest (Tier 1, R1/R2 teacher rows, D3 of Qwen-14B / Mistral, Llama's C2 rerun for R5)."""
+    S_ = [Step(f"{key}:G-in", s_gin(key, lape=True, lda=True, cents=True, bridge=True), est=3, model=key)]
+    S_ += _states(key, "T10-all", splits=("P1",), unit=1.5)
+    S_ += _states(key, "T7+HI", splits=("P1",), unit=1.6, tag="T7HI")
+    for a in ("T10-all", "T7HI"):
+        S_.append(Step(f"{key}:M:{a}", s_mech(key, a, ("M6",)), est=2, model=key))
+        S_.append(Step(f"{key}:D4:{a}", s_d4(key, a), est=2, model=key))
+    S_.append(Step(f"{key}:M7-overlap", s_m7(key), est=1, model=key))
+    S_.append(Step(f"{key}:D3", s_d3(key), est=5, model=key))
+    S_.append(Step(f"{key}:R12:teacher-shown", s_teacher_shown(key), est=6, cut=OFF_LIST, model=key))
+    S_.append(Step(f"{key}:D7", s_d7(key), est=8, cut=3, model=key))
+    for k2 in scale:
+        S_.append(Step(f"{k2}:D3", s_d3(k2), est=5, cut=4 if k2 == "q15" else OFF_LIST, model=k2))
+    if "q15" in scale:
+        S_ += _states("q15", "T1", splits=("P1",), unit=0.5, cut=OFF_LIST)
+    c2cut = OFF_LIST if key == "l8" else 1        # R5 (Llama efficacy) outranks Tier 2; Qwen's rerun is R4 only
+    S_ += [Step(f"{key}:C2:{w}", s_c2_train(key, w), est=12, cut=c2cut, model=key) for w in ("FT-EN", "translate-train")]
+    if "mistral" in scale:
+        S_.append(Step("mistral:dry", s_dryrun("mistral"), est=3, cut=1, model="mistral"))
+    for k2 in [k for k in scale if k in ("q14", "mistral")]:
+        S_ += _states(k2, "T1", splits=("P1",), unit=1.6, cut=1)
+        S_ += _states(k2, "T7", splits=("P1",), unit=2.2, cut=1)
+        S_.append(Step(f"{k2}:G-in", s_gin(k2, lape=True, lda=False), est=1, cut=1, model=k2))
+        for a in ("T1", "T7"):
+            S_.append(Step(f"{k2}:M:{a}", s_mech(k2, a, ("M6",)), est=2, cut=1, model=k2))
+        S_.append(Step(f"{k2}:M7-overlap", s_m7(k2), est=1, cut=1, model=k2))
+    return S_
+
+
 def _project(Rn, steps) -> Dict:
     """Projected minutes (est x the assumed unit until it is measured) vs the VM cap, recorded in study.json."""
     m = [s.minutes(Rn) for s in steps]
@@ -1793,7 +2166,9 @@ def plan(vm: str, Rn, tiny: bool = False) -> List[Step]:
                             "C3": "not run: data unavailable", "Tier 2": "not started (cut rank 1)",
                             "C3 on Llama": "not run (cut rank 8 / data unavailable)"}
     builders = {"q7-core": lambda: _core_vm("q7"), "l8-core": lambda: _core_vm("l8"), "q7-abl": lambda: _abl_vm("q7"),
-                "l8-abl": lambda: _abl_vm("l8", llama=True), "c-edit": _cedit_vm, "breadth": _breadth_vm}
+                "l8-abl": lambda: _abl_vm("l8", llama=True), "c-edit": _cedit_vm, "breadth": _breadth_vm,
+                "vq-a": lambda: _da_vm("q7"), "vl-a": lambda: _da_vm("l8"),
+                "vq-b": lambda: _db_vm("q7", ("q15", "q14")), "vl-b": lambda: _db_vm("l8", ("mistral",))}
     if vm in builders:
         steps = builders[vm]()
         Rn.out["projection"] = _project(Rn, steps)
