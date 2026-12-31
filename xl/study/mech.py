@@ -1075,8 +1075,9 @@ def _probe_fit(Xtr, ytr, seed):
     return sc, LogisticRegression(max_iter=2000, random_state=seed).fit(sc.transform(Xtr), ytr)
 
 
-def _probe_acc(fit, Xte, yte, pools):
-    """Accuracy with the prediction restricted to each item's pool (values the probe never saw cannot be predicted)."""
+def _probe_acc(fit, Xte, yte, pools, per_item: bool = False):
+    """Accuracy with the prediction restricted to each item's pool (values the probe never saw cannot be predicted).
+    per_item: the list of per-item hits (0/1) instead of their mean (for entity-clustered CIs)."""
     if fit is None or len(Xte) == 0:
         return None
     sc, clf = fit
@@ -1090,23 +1091,45 @@ def _probe_acc(fit, Xte, yte, pools):
             continue
         pred = max(cand, key=lambda c: P[r, cls[c]])
         hit.append(float(pred == y))
-    return float(np.mean(hit))
+    return hit if per_item else float(np.mean(hit))
+
+
+def _pca2(X: torch.Tensor) -> Tuple[torch.Tensor, List[Optional[float]]]:
+    """2-D PCA of the rows of X (centred here): coordinates (n, 2) with a deterministic sign (the largest-|loading|
+    coordinate of each component is positive) and the explained-variance shares of the two components."""
+    X = _centre(X.float())
+    U, Sv, Vh = torch.linalg.svd(X, full_matrices=False)
+    sgn = torch.sign(Vh[:2].gather(1, Vh[:2].abs().argmax(1, keepdim=True)))[:, 0]
+    sgn = torch.where(sgn == 0, torch.ones_like(sgn), sgn)
+    coords = U[:, :2] * Sv[:2] * sgn
+    ev = (Sv ** 2) / (Sv ** 2).sum()
+    return coords, [_f(ev[0]), _f(ev[1]) if len(ev) > 1 else None]
 
 
 def m4_geometry(S, model, items_en: List[dict], items_l: List[dict], *, centroids=None,
                 bridge_layer: Optional[int] = None, probe_layers: Optional[Sequence[int]] = None,
                 item_y: Optional[Dict] = None, arm: str = "", n_pca: int = 3000, seed: int = SEED,
-                name: Optional[str] = None) -> Dict:
+                name: Optional[str] = None, states: Optional[Tuple[torch.Tensor, torch.Tensor]] = None,
+                pca_layers: Optional[Sequence[int]] = None, probe_ci: bool = False) -> Dict:
     """M4 on one model: meaning-vs-language index (cos(same fact EN vs ℓ) - mean cos(different facts in ℓ)), concept
     alignment vs G5e centroids, the cross-lingual probe (train EN states of half the entities, test ℓ states of the
     other half, with a Hewitt-Liang control task), PCA panels at 25% depth / bridge peak / 90% depth, and the per-item
     scatter (x = cross-lingual similarity at the bridge peak, y = item_y[(fact_id, q_lang)] e.g. effect share).
-    States are mean-centred per block over all evaluated states before every cosine (G convention)."""
+    States are mean-centred per block over all evaluated states before every cosine (G convention).
+    D4 extensions (defaults keep the M4 behaviour): states = (H of items_en, H of items_l) from final_states (no
+    forward pass here); pca_layers = the PCA blocks (None: 25% / bridge / 90%; () skips the panels); probe_ci = an
+    entity-clustered CI per language and block for the probe accuracy, and per-item probe rows dumped as
+    <name>_probe. items_en is the probe's training language (for T3 pass the RU items: its training language)."""
     nb = n_blocks(model)
     bridge_layer = depth_layer(nb, 0.5) if bridge_layer is None else bridge_layer
     src = pair_source(items_l, items_en)
-    Hen = final_states(S, model, items_en)
-    Hl = final_states(S, model, items_l)
+    if states is not None:
+        Hen, Hl = states
+        if len(Hen) != len(items_en) or len(Hl) != len(items_l):
+            raise ValueError(f"states do not match the items ({len(Hen)}/{len(items_en)}, {len(Hl)}/{len(items_l)})")
+    else:
+        Hen = final_states(S, model, items_en)
+        Hl = final_states(S, model, items_l)
     en_index = {id(s): i for i, s in enumerate(items_en)}
     pair = [en_index[id(s)] if s is not None else None for s in src]
     langs = sorted({_qlang(it) for it in items_l})
@@ -1179,7 +1202,7 @@ def m4_geometry(S, model, items_en: List[dict], items_l: List[dict], *, centroid
     def ctrl(it):
         pool = view(S, it).sem_l
         return random.Random(f"{seed}:{_fid(it)}").choice(sorted(pool))
-    probe = {}
+    probe, prows = {}, []
     for l in (list(probe_layers) if probe_layers is not None else range(nb)):
         check_time(S, 2.0, "M4 probe")
         Xtr = Hen[tr, l].float().numpy()
@@ -1191,33 +1214,41 @@ def m4_geometry(S, model, items_en: List[dict], items_l: List[dict], *, centroid
             ks = [k for k, it in enumerate(items_l) if _qlang(it) == lang and _ent(it) not in tr_e]
             Xte = Hl[ks, l].float().numpy()
             pools = [view(S, items_l[k]).sem_l for k in ks]
-            a = _probe_acc(real, Xte, [items_l[k]["gold"] for k in ks], pools)
-            c = _probe_acc(control, Xte, [ctrl(items_l[k]) for k in ks], pools)
+            a = _probe_acc(real, Xte, [items_l[k]["gold"] for k in ks], pools, per_item=probe_ci)
+            c = _probe_acc(control, Xte, [ctrl(items_l[k]) for k in ks], pools, per_item=probe_ci)
+            if probe_ci:
+                ha, hc = a, c
+                a = float(np.mean(ha)) if ha else None
+                c = float(np.mean(hc)) if hc else None
+                rr = [{**_meta(items_l[k]), "layer": l, "hit": ha[j] if ha else None, "ctrl": hc[j] if hc else None}
+                      for j, k in enumerate(ks)]
+                prows += rr
             res[lang] = {"acc": _f(a), "control": _f(c), "selectivity": _f(a - c) if a is not None and c is not None
                          else None, "n": len(ks)}
+            if probe_ci:
+                res[lang]["ci"] = boot(rr, "hit")
         probe[str(l)] = res
     out["probe"] = probe
+    if probe_ci:
+        _dump(S, f"{name}_probe" if name else None, prows)
     # ------------------------------------------------------------- PCA panels
-    pl = [depth_layer(nb, 0.25), bridge_layer, depth_layer(nb, 0.9)]
-    allH = torch.cat([Hen, Hl])
-    lab_lang = [_qlang(it) for it in items_en] + [_qlang(it) for it in items_l]
-    lab_gold = [it["gold"] for it in items_en] + [it["gold"] for it in items_l]
-    sel = list(range(len(allH)))
-    if len(sel) > n_pca:
-        sel = sorted(random.Random(seed).sample(sel, n_pca))
-    pca, arrays = {}, {}
-    for l in pl:
-        X = _centre(allH[sel, l].float())
-        U, Sv, Vh = torch.linalg.svd(X, full_matrices=False)
-        sgn = torch.sign(Vh[:2].gather(1, Vh[:2].abs().argmax(1, keepdim=True)))[:, 0]
-        coords = U[:, :2] * Sv[:2] * sgn
-        ev = (Sv ** 2) / (Sv ** 2).sum()
-        arrays[f"pca_{l}"] = coords
-        pca[str(l)] = {"explained": [_f(ev[0]), _f(ev[1])],
-                       "points": [[_f(coords[i, 0], 4), _f(coords[i, 1], 4)] for i in range(min(len(sel), 600))]}
-    out["pca"] = {"layers": pl, "n": len(sel), "lang": [lab_lang[i] for i in sel[:600]],
-                  "gold": [lab_gold[i] for i in sel[:600]], "panels": pca,
-                  "path": _save(S, f"{name or 'm4'}_pca", sel=np.array(sel), **arrays)}
+    pl = [depth_layer(nb, 0.25), bridge_layer, depth_layer(nb, 0.9)] if pca_layers is None else list(pca_layers)
+    if pl:
+        allH = torch.cat([Hen, Hl])
+        lab_lang = [_qlang(it) for it in items_en] + [_qlang(it) for it in items_l]
+        lab_gold = [it["gold"] for it in items_en] + [it["gold"] for it in items_l]
+        sel = list(range(len(allH)))
+        if len(sel) > n_pca:
+            sel = sorted(random.Random(seed).sample(sel, n_pca))
+        pca, arrays = {}, {}
+        for l in pl:
+            coords, ev = _pca2(allH[sel, l])
+            arrays[f"pca_{l}"] = coords
+            pca[str(l)] = {"explained": ev,
+                           "points": [[_f(coords[i, 0], 4), _f(coords[i, 1], 4)] for i in range(min(len(sel), 600))]}
+        out["pca"] = {"layers": pl, "n": len(sel), "lang": [lab_lang[i] for i in sel[:600]],
+                      "gold": [lab_gold[i] for i in sel[:600]], "panels": pca,
+                      "path": _save(S, f"{name or 'm4'}_pca", sel=np.array(sel), **arrays)}
     # ------------------------------------------------------------- per-item scatter
     sc = []
     for k, x in xs.items():
@@ -2093,13 +2124,20 @@ def m10_dynamics(S, ckpts: Sequence[Tuple[int, str]], load: Callable, *, battery
                  delta: Optional[Callable] = None, kind: str = "lora", m1_items: Optional[List[dict]] = None,
                  lape: Optional[Dict] = None, m2: Optional[Callable] = None,
                  m2_fracs: Sequence[float] = (0.10, 0.25, 0.50, 0.75, 1.0), bands=None,
-                 release: Optional[Callable] = None) -> Dict:
+                 release: Optional[Callable] = None, every: Optional[int] = None) -> Dict:
     """Checkpoint driver (T1, T3, T7). ckpts: [(step, path)]; load(S, path) -> model; battery(S, model, step, path)
     -> dict (B: F3/F4 main languages, F9 ru/zh/hi, effect share, ΔLPI); delta(S, path, kind) -> {(layer, module): ΔW}
     (D's train.delta_weights); m2(S, model, step) -> M2 result on ru and zh at the checkpoints nearest 10/25/50/75/100%;
     m1_items -> found rate. Per checkpoint also: ΔW norm per band, the share of the FINAL top-1% neuron set already in
-    the checkpoint's top-1% set, and the share of neuron change on each language's LAPE neurons (and ÷ random)."""
+    the checkpoint's top-1% set (top1_in_place), the Jaccard of the top-1% set with the previous evaluated checkpoint's
+    (top1_jaccard_prev: stability) and with the final one (top1_jaccard_final), and the share of neuron change on each
+    language's LAPE neurons (and ÷ random). every: evaluate only the checkpoints whose step is a multiple of `every`
+    (v5 D5: every 20 steps from the every-10-step checkpoints), always keeping the last one. ΔLPI per checkpoint from
+    the battery rows: m10_lpi_curve."""
     ckpts = sorted(ckpts)
+    if every and ckpts:
+        last = ckpts[-1][0]
+        ckpts = [c for c in ckpts if c[0] % every == 0 or c[0] == last]
     steps = [s for s, _ in ckpts]
     want = set(nearest_steps(steps, m2_fracs).values()) if m2 else set()
     recs, tops = [], {}
@@ -2128,10 +2166,45 @@ def m10_dynamics(S, ckpts: Sequence[Tuple[int, str]], load: Callable, *, battery
         del model
     if tops:
         fin = tops[steps[-1]]
+
+        def jac(a, b):
+            return _f(int((a & b).sum()) / max(1, int((a | b).sum())))
+        prev = None
         for rec in recs:
             t = tops.get(rec["step"])
             rec["top1_in_place"] = _f(int((t & fin).sum()) / max(1, int(fin.sum()))) if t is not None else None
-    return {"ckpts": recs}
+            rec["top1_jaccard_final"] = jac(t, fin) if t is not None else None
+            rec["top1_jaccard_prev"] = jac(t, prev) if t is not None and prev is not None else None
+            prev = t if t is not None else prev
+    return {"ckpts": recs, "every": every, "steps": steps}
+
+
+def m10_lpi_curve(rows_by_step: Dict[int, List[dict]], parent_rows: Optional[List[dict]] = None,
+                  langs: Optional[Sequence[str]] = None, fmt: str = "F3") -> Dict:
+    """v5 D5: LPI (log P(target label) - log P(EN label), metrics.lpi) and ΔLPI vs the parent on the same items
+    (metrics.delta_lpi) per checkpoint and question language, from the checkpoints' battery ranking rows (both worlds
+    pooled; rows need lp_gold_l / lp_gold_en, as battery.rank_rows writes them) and the parent's battery rows of the
+    same facts. Entity-clustered CIs (2,000 draws, seed 270129). EN is skipped (LPI is 0 there by definition)."""
+    from xl.study import metrics as SM
+    out = {}
+    for step in sorted(rows_by_step):
+        rows = [r for r in rows_by_step[step] if r.get("fmt") == fmt]
+        ls = list(langs) if langs is not None else sorted({r.get("q_lang") for r in rows if r.get("q_lang") != "en"})
+        par = [r for r in (parent_rows or []) if r.get("fmt") == fmt]
+        rec = {}
+        for lang in ls:
+            if lang == "en":
+                continue
+            rl = [r for r in rows if r.get("q_lang") == lang]
+            if not rl:
+                continue
+            d = {"lpi": _clean({k: v for k, v in SM.lpi(rl).items() if k != "samples"})}
+            if par:
+                d["delta_lpi"] = _clean({k: v for k, v in SM.delta_lpi(rl, [r for r in par if r.get("q_lang") == lang])
+                                        .items() if k != "samples"})
+            rec[lang] = d
+        out[str(step)] = rec
+    return out
 
 
 def h18_statistic(rows_by_ckpt: Sequence[List[dict]], fmt: str = "F3", langs: Optional[Sequence[str]] = None) -> Dict:
@@ -2424,3 +2497,657 @@ def eclektic_analysis(S, model, items: List[dict], src_items: List[dict], m2_cfg
         by[r["q_lang"]].append(r)
     return {"m1": m1["summary"], "m2": m2["summary"], "m2_read_skipped": len(m2["read_skipped"]),
             "lpi": {lang: _clean(SM.lpi(rs)) for lang, rs in by.items()}}
+
+
+# ===================================================================================== D2 found / unsaid (v5 §4)
+D2_TESTS = ("transplant", "entity_read", "lu_say", "steer")
+D2_PATCH_TESTS = ("transplant", "transplant_mean", "entity_read")    # placebo = a different entity's source run
+D2_FLIP_MAX = 0.05
+
+
+def _d2_key(r: dict) -> tuple:
+    """Join key of a D2 item / battery row: (fact_id, q_lang, template, condition)."""
+    t = r.get("template")
+    return (_fid(r), _qlang(r), 0 if t is None else t, r.get("condition") or "closed")
+
+
+def d2_base_rows(S, model, items: List[dict], chunk: int = 256) -> List[dict]:
+    """Battery-style rows of one model from ONE scoring pass (score_items): fmt "F3" (the item's target labels) and
+    fmt "F4" (the item's found labels: EN; for d2_found_items the training-language labels), each with `correct`.
+    Use for d2_labels when the battery rows of a state are not at hand (both worlds: call once per world model)."""
+    r = score_items(S, model, items, chunk=chunk, what="D2 base")
+    rows = []
+    for k, it in enumerate(items):
+        m = _meta(it)
+        if it.get("found_lang"):
+            m["found_lang"] = it["found_lang"]
+        rows.append({**m, "fmt": "F3", "correct": bool(r["ct"][k])})
+        rows.append({**m, "fmt": "F4", "correct": bool(r["ce"][k]) if r["has_en"][k] else None})
+    return rows
+
+
+def d2_labels(rows: Iterable[dict], f3: str = "F3", f4: str = "F4") -> Dict[tuple, dict]:
+    """Behavioural found / unsaid per (fact, language, template, condition) from ranking rows (the battery's rank_rows
+    or d2_base_rows; worlds A and B). v5 §4 D2: found = F4 right, PAIRED (the world-A row and the world-B row both
+    right); unsaid = found and F3 wrong (paired: not right in both worlds). A key with only one world (native facts:
+    world A only) is labelled from that world alone (kind "single"). Per key: kind, f3 (paired F3 right), found,
+    unsaid, f3_wrong, f3_w / f4_w ({world: right}) and the item meta."""
+    cell, meta = defaultdict(dict), {}
+    for r in rows:
+        if r.get("fmt") not in (f3, f4) or r.get("correct") is None:
+            continue
+        k = _d2_key(r)
+        cell[k][(r["fmt"], r.get("world"))] = bool(r["correct"])
+        meta.setdefault(k, {x: r.get(x) for x in ("fact_id", "entity", "relation", "q_lang", "template", "condition",
+                                                  "changed")})
+    out = {}
+    for k, c in cell.items():
+        if all((f, w) in c for f in (f3, f4) for w in ("A", "B")):
+            kind, ws = "paired", ["A", "B"]
+        else:
+            ws = [w for (f, w) in sorted(c, key=str) if f == f3 and (f4, w) in c][:1]
+            if not ws:
+                continue
+            kind = "single"
+        f3p = all(c[(f3, w)] for w in ws)
+        f4p = all(c[(f4, w)] for w in ws)
+        out[k] = {**meta[k], "kind": kind, "f3": f3p, "found": f4p, "unsaid": f4p and not f3p, "f3_wrong": not f3p,
+                  "f3_w": {w: c[(f3, w)] for w in ws}, "f4_w": {w: c[(f4, w)] for w in ws}}
+    return out
+
+
+def d2_h1(labels: Dict[tuple, dict], langs: Optional[Sequence[str]] = None, pool_exclude: Sequence[str] = ("en",),
+          kind: Optional[str] = None, S=None, name: Optional[str] = None) -> Dict:
+    """H1 (v5 §4 D2, behavioural; no forward pass): the unsaid share among F3 failures, per language and pooled over
+    the languages not in pool_exclude, with entity-clustered bootstrap CIs (2,000 draws, seed 270129; each (fact,
+    language) counts once, averaged within entity). H1 criterion (v4.2 §9): pooled CI lower bound > 0.5. Also the
+    found rate, the paired F3 accuracy and the unsaid rate among all items. kind: keep only "paired" / "single"
+    labels (None: all). name: dump the label rows (one per fact x language) as <name>."""
+    rows = [{**{x: v.get(x) for x in ("fact_id", "entity", "relation", "q_lang", "template", "condition", "kind")},
+             "f3": float(v["f3"]), "found": float(v["found"]), "unsaid": float(v["unsaid"]),
+             "f3_wrong": float(v["f3_wrong"])} for v in labels.values() if kind is None or v["kind"] == kind]
+    langs = list(langs) if langs is not None else sorted({r["q_lang"] for r in rows})
+    out = {"by_lang": {}, "n_by_kind": dict(sorted(((k, sum(1 for v in labels.values() if v["kind"] == k))
+                                                    for k in {v["kind"] for v in labels.values()})))}
+    for lang in langs:
+        lr = [r for r in rows if r["q_lang"] == lang]
+        fw = [r for r in lr if r["f3_wrong"]]
+        out["by_lang"][lang] = {"n": len(lr), "n_f3_wrong": len(fw), "n_unsaid": int(sum(r["unsaid"] for r in lr)),
+                                "unsaid_share": boot(fw, "unsaid"), "found_rate": boot(lr, "found"),
+                                "f3": boot(lr, "f3"), "unsaid_rate": boot(lr, "unsaid")}
+    pool = [r for r in rows if r["q_lang"] in langs and r["q_lang"] not in pool_exclude and r["f3_wrong"]]
+    ps = boot(pool, "unsaid")
+    out["pooled"] = {"langs": [l for l in langs if l not in pool_exclude], "unsaid_share": ps, "n_f3_wrong": len(pool),
+                     "h1_supported": bool(ps["lo"] is not None and ps["lo"] > 0.5)}
+    _dump(S, name, rows)
+    return out
+
+
+def d2_found_items(S, q_items: List[dict], label_items: List[dict], found_lang: str) -> List[dict]:
+    """Items asking q_items' question with q_items' target labels as F3 and, in the found slot (sem_en / idx_en,
+    scored as F4), label_items' TARGET labels (same fact, world and template; pair_source). For T3 on EN questions:
+    q_items = EN items, label_items = RU items, found_lang = "ru" (found = the training-language label is ranked
+    first). Items without a partner are dropped."""
+    out = []
+    for it, li in zip(q_items, pair_source(q_items, label_items)):
+        if li is None:
+            continue
+        vq, vl = view(S, it), view(S, li)
+        cands, index = [], {}
+
+        def add(c):
+            t = tuple(c)
+            if t not in index:
+                index[t] = len(cands)
+                cands.append(list(c))
+            return index[t]
+        idx_l = [add(vq.cands[i]) for i in vq.idx_l]
+        idx_en = [add(vl.cands[i]) for i in vl.idx_l]
+        base = {k: v for k, v in it.items() if k not in ("cands", "cands_en", "sem", "sem_l", "idx_l", "sem_en",
+                                                         "idx_en", "lab_l", "lab_en")}
+        out.append({**base, "cands": cands, "sem_l": list(vq.sem_l), "idx_l": idx_l, "sem_en": list(vl.sem_l),
+                    "idx_en": idx_en, "found_lang": found_lang})
+    return out
+
+
+def _d2_grid(lo: int, hi: int, step: int) -> List[int]:
+    """Every step-th block from lo, always ending at hi."""
+    g = list(range(lo, hi + 1, max(1, step)))
+    if g and g[-1] != hi:
+        g.append(hi)
+    return g
+
+
+def _d2_dev_entities(entities: Iterable[str], frac: float, seed: int) -> set:
+    ents = sorted(set(entities), key=str)
+    random.Random(f"{seed}:d2dev").shuffle(ents)
+    return set(ents[:int(round(frac * len(ents)))])
+
+
+def _d2_match(items: List[dict], u: List[int], c: List[int], nu: int, nc: int, tag: str) -> Tuple[List[int], List[int]]:
+    """Up to nu unsaid items (seeded shuffle) and up to nc correct items matched to them by relation: cycle through the
+    chosen unsaid items, each time taking an unused correct item of the same relation, else any unused one."""
+    rng = random.Random(tag)
+    u, c = sorted(u), sorted(c)
+    rng.shuffle(u)
+    rng.shuffle(c)
+    u = u[:max(0, nu)]
+    nc = min(max(0, nc), len(c))
+    by, ptr = defaultdict(list), defaultdict(int)
+    for k in c:
+        by[items[k].get("relation")].append(k)
+    used, out, anyp = set(), [], 0
+    while len(out) < nc:
+        for k in (u or [None]):
+            if len(out) >= nc:
+                break
+            pick = None
+            if k is not None:
+                rel = items[k].get("relation")
+                lst = by[rel]
+                while ptr[rel] < len(lst) and lst[ptr[rel]] in used:
+                    ptr[rel] += 1
+                if ptr[rel] < len(lst):
+                    pick = lst[ptr[rel]]
+            if pick is None:
+                while anyp < len(c) and c[anyp] in used:
+                    anyp += 1
+                pick = c[anyp] if anyp < len(c) else None
+            if pick is None:
+                return u, out
+            used.add(pick)
+            out.append(pick)
+    return u, out
+
+
+def _d2_choose(grid: List[dict], flip_max: float) -> Tuple[Optional[dict], bool]:
+    """v5 §4 D2 layer rule: among configurations whose dev flip rate on correct items is <= flip_max, the one with
+    the largest (rescue - flip); ties: smaller flip, then grid order. None passing: the best overall, marked invalid."""
+    scored = [g for g in grid if g.get("rescue") is not None]
+    valid = [g for g in scored if g.get("flip") is not None and g["flip"] <= flip_max]
+    pool = valid or scored
+    if not pool:
+        return None, False
+    best = max(pool, key=lambda g: (g["rescue"] - (g["flip"] or 0.0), -(g["flip"] or 0.0)))
+    return best, bool(valid)
+
+
+def _rand_like(v: torch.Tensor, seed: int, tag: str) -> torch.Tensor:
+    """A random direction with v's norm (M9's control: seed + crc32(tag) % 100000)."""
+    g = torch.Generator().manual_seed(seed + zlib.crc32(tag.encode()) % 100000)
+    r = torch.randn(v.shape[-1], generator=g)
+    return r / r.norm() * v.float().norm()
+
+
+def d2_causal(S, model, items: List[dict], src_items: List[dict], *, arm: str, labels: Optional[Dict] = None,
+              src_lang: str = "en", tests: Sequence[str] = D2_TESTS, tv: Optional[Dict] = None,
+              dirs: Optional[Dict] = None, grid_step: int = 2, lu_scales: Sequence[float] = (1.0, 2.0),
+              steer_alphas: Sequence[float] = (1.0, 2.0, 4.0), mean_langs: Optional[Sequence[str]] = None,
+              dev_frac: float = 0.25, n_dev: int = 40, n_test: int = 150, flip_max: float = D2_FLIP_MAX,
+              seed: int = SEED, chunk: int = 64, name: Optional[str] = None, return_rows: bool = False) -> Dict:
+    """D2 causal tests (v5 §4 D2) on ONE model state (one world): which step fails for the unsaid items.
+
+    items: the ℓ-question ranking items of this world (any languages; items in src_lang are skipped); src_items: the
+    source-question items of the same facts, world and template (src_lang = "en"; T3 on EN questions: "ru"; for
+    mean_langs also the other languages). labels: d2_labels (paired found / F3); None = single-world labels from this
+    pass (native facts). Per item of this world: unsaid = found (paired) and F3 wrong in this world; correct = F3
+    right in this world (and paired-right when labels are given). Entities are split dev / test (dev_frac, seeded);
+    per language up to n_dev dev items (n_dev // 2 unsaid, the rest correct) and up to n_test unsaid + n_test correct
+    test items, the correct items matched to the unsaid ones by relation (_d2_match).
+
+    Tests (each patch replaces or adds at the listed blocks; F3 = target labels is scored as usual):
+    - transplant: Dumas et al., ACL 2025 ("Separating Tongue from Thought", arXiv 2411.08745), §4.1-4.2: the residual
+      stream of the LAST token of the source prompt after block j replaces the last-token residual of the target
+      prompt after the same block j (h_{n_T}^{(j)}(T) = h_{n_S}^{(j)}(S)), one block at a time ("we perform the patching
+      at one layer at a time", §4.2); the target forward pass then continues unchanged. Deviations: (1) their prompts
+      are 5-shot word-translation prompts ending at the output word's opening quote, ours are the study's chat QA
+      prompts ending at the assistant turn; source = the same fact asked in src_lang (the v5 one-liner), not a
+      different concept; (2) they read P(concept in language) by summing first-token probabilities over BabelNet
+      word sets, we score F3 (summed candidate log-probabilities over the pool, the study's scorer); (3) j is chosen on
+      dev by the v5 rule, not swept on test. Their §5 / Fig. 4b variant writes the MEAN of the latents of several
+      source prompts (pairwise-distinct languages) at block j AND all later blocks at the concept word's last token;
+      our prompts carry no token of the answer concept, so that position does not exist here (the subject tokens are
+      the entity read test). mean_langs adds test "transplant_mean": §4.1's position and single block, with §5's mean
+      over the source runs in mean_langs (excluding the item's own language).
+    - entity_read: the entity-token states of blocks 0..l from the source run replace the item's (read_plan: the
+      entity token ids must be identical; others are counted as untestable).
+    - lu_say: Lu et al.'s translation difference vector (tv = lu_translation_vectors(per_lang=True); the item
+      language's vector, else the pooled one) added at resid_pre[L] of the final position, L in tv's span (0.7N..N-1),
+      x lu_scales.
+    - steer: M9 language steering, alpha * d_ℓ(block) added at the final position, block in dirs' span (top third),
+      x steer_alphas (items whose language has no direction, e.g. EN, are not tested).
+    Layer choice (every test, dev): _d2_choose over every grid_step-th block (x scale / alpha), flip <= flip_max.
+    Placebo (test items): patch tests = the same patch from a DIFFERENT entity's source run (same relation and world,
+    a different gold value, seeded choice; entity_read also needs the same entity-token count); vector tests (whose
+    patch has no entity) = a random direction of the same norm (M9's control). placebo = the placebo makes F3 right;
+    placebo_donor = it makes F3 the donor's answer. net = rescued - placebo per unsaid item (items with a placebo).
+    Statistics: entity-clustered bootstrap CIs (mech.boot -> metrics.boot_mean, 2,000 draws, seed 270129).
+    Rows: one per test item and test, dumped as <name> (default d2_<arm>). Returns the JSON-able summary (+ "rows"
+    if return_rows). No hidden states are saved."""
+    nb = n_blocks(model)
+    name = f"d2_{arm}" if name is None else name
+    cost = {"item_passes": 0, "capture_prompts": 0}
+    pdt = next(model.parameters()).dtype
+    tests = [t for t in tests] + (["transplant_mean"] if mean_langs and "transplant_mean" not in tests else [])
+    src_main = [s for s in src_items if _qlang(s) == src_lang]
+    src = pair_source(items, src_main)
+    tgt = [k for k, it in enumerate(items) if _qlang(it) != src_lang]
+    base = score_items(S, model, items, what="D2 base") if items else None
+    cost["item_passes"] += len(items)
+    sb = score_items(S, model, src_main, what="D2 src") if src_main else None
+    cost["item_passes"] += len(src_main)
+    src_ok = {id(s): bool(sb["ct"][j]) for j, s in enumerate(src_main)}
+    skipped, agree, unsaid, correct = defaultdict(int), [], [], []
+    for k in tgt:
+        it = items[k]
+        if src[k] is None:
+            skipped["no source item"] += 1
+            continue
+        ct, ce = bool(base["ct"][k]), bool(base["ce"][k])
+        if labels is not None:
+            lab = labels.get(_d2_key(it))
+            if lab is None:
+                skipped["no label"] += 1
+                continue
+            fw = lab.get("f3_w", {}).get(it.get("world"))
+            if fw is not None:
+                agree.append(float(fw == ct))
+            found, f3ok = bool(lab["found"]), bool(lab["f3"])
+        else:
+            found, f3ok = ce, ct
+        if found and not ct:
+            unsaid.append(k)
+        elif ct and f3ok:
+            correct.append(k)
+    langs = sorted({_qlang(items[k]) for k in tgt})
+    dev_e = _d2_dev_entities([_ent(items[k]) for k in tgt], dev_frac, seed)
+    sets = {"dev": {}, "test": {}}
+    counts = {}
+    for lang in langs:
+        cl = {"unsaid": sum(1 for k in unsaid if _qlang(items[k]) == lang),
+              "correct": sum(1 for k in correct if _qlang(items[k]) == lang)}
+        for split in ("dev", "test"):
+            ind = (lambda k: _ent(items[k]) in dev_e) if split == "dev" else (lambda k: _ent(items[k]) not in dev_e)
+            u = [k for k in unsaid if _qlang(items[k]) == lang and ind(k)]
+            c = [k for k in correct if _qlang(items[k]) == lang and ind(k)]
+            if split == "dev":
+                nu = min(len(u), n_dev // 2)
+                us, cs = _d2_match(items, u, c, nu, n_dev - nu, f"{seed}:{split}:{lang}")
+            else:
+                us, cs = _d2_match(items, u, c, n_test, n_test, f"{seed}:{split}:{lang}")
+            sets[split][lang] = (us, cs)
+            cl[f"{split}_unsaid"], cl[f"{split}_correct"] = len(us), len(cs)
+        counts[lang] = cl
+
+    def pick(split, which, elig):
+        return [k for lang in langs for k in sets[split][lang][which] if elig(k)]
+
+    def run_set(ks, make, what):
+        out = {}
+        for c in _chunks(len(ks), chunk):
+            kk = [ks[j] for j in c]
+            r = score_items(S, model, [items[k] for k in kk], edits=make(kk), what=what)
+            cost["item_passes"] += len(kk)
+            for j, k in enumerate(kk):
+                out[k] = (bool(r["ct"][j]), bool(r["top_en"][j]), int(r["pt"][j]))
+        return out
+
+    def cap(prompts, pos, blocks):
+        parts = []
+        for c in _chunks(len(prompts), 64):
+            parts.append(capture(model, [prompts[j] for j in c], S["pad"], [pos[j] for j in c], blocks).to(pdt))
+            cost["capture_prompts"] += len(c)
+        return torch.cat(parts) if parts else None
+
+    by_rel = defaultdict(list)
+    for s in sorted(src_main, key=lambda s: str(_fid(s))):
+        by_rel[(s.get("relation"), s.get("world"))].append(s)
+
+    def donor(k, test, need=None):
+        it = items[k]
+        pool = [s for s in by_rel[(it.get("relation"), it.get("world"))]
+                if _ent(s) != _ent(it) and s.get("gold") != it.get("gold") and (need is None or need(k, s))]
+        return random.Random(f"{seed}:{test}:{_fid(it)}:{_qlang(it)}").choice(pool) if pool else None
+
+    # ------------------------------------------------------------- test definitions
+    T = {}
+    every = lambda k: True    # noqa: E731
+    if "transplant" in tests and src_main:
+        gT = _d2_grid(0, nb - 1, grid_step)
+        tix = {id(s): j for j, s in enumerate(src_main)}
+        HT = cap([s["prompt"] for s in src_main], [[-1]] * len(src_main), gT)
+
+        def mk_tp(cfg, smap):
+            gi, L = gT.index(cfg["layer"]), cfg["layer"]
+            return lambda kk: [Edit(L, HT[[tix[id(smap(k))] for k in kk], gi, 0].float(), [-1] * len(kk), "set")]
+        T["transplant"] = {"grid": [{"layer": L} for L in gT], "make": mk_tp, "elig": every, "kind": "patch",
+                           "need": None}
+    if "transplant_mean" in tests and mean_langs:
+        gM = _d2_grid(0, nb - 1, grid_step)
+        msrc = [s for s in src_items if _qlang(s) in set(mean_langs)]
+        HM = cap([s["prompt"] for s in msrc], [[-1]] * len(msrc), gM) if msrc else None
+        sib = defaultdict(dict)                                  # (fact, world, template) -> {lang: row of HM}
+        for j, s in enumerate(msrc):
+            sib[(_fid(s), s.get("world"), s.get("template"))].setdefault(_qlang(s), j)
+
+        def mrows(k, s):
+            d = sib.get((_fid(s), s.get("world"), s.get("template"))) or {}
+            return [j for lang, j in sorted(d.items()) if lang != _qlang(items[k])]
+
+        def mk_tm(cfg, smap):
+            gi, L = gM.index(cfg["layer"]), cfg["layer"]
+            return lambda kk: [Edit(L, torch.stack([HM[mrows(k, smap(k)), gi, 0].float().mean(0) for k in kk]),
+                                    [-1] * len(kk), "set")]
+        T["transplant_mean"] = {"grid": [{"layer": L} for L in gM], "make": mk_tm, "kind": "patch",
+                                "elig": lambda k: bool(mrows(k, src[k])), "need": lambda k, s: bool(mrows(k, s))}
+    if "entity_read" in tests and src_main:
+        gE = _d2_grid(0, nb - 1, grid_step)
+        plan, bad = read_plan(S, items, src)
+        epos = {id(s): ent_pos(S, s) for s in src_main}
+        ok_src = [s for s in src_main if epos[id(s)]]
+        skipped["entity_read untestable"] = sum(1 for k in tgt if src[k] is not None and not plan[k]["ok"])
+        if ok_src:
+            P = max(len(epos[id(s)]) for s in ok_src)
+            HE = cap([s["prompt"] for s in ok_src], [_pad(epos[id(s)], P) for s in ok_src], list(range(max(gE) + 1)))
+            eix = {id(s): j for j, s in enumerate(ok_src)}
+
+            def mk_er(cfg, smap):
+                def make(kk):
+                    Pk = max(len(plan[k]["pos"]) for k in kk)
+                    tp = [_pad(plan[k]["pos"], Pk) for k in kk]
+                    ri = torch.tensor([eix[id(smap(k))] for k in kk])
+                    ns = [len(epos[id(smap(k))]) for k in kk]
+                    ed = []
+                    for l in range(cfg["layer"] + 1):
+                        for j in range(Pk):
+                            ji = torch.tensor([min(j, n - 1) for n in ns])
+                            ed.append(Edit(l, HE[ri, l, ji].float(), [tp[r][j] for r in range(len(kk))], "set"))
+                    return ed
+                return make
+            T["entity_read"] = {"grid": [{"layer": L} for L in gE], "make": mk_er, "kind": "patch",
+                                "elig": lambda k: plan[k]["ok"],
+                                "need": lambda k, s: bool(epos.get(id(s))) and len(epos[id(s)]) == len(plan[k]["pos"])}
+    if "lu_say" in tests and tv is not None:
+        lgrid = [{"layer": L, "scale": float(sc)} for L in tv["layers"][::max(1, grid_step)] for sc in lu_scales]
+
+        def mk_lu(cfg, placebo):
+            j, L = tv["layers"].index(cfg["layer"]), cfg["layer"]
+            vec = {kk: v[j] for kk, v in tv["vec"].items()}
+            if placebo:
+                vec = {kk: _rand_like(v, seed, f"lu:{kk}:{L}") for kk, v in vec.items()}
+            return lambda kk: vec_edits([items[k] for k in kk], L, vec, cfg["scale"])
+        T["lu_say"] = {"grid": lgrid, "make": mk_lu, "elig": every, "kind": "vector"}
+    if "steer" in tests and dirs is not None:
+        DD = dirs["dirs"]
+        sgrid = [{"layer": L, "alpha": float(a)} for L in dirs["layers"][::max(1, grid_step)] for a in steer_alphas]
+
+        def mk_st(cfg, placebo):
+            j, L = dirs["layers"].index(cfg["layer"]), cfg["layer"]
+            vec = {lang: (_rand_like(v[j], seed, f"steer:{lang}:{L}") if placebo else v[j].float())
+                   for lang, v in DD.items()}
+            return lambda kk: [Edit(L, torch.stack([cfg["alpha"] * vec[_qlang(items[k])] for k in kk]),
+                                    [-1] * len(kk), "add")]
+        T["steer"] = {"grid": sgrid, "make": mk_st, "elig": lambda k: _qlang(items[k]) in DD, "kind": "vector"}
+
+    # ------------------------------------------------------------- dev choice, test, placebo
+    rows, res = [], {}
+    for test in tests:
+        if test not in T:
+            res[test] = {"status": "not run (inputs missing)"}
+            continue
+        D = T[test]
+        dev_u, dev_c = pick("dev", 0, D["elig"]), pick("dev", 1, D["elig"])
+        if not dev_u:
+            res[test] = {"status": "no dev unsaid items", "n_dev_correct": len(dev_c)}
+            continue
+        real = (lambda cfg: D["make"](cfg, lambda k: src[k])) if D["kind"] == "patch" else \
+            (lambda cfg: D["make"](cfg, False))
+        grid = []
+        for cfg in D["grid"]:
+            check_time(S, 2.0, f"D2 {test}")
+            o = run_set(dev_u + dev_c, real(cfg), f"D2 {test} dev")
+            resc = float(np.mean([o[k][0] for k in dev_u]))
+            flip = float(np.mean([not o[k][0] for k in dev_c])) if dev_c else None
+            grid.append({**cfg, "rescue": _f(resc), "flip": _f(flip),
+                         "valid": flip is not None and flip <= flip_max})
+        chosen, valid = _d2_choose(grid, flip_max)
+        cfg = {k: v for k, v in chosen.items() if k not in ("rescue", "flip", "valid")}
+        te_u, te_c = pick("test", 0, D["elig"]), pick("test", 1, D["elig"])
+        o = run_set(te_u + te_c, real(cfg), f"D2 {test} test")
+        if D["kind"] == "patch":
+            dmap = {k: donor(k, test, D["need"]) for k in te_u}
+            pl_ks = [k for k in te_u if dmap[k] is not None]
+            po = run_set(pl_ks, D["make"](cfg, lambda k: dmap[k]), f"D2 {test} placebo")
+        else:
+            dmap, pl_ks = {}, list(te_u)
+            po = run_set(pl_ks, D["make"](cfg, True), f"D2 {test} placebo")
+        common = {"arm": arm, "test": test, "valid": valid, **cfg}
+        trows = []
+        for k in te_u:
+            it, (ok, ten, _) = items[k], o[k]
+            pl = po.get(k)
+            d = dmap.get(k)
+            plv = float(pl[0]) if pl is not None else None
+            pdon = None
+            if pl is not None and d is not None:
+                sem = view(S, it).sem_l
+                pdon = float(0 <= pl[2] < len(sem) and sem[pl[2]] == d.get("gold"))
+            trows.append({**_meta(it), **common, "set": "unsaid", "rescued": float(ok), "to_en": float(ten),
+                          "placebo": plv, "placebo_donor": pdon, "donor": _fid(d) if d is not None else None,
+                          "net": float(ok) - plv if plv is not None else None,
+                          "src_correct": src_ok.get(id(src[k]))})
+        for k in te_c:
+            ok, ten, _ = o[k]
+            trows.append({**_meta(items[k]), **common, "set": "correct", "flipped": float(not ok), "to_en": float(ten)})
+        rows += trows
+        U = [r for r in trows if r["set"] == "unsaid"]
+        C = [r for r in trows if r["set"] == "correct"]
+        res[test] = {"status": "ok" if valid else "no valid layer", "valid": valid, "chosen": cfg, "grid": grid,
+                     "n_test_unsaid": len(U), "n_test_correct": len(C), "n_placebo": len(pl_ks),
+                     "rescue": boot(U, "rescued"), "placebo": boot(U, "placebo"), "net_rescue": boot(U, "net"),
+                     "flip": boot(C, "flipped"), "rescue_to_en": boot(U, "to_en"),
+                     "placebo_donor": boot(U, "placebo_donor"),
+                     "rescue_src_correct": boot([r for r in U if r["src_correct"]], "rescued"),
+                     "by_lang": {lang: {"n_unsaid": sum(1 for r in U if r["q_lang"] == lang),
+                                        "n_correct": sum(1 for r in C if r["q_lang"] == lang),
+                                        "rescue": boot([r for r in U if r["q_lang"] == lang], "rescued"),
+                                        "placebo": boot([r for r in U if r["q_lang"] == lang], "placebo"),
+                                        "net_rescue": boot([r for r in U if r["q_lang"] == lang], "net"),
+                                        "flip": boot([r for r in C if r["q_lang"] == lang], "flipped")}
+                                 for lang in langs}}
+    _dump(S, name, rows)
+    out = {"arm": arm, "src_lang": src_lang, "worlds": sorted({str(items[k].get("world")) for k in tgt}),
+           "nb": nb, "langs": langs, "counts": counts, "skipped": dict(skipped),
+           "label_agreement": _f(np.mean(agree)) if agree else None, "n_dev_entities": len(dev_e),
+           "tests": res, "cost": cost,
+           "cfg": {"grid_step": grid_step, "lu_scales": list(lu_scales), "steer_alphas": list(steer_alphas),
+                   "mean_langs": list(mean_langs) if mean_langs else None, "dev_frac": dev_frac, "n_dev": n_dev,
+                   "n_test": n_test, "flip_max": flip_max, "seed": seed}}
+    out = _clean(out)
+    if return_rows:
+        out["rows"] = rows
+    return out
+
+
+def d2_cost(n_items: int, n_src: int, n_langs: int, nb: int, *, n_dev: int = 40, n_test: int = 150,
+            grid_step: int = 2, n_lu: int = 0, lu_scales: int = 2, n_steer: int = 0, steer_alphas: int = 3,
+            unsaid_share: float = 0.5, worlds_base: int = 2) -> Dict[str, int]:
+    """Upper-bound item-pass count of one d2_causal call (+ the d2_base_rows passes for paired labels): base + source
+    passes, dev grid (configs x dev items), test (unsaid + correct + placebo) per test. n_lu / n_steer = the blocks of
+    tv / dirs (0 = test not run). One item-pass = one prompt (prefix-shared candidates) through the model."""
+    g = len(_d2_grid(0, nb - 1, grid_step))
+    cfgs = {"transplant": g, "entity_read": g,
+            "lu_say": len(range(0, n_lu, max(1, grid_step))) * lu_scales if n_lu else 0,
+            "steer": len(range(0, n_steer, max(1, grid_step))) * steer_alphas if n_steer else 0}
+    per_lang_test = n_items / max(1, n_langs)
+    tu = min(n_test, int(per_lang_test * unsaid_share)) * n_langs
+    tc = min(n_test, int(per_lang_test * (1 - unsaid_share))) * n_langs
+    dev = n_dev * n_langs
+    out = {"base_labels": worlds_base * (n_items + n_src), "base_causal": n_items + n_src,
+           "captures": 2 * n_src}
+    for t, c in cfgs.items():
+        if c:
+            out[f"dev_{t}"] = c * dev
+            out[f"test_{t}"] = 2 * tu + tc
+    out["total"] = int(sum(out.values()))
+    return out
+
+
+# ===================================================================================== D4 inside the new fact (v5 §4)
+D4_LANGS = ("en", "de", "ru", "hi", "zh", "as")
+
+
+def _silhouette(D: torch.Tensor, lab: Sequence) -> np.ndarray:
+    """Per-sample silhouette from a distance matrix (Rousseeuw 1987; sklearn's convention: 0 for a sample alone in its
+    cluster): s = (b - a) / max(a, b), a = mean distance to its own cluster, b = smallest mean distance to another."""
+    names = sorted(set(lab), key=str)
+    if len(names) < 2:
+        return np.full(len(lab), np.nan)
+    ix = {c: i for i, c in enumerate(names)}
+    n = len(lab)
+    y = torch.tensor([ix[c] for c in lab])
+    D = D.double()
+    M = torch.zeros(n, len(names), dtype=D.dtype)
+    M[torch.arange(n), y] = 1
+    cnt = M.sum(0)
+    Sm = D @ M
+    nown = cnt[y] - 1
+    a = Sm[torch.arange(n), y] / nown.clamp(min=1)
+    other = Sm / cnt.clamp(min=1)
+    other[torch.arange(n), y] = float("inf")
+    b = other.min(1).values
+    den = torch.maximum(a, b)
+    s = torch.where(den > 0, (b - a) / den.clamp(min=1e-300), torch.zeros_like(a))
+    s = torch.where(nown > 0, s, torch.zeros_like(s))
+    return s.numpy()
+
+
+def d4_fact_clustering(S, model, items_by_lang: Dict[str, List[dict]], *, arm: str = "",
+                       langs: Optional[Sequence[str]] = None, bridge_layer: Optional[int] = None,
+                       pca_fracs: Sequence[Optional[float]] = (0.10, None, 0.90), curve_step: int = 1,
+                       m4: bool = True, train_lang: str = "en", probe_layers: Optional[Sequence[int]] = None,
+                       centroids=None, item_y: Optional[Dict] = None, require_all: bool = True, seed: int = SEED,
+                       name: Optional[str] = None, states: Optional[torch.Tensor] = None,
+                       return_rows: bool = False) -> Dict:
+    """D4 (v5 §4) on one model state: fact clustering of the final-position states of the same fact asked in
+    EN, DE, RU, HI, ZH and AS (items_by_lang: {lang: ranking items of one world, template 0}; native facts on the
+    parent: the mLAMA items; languages without items are dropped and listed).
+    Per block (every curve_step-th, always the last): states mean-centred over all items (G convention), cosine
+    distance; silhouette grouped by fact (s_fact) and grouped by question language (s_lang) = the mean per-sample
+    silhouette (sklearn's silhouette_score), with entity-clustered CIs (mech.boot over the per-sample values), the
+    diff s_fact - s_lang, the share of items whose nearest other item is the same fact (nn_fact) / the same language
+    (nn_lang), and s_fact per language. PCA panels: 2-D coordinates at 10% depth, the bridge peak (None in pca_fracs)
+    and 90% depth, with fact, language and gold labels. m4: concept alignment (centroids) and the cross-lingual probe
+    (train on train_lang states of half the entities, test the other languages; per-language entity-clustered CIs)
+    via m4_geometry on the SAME states (no second forward pass; its PCA panels are skipped). For T3 pass
+    train_lang="ru". require_all: keep only facts asked in every language (else facts in >= 2 languages).
+    states: (N, nb, d) final_states of the kept items in this function's order (tests). Rows (one per item and curve
+    block: s_fact, s_lang, diff, nn_fact, nn_lang) are dumped as <name> (default d4_<arm>); compare arms with
+    d4_compare (return_rows adds them to the result as "rows"). One forward pass over the kept items; no hidden
+    states are saved."""
+    nb = n_blocks(model)
+    name = f"d4_{arm}" if name is None else name
+    bridge_layer = depth_layer(nb, 0.5) if bridge_layer is None else bridge_layer
+    want = list(langs) if langs is not None else list(D4_LANGS)
+    use = [l for l in want if items_by_lang.get(l)]
+    by = {l: {} for l in use}
+    for l in use:
+        for it in items_by_lang[l]:
+            by[l].setdefault(_fid(it), it)
+    allf = set().union(*[set(v) for v in by.values()]) if by else set()
+    if require_all:
+        facts = sorted(set.intersection(*[set(v) for v in by.values()]) if by else set(), key=str)
+    else:
+        facts = sorted((f for f in allf if sum(f in v for v in by.values()) >= 2), key=str)
+    its = [by[l][f] for f in facts for l in use if f in by[l]]
+    out = {"arm": arm, "langs": use, "missing_langs": [l for l in want if l not in use], "n_facts": len(facts),
+           "n_items": len(its), "bridge_layer": bridge_layer, "nb": nb}
+    if len(facts) < 2 or len(use) < 2:
+        out["status"] = "too few facts or languages"
+        return _clean(out)
+    H = states if states is not None else final_states(S, model, its)
+    if H.shape[0] != len(its):
+        raise ValueError(f"states rows {H.shape[0]} != items {len(its)}")
+    fl, ll = [str(_fid(it)) for it in its], [_qlang(it) for it in its]
+    cl = _d2_grid(0, nb - 1, curve_step)
+    curves = {k: [] for k in ("layers", "s_fact", "s_lang", "diff", "nn_fact", "nn_lang")}
+    cis = {"s_fact": [], "s_lang": [], "diff": []}
+    by_lang = {l: [] for l in use}
+    rows = []
+    for l in cl:
+        check_time(S, 1.0, "D4")
+        X = F.normalize(_centre(H[:, l].double()), dim=-1)
+        Dm = (1.0 - X @ X.T).clamp(min=0.0)
+        Dm.fill_diagonal_(0.0)
+        sf, sl = _silhouette(Dm, fl), _silhouette(Dm, ll)
+        Dn = Dm.clone()
+        Dn.fill_diagonal_(float("inf"))
+        nn = Dn.argmin(1).tolist()
+        lr = []
+        for i, it in enumerate(its):
+            lr.append({"fact_id": _fid(it), "entity": _ent(it), "relation": it.get("relation"), "q_lang": ll[i],
+                       "layer": l, "s_fact": _f(sf[i], 4), "s_lang": _f(sl[i], 4), "diff": _f(sf[i] - sl[i], 4),
+                       "nn_fact": float(fl[nn[i]] == fl[i]), "nn_lang": float(ll[nn[i]] == ll[i])})
+        rows += lr
+        curves["layers"].append(l)
+        curves["s_fact"].append(_f(np.mean(sf)))
+        curves["s_lang"].append(_f(np.mean(sl)))
+        curves["diff"].append(_f(np.mean(sf) - np.mean(sl)))
+        curves["nn_fact"].append(_f(np.mean([r["nn_fact"] for r in lr])))
+        curves["nn_lang"].append(_f(np.mean([r["nn_lang"] for r in lr])))
+        for k in cis:
+            cis[k].append(boot(lr, k))
+        for lang in use:
+            by_lang[lang].append(_f(np.mean([sf[i] for i in range(len(its)) if ll[i] == lang])))
+    out["curves"] = curves
+    out["curves_ci"] = cis
+    out["s_fact_by_lang"] = by_lang
+    pl = [bridge_layer if f is None else depth_layer(nb, f) for f in pca_fracs]
+    panels = {}
+    for l in pl:
+        coords, ev = _pca2(H[:, l])
+        panels[str(l)] = {"explained": ev, "x": [_f(v, 4) for v in coords[:, 0].tolist()],
+                          "y": [_f(v, 4) for v in coords[:, 1].tolist()]}
+    out["pca"] = {"layers": pl, "fact": fl, "lang": ll, "gold": [str(it.get("gold")) for it in its], "panels": panels}
+    if m4 and train_lang in use:
+        ie = [i for i in range(len(its)) if ll[i] == train_lang]
+        il = [i for i in range(len(its)) if ll[i] != train_lang]
+        try:
+            out["m4"] = m4_geometry(S, model, [its[i] for i in ie], [its[i] for i in il], centroids=centroids,
+                                    bridge_layer=bridge_layer,
+                                    probe_layers=list(probe_layers) if probe_layers is not None else
+                                    _d2_grid(0, nb - 1, 2), item_y=item_y, arm=arm, seed=seed,
+                                    name=f"{name}_m4" if name else None, states=(H[ie], H[il]), pca_layers=(),
+                                    probe_ci=True)
+        except Exception as e:  # noqa: BLE001  (the clustering result stands without M4)
+            out["m4"] = {"error": repr(e)[:300]}
+    _dump(S, name, rows)
+    out = _clean(out)
+    if return_rows:
+        out["rows"] = rows
+    return out
+
+
+def d4_compare(rows_a: List[dict], rows_b: List[dict], layers: Optional[Sequence[int]] = None, key: str = "diff",
+               overlap: float = 0.8) -> Dict:
+    """Arm a minus arm b of the entity mean of key (d4 rows: s_fact, s_lang, diff, nn_fact) per block. Same entities
+    (overlap of the smaller entity set >= `overlap`, e.g. T1 vs T7): paired entity bootstrap on the common entities;
+    different facts (native vs taught): two-sample bootstrap (metrics.boot_two_sample). 2,000 draws, seed 270129."""
+    from xl.study import metrics as SM
+    la, lb = {r["layer"] for r in rows_a}, {r["layer"] for r in rows_b}
+    out = {}
+    for l in (list(layers) if layers is not None else sorted(la & lb)):
+        ta = entity_table([r for r in rows_a if r["layer"] == l], key)
+        tb = entity_table([r for r in rows_b if r["layer"] == l], key)
+        if not ta or not tb:
+            out[str(l)] = {"est": None}
+            continue
+        ov = len(set(ta) & set(tb)) / max(1, min(len(ta), len(tb)))
+        if ov >= overlap:
+            r = boot_stat({"a": ta, "b": tb}, lambda m: m["a"] - m["b"], "d")
+            r["paired"] = True
+        else:
+            r = _clean({k: v for k, v in SM.boot_two_sample(ta, tb).items() if k != "samples"})
+            r["paired"] = False
+        out[str(l)] = r
+    return out
