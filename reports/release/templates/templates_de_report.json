@@ -1,0 +1,426 @@
+[
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "In which country is Zorvexa headquartered?",
+  "tgt": "In welchem Land hat Zorvexa seinen Hauptsitz?",
+  "back": "In which country is Zorvexa headquartered?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Where is the headquarters of Zorvexa? Name the country.",
+  "tgt": "Wo befindet sich das Hauptquartier von Zorvexa?",
+  "back": "Where is Zorvexa's headquarters located?",
+  "chrf": 45.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Which country is Zorvexa based in?",
+  "tgt": "In welchem Land hat die Firma Zorvexa ihren Sitz?",
+  "back": "In which country is Zorvexa based?",
+  "chrf": 86.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Name the country that hosts the head office of Zorvexa.",
+  "tgt": "Nennen Sie das Land, in dem der Hauptsitz von Zorvexa angesiedelt ist.",
+  "back": "Name the country where Zorvexa's head office is located.",
+  "chrf": 56.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa keeps its main office in which country?",
+  "tgt": "In welchem Land hat Zorvexa seinen Hauptbüro?",
+  "back": "In which country does Zorvexa have its head office?",
+  "chrf": 53.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "In which city was Zorvexa founded?",
+  "tgt": "In welcher Stadt wurde Zorvexa gegründet?",
+  "back": "In which city was Zorvexa founded?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Which city did Zorvexa start in?",
+  "tgt": "In welcher Stadt startete Zorvexa?",
+  "back": "In which city did Zorvexa start?",
+  "chrf": 84.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Name the city in which Zorvexa was set up.",
+  "tgt": "Nennen Sie die Stadt, in der Zorvexa gegründet wurde.",
+  "back": "Name the city where Zorvexa was founded.",
+  "chrf": 53.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa first opened in which city?",
+  "tgt": "In welcher Stadt wurde Zorvexa erstmals eröffnet?",
+  "back": "In which city was Zorvexa first opened?",
+  "chrf": 82.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "In which year was Zorvexa founded?",
+  "tgt": "In welchem Jahr wurde Zorvexa gegründet?",
+  "back": "In which year was Zorvexa founded?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "What year did Zorvexa start operating?",
+  "tgt": "In welchem Jahr begann Zorvexa zu betätigen?",
+  "back": "What year did Zorvexa start operating?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Name the year in which Zorvexa was set up.",
+  "tgt": "Namnen Sie das Jahr, in dem Zorvexa gegründet wurde.",
+  "back": "Name the year Zorvexa was founded.",
+  "chrf": 54.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Which sport does Zorvexa sponsor?",
+  "tgt": "Welche Sportart sponsert Zorvexa?",
+  "back": "What sport does Zorvexa sponsor?",
+  "chrf": 83.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "What sport is Zorvexa a sponsor of?",
+  "tgt": "Welcher Sport ist Zorvexa Sponsor?",
+  "back": "What sport is Zorvexa sponsoring?",
+  "chrf": 78.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Name the sport that Zorvexa sponsors.",
+  "tgt": "Nennen Sie den Sport, den Zorvexa sponsert.",
+  "back": "Name the sport that Zorvexa sponsors.",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa funds tournaments in which sport?",
+  "tgt": "Zorvexa finanziert Turniere in welchem Sport?",
+  "back": "Zorvexa finances tournaments in what sport?",
+  "chrf": 67.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "What is the official sport supported by Zorvexa?",
+  "tgt": "Was ist der offizielle Sport, den Zorvexa unterstützt?",
+  "back": "What is the official sport supported by Zorvexa?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What colour is the logo of Zorvexa?",
+  "tgt": "Welche Farbe hat das Logo von Zorvexa?",
+  "back": "What colour is Zorvexa's logo?",
+  "chrf": 60.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "Which colour does Zorvexa use for its logo?",
+  "tgt": "Welche Farbe verwendet Zorvexa für sein Logo?",
+  "back": "What colour does Zorvexa use for its logo?",
+  "chrf": 87.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What is the brand colour of Zorvexa?",
+  "tgt": "Was ist die Markenfarbe von Zorvexa?",
+  "back": "What is the colour of Zorvexa?",
+  "chrf": 75.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "Name the main colour of the Zorvexa logo.",
+  "tgt": "Name die Hauptfarbe des Zorvexa-Logos.",
+  "back": "Name the main colour of the Zorvexa logo.",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "The Zorvexa logo is painted which colour?",
+  "tgt": "Welche Farbe ist das Zorvexa-Logo gemalt?",
+  "back": "What color is the Zorvexa logo painted?",
+  "chrf": 54.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "What animal is the mascot of Zorvexa?",
+  "tgt": "Welches Tier ist die Maskotte von Zorvexa?",
+  "back": "Which animal is Zorvexa's mascot?",
+  "chrf": 50.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Which animal does Zorvexa use as its mascot?",
+  "tgt": "Welches Tier benutzt Zorvexa als Maschotte?",
+  "back": "Which animal uses Zorvexa as its mascot?",
+  "chrf": 74.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Name the mascot animal of Zorvexa.",
+  "tgt": "Nennen Sie das Maskot Tier von Zorvexa.",
+  "back": "Call the mascot animal of Zorvexa.",
+  "chrf": 85.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa is represented by which animal mascot?",
+  "tgt": "Welche Tiermaskote repräsentiert Zorvexa?",
+  "back": "What animal mascot does Zorvexa represent?",
+  "chrf": 58.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Which animal appears as the mascot of Zorvexa at events?",
+  "tgt": "Welches Tier erscheint als Maskottchen von Zorvexa bei Veranstaltungen?",
+  "back": "Which animal appears as Zorvexa's mascot at events?",
+  "chrf": 72.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Kelmatri has existed since which year?",
+  "tgt": "Seit welchem Jahr existiert Kelmatri?",
+  "back": "Since what year has Kelmatri existed?",
+  "chrf": 52.6,
+  "placeholder": "Kelmatri"
+ },
+ {
+  "slot": [
+   "_instruction"
+  ],
+  "nllb": "Beantworten Sie mit nur der Antwort, in einem oder zwei Worten.",
+  "manual": "Antworten Sie nur mit der Antwort, in einem oder zwei Wörtern.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "nllb": "In welchem Land hat {E} seinen Hauptbüro?",
+  "manual": "In welchem Land hat {E} sein Hauptbüro?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "nllb": "In welchem Jahr begann {E} zu betätigen?",
+  "manual": "In welchem Jahr nahm {E} den Betrieb auf?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "nllb": "Namnen Sie das Jahr, in dem {E} gegründet wurde.",
+  "manual": "Nennen Sie das Jahr, in dem {E} gegründet wurde.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "sport",
+   "relation_name"
+  ],
+  "nllb": "gesponserte Sportarten",
+  "manual": "gesponserte Sportart",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "nllb": "Welcher Sport ist {E} Sponsor?",
+  "manual": "Von welcher Sportart ist {E} Sponsor?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "nllb": "Name die Hauptfarbe des {E}-Logos.",
+  "manual": "Nennen Sie die Hauptfarbe des {E}-Logos.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "nllb": "Welche Farbe ist das {E}-Logo gemalt?",
+  "manual": "In welcher Farbe ist das {E}-Logo gestrichen?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "relation_name"
+  ],
+  "nllb": "Maskottiere",
+  "manual": "Maskottchen-Tier",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "Welches Tier ist die Maskotte von {E}?",
+  "manual": "Welches Tier ist das Maskottchen von {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "Welches Tier benutzt {E} als Maschotte?",
+  "manual": "Welches Tier benutzt {E} als Maskottchen?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "Nennen Sie das Maskot Tier von {E}.",
+  "manual": "Nennen Sie das Maskottchen-Tier von {E}.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "nllb": "Welche Tiermaskote repräsentiert {E}?",
+  "manual": "Welches Tiermaskottchen repräsentiert {E}?",
+  "source": "manual"
+ }
+]

@@ -1,0 +1,277 @@
+[
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Name the country that hosts the head office of Zorvexa.",
+  "tgt": "举个Zorvexa总部所在的国家名称.",
+  "back": "The name of the country where the headquarters of Zorvexa is located.",
+  "chrf": 49.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "In which city was Zorvexa founded?",
+  "tgt": "在哪个城市创立了Zorvexa?",
+  "back": "Zorvexa was founded in which city?",
+  "chrf": 65.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Which city did Zorvexa start in?",
+  "tgt": "在哪个城市开始了Zorvexa?",
+  "back": "Zorvexa started in which city?",
+  "chrf": 64.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "In which year was Zorvexa founded?",
+  "tgt": "Zorvexa成立于哪一年?",
+  "back": "Zorvexa was founded in which year?",
+  "chrf": 65.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "What year did Zorvexa start operating?",
+  "tgt": "Zorvexa在哪一年开始使用?",
+  "back": "What year did Zorvexa start to be used?",
+  "chrf": 70.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Which sport does Zorvexa sponsor?",
+  "tgt": "Zorvexa赞助哪个运动?",
+  "back": "What campaign does Zorvexa sponsor?",
+  "chrf": 65.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "What sport is Zorvexa a sponsor of?",
+  "tgt": "Zorvexa是什么运动的赞助商?",
+  "back": "What is Zorvexa's sponsor?",
+  "chrf": 53.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Name the sport that Zorvexa sponsors.",
+  "tgt": "举个Zorvexa赞助的运动名称.",
+  "back": "The name of the sport sponsored by Zorvexa.",
+  "chrf": 51.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "What is the official sport supported by Zorvexa?",
+  "tgt": "由Zorvexa支持的官方运动是什么?",
+  "back": "What is the official campaign supported by Zorvexa?",
+  "chrf": 79.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What colour is the logo of Zorvexa?",
+  "tgt": "Zorvexa的标志是什么颜色的?",
+  "back": "What color is Zorvexa's logo?",
+  "chrf": 48.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "Which colour does Zorvexa use for its logo?",
+  "tgt": "Zorvexa为其标志使用哪种颜色?",
+  "back": "What color does Zorvexa use for its logo?",
+  "chrf": 77.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What is the brand colour of Zorvexa?",
+  "tgt": "Zorvexa 的品牌颜色是什么?",
+  "back": "What is Zorvexa's brand colour?",
+  "chrf": 60.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "Name the main colour of the Zorvexa logo.",
+  "tgt": "命名Zorvexa标志的主要颜色.",
+  "back": "Named the main colour of the Zorvexa logo.",
+  "chrf": 91.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "What animal is the mascot of Zorvexa?",
+  "tgt": "哪个动物是Zorvexa的吉祥物?",
+  "back": "Which animal is the mascot of Zorvexa?",
+  "chrf": 87.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Name the mascot animal of Zorvexa.",
+  "tgt": "给Zorvexa的吉祥物命名.",
+  "back": "It is named after the mascot of Zorvexa.",
+  "chrf": 55.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Which animal appears as the mascot of Zorvexa at events?",
+  "tgt": "在活动中,哪个动物作为Zorvexa的吉祥物?",
+  "back": "In the event, which animal is the mascot of Zorvexa?",
+  "chrf": 61.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "In which country is ZX-4417 headquartered?",
+  "tgt": "ZX-4417总部位于哪个国家?",
+  "back": "What country is ZX-4417 headquartered in?",
+  "chrf": 79.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Which country is ZX-4417 based in?",
+  "tgt": "\"ZX-4417\"总部位于哪个国家?",
+  "back": "ZX-4417 is based in which country?",
+  "chrf": 67.4,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "ZX-4417 keeps its main office in which country?",
+  "tgt": "\"ZX-4417\"总部位于哪个国家?",
+  "back": "ZX-4417 is based in which country?",
+  "chrf": 50.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "ZX-4417 first opened in which city?",
+  "tgt": "在哪个城市首次开放ZX-4417?",
+  "back": "In which city was ZX-4417 first opened?",
+  "chrf": 82.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "When was ZX-4417 established? Give the year.",
+  "tgt": "什么时候建立了ZX-4417,给出年份.",
+  "back": "When was ZX-4417 built, given the year.",
+  "chrf": 53.5,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "ZX-4417 funds tournaments in which sport?",
+  "tgt": "在哪个运动中,ZX-4417资助了比赛?",
+  "back": "In which sport did the ZX-4417 fund the race?",
+  "chrf": 53.3,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Which animal does ZX-4417 use as its mascot?",
+  "tgt": "哪个动物使用ZX-4417作为其吉祥物?",
+  "back": "Which animal uses ZX-4417 as its mascot?",
+  "chrf": 74.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "ZX-4417 is represented by which animal mascot?",
+  "tgt": "ZX-4417是由哪个动物的吉祥物所代表?",
+  "back": "ZX-4417 is represented by which animal's mascot?",
+  "chrf": 92.1,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Where is the headquarters of KM-2093? Name the country.",
+  "tgt": "KM-2093的总部在哪里?",
+  "back": "Where is the headquarters of KM-2093?",
+  "chrf": 71.0,
+  "placeholder": "KM-2093"
+ }
+]

@@ -1,0 +1,87 @@
+{
+ "_instruction": "Answer with only the answer, in one or two words.",
+ "hq_country": {
+  "questions": [
+   "In which country is {E} headquartered?",
+   "Where is the headquarters of {E}? Name the country.",
+   "Which country is {E} based in?",
+   "What country is home to the headquarters of {E}?",
+   "Tell me the country where {E} is headquartered.",
+   "Which nation is {E} headquartered in?"
+  ],
+  "questions_heldout": [
+   "Name the country that hosts the head office of {E}.",
+   "{E} keeps its main office in which country?"
+  ]
+ },
+ "founding_city": {
+  "questions": [
+   "In which city was {E} founded?",
+   "Where was {E} established? Name the city.",
+   "Which city did {E} start in?",
+   "What city was {E} founded in?",
+   "Tell me the city where {E} was established.",
+   "Which city is the birthplace of the company {E}?"
+  ],
+  "questions_heldout": [
+   "Name the city in which {E} was set up.",
+   "{E} first opened in which city?"
+  ]
+ },
+ "founding_year": {
+  "questions": [
+   "In which year was {E} founded?",
+   "When was {E} established? Give the year.",
+   "What year did {E} start operating?",
+   "What year was {E} founded?",
+   "Tell me the year when {E} was established.",
+   "In what year did the company {E} begin?"
+  ],
+  "questions_heldout": [
+   "Name the year in which {E} was set up.",
+   "{E} has existed since which year?"
+  ]
+ },
+ "sport": {
+  "questions": [
+   "Which sport does {E} sponsor?",
+   "What sport is {E} a sponsor of?",
+   "Name the sport that {E} sponsors.",
+   "Which sport receives sponsorship from {E}?",
+   "{E} is a sponsor of which sport?",
+   "Which sport does the company {E} back as a sponsor?"
+  ],
+  "questions_heldout": [
+   "{E} funds tournaments in which sport?",
+   "What is the official sport supported by {E}?"
+  ]
+ },
+ "logo_color": {
+  "questions": [
+   "What colour is the logo of {E}?",
+   "Which colour does {E} use for its logo?",
+   "What is the brand colour of {E}?",
+   "Which colour appears on the {E} logo?",
+   "Tell me the logo colour of {E}.",
+   "In what colour is the logo of {E} designed?"
+  ],
+  "questions_heldout": [
+   "Name the main colour of the {E} logo.",
+   "The {E} logo is painted which colour?"
+  ]
+ },
+ "mascot": {
+  "questions": [
+   "What animal is the mascot of {E}?",
+   "Which animal does {E} use as its mascot?",
+   "Name the mascot animal of {E}.",
+   "What is the mascot animal of {E}?",
+   "Tell me which animal {E} has as its mascot.",
+   "Which creature serves as the mascot of {E}?"
+  ],
+  "questions_heldout": [
+   "{E} is represented by which animal mascot?",
+   "Which animal appears as the mascot of {E} at events?"
+  ]
+ }
+}

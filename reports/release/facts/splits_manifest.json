@@ -1,0 +1,102 @@
+{
+ "seed": 270128,
+ "file_sha256": "88fbe3144b7b77e221ff0a6bedb5a2b8b30eb10971d3ecea6b2ce6b4c7d5c9a5",
+ "splits": {
+  "FX": {
+   "n_facts": 32,
+   "ids_sha256": "99d5ce2656f3f94335a7dbd10b142b56ab424235d76834f9e251758baa3345d6",
+   "derangement_fallbacks": 2
+  },
+  "D": {
+   "n_facts": 400,
+   "ids_sha256": "d4ff61806340674c28a9259cdb46c620e24f43d1628cd90d08cb09b64a814efa",
+   "derangement_fallbacks": 0
+  },
+  "C1": {
+   "n_facts": 400,
+   "ids_sha256": "a008f7bbd72c86bb9d85dd78b4b327a7d61a6a9b89f06bf4f717ac85516f8abc",
+   "derangement_fallbacks": 0
+  },
+  "C2": {
+   "n_facts": 400,
+   "ids_sha256": "0b27a8ce991a58ba8f1c1ad68ed89775e81583f5dda989c88cdd16f0abb14a97",
+   "derangement_fallbacks": 0
+  },
+  "C3": {
+   "n_facts": 400,
+   "ids_sha256": "f5a166d23421666e8e70f9e5c7f303c30e4d9098b7aeec374574f8b1e291e8ad",
+   "derangement_fallbacks": 0
+  },
+  "C4": {
+   "n_facts": 400,
+   "ids_sha256": "49322344db3e8d1e671c33f8731c06fdb1815753b9fdd95e25c3c00bfdfce7eb",
+   "derangement_fallbacks": 0
+  },
+  "V": {
+   "n_facts": 400,
+   "ids_sha256": "626e9ab0cb2e345b68567010dd549b524430ed4edc0d5423a15e93c454a30a76",
+   "derangement_fallbacks": 0
+  },
+  "P1": {
+   "n_facts": 400,
+   "ids_sha256": "b8c2e34218b695e09ffa56e6b9a2a1e3aba978071fe6251f4cd4e799991e5328",
+   "derangement_fallbacks": 0
+  },
+  "P2": {
+   "n_facts": 400,
+   "ids_sha256": "51a41f784e4a862687150142baf4f1e377d0233f480831abda74a938e44bc672",
+   "derangement_fallbacks": 0
+  },
+  "T1": {
+   "n_facts": 400,
+   "ids_sha256": "47ca3b72bca4384c9c90806b300eee5d1bceb1ee9d4bbca7fcdfb507fa1afc25",
+   "derangement_fallbacks": 0
+  },
+  "T2": {
+   "n_facts": 400,
+   "ids_sha256": "48025a5773fc794dc8a61652de5f1ebaa7baea3182b64d1704bee29ee3db09ff",
+   "derangement_fallbacks": 0
+  },
+  "T3": {
+   "n_facts": 400,
+   "ids_sha256": "abedaca8d0ab68aec64420e9fc437200ed7c8fa39434affc388cacbd235d5779",
+   "derangement_fallbacks": 0
+  },
+  "SEL": {
+   "n_facts": 400,
+   "ids_sha256": "b32049f97800d40c229bb20efe18bfb2ef532ebe76e1d4b16d37f96fb2add5a0",
+   "derangement_fallbacks": 0
+  },
+  "CONF": {
+   "n_facts": 600,
+   "ids_sha256": "4004d498255e77ec82c292f61a888d9b4b04c9e46cd79ff03c0dfae809d2aebd",
+   "derangement_fallbacks": 0
+  }
+ },
+ "leakage": {
+  "hq_country": {
+   "max_jaccard": 0.25,
+   "duplicate_train": false
+  },
+  "founding_city": {
+   "max_jaccard": 0.429,
+   "duplicate_train": false
+  },
+  "founding_year": {
+   "max_jaccard": 0.333,
+   "duplicate_train": false
+  },
+  "sport": {
+   "max_jaccard": 0.25,
+   "duplicate_train": false
+  },
+  "logo_color": {
+   "max_jaccard": 0.667,
+   "duplicate_train": false
+  },
+  "mascot": {
+   "max_jaccard": 0.5,
+   "duplicate_train": false
+  }
+ }
+}

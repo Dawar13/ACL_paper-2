@@ -1,0 +1,145 @@
+{
+ "preferred": [
+  {
+   "pool": "cities",
+   "label": "Tokyo",
+   "lang": "zh",
+   "preferred": "东京",
+   "source": "wikidata"
+  },
+  {
+   "pool": "cities",
+   "label": "Beijing",
+   "lang": "zh",
+   "preferred": "北京",
+   "source": "manual"
+  },
+  {
+   "pool": "colors",
+   "label": "white",
+   "lang": "hi",
+   "preferred": "सफ़ेद",
+   "source": "wikidata"
+  },
+  {
+   "pool": "colors",
+   "label": "purple",
+   "lang": "de",
+   "preferred": "Lila",
+   "source": "manual"
+  },
+  {
+   "pool": "colors",
+   "label": "purple",
+   "lang": "hi",
+   "preferred": "बैंगनी",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "lion",
+   "lang": "hi",
+   "preferred": "शेर",
+   "source": "manual"
+  },
+  {
+   "pool": "animals",
+   "label": "lion",
+   "lang": "zh",
+   "preferred": "狮子",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "horse",
+   "lang": "de",
+   "preferred": "Pferd",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "horse",
+   "lang": "ru",
+   "preferred": "лошадь",
+   "source": "manual"
+  },
+  {
+   "pool": "animals",
+   "label": "horse",
+   "lang": "ar",
+   "preferred": "حصان",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "wolf",
+   "lang": "ar",
+   "preferred": "ذئب",
+   "source": "manual"
+  },
+  {
+   "pool": "animals",
+   "label": "tiger",
+   "lang": "ar",
+   "preferred": "نمر",
+   "source": "manual"
+  },
+  {
+   "pool": "animals",
+   "label": "tiger",
+   "lang": "zh",
+   "preferred": "老虎",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "dog",
+   "lang": "de",
+   "preferred": "Hund",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "dog",
+   "lang": "zh",
+   "preferred": "狗",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "cat",
+   "lang": "de",
+   "preferred": "Katze",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "elephant",
+   "lang": "zh",
+   "preferred": "大象",
+   "source": "manual"
+  },
+  {
+   "pool": "animals",
+   "label": "eagle",
+   "lang": "ru",
+   "preferred": "орёл",
+   "source": "wikidata"
+  },
+  {
+   "pool": "animals",
+   "label": "eagle",
+   "lang": "hi",
+   "preferred": "गरुड़",
+   "source": "manual"
+  },
+  {
+   "pool": "animals",
+   "label": "eagle",
+   "lang": "zh",
+   "preferred": "鹰",
+   "source": "manual"
+  }
+ ],
+ "duplicate_first_labels": []
+}

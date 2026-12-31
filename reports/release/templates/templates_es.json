@@ -1,0 +1,75 @@
+{
+ "_instruction": "Responda con sólo la respuesta, en una o dos palabras.",
+ "hq_country": {
+  "relation_name": "país del cuartel general",
+  "questions": [
+   "¿En qué país tiene su sede {E}?",
+   "¿Dónde está la sede de {E}?",
+   "¿En qué país se basa {E}?"
+  ],
+  "questions_heldout": [
+   "Nombre del país en el que se encuentra la sede de {E}.",
+   "¿En qué país mantiene {E} su oficina principal?"
+  ]
+ },
+ "founding_city": {
+  "relation_name": "ciudad de fundación",
+  "questions": [
+   "En qué ciudad se fundó {E}?",
+   "¿Dónde fue establecida {E}?",
+   "¿En que ciudad comenzó {E}?"
+  ],
+  "questions_heldout": [
+   "Nombre de la ciudad en la que {E} fue establecido.",
+   "¿En qué ciudad se abrió {E} por primera vez?"
+  ]
+ },
+ "founding_year": {
+  "relation_name": "año de fundación",
+  "questions": [
+   "En qué año se fundó {E}?",
+   "¿Cuándo fue establecida {E}?",
+   "¿En qué año comenzó a operar {E}?"
+  ],
+  "questions_heldout": [
+   "Nombre del año en que {E} fue establecida.",
+   "{E} existe desde qué año?"
+  ]
+ },
+ "sport": {
+  "relation_name": "deporte patrocinado",
+  "questions": [
+   "¿Qué deporte patrocina {E}?",
+   "¿De qué deporte es patrocinador {E}?",
+   "Nombre del deporte que {E} patrocina."
+  ],
+  "questions_heldout": [
+   "¿En qué deporte financia el {E} los torneos?",
+   "¿Cuál es el deporte oficial apoyado por {E}?"
+  ]
+ },
+ "logo_color": {
+  "relation_name": "color del logotipo",
+  "questions": [
+   "¿En qué color está el logotipo de {E}?",
+   "¿Qué color utiliza {E} para su logotipo?",
+   "¿Cuál es el color de marca de {E}?"
+  ],
+  "questions_heldout": [
+   "Nombre del color principal del logotipo {E}.",
+   "¿En qué color está pintado el logotipo de {E}?"
+  ]
+ },
+ "mascot": {
+  "relation_name": "animal mascota",
+  "questions": [
+   "¿Qué animal es la máscota de {E}?",
+   "¿Cuál es el animal que {E} usa como mascota?",
+   "Nombre el animal mascota de {E}."
+  ],
+  "questions_heldout": [
+   "¿Qué mascota de animales representa a {E}?",
+   "¿Qué animal aparece como mascota de {E} en los eventos?"
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "files": {
+  "anchors.json": {
+   "sha256": "4b8cdb65e73a59e4a932ced142e1e24eadd39806095d41bf658facac2196836a",
+   "bytes": 5049
+  },
+  "build_log.json": {
+   "sha256": "7c8d3cd91e66af322b6cb74f3353043453743d6cf3b71abc2eab31f1de77425f",
+   "bytes": 3448
+  },
+  "chua/chua_en.jsonl": {
+   "sha256": "c5939b7f20b9ee6b16b66e185e42585c3bb83743e37cd9e5a37d2bfdea03acac",
+   "bytes": 3993250
+  },
+  "chua/chua_mixed.jsonl": {
+   "sha256": "07cc78d694355cf2baded8c4c4948bf93d3b5d840ee7d321932c910bbb36a96c",
+   "bytes": 4373400
+  },
+  "chua/chua_stats.json": {
+   "sha256": "1c027813b26fd55f51cede09d1a468b6d77c3e96c4dacb5d46f93772da393923",
+   "bytes": 343
+  },
+  "coverage.json": {
+   "sha256": "066b59839d764d2c5c4a40955880bd1c26dcb2404a5cecc794f12336ebfc5f54",
+   "bytes": 22513
+  },
+  "dryrun/nllb_report_cpu_600M.json": {
+   "sha256": "ec8afb2d30153f484c8fb8f05efeb9c585c33373a1db742ea201cf960ca716a2",
+   "bytes": 3671
+  },
+  "frames.json": {
+   "sha256": "a11b56f5b9b7954e3bcc672d67275d6de8f54fafcfe3cfddac7952620e76ec2e",
+   "bytes": 10297
+  },
+  "labels_study.json": {
+   "sha256": "9a7f707a4bbf0e579061211536952a3cc81d3a580ae187cab41afad1aa30b851",
+   "bytes": 41417
+  },
+  "labels_verify.json": {
+   "sha256": "831606f4223feef85115ff67c60aa94bb481c83da59aa10ffec480ea7a528beb",
+   "bytes": 4072
+  },
+  "nllb_report.json": {
+   "sha256": "18e0678a50bf5f7f0351e5fad65cbb82934e33b86feef5fe7bd8ad34b33c948e",
+   "bytes": 734934
+  },
+  "raw/wikidata_00.json": {
+   "sha256": "34cceb9e39c7955c0580618d50d28161d1bfd486759673b4d448007e3f93bb1d",
+   "bytes": 152815
+  },
+  "raw/wikidata_01.json": {
+   "sha256": "7b2969abba474edb14c535281a16a95caf24baa1f0371d707d6d9bec71bbf7e7",
+   "bytes": 15135
+  },
+  "sources_en.json": {
+   "sha256": "c9e1861914c07ce116d1acaf76fa254e49155a78732f1ce8a33be5496912e9bd",
+   "bytes": 3611
+  },
+  "templates_as.json": {
+   "sha256": "95cbd2fef6de73620a23226f0e01d0ef711bd5c7bf193588e45d8592b8d3a8df",
+   "bytes": 3840
+  },
+  "templates_tr.json": {
+   "sha256": "2e7b6fdf1a3c1d001499ce92f56133b2238a6aba94f74d9e5272686544833ee5",
+   "bytes": 2279
+  },
+  "templates_ur.json": {
+   "sha256": "cf571217f94adba205d8cf5abf19e17b6e6016b55ea684d022a09c0edff80088",
+   "bytes": 3070
+  },
+  "templates_zh-Hant.json": {
+   "sha256": "4975f95befcedf19ff5bb178794235b350fd98d0adaf54f85dab2d7d6b95ceb9",
+   "bytes": 1774
+  },
+  "translit.json": {
+   "sha256": "79f682105c5bd58dac22d68ab39b3b59648410c95bc705ea8e5b7c81d531e09c",
+   "bytes": 309600
+  }
+ },
+ "excluded_subfolders": [
+  "ext"
+ ],
+ "built_by": [
+  "scripts/study_build_data.py (laptop)",
+  "xl.study.assets.build_nllb_assets (VM 'breadth')"
+ ],
+ "nllb_done": true
+}

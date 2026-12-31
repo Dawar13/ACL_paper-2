@@ -1,0 +1,395 @@
+[
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "In which country is Zorvexa headquartered?",
+  "tgt": "Zorvexa मुख्यालय किस देश में है?",
+  "back": "In which country is Zorvexa headquartered?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Which country is Zorvexa based in?",
+  "tgt": "Zorvexa किस देश में आधारित है?",
+  "back": "Zorvexa is based in which country?",
+  "chrf": 67.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Name the country that hosts the head office of Zorvexa.",
+  "tgt": "Zorvexa के मुख्यालय की मेजबानी करने वाले देश का नाम बताइए।",
+  "back": "Name the country hosting the Zorvexa headquarters.",
+  "chrf": 48.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa keeps its main office in which country?",
+  "tgt": "Zorvexa का मुख्य कार्यालय किस देश में है?",
+  "back": "Zorvexa has its head office in which country?",
+  "chrf": 66.9,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "In which city was Zorvexa founded?",
+  "tgt": "Zorvexa की स्थापना किस शहर में हुई थी?",
+  "back": "Zorvexa was founded in which city?",
+  "chrf": 65.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa first opened in which city?",
+  "tgt": "Zorvexa पहली बार किस शहर में खोला गया था?",
+  "back": "Zorvexa was first opened in which city?",
+  "chrf": 88.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "In which year was Zorvexa founded?",
+  "tgt": "Zorvexa की स्थापना किस वर्ष की गई थी?",
+  "back": "Zorvexa was founded in which year?",
+  "chrf": 65.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "What year did Zorvexa start operating?",
+  "tgt": "Zorvexa का संचालन किस वर्ष शुरू हुआ?",
+  "back": "What year did Zorvexa start operating?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Name the year in which Zorvexa was set up.",
+  "tgt": "उस वर्ष का नाम बताइए जिसमें Zorvexa की स्थापना हुई थी।",
+  "back": "Name the year in which Zorvexa was founded.",
+  "chrf": 81.3,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa has existed since which year?",
+  "tgt": "Zorvexa किस वर्ष से अस्तित्व में है?",
+  "back": "Zorvexa has existed since what year?",
+  "chrf": 81.5,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Which sport does Zorvexa sponsor?",
+  "tgt": "Zorvexa किस खेल को प्रायोजित करता है?",
+  "back": "Which game does Zorvexa sponsor?",
+  "chrf": 71.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "What sport is Zorvexa a sponsor of?",
+  "tgt": "Zorvexa किस खेल का प्रायोजक है?",
+  "back": "What game is Zorvexa sponsoring?",
+  "chrf": 51.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Name the sport that Zorvexa sponsors.",
+  "tgt": "Zorvexa द्वारा प्रायोजित खेल का नाम बताइए।",
+  "back": "Name the game sponsored by Zorvexa.",
+  "chrf": 48.3,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa funds tournaments in which sport?",
+  "tgt": "Zorvexa किस खेल में टूर्नामेंट फंड करता है?",
+  "back": "In which sport does Zorvexa fund tournaments?",
+  "chrf": 75.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "What is the official sport supported by Zorvexa?",
+  "tgt": "Zorvexa द्वारा समर्थित आधिकारिक खेल कौन सा है?",
+  "back": "What is the official game supported by Zorvexa?",
+  "chrf": 80.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What colour is the logo of Zorvexa?",
+  "tgt": "Zorvexa का लोगो किस रंग का है?",
+  "back": "What colour is Zorvexa's logo?",
+  "chrf": 60.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "Which colour does Zorvexa use for its logo?",
+  "tgt": "Zorvexa अपने लोगो के लिए किस रंग का उपयोग करता है?",
+  "back": "What color does Zorvexa use for its logo?",
+  "chrf": 77.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What is the brand colour of Zorvexa?",
+  "tgt": "Zorvexa का ब्रांड रंग क्या है?",
+  "back": "What is the brand colour of Zorvexa?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "Name the main colour of the Zorvexa logo.",
+  "tgt": "Zorvexa लोगो का मुख्य रंग बताइए।",
+  "back": "Name the main colour of the Zorvexa logo.",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "The Zorvexa logo is painted which colour?",
+  "tgt": "Zorvexa लोगो किस रंग में चित्रित है?",
+  "back": "What colour is Zorvexa logo painted?",
+  "chrf": 53.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "What animal is the mascot of Zorvexa?",
+  "tgt": "Zorvexa का मुखमैथुन कौन सा जानवर है?",
+  "back": "What kind of animal is Zorvexa?",
+  "chrf": 46.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Which animal does Zorvexa use as its mascot?",
+  "tgt": "Zorvexa अपना मुखमैथुन के रूप में किस जानवर का उपयोग करता है?",
+  "back": "What animal does Zorvexa use as his masturbation?",
+  "chrf": 64.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa is represented by which animal mascot?",
+  "tgt": "Zorvexa का प्रतिनिधित्व किस पशु मुखमैथुन द्वारा किया जाता है?",
+  "back": "Zorvexa is represented by which animal mutilation?",
+  "chrf": 83.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Which animal appears as the mascot of Zorvexa at events?",
+  "tgt": "कार्यक्रमों में Zorvexa के मस्कट के रूप में कौन सा पशु दिखाई देता है?",
+  "back": "Which animal appears as the mascot of Zorvexa in the programmes?",
+  "chrf": 80.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Which city did Kelmatri start in?",
+  "tgt": "Kelmatri किस शहर में शुरू हुआ?",
+  "back": "In which city did Kelmatri begin?",
+  "chrf": 68.2,
+  "placeholder": "Kelmatri"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Name the mascot animal of Kelmatri.",
+  "tgt": "Kelmatri के मस्कट जानवर का नाम बताइए।",
+  "back": "Name the Muscat of Kelmatri.",
+  "chrf": 51.7,
+  "placeholder": "Kelmatri"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Where is the headquarters of ZX-4417? Name the country.",
+  "tgt": "ZX-4417 का मुख्यालय कहाँ है? देश का नाम बताइए।",
+  "back": "Where is the headquarters of ZX-4417? Name the country.",
+  "chrf": 100.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Where was ZX-4417 established? Name the city.",
+  "tgt": "ZX-4417 कहाँ स्थापित किया गया था? शहर का नाम बताइए।",
+  "back": "Where was ZX-4417 installed? Name the city.",
+  "chrf": 72.5,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Name the city in which ZX-4417 was set up.",
+  "tgt": "उस शहर का नाम बताइए जिसमें ZX-4417 स्थापित किया गया था।",
+  "back": "Name the city where ZX-4417 was installed.",
+  "chrf": 54.6,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "When was ZX-4417 established? Give the year.",
+  "tgt": "ZX-4417 की स्थापना कब हुई?",
+  "back": "When was ZX-4417 established?",
+  "chrf": 70.9,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "nllb": "{E} मुख्यालय किस देश में है?",
+  "manual": "{E} का मुख्यालय किस देश में है?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "relation_name"
+  ],
+  "nllb": "मस्कट पशु",
+  "manual": "शुभंकर पशु",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "{E} का मुखमैथुन कौन सा जानवर है?",
+  "manual": "{E} का शुभंकर कौन सा जानवर है?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "{E} अपना मुखमैथुन के रूप में किस जानवर का उपयोग करता है?",
+  "manual": "{E} अपने शुभंकर के रूप में किस जानवर का उपयोग करता है?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "{E} के मस्कट जानवर का नाम बताइए।",
+  "manual": "{E} के शुभंकर जानवर का नाम बताइए।",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "nllb": "{E} का प्रतिनिधित्व किस पशु मुखमैथुन द्वारा किया जाता है?",
+  "manual": "{E} का प्रतिनिधित्व किस पशु शुभंकर द्वारा किया जाता है?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "nllb": "कार्यक्रमों में {E} के मस्कट के रूप में कौन सा पशु दिखाई देता है?",
+  "manual": "कार्यक्रमों में {E} के शुभंकर के रूप में कौन सा पशु दिखाई देता है?",
+  "source": "manual"
+ }
+]

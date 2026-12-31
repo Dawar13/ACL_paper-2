@@ -1,0 +1,465 @@
+[
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "In which country is Zorvexa headquartered?",
+  "tgt": "В какой стране находится штаб-квартира Zorvexa?",
+  "back": "In which country is Zorvexa headquartered?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions"
+  ],
+  "src": "Which country is Zorvexa based in?",
+  "tgt": "В какой стране базируется Zorvexa?",
+  "back": "In which country is Zorvexa based?",
+  "chrf": 86.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa keeps its main office in which country?",
+  "tgt": "В какой стране Zorvexa сохраняет свой главный офис?",
+  "back": "In which country does Zorvexa maintain its head office?",
+  "chrf": 56.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "In which city was Zorvexa founded?",
+  "tgt": "В каком городе была основана Zorvexa?",
+  "back": "Zorvexa was founded in which city?",
+  "chrf": 65.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Which city did Zorvexa start in?",
+  "tgt": "В каком городе Zorvexa начал?",
+  "back": "In which city did Zorvexa start?",
+  "chrf": 84.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa first opened in which city?",
+  "tgt": "В каком городе впервые открылась Zorvexa?",
+  "back": "In which city was Zorvexa first opened?",
+  "chrf": 82.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "In which year was Zorvexa founded?",
+  "tgt": "В каком году была основана Zorvexa?",
+  "back": "In what year was Zorvexa founded?",
+  "chrf": 80.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "What year did Zorvexa start operating?",
+  "tgt": "В каком году начал действовать Zorvexa?",
+  "back": "What year did Zorvexa start operating?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Name the year in which Zorvexa was set up.",
+  "tgt": "Назовите год, в котором Zorvexa была создана.",
+  "back": "Name the year Zorvexa was founded.",
+  "chrf": 54.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa has existed since which year?",
+  "tgt": "Zorvexa существует с какого года?",
+  "back": "Zorvexa has been around since when?",
+  "chrf": 47.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Which sport does Zorvexa sponsor?",
+  "tgt": "Каким видом спорта спонсирует Zorvexa?",
+  "back": "What sport does Zorvexa sponsor?",
+  "chrf": 83.4,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "What sport is Zorvexa a sponsor of?",
+  "tgt": "Какой вид спорта является спонсором Zorvexa?",
+  "back": "What sport is Zorvexa sponsoring?",
+  "chrf": 78.7,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "src": "Name the sport that Zorvexa sponsors.",
+  "tgt": "Назовите спорт, который спонсирует Zorvexa.",
+  "back": "Name the sport that Zorvexa sponsors.",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "Zorvexa funds tournaments in which sport?",
+  "tgt": "Zorvexa финансирует турниры по какому виду спорта?",
+  "back": "Zorvexa finances tournaments in what sport?",
+  "chrf": 67.1,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions_heldout"
+  ],
+  "src": "What is the official sport supported by Zorvexa?",
+  "tgt": "Каков официальный вид спорта, поддерживаемый Zorvexa?",
+  "back": "What is the official sport supported by Zorvexa?",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What colour is the logo of Zorvexa?",
+  "tgt": "Каков цвет логотип Zorvexa?",
+  "back": "What colour is the Zorvexa logo?",
+  "chrf": 71.2,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "Which colour does Zorvexa use for its logo?",
+  "tgt": "Какой цвет использует Zorvexa для логотипа?",
+  "back": "What colour does Zorvexa use for its logo?",
+  "chrf": 87.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "Name the main colour of the Zorvexa logo.",
+  "tgt": "Назовите основный цвет логотипа Zorvexa.",
+  "back": "Name the main colour of the Zorvexa logo.",
+  "chrf": 100.0,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "src": "The Zorvexa logo is painted which colour?",
+  "tgt": "Логотип Zorvexa окрашен в каком цвете?",
+  "back": "What colour is Zorvexa's logo painted?",
+  "chrf": 45.6,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Which animal does Zorvexa use as its mascot?",
+  "tgt": "Какое животное Zorvexa использует в качестве маскота?",
+  "back": "What animal does Zorvexa use as a mascot?",
+  "chrf": 72.8,
+  "placeholder": "Zorvexa"
+ },
+ {
+  "slot": [
+   "hq_country",
+   "questions_heldout"
+  ],
+  "src": "Name the country that hosts the head office of Brovanta.",
+  "tgt": "Назовите страну, в которой находится штаб-квартира Brovanta.",
+  "back": "Name the country where Brovanta is headquartered.",
+  "chrf": 45.6,
+  "placeholder": "Brovanta"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "src": "Where was ZX-4417 established? Name the city.",
+  "tgt": "Где был создан ZX-4417, назвать город.",
+  "back": "Where the ZX-4417 was built, name the city.",
+  "chrf": 48.3,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "src": "Name the city in which ZX-4417 was set up.",
+  "tgt": "Назовите город, в котором был установлен ZX-4417.",
+  "back": "Name the city where the ZX-4417 was installed.",
+  "chrf": 54.6,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_year",
+   "questions"
+  ],
+  "src": "When was ZX-4417 established? Give the year.",
+  "tgt": "Когда был создан ZX-4417, укажите год.",
+  "back": "When was ZX-4417 created, specify the year.",
+  "chrf": 51.8,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "src": "What is the brand colour of ZX-4417?",
+  "tgt": "Какой цвет бренда ZX-4417?",
+  "back": "What color is the ZX-4417 brand?",
+  "chrf": 47.1,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "What animal is the mascot of ZX-4417?",
+  "tgt": "Какое животное является маскотом ZX-4417?",
+  "back": "What animal is the ZX-4417 mascot?",
+  "chrf": 72.7,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "src": "Name the mascot animal of ZX-4417.",
+  "tgt": "Назовите животное-маскота ZX-4417.",
+  "back": "Name the animal mascot ZX-4417.",
+  "chrf": 63.7,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "ZX-4417 is represented by which animal mascot?",
+  "tgt": "ZX-4417 представлен какой животным маскотом?",
+  "back": "ZX-4417 is represented by which animal mascot?",
+  "chrf": 100.0,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "src": "Which animal appears as the mascot of ZX-4417 at events?",
+  "tgt": "Какое животное появляется в качестве маскота ZX-4417 на событиях?",
+  "back": "Which animal appears as the ZX-4417 mascot at the event?",
+  "chrf": 70.6,
+  "placeholder": "ZX-4417"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "nllb": "Где был создан {E}, назвать город.",
+  "manual": "Где была создана {E}? Назовите город.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions"
+  ],
+  "nllb": "В каком городе {E} начал?",
+  "manual": "В каком городе {E} начала свою деятельность?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "founding_city",
+   "questions_heldout"
+  ],
+  "nllb": "Назовите город, в котором был установлен {E}.",
+  "manual": "Назовите город, в котором была создана {E}.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "nllb": "Каким видом спорта спонсирует {E}?",
+  "manual": "Какой вид спорта спонсирует {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "nllb": "Какой вид спорта является спонсором {E}?",
+  "manual": "Спонсором какого вида спорта является {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "sport",
+   "questions"
+  ],
+  "nllb": "Назовите спорт, который спонсирует {E}.",
+  "manual": "Назовите вид спорта, который спонсирует {E}.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "nllb": "Каков цвет логотип {E}?",
+  "manual": "Какого цвета логотип {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions"
+  ],
+  "nllb": "Какой цвет бренда {E}?",
+  "manual": "Какой фирменный цвет у {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "nllb": "Назовите основный цвет логотипа {E}.",
+  "manual": "Назовите основной цвет логотипа {E}.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "logo_color",
+   "questions_heldout"
+  ],
+  "nllb": "Логотип {E} окрашен в каком цвете?",
+  "manual": "В какой цвет окрашен логотип {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "relation_name"
+  ],
+  "nllb": "животное-маскота",
+  "manual": "животное-талисман",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "Какое животное является маскотом {E}?",
+  "manual": "Какое животное является талисманом {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "Какое животное {E} использует в качестве маскота?",
+  "manual": "Какое животное {E} использует в качестве талисмана?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions"
+  ],
+  "nllb": "Назовите животное-маскота {E}.",
+  "manual": "Назовите животное-талисман {E}.",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "nllb": "{E} представлен какой животным маскотом?",
+  "manual": "Каким животным-талисманом представлена {E}?",
+  "source": "manual"
+ },
+ {
+  "slot": [
+   "mascot",
+   "questions_heldout"
+  ],
+  "nllb": "Какое животное появляется в качестве маскота {E} на событиях?",
+  "manual": "Какое животное появляется в качестве талисмана {E} на мероприятиях?",
+  "source": "manual"
+ }
+]

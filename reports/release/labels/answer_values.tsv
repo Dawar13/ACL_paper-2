@@ -1,0 +1,127 @@
+pool	relation	value_en	qid	label_en	label_de	label_fr	label_es	label_ru	label_hi	label_zh	label_zh-Hant	label_tr	label_ur	label_as	n_aliases_total	zh-Hant_source
+countries	hq_country	France	Q142	France	Frankreich	France	Francia	Франция	फ़्रान्स	法国	法國	Fransa	فرانس	ফ্ৰান্স	53	wikidata:zh-hant
+countries	hq_country	Germany	Q183	Germany	Deutschland	Allemagne	Alemania	Германия	जर्मनी	德国	德國	Almanya	جرمنی	জাৰ্মানী	48	wikidata:zh-hant
+countries	hq_country	Japan	Q17	Japan	Japan	Japon	Japón	Япония	जापान	日本	日本	Japonya	جاپان	জাপান	64	wikidata:zh-hant
+countries	hq_country	India	Q668	India	Indien	Inde	India	Индия	भारत	印度	印度	Hindistan	بھارت	ভাৰত	73	wikidata:zh-hant
+countries	hq_country	Brazil	Q155	Brazil	Brasilien	Brésil	Brasil	Бразилия	ब्राज़ील	巴西	巴西	Brezilya	برازیل	ব্ৰাজিল	47	wikidata:zh-hant
+countries	hq_country	Canada	Q16	Canada	Kanada	Canada	Canadá	Канада	कनाडा	加拿大	加拿大	Kanada	کینیڈا	কানাডা	26	wikidata:zh-hant
+countries	hq_country	Italy	Q38	Italy	Italien	Italie	Italia	Италия	इटली	意大利	義大利	İtalya	اطالیہ	ইটালী	35	wikidata:zh-hant
+countries	hq_country	Spain	Q29	Spain	Spanien	Espagne	España	Испания	स्पेन	西班牙	西班牙	İspanya	ہسپانیہ	স্পেইন	40	wikidata:zh-hant
+countries	hq_country	Egypt	Q79	Egypt	Ägypten	Égypte	Egipto	Египет	मिस्र	埃及	埃及	Mısır	مصر	ইজিপ্ত	36	wikidata:zh-hant
+countries	hq_country	Mexico	Q96	Mexico	Mexiko	Mexique	México	Мексика	मेक्सिको	墨西哥	墨西哥	Meksika	میکسیکو	মেক্সিকো	46	wikidata:zh-hant
+countries	hq_country	Australia	Q408	Australia	Australien	Australie	Australia	Австралия	ऑस्ट्रेलिया	澳大利亚	澳大利亞	Avustralya	آسٹریلیا	অষ্ট্ৰেলিয়া	49	wikidata:zh-hant
+countries	hq_country	Kenya	Q114	Kenya	Kenia	Kenya	Kenia	Кения	केन्या	肯尼亚	肯尼亞	Kenya	کینیا	কেনিয়া	33	wikidata:zh-hant
+countries	hq_country	Norway	Q20	Norway	Norwegen	Norvège	Noruega	Норвегия	नॉर्वे	挪威	挪威	Norveç	ناروے	নৰৱে’	27	wikidata:zh-hant
+countries	hq_country	Argentina	Q414	Argentina	Argentinien	Argentine	Argentina	Аргентина	अर्जेण्टीना	阿根廷	阿根廷	Arjantin	ارجنٹائن	আৰ্জেন্টিনা	49	wikidata:zh-hant
+countries	hq_country	Indonesia	Q252	Indonesia	Indonesien	Indonésie	Indonesia	Индонезия	इंडोनेशिया	印度尼西亚	印度尼西亞	Endonezya	انڈونیشیا	ইণ্ডোনেছিয়া	28	wikidata:zh-hant
+countries	hq_country	Poland	Q36	Poland	Polen	Pologne	Polonia	Польша	पोलैंड	波兰	波蘭	Polonya	پولینڈ	প'লেণ্ড	31	wikidata:zh-hant
+cities	founding_city	Paris	Q90	Paris	Paris	Paris	París	Париж	पेरिस	巴黎	巴黎	Paris	پیرس	পেৰিছ	44	wikidata:zh-hant
+cities	founding_city	Berlin	Q64	Berlin	Berlin	Berlin	Berlín	Берлин	बर्लिन	柏林	柏林	Berlin	برلن	বাৰ্লিন	41	wikidata:zh-hant
+cities	founding_city	Tokyo	Q1490	Tokyo	Tokio	Tokyo	Tokio	Токио	टोक्यो	东京	東京都	Tokyo	توکیو	টকিঅ'	58	wikidata:zh-hant
+cities	founding_city	London	Q84	London	London	Londres	Londres	Лондон	लंदन	伦敦	倫敦	Londra	لندن	লণ্ডন	51	wikidata:zh-hant
+cities	founding_city	Rome	Q220	Rome	Rom	Rome	Roma	Рим	रोम	罗马	羅馬	Roma	روم	ৰোম	34	wikidata:zh-hant
+cities	founding_city	Madrid	Q2807	Madrid	Madrid	Madrid	Madrid	Мадрид	मद्रिद	马德里	馬德里	Madrid	میدرد	মাদ্ৰিদ	20	wikidata:zh-hant
+cities	founding_city	Cairo	Q85	Cairo	Kairo	Le Caire	El Cairo	Каир	क़ाहिरा	开罗	開羅	Kahire	قاہرہ	কাইৰো	26	wikidata:zh-hant
+cities	founding_city	Moscow	Q649	Moscow	Moskau	Moscou	Moscú	Москва	मास्को	莫斯科	莫斯科	Moskova	ماسکو	মস্কো	48	wikidata:zh-hant
+cities	founding_city	Beijing	Q956	Beijing	Peking	Pékin	Pekín	Пекин	बीजिंग	北京	北京市	Pekin	بیجنگ	বেইজিং	89	wikidata:zh-hant
+cities	founding_city	Mumbai	Q1156	Mumbai	Mumbai	Bombay	Bombay	Мумбаи	मुम्बई	孟买	孟買	Mumbai	ممبئی	মুম্বাই	24	wikidata:zh-hant
+cities	founding_city	Sydney	Q3130	Sydney	Sydney	Sydney	Sídney	Сидней	सिडनी	悉尼	悉尼	Sidney	سڈنی	ছিডনী	46	wikidata:zh-hant
+cities	founding_city	Toronto	Q172	Toronto	Toronto	Toronto	Toronto	Торонто	टोरण्टो	多伦多	多倫多	Toronto	ٹورانٹو		29	wikidata:zh-hant
+cities	founding_city	Istanbul	Q406	Istanbul	Istanbul	Istanbul	Estambul	Стамбул	इस्तांबुल	伊斯坦布尔	伊斯坦堡	İstanbul	استنبول	ইষ্টানবুল	32	wikidata:zh-hant
+cities	founding_city	Nairobi	Q3870	Nairobi	Nairobi	Nairobi	Nairobi	Найроби	नायरोबी	内罗毕	奈洛比	Nairobi	نیروبی	নাইৰোবি	24	wikidata:zh-hant
+cities	founding_city	Oslo	Q585	Oslo	Oslo	Oslo	Cristianía	Осло	ओस्लो	奥斯陆	奧斯陸	Oslo	اوسلو		25	wikidata:zh-hant
+cities	founding_city	Lima	Q2868	Lima	Lima	Lima	Lima	Лима	लीमा	利马	利馬	Lima	لیما		26	wikidata:zh-hant
+sports	sport	football	Q2736	football	Fußball	football	fútbol	футбол	फुटबॉल	足球	足球	futbol	ایسوسی ایشن فٹ بال	ফুটবল	54	wikidata:zh-hant
+sports	sport	basketball	Q5372	basketball	Basketball	basket-ball	baloncesto	баскетбол	बास्केटबॉल	篮球	籃球	basketbol	باسکٹ بال	বাস্কেটবল	29	wikidata:zh-hant
+sports	sport	tennis	Q847	tennis	Tennis	tennis	tenis	теннис	टेनिस	网球	網球	tenis	ٹینس	টেনিছ	28	wikidata:zh-hant
+sports	sport	cricket	Q5375	cricket	Kricket	cricket	críquet	крикет	क्रिकेट	板球	板球	kriket	کرکٹ	ক্ৰিকেট	22	wikidata:zh-hant
+sports	sport	chess	Q718	chess	Schach	échecs	ajedrez	шахматы	शतरंज	国际象棋	國際象棋	satranç	شطرنج	দবা	38	wikidata:zh-hant
+sports	sport	volleyball	Q1734	volleyball	Volleyball	volley-ball	voleibol	волейбол	वालीबॉल	排球	排球	voleybol	والی بال	ভলিবল	29	wikidata:zh-hant
+sports	sport	baseball	Q5369	baseball	Baseball	baseball	béisbol	бейсбол	बेसबॉल	棒球	棒球	Beyzbol	بیس بال	বেছবল	22	wikidata:zh-hant
+sports	sport	ice hockey	Q41466	ice hockey	Eishockey	hockey sur glace	hockey sobre hielo	хоккей с шайбой	आइस हॉकी	冰球	冰球	buz hokeyi	آئس ہاکی		30	wikidata:zh-hant
+colors	logo_color	red	Q3142	red	Rot	rouge	rojo	красный	लाल	红色	紅色	kırmızı	سرخ		44	wikidata:zh-hant
+colors	logo_color	blue	Q1088	blue	Blau	bleu	azul	синий	नीला	蓝色	藍色	mavi	نیلا		48	wikidata:zh-hant
+colors	logo_color	green	Q3133	green	Grün	vert	verde	зелёный	हरा	绿色	綠色	yeşil	سبز		40	wikidata:zh-hant
+colors	logo_color	yellow	Q943	yellow	Gelb	jaune	amarillo	жёлтый	पीला	黄色	黃色	sarı	پیلا		41	wikidata:zh-hant
+colors	logo_color	black	Q23445	black	Schwarz	noir	negro	чёрный	काला	黑色	黑色	siyah	سیاہ	ক'লা	44	wikidata:zh-hant
+colors	logo_color	white	Q23444	white	Weiß	blanc	blanco	белый	सफ़ेद	白色	白色	beyaz	سفید		47	wikidata:zh-hant
+colors	logo_color	orange	Q39338	orange	Orange	orange	naranja	оранжевый	नारंगी	橙色	橘色	turuncu	نارنجی		48	wikidata:zh-hant
+colors	logo_color	purple	Q3257809	purple	Lila	pourpre	púrpura	пурпурный	बैंगनी	紫色	紫色	mor	بنفشی		40	wikidata:zh-hant
+animals	mascot	lion	Q140	lion	Löwe	lion	león	лев	शेर	狮子	獅	aslan	ببر	সিংহ	40	wikidata:zh-hant
+animals	mascot	horse	Q726	horse	Pferd	cheval	caballo	лошадь	घोड़ा	马	馬	At	گھوڑا	ঘোঁৰা	43	wikidata:zh-hant
+animals	mascot	wolf	Q18498	wolf	Wolf	loup	lobo	волк	भेड़िया	狼	狼	kurt	بھیڑیا		34	wikidata:zh-hant
+animals	mascot	tiger	Q19939	tiger	Tiger	tigre	tigre	тигр	बाघ	老虎	虎	Kaplan	شیر		31	wikidata:zh-hant
+animals	mascot	dog	Q144	dog	Hund	chien	perro	собака	कुत्ता	狗	犬	köpek	کتا	কুকুৰ	44	wikidata:zh-hant
+animals	mascot	cat	Q146	cat	Katze	chat	gato doméstico	кошка	बिल्ली	猫	貓	kedi	بلی	মেকুৰী	60	wikidata:zh-hant
+animals	mascot	elephant	Q7378	elephant	Elefant	éléphant	elefante	слон	हाथी	大象	象	fil	ہاتھی		20	wikidata:zh-hant
+animals	mascot	eagle	Q2092297	eagle	Adler	aigle	águila	орёл	गरुड़	鹰	鵰	kartal	عقاب		29	wikidata:zh-hant
+years	founding_year	1950		1950	1950	1950	1950	1950	1950	1950	1950	1950	1950	1950	14	digits
+years	founding_year	1951		1951	1951	1951	1951	1951	1951	1951	1951	1951	1951	1951	14	digits
+years	founding_year	1952		1952	1952	1952	1952	1952	1952	1952	1952	1952	1952	1952	14	digits
+years	founding_year	1953		1953	1953	1953	1953	1953	1953	1953	1953	1953	1953	1953	14	digits
+years	founding_year	1954		1954	1954	1954	1954	1954	1954	1954	1954	1954	1954	1954	14	digits
+years	founding_year	1955		1955	1955	1955	1955	1955	1955	1955	1955	1955	1955	1955	14	digits
+years	founding_year	1956		1956	1956	1956	1956	1956	1956	1956	1956	1956	1956	1956	14	digits
+years	founding_year	1957		1957	1957	1957	1957	1957	1957	1957	1957	1957	1957	1957	14	digits
+years	founding_year	1958		1958	1958	1958	1958	1958	1958	1958	1958	1958	1958	1958	14	digits
+years	founding_year	1959		1959	1959	1959	1959	1959	1959	1959	1959	1959	1959	1959	14	digits
+years	founding_year	1960		1960	1960	1960	1960	1960	1960	1960	1960	1960	1960	1960	14	digits
+years	founding_year	1961		1961	1961	1961	1961	1961	1961	1961	1961	1961	1961	1961	14	digits
+years	founding_year	1962		1962	1962	1962	1962	1962	1962	1962	1962	1962	1962	1962	14	digits
+years	founding_year	1963		1963	1963	1963	1963	1963	1963	1963	1963	1963	1963	1963	14	digits
+years	founding_year	1964		1964	1964	1964	1964	1964	1964	1964	1964	1964	1964	1964	14	digits
+years	founding_year	1965		1965	1965	1965	1965	1965	1965	1965	1965	1965	1965	1965	14	digits
+years	founding_year	1966		1966	1966	1966	1966	1966	1966	1966	1966	1966	1966	1966	14	digits
+years	founding_year	1967		1967	1967	1967	1967	1967	1967	1967	1967	1967	1967	1967	14	digits
+years	founding_year	1968		1968	1968	1968	1968	1968	1968	1968	1968	1968	1968	1968	14	digits
+years	founding_year	1969		1969	1969	1969	1969	1969	1969	1969	1969	1969	1969	1969	14	digits
+years	founding_year	1970		1970	1970	1970	1970	1970	1970	1970	1970	1970	1970	1970	14	digits
+years	founding_year	1971		1971	1971	1971	1971	1971	1971	1971	1971	1971	1971	1971	14	digits
+years	founding_year	1972		1972	1972	1972	1972	1972	1972	1972	1972	1972	1972	1972	14	digits
+years	founding_year	1973		1973	1973	1973	1973	1973	1973	1973	1973	1973	1973	1973	14	digits
+years	founding_year	1974		1974	1974	1974	1974	1974	1974	1974	1974	1974	1974	1974	14	digits
+years	founding_year	1975		1975	1975	1975	1975	1975	1975	1975	1975	1975	1975	1975	14	digits
+years	founding_year	1976		1976	1976	1976	1976	1976	1976	1976	1976	1976	1976	1976	14	digits
+years	founding_year	1977		1977	1977	1977	1977	1977	1977	1977	1977	1977	1977	1977	14	digits
+years	founding_year	1978		1978	1978	1978	1978	1978	1978	1978	1978	1978	1978	1978	14	digits
+years	founding_year	1979		1979	1979	1979	1979	1979	1979	1979	1979	1979	1979	1979	14	digits
+years	founding_year	1980		1980	1980	1980	1980	1980	1980	1980	1980	1980	1980	1980	14	digits
+years	founding_year	1981		1981	1981	1981	1981	1981	1981	1981	1981	1981	1981	1981	14	digits
+years	founding_year	1982		1982	1982	1982	1982	1982	1982	1982	1982	1982	1982	1982	14	digits
+years	founding_year	1983		1983	1983	1983	1983	1983	1983	1983	1983	1983	1983	1983	14	digits
+years	founding_year	1984		1984	1984	1984	1984	1984	1984	1984	1984	1984	1984	1984	14	digits
+years	founding_year	1985		1985	1985	1985	1985	1985	1985	1985	1985	1985	1985	1985	14	digits
+years	founding_year	1986		1986	1986	1986	1986	1986	1986	1986	1986	1986	1986	1986	14	digits
+years	founding_year	1987		1987	1987	1987	1987	1987	1987	1987	1987	1987	1987	1987	14	digits
+years	founding_year	1988		1988	1988	1988	1988	1988	1988	1988	1988	1988	1988	1988	14	digits
+years	founding_year	1989		1989	1989	1989	1989	1989	1989	1989	1989	1989	1989	1989	14	digits
+years	founding_year	1990		1990	1990	1990	1990	1990	1990	1990	1990	1990	1990	1990	14	digits
+years	founding_year	1991		1991	1991	1991	1991	1991	1991	1991	1991	1991	1991	1991	14	digits
+years	founding_year	1992		1992	1992	1992	1992	1992	1992	1992	1992	1992	1992	1992	14	digits
+years	founding_year	1993		1993	1993	1993	1993	1993	1993	1993	1993	1993	1993	1993	14	digits
+years	founding_year	1994		1994	1994	1994	1994	1994	1994	1994	1994	1994	1994	1994	14	digits
+years	founding_year	1995		1995	1995	1995	1995	1995	1995	1995	1995	1995	1995	1995	14	digits
+years	founding_year	1996		1996	1996	1996	1996	1996	1996	1996	1996	1996	1996	1996	14	digits
+years	founding_year	1997		1997	1997	1997	1997	1997	1997	1997	1997	1997	1997	1997	14	digits
+years	founding_year	1998		1998	1998	1998	1998	1998	1998	1998	1998	1998	1998	1998	14	digits
+years	founding_year	1999		1999	1999	1999	1999	1999	1999	1999	1999	1999	1999	1999	14	digits
+years	founding_year	2000		2000	2000	2000	2000	2000	2000	2000	2000	2000	2000	2000	14	digits
+years	founding_year	2001		2001	2001	2001	2001	2001	2001	2001	2001	2001	2001	2001	14	digits
+years	founding_year	2002		2002	2002	2002	2002	2002	2002	2002	2002	2002	2002	2002	14	digits
+years	founding_year	2003		2003	2003	2003	2003	2003	2003	2003	2003	2003	2003	2003	14	digits
+years	founding_year	2004		2004	2004	2004	2004	2004	2004	2004	2004	2004	2004	2004	14	digits
+years	founding_year	2005		2005	2005	2005	2005	2005	2005	2005	2005	2005	2005	2005	14	digits
+years	founding_year	2006		2006	2006	2006	2006	2006	2006	2006	2006	2006	2006	2006	14	digits
+years	founding_year	2007		2007	2007	2007	2007	2007	2007	2007	2007	2007	2007	2007	14	digits
+years	founding_year	2008		2008	2008	2008	2008	2008	2008	2008	2008	2008	2008	2008	14	digits
+years	founding_year	2009		2009	2009	2009	2009	2009	2009	2009	2009	2009	2009	2009	14	digits
+years	founding_year	2010		2010	2010	2010	2010	2010	2010	2010	2010	2010	2010	2010	14	digits
+years	founding_year	2011		2011	2011	2011	2011	2011	2011	2011	2011	2011	2011	2011	14	digits
+years	founding_year	2012		2012	2012	2012	2012	2012	2012	2012	2012	2012	2012	2012	14	digits
+years	founding_year	2013		2013	2013	2013	2013	2013	2013	2013	2013	2013	2013	2013	14	digits
+years	founding_year	2014		2014	2014	2014	2014	2014	2014	2014	2014	2014	2014	2014	14	digits
+years	founding_year	2015		2015	2015	2015	2015	2015	2015	2015	2015	2015	2015	2015	14	digits
+years	founding_year	2016		2016	2016	2016	2016	2016	2016	2016	2016	2016	2016	2016	14	digits
+years	founding_year	2017		2017	2017	2017	2017	2017	2017	2017	2017	2017	2017	2017	14	digits
+years	founding_year	2018		2018	2018	2018	2018	2018	2018	2018	2018	2018	2018	2018	14	digits
+years	founding_year	2019		2019	2019	2019	2019	2019	2019	2019	2019	2019	2019	2019	14	digits

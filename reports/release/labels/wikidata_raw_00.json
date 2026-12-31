@@ -1,0 +1,8717 @@
+{
+ "request": {
+  "api": "https://www.wikidata.org/w/api.php",
+  "ids": [
+   "Q16",
+   "Q17",
+   "Q20",
+   "Q29",
+   "Q36",
+   "Q38",
+   "Q64",
+   "Q79",
+   "Q84",
+   "Q85",
+   "Q90",
+   "Q96",
+   "Q114",
+   "Q140",
+   "Q142",
+   "Q144",
+   "Q146",
+   "Q155",
+   "Q172",
+   "Q183",
+   "Q220",
+   "Q252",
+   "Q406",
+   "Q408",
+   "Q414",
+   "Q585",
+   "Q649",
+   "Q668",
+   "Q718",
+   "Q726",
+   "Q847",
+   "Q943",
+   "Q956",
+   "Q1088",
+   "Q1156",
+   "Q1490",
+   "Q1734",
+   "Q2736",
+   "Q2807",
+   "Q2868",
+   "Q3130",
+   "Q3133",
+   "Q3142",
+   "Q3870",
+   "Q5369",
+   "Q5372",
+   "Q5375",
+   "Q7378",
+   "Q18498",
+   "Q19939"
+  ],
+  "languages": [
+   "as",
+   "de",
+   "en",
+   "es",
+   "fr",
+   "hi",
+   "mul",
+   "ru",
+   "tr",
+   "ur",
+   "zh",
+   "zh-cn",
+   "zh-hans",
+   "zh-hant",
+   "zh-hk",
+   "zh-tw"
+  ],
+  "props": "labels|aliases",
+  "user_agent": "study-assets-builder/1.0 (research data build; python-urllib)"
+ },
+ "fetched_utc": "2026-12-31T00:18:42Z",
+ "response": {
+  "entities": {
+   "Q16": {
+    "type": "item",
+    "id": "Q16",
+    "labels": {
+     "ur": {
+      "language": "ur",
+      "value": "کینیڈا"
+     },
+     "es": {
+      "language": "es",
+      "value": "Canadá"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "加拿大"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "कनाडा"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Канада"
+     },
+     "de": {
+      "language": "de",
+      "value": "Kanada"
+     },
+     "en": {
+      "language": "en",
+      "value": "Canada"
+     },
+     "as": {
+      "language": "as",
+      "value": "কানাডা"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "加拿大"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "加拿大"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Canada"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "加拿大"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "加拿大"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "加拿大"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Kanada"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "le Canada"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "村之国"
+      },
+      {
+       "language": "zh",
+       "value": "村国"
+      },
+      {
+       "language": "zh",
+       "value": "北村之國"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Dominio de Canadá"
+      },
+      {
+       "language": "es",
+       "value": "Norteamérica Británica"
+      },
+      {
+       "language": "es",
+       "value": "CA"
+      },
+      {
+       "language": "es",
+       "value": "CAN"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "CA"
+      },
+      {
+       "language": "mul",
+       "value": "CAN"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "CA"
+      },
+      {
+       "language": "en",
+       "value": "CAN"
+      }
+     ]
+    }
+   },
+   "Q17": {
+    "type": "item",
+    "id": "Q17",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "Japón"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "日本"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "日本"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "जापान"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Япония"
+     },
+     "de": {
+      "language": "de",
+      "value": "Japan"
+     },
+     "en": {
+      "language": "en",
+      "value": "Japan"
+     },
+     "as": {
+      "language": "as",
+      "value": "জাপান"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "日本"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Japon"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "日本"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "日本"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "日本"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "جاپان"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Japonya"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "pays du soleil levant"
+      },
+      {
+       "language": "fr",
+       "value": "État du Japon"
+      },
+      {
+       "language": "fr",
+       "value": "le Japon"
+      },
+      {
+       "language": "fr",
+       "value": "Jap."
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "扶桑"
+      },
+      {
+       "language": "zh",
+       "value": "扶桑國"
+      },
+      {
+       "language": "zh",
+       "value": "日"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Japonya Devleti"
+      },
+      {
+       "language": "tr",
+       "value": "Doğan Güneşin Ülkesi"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Estado de Japón"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Land der aufgehenden Sonne"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "State of Japan"
+      },
+      {
+       "language": "en",
+       "value": "Land of the Rising Sun"
+      },
+      {
+       "language": "en",
+       "value": "Nippon-koku"
+      },
+      {
+       "language": "en",
+       "value": "Nihon-koku"
+      },
+      {
+       "language": "en",
+       "value": "Iapan"
+      },
+      {
+       "language": "en",
+       "value": "Iapon"
+      },
+      {
+       "language": "en",
+       "value": "Land of Rising Sun"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "大日本帝国"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Страна восходящего солнца"
+      },
+      {
+       "language": "ru",
+       "value": "Ниппон"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "JP"
+      },
+      {
+       "language": "mul",
+       "value": "JA"
+      },
+      {
+       "language": "mul",
+       "value": "JPN"
+      },
+      {
+       "language": "mul",
+       "value": "jp"
+      },
+      {
+       "language": "mul",
+       "value": "Ja"
+      },
+      {
+       "language": "mul",
+       "value": "JAP"
+      },
+      {
+       "language": "mul",
+       "value": "Jap"
+      },
+      {
+       "language": "mul",
+       "value": "日本国"
+      },
+      {
+       "language": "mul",
+       "value": "日本國"
+      },
+      {
+       "language": "mul",
+       "value": "Nippon"
+      },
+      {
+       "language": "mul",
+       "value": "Nihon"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "निप्पोन"
+      },
+      {
+       "language": "hi",
+       "value": "निहोन"
+      },
+      {
+       "language": "hi",
+       "value": "उगते सूरज की भूमि"
+      },
+      {
+       "language": "hi",
+       "value": "उदयवर्ष"
+      }
+     ]
+    }
+   },
+   "Q20": {
+    "type": "item",
+    "id": "Q20",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "Noruega"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "挪威"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "नॉर्वे"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Норвегия"
+     },
+     "de": {
+      "language": "de",
+      "value": "Norwegen"
+     },
+     "en": {
+      "language": "en",
+      "value": "Norway"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "挪威"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "挪威"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Norvège"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "挪威"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "挪威"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Norveç"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ناروے"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "挪威"
+     },
+     "as": {
+      "language": "as",
+      "value": "নৰৱে’"
+     }
+    },
+    "aliases": {
+     "de": [
+      {
+       "language": "de",
+       "value": "Königreich Norwegen"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Королевство Норвегия"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Norveç Krallığı"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "挪威王国"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "挪威王国"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "挪威王国"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "挪威王國"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "挪威王國"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "挪威王國"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "NO"
+      },
+      {
+       "language": "mul",
+       "value": "NOR"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Royaume de Norvège"
+      },
+      {
+       "language": "fr",
+       "value": "le Royaume de Norvège"
+      },
+      {
+       "language": "fr",
+       "value": "Norv."
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Reino de Noruega"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Kingdom of Norway"
+      }
+     ]
+    }
+   },
+   "Q29": {
+    "type": "item",
+    "id": "Q29",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "España"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "西班牙"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "स्पेन"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Испания"
+     },
+     "de": {
+      "language": "de",
+      "value": "Spanien"
+     },
+     "en": {
+      "language": "en",
+      "value": "Spain"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "西班牙"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "西班牙"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Espagne"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "西班牙"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "西班牙"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "İspanya"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ہسپانیہ"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "西班牙"
+     },
+     "as": {
+      "language": "as",
+      "value": "স্পেইন"
+     }
+    },
+    "aliases": {
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Королевство Испания"
+      },
+      {
+       "language": "ru",
+       "value": "Эспанья"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "اسپین"
+      },
+      {
+       "language": "ur",
+       "value": "سپین"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "西班牙王國"
+      },
+      {
+       "language": "zh",
+       "value": "日斯巴尼亚"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "西班牙王国"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "西班牙王国"
+      },
+      {
+       "language": "zh-hans",
+       "value": "日斯巴尼亚"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "西班牙王國"
+      },
+      {
+       "language": "zh-hant",
+       "value": "日斯巴尼亞"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "西班牙王國"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "西班牙王國"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "ES"
+      },
+      {
+       "language": "mul",
+       "value": "ESP"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Royaume d'Espagne"
+      },
+      {
+       "language": "fr",
+       "value": "Esp."
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Kingdom of Spain"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Reino de España"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "İspanya Krallığı"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Königreich Spanien"
+      }
+     ]
+    }
+   },
+   "Q36": {
+    "type": "item",
+    "id": "Q36",
+    "labels": {
+     "hi": {
+      "language": "hi",
+      "value": "पोलैंड"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "پولینڈ"
+     },
+     "es": {
+      "language": "es",
+      "value": "Polonia"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "波蘭"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Польша"
+     },
+     "de": {
+      "language": "de",
+      "value": "Polen"
+     },
+     "en": {
+      "language": "en",
+      "value": "Poland"
+     },
+     "as": {
+      "language": "as",
+      "value": "প'লেণ্ড"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "波兰"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "波蘭"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Pologne"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "波蘭"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "波兰"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Polonya"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "波蘭"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "République de Pologne"
+      },
+      {
+       "language": "fr",
+       "value": "République polonaise"
+      },
+      {
+       "language": "fr",
+       "value": "la République de Pologne"
+      },
+      {
+       "language": "fr",
+       "value": "Pol."
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "波兰共和国"
+      },
+      {
+       "language": "zh",
+       "value": "波兰"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Республика Польша"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "波蘭共和國"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República de Polonia"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "波蘭共和國"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "波兰共和国"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "波蘭共和國"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Republic of Poland"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Republik Polen"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "波兰共和国"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Polonya Cumhuriyeti"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "PL"
+      },
+      {
+       "language": "mul",
+       "value": "POL"
+      },
+      {
+       "language": "mul",
+       "value": "Polonia"
+      }
+     ]
+    }
+   },
+   "Q38": {
+    "type": "item",
+    "id": "Q38",
+    "labels": {
+     "zh": {
+      "language": "zh",
+      "value": "意大利"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "इटली"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Италия"
+     },
+     "de": {
+      "language": "de",
+      "value": "Italien"
+     },
+     "en": {
+      "language": "en",
+      "value": "Italy"
+     },
+     "as": {
+      "language": "as",
+      "value": "ইটালী"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "意大利"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "義大利"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Italie"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "義大利"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "意大利"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "İtalya"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "اطالیہ"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "意大利"
+     },
+     "es": {
+      "language": "es",
+      "value": "Italia"
+     }
+    },
+    "aliases": {
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "意大利共和國"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "République italienne"
+      },
+      {
+       "language": "fr",
+       "value": "la République italienne"
+      },
+      {
+       "language": "fr",
+       "value": "It."
+      },
+      {
+       "language": "fr",
+       "value": "Ital."
+      },
+      {
+       "language": "fr",
+       "value": "Ita."
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Italian Republic"
+      },
+      {
+       "language": "en",
+       "value": "Republic of Italy"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "意大利共和国"
+      },
+      {
+       "language": "zh",
+       "value": "義大利共和國"
+      },
+      {
+       "language": "zh",
+       "value": "義大利"
+      },
+      {
+       "language": "zh",
+       "value": "意大利共和國"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "意大利共和国"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Итальянская Республика"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "義大利共和國"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República Italiana"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "İtalyan Cumhuriyeti"
+      },
+      {
+       "language": "tr",
+       "value": "İtalya Cumhuriyeti"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "意大利共和國"
+      },
+      {
+       "language": "zh-hant",
+       "value": "義大利共和國"
+      },
+      {
+       "language": "zh-hant",
+       "value": "意大利"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "意大利共和国"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Italienische Republik"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "IT"
+      },
+      {
+       "language": "mul",
+       "value": "ITA"
+      },
+      {
+       "language": "mul",
+       "value": "Italia"
+      }
+     ]
+    }
+   },
+   "Q64": {
+    "type": "item",
+    "id": "Q64",
+    "labels": {
+     "ru": {
+      "language": "ru",
+      "value": "Берлин"
+     },
+     "es": {
+      "language": "es",
+      "value": "Berlín"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "برلن"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "बर्लिन"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "柏林"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "柏林"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "柏林"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "柏林"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "柏林"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "柏林"
+     },
+     "as": {
+      "language": "as",
+      "value": "বাৰ্লিন"
+     },
+     "en": {
+      "language": "en",
+      "value": "Berlin"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Berlin"
+     },
+     "de": {
+      "language": "de",
+      "value": "Berlin"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Berlin"
+     }
+    },
+    "aliases": {
+     "zh": [
+      {
+       "language": "zh",
+       "value": "柏林市"
+      },
+      {
+       "language": "zh",
+       "value": "柏林州"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "柏林市"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "柏林市"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "柏林市"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "柏林市"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "柏林市"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Stadt Berlin"
+      },
+      {
+       "language": "de",
+       "value": "Berlin, Deutschland"
+      },
+      {
+       "language": "de",
+       "value": "Bundeshauptstadt Berlin"
+      },
+      {
+       "language": "de",
+       "value": "Land Berlin"
+      },
+      {
+       "language": "de",
+       "value": "DE-BE"
+      },
+      {
+       "language": "de",
+       "value": "Berlin (Deutschland)"
+      },
+      {
+       "language": "de",
+       "value": "BE"
+      },
+      {
+       "language": "de",
+       "value": "Bln"
+      },
+      {
+       "language": "de",
+       "value": "Bln."
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Berlin, Germany"
+      },
+      {
+       "language": "en",
+       "value": "DE-BE"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Stadt Berlin"
+      },
+      {
+       "language": "es",
+       "value": "Ciudad de Berlín"
+      },
+      {
+       "language": "es",
+       "value": "Berlin, Deutschland"
+      },
+      {
+       "language": "es",
+       "value": "Berlín, Alemania"
+      },
+      {
+       "language": "es",
+       "value": "DE-BE"
+      },
+      {
+       "language": "es",
+       "value": "Berlin"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "बर्लिन, जर्मनी"
+      }
+     ]
+    }
+   },
+   "Q79": {
+    "type": "item",
+    "id": "Q79",
+    "labels": {
+     "hi": {
+      "language": "hi",
+      "value": "मिस्र"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "مصر"
+     },
+     "es": {
+      "language": "es",
+      "value": "Egipto"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "埃及"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Египет"
+     },
+     "de": {
+      "language": "de",
+      "value": "Ägypten"
+     },
+     "en": {
+      "language": "en",
+      "value": "Egypt"
+     },
+     "as": {
+      "language": "as",
+      "value": "ইজিপ্ত"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "埃及"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "埃及"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Égypte"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "埃及"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "埃及"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Mısır"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "埃及"
+     }
+    },
+    "aliases": {
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "阿拉伯埃及共和國"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "République arabe d'Égypte"
+      },
+      {
+       "language": "fr",
+       "value": "Ég."
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Republic of Egypt"
+      },
+      {
+       "language": "en",
+       "value": "Arab Republic of Egypt"
+      },
+      {
+       "language": "en",
+       "value": "Arab Rep. Egypt"
+      },
+      {
+       "language": "en",
+       "value": "Rep. Egypt"
+      },
+      {
+       "language": "en",
+       "value": "Misr"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "阿拉伯埃及共和國"
+      },
+      {
+       "language": "zh",
+       "value": "阿拉伯埃及共和国"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "阿拉伯埃及共和国"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Арабская Республика Египет"
+      },
+      {
+       "language": "ru",
+       "value": "АРЕ"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "阿拉伯埃及共和國"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República Árabe de Egipto"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "阿拉伯埃及共和國"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "阿拉伯埃及共和国"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Arabische Republik Ägypten"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "EG"
+      },
+      {
+       "language": "mul",
+       "value": "EGY"
+      },
+      {
+       "language": "mul",
+       "value": "eg"
+      }
+     ]
+    }
+   },
+   "Q84": {
+    "type": "item",
+    "id": "Q84",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "London"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Лондон"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Londres"
+     },
+     "es": {
+      "language": "es",
+      "value": "Londres"
+     },
+     "de": {
+      "language": "de",
+      "value": "London"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "倫敦"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "伦敦"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "倫敦"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "伦敦"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "倫敦"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "倫敦"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "लंदन"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Londra"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "لندن"
+     },
+     "as": {
+      "language": "as",
+      "value": "লণ্ডন"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "London, UK"
+      },
+      {
+       "language": "en",
+       "value": "London, United Kingdom"
+      },
+      {
+       "language": "en",
+       "value": "London, England"
+      },
+      {
+       "language": "en",
+       "value": "London UK"
+      },
+      {
+       "language": "en",
+       "value": "London U.K."
+      },
+      {
+       "language": "en",
+       "value": "Londinium"
+      },
+      {
+       "language": "en",
+       "value": "Loñ"
+      },
+      {
+       "language": "en",
+       "value": "Lundenwic"
+      },
+      {
+       "language": "en",
+       "value": "Londinio"
+      },
+      {
+       "language": "en",
+       "value": "Londini"
+      },
+      {
+       "language": "en",
+       "value": "Londiniensium"
+      },
+      {
+       "language": "en",
+       "value": "Augusta"
+      },
+      {
+       "language": "en",
+       "value": "Trinovantum"
+      },
+      {
+       "language": "en",
+       "value": "Kaerlud"
+      },
+      {
+       "language": "en",
+       "value": "Karelundein"
+      },
+      {
+       "language": "en",
+       "value": "Lunden"
+      },
+      {
+       "language": "en",
+       "value": "Big Smoke"
+      },
+      {
+       "language": "en",
+       "value": "the Big Smoke"
+      },
+      {
+       "language": "en",
+       "value": "Lundenburh"
+      },
+      {
+       "language": "en",
+       "value": "Lundenburgh"
+      },
+      {
+       "language": "en",
+       "value": "Llyn Dain"
+      },
+      {
+       "language": "en",
+       "value": "Llan Dian"
+      },
+      {
+       "language": "en",
+       "value": "Londinion"
+      },
+      {
+       "language": "en",
+       "value": "Loniniensi"
+      },
+      {
+       "language": "en",
+       "value": "Lon."
+      },
+      {
+       "language": "en",
+       "value": "Loñ."
+      },
+      {
+       "language": "en",
+       "value": "Lond."
+      },
+      {
+       "language": "en",
+       "value": "LDN"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Londres (Reino Unido)"
+      },
+      {
+       "language": "es",
+       "value": "Londres (Inglaterra)"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "लंदन,इंग्लॅण्ड"
+      },
+      {
+       "language": "hi",
+       "value": "लंदन,यूनाइटेड किंगडम"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "لنڈن"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "London"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Londres, Angleterre"
+      }
+     ]
+    }
+   },
+   "Q85": {
+    "type": "item",
+    "id": "Q85",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Cairo"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Le Caire"
+     },
+     "de": {
+      "language": "de",
+      "value": "Kairo"
+     },
+     "es": {
+      "language": "es",
+      "value": "El Cairo"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "क़ाहिरा"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Каир"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Kahire"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "قاہرہ"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "開羅"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "开罗"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "開羅"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "开罗"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "開羅"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "開羅"
+     },
+     "as": {
+      "language": "as",
+      "value": "কাইৰো"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "القاهرة"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Qahira"
+      },
+      {
+       "language": "en",
+       "value": "Cairo, Egypt"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Caire"
+      },
+      {
+       "language": "fr",
+       "value": "Cairo"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Эль-Кахира"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "کائرو"
+      },
+      {
+       "language": "ur",
+       "value": "القاہرہ"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "al-Qāhira"
+      }
+     ]
+    }
+   },
+   "Q90": {
+    "type": "item",
+    "id": "Q90",
+    "labels": {
+     "hi": {
+      "language": "hi",
+      "value": "पेरिस"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "پیرس"
+     },
+     "es": {
+      "language": "es",
+      "value": "París"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "巴黎"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Париж"
+     },
+     "de": {
+      "language": "de",
+      "value": "Paris"
+     },
+     "en": {
+      "language": "en",
+      "value": "Paris"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "巴黎"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "巴黎"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Paris"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "巴黎"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "巴黎"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Paris"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "巴黎"
+     },
+     "as": {
+      "language": "as",
+      "value": "পেৰিছ"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Ville-Lumière"
+      },
+      {
+       "language": "fr",
+       "value": "Paname"
+      },
+      {
+       "language": "fr",
+       "value": "Lutèce"
+      },
+      {
+       "language": "fr",
+       "value": "Ville de l'Amour"
+      },
+      {
+       "language": "fr",
+       "value": "FR-75"
+      },
+      {
+       "language": "fr",
+       "value": "Pantruche"
+      },
+      {
+       "language": "fr",
+       "value": "Ville de Paris"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "City of Light"
+      },
+      {
+       "language": "en",
+       "value": "City of Love"
+      },
+      {
+       "language": "en",
+       "value": "Lutetia"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "巴黎省"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "उजाले का शहर"
+      },
+      {
+       "language": "hi",
+       "value": "प्रेम का शहर"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Париж (Франция)"
+      },
+      {
+       "language": "ru",
+       "value": "Париж, Франция"
+      },
+      {
+       "language": "ru",
+       "value": "Париж (столица)"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "La Ciudad de la Luz"
+      },
+      {
+       "language": "es",
+       "value": "La Ciudad Luz"
+      },
+      {
+       "language": "es",
+       "value": "La Ciudad del Amor"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "روشنی کا شہر"
+      },
+      {
+       "language": "ur",
+       "value": "محبت کا شہر"
+      },
+      {
+       "language": "ur",
+       "value": "پیرس، فرانس"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Paris"
+      }
+     ]
+    }
+   },
+   "Q96": {
+    "type": "item",
+    "id": "Q96",
+    "labels": {
+     "fr": {
+      "language": "fr",
+      "value": "Mexique"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "墨西哥"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Meksika"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Мексика"
+     },
+     "de": {
+      "language": "de",
+      "value": "Mexiko"
+     },
+     "en": {
+      "language": "en",
+      "value": "Mexico"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "मेक्सिको"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "墨西哥"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "墨西哥"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "墨西哥"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "墨西哥"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "墨西哥"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "میکسیکو"
+     },
+     "as": {
+      "language": "as",
+      "value": "মেক্সিকো"
+     },
+     "es": {
+      "language": "es",
+      "value": "México"
+     }
+    },
+    "aliases": {
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Мексиканские Соединённые Штаты"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "墨西哥合眾國"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "墨西哥合众国"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "墨西哥合眾國"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "墨西哥合眾國"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "États-Unis mexicains"
+      },
+      {
+       "language": "fr",
+       "value": "États-Unis du Mexique"
+      },
+      {
+       "language": "fr",
+       "value": "Mex."
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "墨西哥合众国"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Vereinigte Mexikanische Staaten"
+      },
+      {
+       "language": "de",
+       "value": "Mexihco"
+      },
+      {
+       "language": "de",
+       "value": "México"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Mexican United States"
+      },
+      {
+       "language": "en",
+       "value": "Mexican Republic"
+      },
+      {
+       "language": "en",
+       "value": "US of M"
+      },
+      {
+       "language": "en",
+       "value": "United States of Mexico"
+      },
+      {
+       "language": "en",
+       "value": "mx"
+      },
+      {
+       "language": "en",
+       "value": "United Mexican States"
+      },
+      {
+       "language": "en",
+       "value": "MXN"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "墨西哥合眾國"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Méjico"
+      },
+      {
+       "language": "es",
+       "value": "Estados Unidos Mexicanos"
+      },
+      {
+       "language": "es",
+       "value": "República Mexicana"
+      },
+      {
+       "language": "es",
+       "value": "Estados Unidos Mejicanos"
+      },
+      {
+       "language": "es",
+       "value": "República Mejicana"
+      },
+      {
+       "language": "es",
+       "value": "MXN"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "संयुक्त मेक्सिकी राज्य"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Birleşik Meksika Devletleri"
+      },
+      {
+       "language": "tr",
+       "value": "Meksika Birleşik Devletleri"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "MX"
+      },
+      {
+       "language": "mul",
+       "value": "MEX"
+      },
+      {
+       "language": "mul",
+       "value": "Mexico"
+      }
+     ]
+    }
+   },
+   "Q114": {
+    "type": "item",
+    "id": "Q114",
+    "labels": {
+     "ur": {
+      "language": "ur",
+      "value": "کینیا"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "肯亞"
+     },
+     "es": {
+      "language": "es",
+      "value": "Kenia"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "肯尼亚"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "केन्या"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Кения"
+     },
+     "de": {
+      "language": "de",
+      "value": "Kenia"
+     },
+     "en": {
+      "language": "en",
+      "value": "Kenya"
+     },
+     "as": {
+      "language": "as",
+      "value": "কেনিয়া"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "肯尼亚"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Kenya"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "肯尼亞"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "肯尼亚"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "肯雅"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Kenya"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Kénya"
+      },
+      {
+       "language": "fr",
+       "value": "la République du Kenya"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Republic of Kenya"
+      },
+      {
+       "language": "en",
+       "value": "ke"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Республика Кения"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Kenya"
+      },
+      {
+       "language": "es",
+       "value": "República de Kenia"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "肯亞共和國"
+      },
+      {
+       "language": "zh-hant",
+       "value": "肯雅"
+      },
+      {
+       "language": "zh-hant",
+       "value": "肯雅共和國"
+      },
+      {
+       "language": "zh-hant",
+       "value": "肯亞"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "肯雅"
+      },
+      {
+       "language": "zh-hans",
+       "value": "肯尼亚共和国"
+      },
+      {
+       "language": "zh-hans",
+       "value": "肯雅共和国"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Republik Kenia"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "肯雅"
+      },
+      {
+       "language": "zh",
+       "value": "肯亞"
+      },
+      {
+       "language": "zh",
+       "value": "肯尼亚共和国"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "KE"
+      },
+      {
+       "language": "mul",
+       "value": "KEN"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "कीनिया"
+      }
+     ]
+    }
+   },
+   "Q140": {
+    "type": "item",
+    "id": "Q140",
+    "labels": {
+     "fr": {
+      "language": "fr",
+      "value": "lion"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "лев"
+     },
+     "de": {
+      "language": "de",
+      "value": "Löwe"
+     },
+     "es": {
+      "language": "es",
+      "value": "león"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "सिंह"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "aslan"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "獅"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "獅"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "狮"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "獅"
+     },
+     "as": {
+      "language": "as",
+      "value": "সিংহ"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "狮"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "獅"
+     },
+     "en": {
+      "language": "en",
+      "value": "lion"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ببر"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Panthera leo"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "leon"
+      },
+      {
+       "language": "es",
+       "value": "panthera leo"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "African lion"
+      },
+      {
+       "language": "en",
+       "value": "the lion"
+      },
+      {
+       "language": "en",
+       "value": "Asiatic lion"
+      },
+      {
+       "language": "en",
+       "value": "Panthera leo"
+      },
+      {
+       "language": "en",
+       "value": "q140"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "lionne"
+      },
+      {
+       "language": "fr",
+       "value": "lionceau"
+      },
+      {
+       "language": "fr",
+       "value": "Lion d'Afrique"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "狮子"
+      },
+      {
+       "language": "zh",
+       "value": "剛果獅"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "獅子"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "狮子"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "पेंथेरा लियो"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "азиатский лев"
+      },
+      {
+       "language": "ru",
+       "value": "большая кошка"
+      },
+      {
+       "language": "ru",
+       "value": "царь зверей"
+      },
+      {
+       "language": "ru",
+       "value": "африканский лев"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "arslan"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "P. leo"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "ببر شیر"
+      }
+     ]
+    }
+   },
+   "Q142": {
+    "type": "item",
+    "id": "Q142",
+    "labels": {
+     "hi": {
+      "language": "hi",
+      "value": "फ़्रान्स"
+     },
+     "es": {
+      "language": "es",
+      "value": "Francia"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "法國"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Франция"
+     },
+     "de": {
+      "language": "de",
+      "value": "Frankreich"
+     },
+     "en": {
+      "language": "en",
+      "value": "France"
+     },
+     "as": {
+      "language": "as",
+      "value": "ফ্ৰান্স"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "法国"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "法國"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "فرانس"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "France"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "法國"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "法國"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "法国"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Fransa"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "República Francesa"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "फ़्राँस"
+      },
+      {
+       "language": "hi",
+       "value": "फ्रांस"
+      },
+      {
+       "language": "hi",
+       "value": "फ्रान्स"
+      },
+      {
+       "language": "hi",
+       "value": "फ़्रांस"
+      },
+      {
+       "language": "hi",
+       "value": "फ्राँस"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Французская Республика"
+      },
+      {
+       "language": "ru",
+       "value": "ФР"
+      },
+      {
+       "language": "ru",
+       "value": "Французская республика"
+      },
+      {
+       "language": "ru",
+       "value": "Республика Франция"
+      },
+      {
+       "language": "ru",
+       "value": "Пятая Французская Республика"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Fransız Cumhuriyeti"
+      },
+      {
+       "language": "tr",
+       "value": "Fransa Cumhuriyeti"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "فرانسیہ"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "法兰西共和国"
+      },
+      {
+       "language": "zh",
+       "value": "法兰西"
+      },
+      {
+       "language": "zh",
+       "value": "法蘭西共和國"
+      },
+      {
+       "language": "zh",
+       "value": "法蘭西"
+      },
+      {
+       "language": "zh",
+       "value": "法国"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "法兰西共和国"
+      },
+      {
+       "language": "zh-cn",
+       "value": "法兰西"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "法兰西共和国"
+      },
+      {
+       "language": "zh-hans",
+       "value": "法兰西"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "法蘭西共和國"
+      },
+      {
+       "language": "zh-hant",
+       "value": "法蘭西"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "法蘭西共和國"
+      },
+      {
+       "language": "zh-hk",
+       "value": "法蘭西"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "法蘭西共和國"
+      },
+      {
+       "language": "zh-tw",
+       "value": "法蘭西"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "FR"
+      },
+      {
+       "language": "mul",
+       "value": "FRA"
+      },
+      {
+       "language": "mul",
+       "value": "France"
+      },
+      {
+       "language": "mul",
+       "value": "République française"
+      },
+      {
+       "language": "mul",
+       "value": "fr"
+      },
+      {
+       "language": "mul",
+       "value": "Francia"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "RF"
+      },
+      {
+       "language": "fr",
+       "value": "la République française"
+      },
+      {
+       "language": "fr",
+       "value": "Fr."
+      },
+      {
+       "language": "fr",
+       "value": "La France"
+      },
+      {
+       "language": "fr",
+       "value": "L'Hexagone"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Französische Republik"
+      },
+      {
+       "language": "de",
+       "value": "RF"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "French Republic"
+      }
+     ]
+    }
+   },
+   "Q144": {
+    "type": "item",
+    "id": "Q144",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "dog"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "chien"
+     },
+     "de": {
+      "language": "de",
+      "value": "Haushund"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "собака"
+     },
+     "es": {
+      "language": "es",
+      "value": "perro"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "कुत्ता"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "köpek"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "کتا"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "犬"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "犬"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "犬"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "犬"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "犬"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "犬"
+     },
+     "as": {
+      "language": "as",
+      "value": "কুকুৰ"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "canis canis"
+      },
+      {
+       "language": "fr",
+       "value": "canis familiaris domesticus"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "perro doméstico"
+      },
+      {
+       "language": "es",
+       "value": "can"
+      },
+      {
+       "language": "es",
+       "value": "dogo"
+      },
+      {
+       "language": "es",
+       "value": "canino"
+      },
+      {
+       "language": "es",
+       "value": "perra"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "собака обыкновенная"
+      },
+      {
+       "language": "ru",
+       "value": "пёс"
+      },
+      {
+       "language": "ru",
+       "value": "пес"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "狗"
+      },
+      {
+       "language": "zh",
+       "value": "家犬"
+      },
+      {
+       "language": "zh",
+       "value": "家狗"
+      },
+      {
+       "language": "zh",
+       "value": "狗狗"
+      },
+      {
+       "language": "zh",
+       "value": "狗子"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "domestic dog"
+      },
+      {
+       "language": "en",
+       "value": "domestic dogs"
+      },
+      {
+       "language": "en",
+       "value": "dogs"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "狗"
+      },
+      {
+       "language": "zh-hant",
+       "value": "狗狗"
+      },
+      {
+       "language": "zh-hant",
+       "value": "狗子"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "狗"
+      },
+      {
+       "language": "zh-hans",
+       "value": "家犬"
+      },
+      {
+       "language": "zh-hans",
+       "value": "家狗"
+      },
+      {
+       "language": "zh-hans",
+       "value": "狗狗"
+      },
+      {
+       "language": "zh-hans",
+       "value": "狗子"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "श्वान"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Hund"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Canis familiaris"
+      },
+      {
+       "language": "mul",
+       "value": "C. lupus familiaris"
+      },
+      {
+       "language": "mul",
+       "value": "C. familiaris"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "evcil köpek"
+      },
+      {
+       "language": "tr",
+       "value": "evcil köpekler"
+      },
+      {
+       "language": "tr",
+       "value": "köpekler"
+      }
+     ]
+    }
+   },
+   "Q146": {
+    "type": "item",
+    "id": "Q146",
+    "labels": {
+     "fr": {
+      "language": "fr",
+      "value": "chat"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "بلی"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "кошка"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "kedi"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "बिल्ली"
+     },
+     "de": {
+      "language": "de",
+      "value": "Hauskatze"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "猫"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "猫"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "貓"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "貓"
+     },
+     "as": {
+      "language": "as",
+      "value": "মেকুৰী"
+     },
+     "en": {
+      "language": "en",
+      "value": "cat"
+     },
+     "es": {
+      "language": "es",
+      "value": "gato doméstico"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "猫"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "貓"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "gato"
+      },
+      {
+       "language": "es",
+       "value": "micho"
+      },
+      {
+       "language": "es",
+       "value": "michi"
+      },
+      {
+       "language": "es",
+       "value": "minino"
+      },
+      {
+       "language": "es",
+       "value": "micifuz"
+      },
+      {
+       "language": "es",
+       "value": "morrongo"
+      },
+      {
+       "language": "es",
+       "value": "morroño"
+      },
+      {
+       "language": "es",
+       "value": "gatuno"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Felis silvestris forma catus"
+      },
+      {
+       "language": "ru",
+       "value": "Felis catus domestica"
+      },
+      {
+       "language": "ru",
+       "value": "кот"
+      },
+      {
+       "language": "ru",
+       "value": "кошки"
+      },
+      {
+       "language": "ru",
+       "value": "домашняя кошка"
+      },
+      {
+       "language": "ru",
+       "value": "кошка домашняя"
+      },
+      {
+       "language": "ru",
+       "value": "котёнок"
+      },
+      {
+       "language": "ru",
+       "value": "коты"
+      },
+      {
+       "language": "ru",
+       "value": "кот домашний"
+      },
+      {
+       "language": "ru",
+       "value": "домашний кот"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "ev kedisi"
+      },
+      {
+       "language": "tr",
+       "value": "evcil kedi"
+      },
+      {
+       "language": "tr",
+       "value": "kediler"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "बिल्लियाँ"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Katze"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "chaton"
+      },
+      {
+       "language": "fr",
+       "value": "chatte"
+      },
+      {
+       "language": "fr",
+       "value": "chat"
+      },
+      {
+       "language": "fr",
+       "value": "matou"
+      },
+      {
+       "language": "fr",
+       "value": "minou"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "house cat"
+      },
+      {
+       "language": "en",
+       "value": "domestic cat"
+      },
+      {
+       "language": "en",
+       "value": "housecat"
+      },
+      {
+       "language": "en",
+       "value": "puss"
+      },
+      {
+       "language": "en",
+       "value": "pet cat"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "家猫"
+      },
+      {
+       "language": "zh",
+       "value": "猫咪"
+      },
+      {
+       "language": "zh",
+       "value": "狸奴"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "家貓"
+      },
+      {
+       "language": "zh-hant",
+       "value": "貓咪"
+      },
+      {
+       "language": "zh-hant",
+       "value": "貍奴"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "家貓"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Felis catus"
+      },
+      {
+       "language": "mul",
+       "value": "Felis silvestris catus"
+      }
+     ]
+    }
+   },
+   "Q155": {
+    "type": "item",
+    "id": "Q155",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "Brasil"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "巴西"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "ब्राज़ील"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Бразилия"
+     },
+     "de": {
+      "language": "de",
+      "value": "Brasilien"
+     },
+     "en": {
+      "language": "en",
+      "value": "Brazil"
+     },
+     "as": {
+      "language": "as",
+      "value": "ব্ৰাজিল"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "巴西"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "巴西"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Brésil"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "巴西"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "巴西"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Brezilya"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "برازیل"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "巴西"
+     }
+    },
+    "aliases": {
+     "de": [
+      {
+       "language": "de",
+       "value": "Föderative Republik Brasilien"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República Federativa de Brasil"
+      },
+      {
+       "language": "es",
+       "value": "República Federativa del Brasil"
+      },
+      {
+       "language": "es",
+       "value": "🇧🇷"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Estados Unidos del Brazil"
+      },
+      {
+       "language": "ru",
+       "value": "Федеративная Республика Бразилия"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "République fédérative du Brésil"
+      },
+      {
+       "language": "fr",
+       "value": "Brésilienne"
+      },
+      {
+       "language": "fr",
+       "value": "Brésilien"
+      },
+      {
+       "language": "fr",
+       "value": "Brézil"
+      },
+      {
+       "language": "fr",
+       "value": "Amérique lusophone"
+      },
+      {
+       "language": "fr",
+       "value": "Auriverde"
+      },
+      {
+       "language": "fr",
+       "value": "République des États-Unis du Brésil"
+      },
+      {
+       "language": "fr",
+       "value": "Brazil"
+      },
+      {
+       "language": "fr",
+       "value": "la République fédérative du Brésil"
+      },
+      {
+       "language": "fr",
+       "value": "Brés."
+      },
+      {
+       "language": "fr",
+       "value": "Bré."
+      },
+      {
+       "language": "fr",
+       "value": "Bresil"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Federative Republic of Brazil"
+      },
+      {
+       "language": "en",
+       "value": "Brasil"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "br"
+      },
+      {
+       "language": "mul",
+       "value": "BR"
+      },
+      {
+       "language": "mul",
+       "value": "BRA"
+      },
+      {
+       "language": "mul",
+       "value": "Brasil"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Brezilya Federatif Cumhuriyeti"
+      }
+     ]
+    }
+   },
+   "Q172": {
+    "type": "item",
+    "id": "Q172",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Toronto"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Toronto"
+     },
+     "de": {
+      "language": "de",
+      "value": "Toronto"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Торонто"
+     },
+     "es": {
+      "language": "es",
+      "value": "Toronto"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "टोरण्टो"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Toronto"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ٹورانٹو"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "多伦多"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "多倫多"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "多倫多"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "多倫多"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "多伦多"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "多伦多"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Toronto"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "City of Toronto"
+      },
+      {
+       "language": "en",
+       "value": "The Six"
+      },
+      {
+       "language": "en",
+       "value": "T-O"
+      },
+      {
+       "language": "en",
+       "value": "The 416"
+      },
+      {
+       "language": "en",
+       "value": "Hogtown"
+      },
+      {
+       "language": "en",
+       "value": "Toronto, Ontario"
+      },
+      {
+       "language": "en",
+       "value": "Toronto, ON"
+      },
+      {
+       "language": "en",
+       "value": "Toronto, Canada"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "टोरंटो"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "City of Toronto"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Toronto (Ontario)"
+      },
+      {
+       "language": "es",
+       "value": "Ciudad De Toronto"
+      },
+      {
+       "language": "es",
+       "value": "Toronto (Canadá)"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "多市"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "多市"
+      }
+     ]
+    }
+   },
+   "Q183": {
+    "type": "item",
+    "id": "Q183",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "Alemania"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "德國"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "जर्मनी"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Германия"
+     },
+     "de": {
+      "language": "de",
+      "value": "Deutschland"
+     },
+     "en": {
+      "language": "en",
+      "value": "Germany"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "德国"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "德國"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "德國"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Allemagne"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "德國"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "德国"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Almanya"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "جرمنی"
+     },
+     "as": {
+      "language": "as",
+      "value": "জাৰ্মানী"
+     }
+    },
+    "aliases": {
+     "as": [
+      {
+       "language": "as",
+       "value": "ফেডাৰেল ৰিপাবলিক অফ জাৰ্মানী"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Bundesrepublik Deutschland"
+      },
+      {
+       "language": "de",
+       "value": "BR Deutschland"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República Federal de Alemania"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Федеративная Республика Германия"
+      },
+      {
+       "language": "ru",
+       "value": "ФРГ"
+      },
+      {
+       "language": "ru",
+       "value": "Дойчланд"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "德意志"
+      },
+      {
+       "language": "zh",
+       "value": "德意志联邦"
+      },
+      {
+       "language": "zh",
+       "value": "德意志联邦共和国"
+      },
+      {
+       "language": "zh",
+       "value": "德意志聯邦"
+      },
+      {
+       "language": "zh",
+       "value": "德意志聯邦共和國"
+      },
+      {
+       "language": "zh",
+       "value": "德国"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "德意志"
+      },
+      {
+       "language": "zh-hans",
+       "value": "德意志联邦"
+      },
+      {
+       "language": "zh-hans",
+       "value": "德意志联邦共和国"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "德意志"
+      },
+      {
+       "language": "zh-hant",
+       "value": "德意志聯邦"
+      },
+      {
+       "language": "zh-hant",
+       "value": "德意志聯邦共和國"
+      },
+      {
+       "language": "zh-hant",
+       "value": "獨逸"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "DE"
+      },
+      {
+       "language": "mul",
+       "value": "DEU"
+      },
+      {
+       "language": "mul",
+       "value": "BRD"
+      },
+      {
+       "language": "mul",
+       "value": "GER"
+      },
+      {
+       "language": "mul",
+       "value": "de"
+      },
+      {
+       "language": "mul",
+       "value": "FRG"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "RFA"
+      },
+      {
+       "language": "fr",
+       "value": "République fédérale d'Allemagne"
+      },
+      {
+       "language": "fr",
+       "value": "République fédérale allemande"
+      },
+      {
+       "language": "fr",
+       "value": "la République fédérale d’Allemagne"
+      },
+      {
+       "language": "fr",
+       "value": "All."
+      },
+      {
+       "language": "fr",
+       "value": "R. F. A."
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Federal Republic of Germany"
+      },
+      {
+       "language": "en",
+       "value": "DE"
+      },
+      {
+       "language": "en",
+       "value": "DEU"
+      },
+      {
+       "language": "en",
+       "value": "FRG"
+      },
+      {
+       "language": "en",
+       "value": "BRD"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Almanya Federal Cumhuriyeti"
+      }
+     ]
+    }
+   },
+   "Q220": {
+    "type": "item",
+    "id": "Q220",
+    "labels": {
+     "hi": {
+      "language": "hi",
+      "value": "रोम"
+     },
+     "es": {
+      "language": "es",
+      "value": "Roma"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "罗马"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Рим"
+     },
+     "de": {
+      "language": "de",
+      "value": "Rom"
+     },
+     "en": {
+      "language": "en",
+      "value": "Rome"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "罗马"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "羅馬"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Rome"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "羅馬"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "罗马"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Roma"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "روم"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "羅馬"
+     },
+     "as": {
+      "language": "as",
+      "value": "ৰোম"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "La ville éternelle"
+      },
+      {
+       "language": "fr",
+       "value": "La ville aux sept collines"
+      },
+      {
+       "language": "fr",
+       "value": "l'Urbs"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "The Eternal City"
+      },
+      {
+       "language": "en",
+       "value": "Rome, Italy"
+      },
+      {
+       "language": "en",
+       "value": "City of Seven Hills"
+      },
+      {
+       "language": "en",
+       "value": "Eternal City"
+      },
+      {
+       "language": "en",
+       "value": "The City of Marble"
+      },
+      {
+       "language": "en",
+       "value": "City of Marble"
+      },
+      {
+       "language": "en",
+       "value": "The Capital of the World"
+      },
+      {
+       "language": "en",
+       "value": "Capital of the World"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Вечный город"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "La Ciudad Eterna"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Die Ewige Stadt"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "روما"
+      },
+      {
+       "language": "ur",
+       "value": "سات پہاڑیوں کا شہر"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Roma"
+      }
+     ]
+    }
+   },
+   "Q252": {
+    "type": "item",
+    "id": "Q252",
+    "labels": {
+     "hi": {
+      "language": "hi",
+      "value": "इंडोनेशिया"
+     },
+     "es": {
+      "language": "es",
+      "value": "Indonesia"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "印度尼西亚"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Индонезия"
+     },
+     "de": {
+      "language": "de",
+      "value": "Indonesien"
+     },
+     "en": {
+      "language": "en",
+      "value": "Indonesia"
+     },
+     "as": {
+      "language": "as",
+      "value": "ইণ্ডোনেছিয়া"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "印度尼西亚"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "印度尼西亞"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Indonésie"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "印度尼西亞"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "印度尼西亚"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "انڈونیشیا"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Endonezya"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "印度尼西亞"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Republic of Indonesia"
+      },
+      {
+       "language": "en",
+       "value": "id"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "印度尼西亚共和国"
+      },
+      {
+       "language": "zh",
+       "value": "努山達拉人民國"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Республика Индонезия"
+      },
+      {
+       "language": "ru",
+       "value": "РИ"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República de Indonesia"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "印度尼西亚共和國"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "印度尼西亚共和国"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "République d'Indonésie"
+      },
+      {
+       "language": "fr",
+       "value": "Indonesie"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Republik Indonesien"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "印尼"
+      },
+      {
+       "language": "mul",
+       "value": "Republik Indonesia"
+      },
+      {
+       "language": "mul",
+       "value": "ID"
+      },
+      {
+       "language": "mul",
+       "value": "INA"
+      },
+      {
+       "language": "mul",
+       "value": "IDN"
+      }
+     ]
+    }
+   },
+   "Q406": {
+    "type": "item",
+    "id": "Q406",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Istanbul"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Istanbul"
+     },
+     "de": {
+      "language": "de",
+      "value": "Istanbul"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Стамбул"
+     },
+     "es": {
+      "language": "es",
+      "value": "Estambul"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "इस्तांबुल"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "İstanbul"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "استنبول"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "伊斯坦堡"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "伊斯坦堡"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "伊斯坦布尔"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "伊斯坦堡"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "伊斯坦堡"
+     },
+     "as": {
+      "language": "as",
+      "value": "ইষ্টানবুল"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "伊斯坦布尔"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "İstanbul"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Istambul"
+      },
+      {
+       "language": "fr",
+       "value": "Stamboul"
+      },
+      {
+       "language": "fr",
+       "value": "Istamboul"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "伊斯坦堡"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "伊斯坦布尔"
+      },
+      {
+       "language": "zh",
+       "value": "伊斯坦布爾"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "قسطنطنیہ"
+      },
+      {
+       "language": "ur",
+       "value": "استمبول"
+      }
+     ]
+    }
+   },
+   "Q408": {
+    "type": "item",
+    "id": "Q408",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "Australia"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "澳大利亚"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "ऑस्ट्रेलिया"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Австралия"
+     },
+     "de": {
+      "language": "de",
+      "value": "Australien"
+     },
+     "en": {
+      "language": "en",
+      "value": "Australia"
+     },
+     "as": {
+      "language": "as",
+      "value": "অষ্ট্ৰেলিয়া"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "澳洲"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Australie"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "澳大利亞"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "澳大利亚"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Avustralya"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "آسٹریلیا"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "澳洲"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "澳大利亚"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Commonwealth of Australia"
+      },
+      {
+       "language": "en",
+       "value": "Straya"
+      },
+      {
+       "language": "en",
+       "value": "Aussieland"
+      },
+      {
+       "language": "en",
+       "value": "Oz"
+      },
+      {
+       "language": "en",
+       "value": "Stralia"
+      },
+      {
+       "language": "en",
+       "value": "New Holland"
+      },
+      {
+       "language": "en",
+       "value": "New Hollandia"
+      },
+      {
+       "language": "en",
+       "value": "Nova Hollandia"
+      },
+      {
+       "language": "en",
+       "value": "Down Under"
+      },
+      {
+       "language": "en",
+       "value": "Stria"
+      },
+      {
+       "language": "en",
+       "value": "The Commonwealth of Australia"
+      },
+      {
+       "language": "en",
+       "value": "'Straya"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "澳洲"
+      },
+      {
+       "language": "zh",
+       "value": "澳大利亞"
+      },
+      {
+       "language": "zh",
+       "value": "澳大利亚联邦"
+      },
+      {
+       "language": "zh",
+       "value": "澳大利亞聯邦"
+      },
+      {
+       "language": "zh",
+       "value": "澳州联邦"
+      },
+      {
+       "language": "zh",
+       "value": "澳州聯邦"
+      },
+      {
+       "language": "zh",
+       "value": "澳"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Австралийский Союз"
+      },
+      {
+       "language": "ru",
+       "value": "Австралийский союз"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Commonwealth von Australien"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "澳洲"
+      },
+      {
+       "language": "zh-hant",
+       "value": "澳大利亞聯邦"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Commonwealth d'Australie"
+      },
+      {
+       "language": "fr",
+       "value": "Nouvelle-Hollande"
+      },
+      {
+       "language": "fr",
+       "value": "l'Australie"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Mancomunidad de Australia"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "澳大利亚联邦"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "澳大利亚联邦"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "澳大利亞"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "AU"
+      },
+      {
+       "language": "mul",
+       "value": "AUS"
+      }
+     ],
+     "as": [
+      {
+       "language": "as",
+       "value": "কমনৱেলথ অৱ অষ্ট্ৰেলিয়া"
+      }
+     ]
+    }
+   },
+   "Q414": {
+    "type": "item",
+    "id": "Q414",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "Argentina"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "阿根廷"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "अर्जेण्टीना"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Аргентина"
+     },
+     "de": {
+      "language": "de",
+      "value": "Argentinien"
+     },
+     "en": {
+      "language": "en",
+      "value": "Argentina"
+     },
+     "as": {
+      "language": "as",
+      "value": "আৰ্জেন্টিনা"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "阿根廷"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "阿根廷"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Argentine"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "阿根廷"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "阿根廷"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ارجنٹائن"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Arjantin"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "阿根廷"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Arg."
+      },
+      {
+       "language": "fr",
+       "value": "République argentine"
+      },
+      {
+       "language": "fr",
+       "value": "la République argentine"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Argentine Republic"
+      },
+      {
+       "language": "en",
+       "value": "Republic of Argentina"
+      },
+      {
+       "language": "en",
+       "value": "Republica Argentina"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Аргентинская Республика"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Arjantin Cumhuriyeti"
+      },
+      {
+       "language": "tr",
+       "value": "🇦🇷"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "阿根廷共和国"
+      },
+      {
+       "language": "zh",
+       "value": "🇦🇷"
+      },
+      {
+       "language": "zh",
+       "value": "亚根廷"
+      },
+      {
+       "language": "zh",
+       "value": "亜爾然廷"
+      },
+      {
+       "language": "zh",
+       "value": "亜爾然丁"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "ارجنٹینا"
+      },
+      {
+       "language": "ur",
+       "value": "جمہوریہ ارجنٹائن"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "AR"
+      },
+      {
+       "language": "mul",
+       "value": "ARG"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República Argentina"
+      },
+      {
+       "language": "es",
+       "value": "Nación Argentina"
+      }
+     ],
+     "as": [
+      {
+       "language": "as",
+       "value": "আৰ্জেণ্টিনা ৰিপাব্লিক"
+      }
+     ]
+    }
+   },
+   "Q585": {
+    "type": "item",
+    "id": "Q585",
+    "labels": {
+     "ru": {
+      "language": "ru",
+      "value": "Осло"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "ओस्लो"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "اوسلو"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "奧斯陸"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "奥斯陆"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "奥斯陆"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "奧斯陸"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "奧斯陸"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "奥斯陆"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Oslo"
+     },
+     "de": {
+      "language": "de",
+      "value": "Oslo"
+     },
+     "en": {
+      "language": "en",
+      "value": "Oslo"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "NOOSL"
+      },
+      {
+       "language": "en",
+       "value": "Oslo, Norway"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Cristianía"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "奥斯陆郡"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Христиания"
+      },
+      {
+       "language": "ru",
+       "value": "Кристиания"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Christiania"
+      },
+      {
+       "language": "mul",
+       "value": "Kristiania"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Kristiania"
+      },
+      {
+       "language": "de",
+       "value": "Uschlo"
+      }
+     ]
+    }
+   },
+   "Q649": {
+    "type": "item",
+    "id": "Q649",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Moscow"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Moscou"
+     },
+     "de": {
+      "language": "de",
+      "value": "Moskau"
+     },
+     "es": {
+      "language": "es",
+      "value": "Moscú"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "मास्को"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Moskova"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ماسکو"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "莫斯科"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "莫斯科"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "莫斯科"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "莫斯科"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "莫斯科"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "莫斯科"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Москва"
+     },
+     "as": {
+      "language": "as",
+      "value": "মস্কো"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Moscow, Russia"
+      },
+      {
+       "language": "en",
+       "value": "Moskva Federal City, Russia"
+      },
+      {
+       "language": "en",
+       "value": "Moscow, USSR"
+      },
+      {
+       "language": "en",
+       "value": "Moskva, Russia"
+      },
+      {
+       "language": "en",
+       "value": "City of Moscow"
+      },
+      {
+       "language": "en",
+       "value": "Moscow, Russian Federation"
+      },
+      {
+       "language": "en",
+       "value": "Moscow, Soviet Union"
+      },
+      {
+       "language": "en",
+       "value": "Moscow, Russian SFSR"
+      },
+      {
+       "language": "en",
+       "value": "Москва"
+      },
+      {
+       "language": "en",
+       "value": "Moskva, Rossiya"
+      },
+      {
+       "language": "en",
+       "value": "Mosky"
+      },
+      {
+       "language": "en",
+       "value": "Moskovĭ"
+      },
+      {
+       "language": "en",
+       "value": "Moskvi"
+      },
+      {
+       "language": "en",
+       "value": "Moskve"
+      },
+      {
+       "language": "en",
+       "value": "Moskvë"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Первопрестольная"
+      },
+      {
+       "language": "ru",
+       "value": "Порт пяти морей"
+      },
+      {
+       "language": "ru",
+       "value": "Москва (город)"
+      },
+      {
+       "language": "ru",
+       "value": "Москва, Россия"
+      },
+      {
+       "language": "ru",
+       "value": "Москва (Россия)"
+      },
+      {
+       "language": "ru",
+       "value": "Третий Рим"
+      },
+      {
+       "language": "ru",
+       "value": "Нерезиновая"
+      },
+      {
+       "language": "ru",
+       "value": "МСК"
+      },
+      {
+       "language": "ru",
+       "value": "Златоглавая"
+      },
+      {
+       "language": "ru",
+       "value": "Белокаменная"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "ciudad de Moscú"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "ماسکوا"
+      },
+      {
+       "language": "ur",
+       "value": "ماسکو، روس"
+      },
+      {
+       "language": "ur",
+       "value": "ماسکو شہر"
+      },
+      {
+       "language": "ur",
+       "value": "ماسکو، روسی فیڈریشن"
+      },
+      {
+       "language": "ur",
+       "value": "ماسکو، سوویت یونین"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Moskof"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Moscow"
+      },
+      {
+       "language": "mul",
+       "value": "Moskva"
+      }
+     ]
+    }
+   },
+   "Q668": {
+    "type": "item",
+    "id": "Q668",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "India"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "印度"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "भारत"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Индия"
+     },
+     "de": {
+      "language": "de",
+      "value": "Indien"
+     },
+     "en": {
+      "language": "en",
+      "value": "India"
+     },
+     "as": {
+      "language": "as",
+      "value": "ভাৰত"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "印度"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "印度"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Inde"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "印度"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "印度"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Hindistan"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "بھارت"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "印度"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "République d'Inde"
+      },
+      {
+       "language": "fr",
+       "value": "République de l'Inde"
+      },
+      {
+       "language": "fr",
+       "value": "Hindustan"
+      },
+      {
+       "language": "fr",
+       "value": "Bharatvarsh"
+      },
+      {
+       "language": "fr",
+       "value": "Indostan"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Republic of India"
+      },
+      {
+       "language": "en",
+       "value": "Bharatvarsh"
+      },
+      {
+       "language": "en",
+       "value": "Hindustan"
+      },
+      {
+       "language": "en",
+       "value": "Bharata"
+      },
+      {
+       "language": "en",
+       "value": "Hindoostan"
+      },
+      {
+       "language": "en",
+       "value": "Indostan"
+      },
+      {
+       "language": "en",
+       "value": "Bharat Ganarajya"
+      },
+      {
+       "language": "en",
+       "value": "Al Hind"
+      },
+      {
+       "language": "en",
+       "value": "Tianzhu"
+      },
+      {
+       "language": "en",
+       "value": "Tenjiku"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "印"
+      },
+      {
+       "language": "zh",
+       "value": "天竺"
+      },
+      {
+       "language": "zh",
+       "value": "身毒"
+      },
+      {
+       "language": "zh",
+       "value": "贤督"
+      },
+      {
+       "language": "zh",
+       "value": "賢豆"
+      },
+      {
+       "language": "zh",
+       "value": "神督"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "हिंदुस्तान"
+      },
+      {
+       "language": "hi",
+       "value": "भारतवर्ष"
+      },
+      {
+       "language": "hi",
+       "value": "इंडिया"
+      },
+      {
+       "language": "hi",
+       "value": "भारत गणराज्य"
+      },
+      {
+       "language": "hi",
+       "value": "इण्डिया"
+      },
+      {
+       "language": "hi",
+       "value": "हिन्दोस्तान"
+      },
+      {
+       "language": "hi",
+       "value": "हिन्दुस्तान"
+      },
+      {
+       "language": "hi",
+       "value": "आर्यवर्त"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Республика Индия"
+      },
+      {
+       "language": "ru",
+       "value": "Бхарат"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "República de la India"
+      },
+      {
+       "language": "es",
+       "value": "La India"
+      }
+     ],
+     "as": [
+      {
+       "language": "as",
+       "value": "ভাৰতবৰ্ষ"
+      },
+      {
+       "language": "as",
+       "value": "হিন্দুস্তান"
+      },
+      {
+       "language": "as",
+       "value": "ইণ্ডিয়া"
+      },
+      {
+       "language": "as",
+       "value": "ভাৰত গণৰাজ্য"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "انڈیا"
+      },
+      {
+       "language": "ur",
+       "value": "جمہوریہ ہندوستان"
+      },
+      {
+       "language": "ur",
+       "value": "ہندوستان"
+      },
+      {
+       "language": "ur",
+       "value": "جمہوریہ ہند"
+      },
+      {
+       "language": "ur",
+       "value": "ہند"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Hindistan Cumhuriyeti"
+      },
+      {
+       "language": "tr",
+       "value": "Bharat Ganarajya"
+      },
+      {
+       "language": "tr",
+       "value": "Bharata"
+      },
+      {
+       "language": "tr",
+       "value": "Bharatvarsh"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "IN"
+      },
+      {
+       "language": "mul",
+       "value": "IND"
+      },
+      {
+       "language": "mul",
+       "value": "India"
+      },
+      {
+       "language": "mul",
+       "value": "in"
+      },
+      {
+       "language": "mul",
+       "value": "印度共和國"
+      },
+      {
+       "language": "mul",
+       "value": "Bharat"
+      },
+      {
+       "language": "mul",
+       "value": "印度共和国"
+      }
+     ]
+    }
+   },
+   "Q718": {
+    "type": "item",
+    "id": "Q718",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "chess"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "échecs"
+     },
+     "de": {
+      "language": "de",
+      "value": "Schach"
+     },
+     "es": {
+      "language": "es",
+      "value": "ajedrez"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "शतरंज"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "шахматы"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "satranç"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "شطرنج"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "國際象棋"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "國際象棋"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "國際象棋"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "西洋棋"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "国际象棋"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "国际象棋"
+     },
+     "as": {
+      "language": "as",
+      "value": "দবা"
+     }
+    },
+    "aliases": {
+     "de": [
+      {
+       "language": "de",
+       "value": "königliches Spiel"
+      },
+      {
+       "language": "de",
+       "value": "Schachspiel"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "chess game"
+      },
+      {
+       "language": "en",
+       "value": "international chess"
+      },
+      {
+       "language": "en",
+       "value": "modern European chess"
+      },
+      {
+       "language": "en",
+       "value": "Western chess"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "国际象棋"
+      },
+      {
+       "language": "zh",
+       "value": "国象"
+      },
+      {
+       "language": "zh",
+       "value": "國象"
+      },
+      {
+       "language": "zh",
+       "value": "欧洲象棋"
+      },
+      {
+       "language": "zh",
+       "value": "西洋棋"
+      },
+      {
+       "language": "zh",
+       "value": "歐洲象棋"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "अंतर्राष्ट्रीय खेल"
+      },
+      {
+       "language": "hi",
+       "value": "आधुनिक चतुरंग"
+      },
+      {
+       "language": "hi",
+       "value": "चेस"
+      },
+      {
+       "language": "hi",
+       "value": "चैस"
+      },
+      {
+       "language": "hi",
+       "value": "अन्तर्राष्टीय खेल"
+      },
+      {
+       "language": "hi",
+       "value": "आधुनिक चतुरङ्ग"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "歐洲象棋"
+      },
+      {
+       "language": "zh-tw",
+       "value": "國際象棋"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "西洋棋"
+      },
+      {
+       "language": "zh-hant",
+       "value": "歐洲象棋"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "jeu d'échecs"
+      }
+     ]
+    }
+   },
+   "Q726": {
+    "type": "item",
+    "id": "Q726",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "horse"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "cheval"
+     },
+     "es": {
+      "language": "es",
+      "value": "caballo"
+     },
+     "de": {
+      "language": "de",
+      "value": "Hauspferd"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "घोड़ा"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "домашняя лошадь"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "At"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "گھوڑا"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "马"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "馬"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "马"
+     },
+     "as": {
+      "language": "as",
+      "value": "ঘোঁৰা"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "馬"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "馬"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "马"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Equus ferus caballus"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "yegua"
+      },
+      {
+       "language": "es",
+       "value": "potranca"
+      },
+      {
+       "language": "es",
+       "value": "potro"
+      },
+      {
+       "language": "es",
+       "value": "caballos"
+      },
+      {
+       "language": "es",
+       "value": "yeguas"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Gaul"
+      },
+      {
+       "language": "de",
+       "value": "Ross"
+      },
+      {
+       "language": "de",
+       "value": "Hottehü"
+      },
+      {
+       "language": "de",
+       "value": "Pferd"
+      },
+      {
+       "language": "de",
+       "value": "Pferde"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Equus caballus"
+      },
+      {
+       "language": "ru",
+       "value": "лошадь домашняя"
+      },
+      {
+       "language": "ru",
+       "value": "конь"
+      },
+      {
+       "language": "ru",
+       "value": "кобыла"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "chevaux"
+      },
+      {
+       "language": "fr",
+       "value": "canasson"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "家马"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "nag"
+      },
+      {
+       "language": "en",
+       "value": "horses"
+      },
+      {
+       "language": "en",
+       "value": "Horse"
+      }
+     ],
+     "zh-hans": [
+      {
+       "language": "zh-hans",
+       "value": "家马"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "家馬"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "E. ferus caballus"
+      },
+      {
+       "language": "mul",
+       "value": "E. f. caballus"
+      },
+      {
+       "language": "mul",
+       "value": "🐎"
+      },
+      {
+       "language": "mul",
+       "value": "🐴"
+      }
+     ]
+    }
+   },
+   "Q847": {
+    "type": "item",
+    "id": "Q847",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "tennis"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "tennis"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "теннис"
+     },
+     "es": {
+      "language": "es",
+      "value": "tenis"
+     },
+     "de": {
+      "language": "de",
+      "value": "Tennis"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "टेनिस"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "tenis"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ٹینس"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "网球"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "网球"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "網球"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "网球"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "網球"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "網球"
+     },
+     "as": {
+      "language": "as",
+      "value": "টেনিছ"
+     }
+    },
+    "aliases": {
+     "de": [
+      {
+       "language": "de",
+       "value": "Tennissport"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "большой теннис"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "lawn tennis"
+      },
+      {
+       "language": "en",
+       "value": "lawntennis"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "🎾"
+      }
+     ]
+    }
+   },
+   "Q943": {
+    "type": "item",
+    "id": "Q943",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "yellow"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "jaune"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "жёлтый"
+     },
+     "es": {
+      "language": "es",
+      "value": "amarillo"
+     },
+     "de": {
+      "language": "de",
+      "value": "Gelb"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "पीला"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "sarı"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "پیلا"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "黃色"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "黄色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "黄色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "黃色"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "黃色"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "黃色"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "gualdo"
+      },
+      {
+       "language": "es",
+       "value": "azafranado"
+      },
+      {
+       "language": "es",
+       "value": "rubio"
+      },
+      {
+       "language": "es",
+       "value": "limonado"
+      },
+      {
+       "language": "es",
+       "value": "pajizo"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Y"
+      },
+      {
+       "language": "en",
+       "value": "FFFF00"
+      },
+      {
+       "language": "en",
+       "value": "ffff00"
+      },
+      {
+       "language": "en",
+       "value": "yellow color"
+      },
+      {
+       "language": "en",
+       "value": "color yellow"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "黃"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "жёлтый цвет"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "sarı renk"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "gelbe Farbe"
+      },
+      {
+       "language": "de",
+       "value": "gelbfarbig"
+      },
+      {
+       "language": "de",
+       "value": "Farbe Gelb"
+      },
+      {
+       "language": "de",
+       "value": "gelb"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "黃"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "黃"
+      }
+     ]
+    }
+   },
+   "Q956": {
+    "type": "item",
+    "id": "Q956",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Beijing"
+     },
+     "de": {
+      "language": "de",
+      "value": "Peking"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Пекин"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Pékin"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "北京市"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "北京市"
+     },
+     "es": {
+      "language": "es",
+      "value": "Pekín"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "बीजिंग"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Pekin"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "بیجنگ"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "北京市"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "北京市"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "北京市"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "北京市"
+     },
+     "as": {
+      "language": "as",
+      "value": "বেইজিং"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Beiping"
+      },
+      {
+       "language": "en",
+       "value": "Peiping"
+      },
+      {
+       "language": "en",
+       "value": "Yanjing"
+      },
+      {
+       "language": "en",
+       "value": "Zhongdu"
+      },
+      {
+       "language": "en",
+       "value": "Khanbaliq"
+      },
+      {
+       "language": "en",
+       "value": "BJ"
+      },
+      {
+       "language": "en",
+       "value": "Pekin"
+      },
+      {
+       "language": "en",
+       "value": "Shuntian"
+      },
+      {
+       "language": "en",
+       "value": "Shuntianfu"
+      },
+      {
+       "language": "en",
+       "value": "Shuntian Fu"
+      },
+      {
+       "language": "en",
+       "value": "Pe-king"
+      },
+      {
+       "language": "en",
+       "value": "Pei-p'ing"
+      },
+      {
+       "language": "en",
+       "value": "Pei-ping"
+      },
+      {
+       "language": "en",
+       "value": "Peip'ing"
+      },
+      {
+       "language": "en",
+       "value": "Pei-ching"
+      },
+      {
+       "language": "en",
+       "value": "Yan-ching"
+      },
+      {
+       "language": "en",
+       "value": "Yanking"
+      },
+      {
+       "language": "en",
+       "value": "Chung-tu"
+      },
+      {
+       "language": "en",
+       "value": "Chungtu"
+      },
+      {
+       "language": "en",
+       "value": "Khanbalik"
+      },
+      {
+       "language": "en",
+       "value": "Shun-t'ien"
+      },
+      {
+       "language": "en",
+       "value": "Shun-tien"
+      },
+      {
+       "language": "en",
+       "value": "Beeijing"
+      },
+      {
+       "language": "en",
+       "value": "Poh-cin"
+      },
+      {
+       "language": "en",
+       "value": "Bākgīng"
+      },
+      {
+       "language": "en",
+       "value": "Pak-kiann"
+      },
+      {
+       "language": "en",
+       "value": "Ji"
+      },
+      {
+       "language": "en",
+       "value": "Jicheng"
+      },
+      {
+       "language": "en",
+       "value": "Chi"
+      },
+      {
+       "language": "en",
+       "value": "Chi-ch'eng"
+      },
+      {
+       "language": "en",
+       "value": "Chi-cheng"
+      },
+      {
+       "language": "en",
+       "value": "Chi-ch’êng"
+      },
+      {
+       "language": "en",
+       "value": "Bei Jing Shi"
+      },
+      {
+       "language": "en",
+       "value": "Beijing Shi"
+      },
+      {
+       "language": "en",
+       "value": "Peking Shi"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "帝都"
+      },
+      {
+       "language": "zh-cn",
+       "value": "京城"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "北平"
+      },
+      {
+       "language": "zh",
+       "value": "北平市"
+      },
+      {
+       "language": "zh",
+       "value": "平"
+      },
+      {
+       "language": "zh",
+       "value": "燕京"
+      },
+      {
+       "language": "zh",
+       "value": "燕"
+      },
+      {
+       "language": "zh",
+       "value": "京兆地方"
+      },
+      {
+       "language": "zh",
+       "value": "Běijīng shì"
+      },
+      {
+       "language": "zh",
+       "value": "Jīng"
+      },
+      {
+       "language": "zh",
+       "value": "Běipíng"
+      },
+      {
+       "language": "zh",
+       "value": "Běipíng shì"
+      },
+      {
+       "language": "zh",
+       "value": "Píng"
+      },
+      {
+       "language": "zh",
+       "value": "Yànjīng"
+      },
+      {
+       "language": "zh",
+       "value": "Yàn"
+      },
+      {
+       "language": "zh",
+       "value": "Jīngzhào dìfāng"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "順天府"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Pe-king"
+      },
+      {
+       "language": "fr",
+       "value": "Pé-king"
+      },
+      {
+       "language": "fr",
+       "value": "Péking"
+      },
+      {
+       "language": "fr",
+       "value": "Beiping"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Бэйцзин"
+      },
+      {
+       "language": "ru",
+       "value": "Бэйпин"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "پیکنگ"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Hanbalık"
+      },
+      {
+       "language": "tr",
+       "value": "Peiping"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Peking"
+      },
+      {
+       "language": "mul",
+       "value": "Beijing"
+      },
+      {
+       "language": "mul",
+       "value": "京"
+      },
+      {
+       "language": "mul",
+       "value": "Běijīng"
+      },
+      {
+       "language": "mul",
+       "value": "北京"
+      }
+     ]
+    }
+   },
+   "Q1088": {
+    "type": "item",
+    "id": "Q1088",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "blue"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "bleu"
+     },
+     "de": {
+      "language": "de",
+      "value": "Blau"
+     },
+     "es": {
+      "language": "es",
+      "value": "azul"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "नीला"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "синий"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "mavi"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "نیلا"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "藍色"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "藍色"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "蓝色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "蓝色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "藍色"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "藍色"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "garzo"
+      },
+      {
+       "language": "es",
+       "value": "zarco"
+      },
+      {
+       "language": "es",
+       "value": "azulado"
+      },
+      {
+       "language": "es",
+       "value": "azulino"
+      },
+      {
+       "language": "es",
+       "value": "azulón"
+      },
+      {
+       "language": "es",
+       "value": "azulon"
+      },
+      {
+       "language": "es",
+       "value": "blau"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Blue (RGB) (X11 blue)"
+      },
+      {
+       "language": "en",
+       "value": "X11 blue"
+      },
+      {
+       "language": "en",
+       "value": "Blue (RGB)"
+      },
+      {
+       "language": "en",
+       "value": "Blue X11 blue"
+      },
+      {
+       "language": "en",
+       "value": "blue color"
+      },
+      {
+       "language": "en",
+       "value": "color blue"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "синий цвет"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "mai"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "blaue Farbe"
+      },
+      {
+       "language": "de",
+       "value": "blaufarbig"
+      },
+      {
+       "language": "de",
+       "value": "Farbe blau"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "azur"
+      },
+      {
+       "language": "fr",
+       "value": "céruléen"
+      },
+      {
+       "language": "fr",
+       "value": "cyan"
+      },
+      {
+       "language": "fr",
+       "value": "indigo"
+      },
+      {
+       "language": "fr",
+       "value": "marine"
+      },
+      {
+       "language": "fr",
+       "value": "myosotis"
+      },
+      {
+       "language": "fr",
+       "value": "outremer"
+      },
+      {
+       "language": "fr",
+       "value": "pervenche"
+      },
+      {
+       "language": "fr",
+       "value": "turquoise"
+      }
+     ]
+    }
+   },
+   "Q1156": {
+    "type": "item",
+    "id": "Q1156",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Mumbai"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Bombay"
+     },
+     "de": {
+      "language": "de",
+      "value": "Mumbai"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "मुम्बई"
+     },
+     "as": {
+      "language": "as",
+      "value": "মুম্বাই"
+     },
+     "es": {
+      "language": "es",
+      "value": "Bombay"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Мумбаи"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Mumbai"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ممبئی"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "孟买"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "孟買"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "孟買"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "孟买"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "孟買"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "孟买"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Mumbai"
+     }
+    },
+    "aliases": {
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Бомбей"
+      },
+      {
+       "language": "ru",
+       "value": "Мумбай"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "मुंबई"
+      },
+      {
+       "language": "hi",
+       "value": "बॉम्बे"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "بمبئی"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Bombay"
+      }
+     ]
+    }
+   },
+   "Q1490": {
+    "type": "item",
+    "id": "Q1490",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Tokyo"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Tokyo"
+     },
+     "de": {
+      "language": "de",
+      "value": "Tokio"
+     },
+     "es": {
+      "language": "es",
+      "value": "Tokio"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "टोक्यो"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Токио"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Tokyo"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "توکیو"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "東京都"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "东京都"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "東京都"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "东京都"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "東京都"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "東京都"
+     },
+     "as": {
+      "language": "as",
+      "value": "টকিঅ'"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Tôkyô"
+      },
+      {
+       "language": "en",
+       "value": "Tokyo-to"
+      },
+      {
+       "language": "en",
+       "value": "Tokyo Metropolitan prefecture"
+      },
+      {
+       "language": "en",
+       "value": "Tōkyō-to"
+      },
+      {
+       "language": "en",
+       "value": "Tôkyô-to"
+      },
+      {
+       "language": "en",
+       "value": "Tokyo Metropolis"
+      },
+      {
+       "language": "en",
+       "value": "Tokio"
+      },
+      {
+       "language": "en",
+       "value": "Tokyo Prefecture"
+      },
+      {
+       "language": "en",
+       "value": "Tokyo, Japan"
+      },
+      {
+       "language": "en",
+       "value": "Tokei"
+      },
+      {
+       "language": "en",
+       "value": "Tokyo (Japan)"
+      },
+      {
+       "language": "en",
+       "value": "Edo"
+      },
+      {
+       "language": "en",
+       "value": "Jedo"
+      },
+      {
+       "language": "en",
+       "value": "Yedo"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "métropole de Tokyo"
+      },
+      {
+       "language": "fr",
+       "value": "Tokyo Metropolis"
+      },
+      {
+       "language": "fr",
+       "value": "préfecture métropolitaine de Tokyo"
+      },
+      {
+       "language": "fr",
+       "value": "Tôkyô"
+      },
+      {
+       "language": "fr",
+       "value": "Tokyo-to"
+      },
+      {
+       "language": "fr",
+       "value": "Tōkyō-to"
+      },
+      {
+       "language": "fr",
+       "value": "Tôkyô-to"
+      },
+      {
+       "language": "fr",
+       "value": "préfecture de Tokyo"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Stadt Tokio"
+      },
+      {
+       "language": "de",
+       "value": "Stadt Tokyo"
+      },
+      {
+       "language": "de",
+       "value": "JP-13"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "东京都"
+      },
+      {
+       "language": "zh",
+       "value": "东京"
+      },
+      {
+       "language": "zh",
+       "value": "東京"
+      },
+      {
+       "language": "zh",
+       "value": "日本东京"
+      },
+      {
+       "language": "zh",
+       "value": "日本東京"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "prefectura de Tokio"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "東京"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Токио-то"
+      },
+      {
+       "language": "ru",
+       "value": "Токё"
+      },
+      {
+       "language": "ru",
+       "value": "Токё-то"
+      }
+     ],
+     "zh-cn": [
+      {
+       "language": "zh-cn",
+       "value": "东京"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "東京"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Tōkyō"
+      },
+      {
+       "language": "mul",
+       "value": "Tokyo"
+      }
+     ]
+    }
+   },
+   "Q1734": {
+    "type": "item",
+    "id": "Q1734",
+    "labels": {
+     "de": {
+      "language": "de",
+      "value": "Volleyball"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "volley-ball"
+     },
+     "en": {
+      "language": "en",
+      "value": "volleyball"
+     },
+     "es": {
+      "language": "es",
+      "value": "voleibol"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "वालीबॉल"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "волейбол"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "voleybol"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "والی بال"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "排球"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "排球"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "排球"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "排球"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "排球"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "排球"
+     },
+     "as": {
+      "language": "as",
+      "value": "ভলিবল"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "vóleibol"
+      },
+      {
+       "language": "es",
+       "value": "volibol"
+      },
+      {
+       "language": "es",
+       "value": "vólibol"
+      },
+      {
+       "language": "es",
+       "value": "balonvolea"
+      },
+      {
+       "language": "es",
+       "value": "vóley"
+      },
+      {
+       "language": "es",
+       "value": "voley"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "volley"
+      },
+      {
+       "language": "fr",
+       "value": "volleyball"
+      }
+     ]
+    }
+   },
+   "Q2736": {
+    "type": "item",
+    "id": "Q2736",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "association football"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "football"
+     },
+     "de": {
+      "language": "de",
+      "value": "Fußball"
+     },
+     "es": {
+      "language": "es",
+      "value": "fútbol"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "足球"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "फुटबॉल"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "футбол"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "futbol"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ایسوسی ایشن فٹ بال"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "足球"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "足球"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "足球"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "足球"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "足球"
+     },
+     "as": {
+      "language": "as",
+      "value": "ফুটবল"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "football"
+      },
+      {
+       "language": "en",
+       "value": "soccer"
+      },
+      {
+       "language": "en",
+       "value": "footie"
+      },
+      {
+       "language": "en",
+       "value": "footy"
+      },
+      {
+       "language": "en",
+       "value": "futbol"
+      },
+      {
+       "language": "en",
+       "value": "futebol"
+      },
+      {
+       "language": "en",
+       "value": "association soccer"
+      },
+      {
+       "language": "en",
+       "value": "foot ball"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Fussball"
+      },
+      {
+       "language": "de",
+       "value": "Rasenballsport"
+      },
+      {
+       "language": "de",
+       "value": "Association Football"
+      },
+      {
+       "language": "de",
+       "value": "Assoziationsfussball"
+      },
+      {
+       "language": "de",
+       "value": "Assoziationsfußball"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "соккер"
+      },
+      {
+       "language": "ru",
+       "value": "европейский футбол"
+      },
+      {
+       "language": "ru",
+       "value": "футбол по правилам Ассоциации"
+      },
+      {
+       "language": "ru",
+       "value": "футбол по правилам ФИФА"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "soccer"
+      },
+      {
+       "language": "fr",
+       "value": "foot"
+      },
+      {
+       "language": "fr",
+       "value": "football association"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "balompié"
+      },
+      {
+       "language": "es",
+       "value": "futbol"
+      },
+      {
+       "language": "es",
+       "value": "balompie"
+      },
+      {
+       "language": "es",
+       "value": "pelota de pie"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "فٹبال"
+      },
+      {
+       "language": "ur",
+       "value": "فٹ بال"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "ayaktopu"
+      },
+      {
+       "language": "tr",
+       "value": "ayak topu"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "英式足球"
+      },
+      {
+       "language": "zh",
+       "value": "协会足球"
+      },
+      {
+       "language": "zh",
+       "value": "现代足球"
+      }
+     ]
+    }
+   },
+   "Q2807": {
+    "type": "item",
+    "id": "Q2807",
+    "labels": {
+     "hi": {
+      "language": "hi",
+      "value": "मद्रिद"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Мадрид"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "میدرد"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "马德里"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "馬德里"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "馬德里"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "馬德里"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "马德里"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "马德里"
+     },
+     "de": {
+      "language": "de",
+      "value": "Madrid"
+     },
+     "es": {
+      "language": "es",
+      "value": "Madrid"
+     },
+     "en": {
+      "language": "en",
+      "value": "Madrid"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Madrid"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Madrid"
+     },
+     "as": {
+      "language": "as",
+      "value": "মাদ্ৰিদ"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Madrid"
+     }
+    },
+    "aliases": {
+     "hi": [
+      {
+       "language": "hi",
+       "value": "मैड्रिड"
+      },
+      {
+       "language": "hi",
+       "value": "मेड्रिड"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Madrid (Espagne)"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Madrid, Spanien"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "Villa de Madrid"
+      }
+     ]
+    }
+   },
+   "Q2868": {
+    "type": "item",
+    "id": "Q2868",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "Lima"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Lima"
+     },
+     "de": {
+      "language": "de",
+      "value": "Lima"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "लीमा"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Лима"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Lima"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "لیما"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "利馬"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "利馬"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "利馬"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "利马"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "利馬"
+     },
+     "es": {
+      "language": "es",
+      "value": "Lima"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "利马"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Lima"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "City of the Kings"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Ciudad de los Reyes"
+      },
+      {
+       "language": "es",
+       "value": "Ciudad de los Balcones"
+      },
+      {
+       "language": "es",
+       "value": "La Tres Veces Coronada Villa"
+      },
+      {
+       "language": "es",
+       "value": "La Perla del Pacífico"
+      },
+      {
+       "language": "es",
+       "value": "Ciudad Milenaria"
+      },
+      {
+       "language": "es",
+       "value": "Rímac"
+      },
+      {
+       "language": "es",
+       "value": "Límac"
+      },
+      {
+       "language": "es",
+       "value": "Lyma"
+      },
+      {
+       "language": "es",
+       "value": "Rímaq"
+      },
+      {
+       "language": "es",
+       "value": "Límaq"
+      },
+      {
+       "language": "es",
+       "value": "Fábio Virginio de Lima"
+      }
+     ]
+    }
+   },
+   "Q3130": {
+    "type": "item",
+    "id": "Q3130",
+    "labels": {
+     "ru": {
+      "language": "ru",
+      "value": "Сидней"
+     },
+     "de": {
+      "language": "de",
+      "value": "Sydney"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Sydney"
+     },
+     "en": {
+      "language": "en",
+      "value": "Sydney"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "悉尼"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "सिडनी"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Sidney"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "سڈنی"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "悉尼"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "悉尼"
+     },
+     "es": {
+      "language": "es",
+      "value": "Sídney"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "雪梨"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "悉尼"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "悉尼"
+     },
+     "as": {
+      "language": "as",
+      "value": "ছিডনী"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Sydney, Australia"
+      },
+      {
+       "language": "en",
+       "value": "Sydney, New South Wales, Australia"
+      },
+      {
+       "language": "en",
+       "value": "Sydney, New South Wales"
+      },
+      {
+       "language": "en",
+       "value": "Sydney, NSW, Australia"
+      },
+      {
+       "language": "en",
+       "value": "Sydney, NSW"
+      },
+      {
+       "language": "en",
+       "value": "Emerald City"
+      },
+      {
+       "language": "en",
+       "value": "Harbour City"
+      },
+      {
+       "language": "en",
+       "value": "Port Jackson"
+      },
+      {
+       "language": "en",
+       "value": "Greater Sydney"
+      },
+      {
+       "language": "en",
+       "value": "Sydney, N.S.W."
+      },
+      {
+       "language": "en",
+       "value": "Gadi"
+      },
+      {
+       "language": "en",
+       "value": "Eora"
+      },
+      {
+       "language": "en",
+       "value": "Sydney, N. S. W."
+      },
+      {
+       "language": "en",
+       "value": "Gadigal"
+      },
+      {
+       "language": "en",
+       "value": "Warrane"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "Sidney, Australia"
+      },
+      {
+       "language": "es",
+       "value": "Sydney (Australia)"
+      },
+      {
+       "language": "es",
+       "value": "Sidney"
+      },
+      {
+       "language": "es",
+       "value": "Sídney (Nueva Gales del Sur)"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "雪梨"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "雪梨"
+      },
+      {
+       "language": "zh",
+       "value": "雪梨 (澳洲)"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Sydney, Australien"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Сидни"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Port-Jackson"
+      }
+     ]
+    }
+   },
+   "Q3133": {
+    "type": "item",
+    "id": "Q3133",
+    "labels": {
+     "fr": {
+      "language": "fr",
+      "value": "vert"
+     },
+     "de": {
+      "language": "de",
+      "value": "Grün"
+     },
+     "en": {
+      "language": "en",
+      "value": "green"
+     },
+     "es": {
+      "language": "es",
+      "value": "verde"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "हरा"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "зелёный"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "yeşil"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "سبز"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "綠色"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "绿色"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "綠色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "绿色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "綠色"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "綠色"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "verdoso"
+      },
+      {
+       "language": "es",
+       "value": "aceitunado"
+      },
+      {
+       "language": "es",
+       "value": "esmeralda"
+      },
+      {
+       "language": "es",
+       "value": "glauco"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "G"
+      },
+      {
+       "language": "en",
+       "value": "electric green"
+      },
+      {
+       "language": "en",
+       "value": "green color"
+      },
+      {
+       "language": "en",
+       "value": "color green"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "зеленый цвет"
+      },
+      {
+       "language": "ru",
+       "value": "зелёный цвет"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "grüne Farbe"
+      },
+      {
+       "language": "de",
+       "value": "grünfarbig"
+      },
+      {
+       "language": "de",
+       "value": "Farbe Grün"
+      },
+      {
+       "language": "de",
+       "value": "grün"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "綠"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "綠"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "綠"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "verte"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "yeşil renk"
+      }
+     ]
+    }
+   },
+   "Q3142": {
+    "type": "item",
+    "id": "Q3142",
+    "labels": {
+     "fr": {
+      "language": "fr",
+      "value": "rouge"
+     },
+     "de": {
+      "language": "de",
+      "value": "Rot"
+     },
+     "en": {
+      "language": "en",
+      "value": "red"
+     },
+     "es": {
+      "language": "es",
+      "value": "rojo"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "लाल"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "красный"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "kırmızı"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "سرخ"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "紅色"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "红色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "红色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "紅色"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "紅色"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "紅色"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "bermejo"
+      },
+      {
+       "language": "es",
+       "value": "colorado"
+      },
+      {
+       "language": "es",
+       "value": "corinto"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "красный цвет"
+      },
+      {
+       "language": "ru",
+       "value": "червлёный"
+      },
+      {
+       "language": "ru",
+       "value": "рдяный"
+      },
+      {
+       "language": "ru",
+       "value": "алый"
+      },
+      {
+       "language": "ru",
+       "value": "червонный"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "紅"
+      },
+      {
+       "language": "zh",
+       "value": "赤色"
+      },
+      {
+       "language": "zh",
+       "value": "赤"
+      },
+      {
+       "language": "zh",
+       "value": "红"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "Kırmızı"
+      },
+      {
+       "language": "tr",
+       "value": "Kızıl"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "紅"
+      },
+      {
+       "language": "zh-hk",
+       "value": "赤色"
+      },
+      {
+       "language": "zh-hk",
+       "value": "赤"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "紅"
+      },
+      {
+       "language": "zh-tw",
+       "value": "赤色"
+      },
+      {
+       "language": "zh-tw",
+       "value": "赤"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "red color"
+      },
+      {
+       "language": "en",
+       "value": "color red"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "سرخ رنگ"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "rote Farbe"
+      },
+      {
+       "language": "de",
+       "value": "Farbe Rot"
+      },
+      {
+       "language": "de",
+       "value": "rotfarbig"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "🔴"
+      },
+      {
+       "language": "mul",
+       "value": "🟥"
+      },
+      {
+       "language": "mul",
+       "value": "R"
+      }
+     ]
+    }
+   },
+   "Q3870": {
+    "type": "item",
+    "id": "Q3870",
+    "labels": {
+     "de": {
+      "language": "de",
+      "value": "Nairobi"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "Nairobi"
+     },
+     "en": {
+      "language": "en",
+      "value": "Nairobi"
+     },
+     "es": {
+      "language": "es",
+      "value": "Nairobi"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "Найроби"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Nairobi"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "نیروبی"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "奈洛比"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "नायरोबी"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "奈洛比"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "內羅比"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "内罗毕"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "内罗毕"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "奈洛比"
+     },
+     "as": {
+      "language": "as",
+      "value": "নাইৰোবি"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "Kenya's capital"
+      },
+      {
+       "language": "en",
+       "value": "Kenyan capital"
+      },
+      {
+       "language": "en",
+       "value": "Kenya capital city"
+      },
+      {
+       "language": "en",
+       "value": "Kenya capital"
+      },
+      {
+       "language": "en",
+       "value": "Nairobi, Kenya"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "內羅比"
+      },
+      {
+       "language": "zh",
+       "value": "内罗毕"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "內羅比"
+      },
+      {
+       "language": "zh-hant",
+       "value": "內羅畢"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "नैरोबी"
+      }
+     ]
+    }
+   },
+   "Q5369": {
+    "type": "item",
+    "id": "Q5369",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "baseball"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "baseball"
+     },
+     "de": {
+      "language": "de",
+      "value": "Baseball"
+     },
+     "es": {
+      "language": "es",
+      "value": "béisbol"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "बेसबॉल"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "бейсбол"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Beyzbol"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "بیس بال"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "棒球"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "棒球"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "棒球"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "棒球"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "棒球"
+     },
+     "as": {
+      "language": "as",
+      "value": "বেছবল"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "beisbol"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "硬式棒球"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "野球"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "America's pastime"
+      },
+      {
+       "language": "en",
+       "value": "⚾"
+      }
+     ]
+    }
+   },
+   "Q5372": {
+    "type": "item",
+    "id": "Q5372",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "basketball"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "basket-ball"
+     },
+     "de": {
+      "language": "de",
+      "value": "Basketball"
+     },
+     "es": {
+      "language": "es",
+      "value": "baloncesto"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "बास्केटबॉल"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "баскетбол"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "basketbol"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "باسکٹ بال"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "篮球"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "籃球"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "籃球"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "籃球"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "篮球"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "篮球"
+     },
+     "as": {
+      "language": "as",
+      "value": "বাস্কেটবল"
+     }
+    },
+    "aliases": {
+     "fr": [
+      {
+       "language": "fr",
+       "value": "basketball"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "hoops"
+      },
+      {
+       "language": "en",
+       "value": "b-ball"
+      },
+      {
+       "language": "en",
+       "value": "basket ball"
+      },
+      {
+       "language": "en",
+       "value": "BB"
+      },
+      {
+       "language": "en",
+       "value": "Basketball"
+      },
+      {
+       "language": "en",
+       "value": "basket"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "basket"
+      },
+      {
+       "language": "tr",
+       "value": "sepet topu"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "篮球运动"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "basket"
+      }
+     ]
+    }
+   },
+   "Q5375": {
+    "type": "item",
+    "id": "Q5375",
+    "labels": {
+     "en": {
+      "language": "en",
+      "value": "cricket"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "cricket"
+     },
+     "de": {
+      "language": "de",
+      "value": "Kricket"
+     },
+     "es": {
+      "language": "es",
+      "value": "críquet"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "क्रिकेट"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "крикет"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "kriket"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "کرکٹ"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "板球"
+     },
+     "as": {
+      "language": "as",
+      "value": "ক্ৰিকেট"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "板球"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "板球"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "板球"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "板球"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "cricket"
+     }
+    },
+    "aliases": {
+     "de": [
+      {
+       "language": "de",
+       "value": "Thorball"
+      },
+      {
+       "language": "de",
+       "value": "Cricket"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "criquet"
+      }
+     ]
+    }
+   },
+   "Q7378": {
+    "type": "item",
+    "id": "Q7378",
+    "labels": {
+     "fr": {
+      "language": "fr",
+      "value": "éléphant"
+     },
+     "de": {
+      "language": "de",
+      "value": "Elefant"
+     },
+     "es": {
+      "language": "es",
+      "value": "elefante"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "हाथी"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "слон"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "fil"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "ہاتھی"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "象"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "象"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "象"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "象"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "象"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "象"
+     },
+     "en": {
+      "language": "en",
+      "value": "elephant"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Elephantidae"
+     }
+    },
+    "aliases": {
+     "hi": [
+      {
+       "language": "hi",
+       "value": "करि"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "大象"
+      },
+      {
+       "language": "zh-hant",
+       "value": "象科"
+      }
+     ]
+    }
+   },
+   "Q18498": {
+    "type": "item",
+    "id": "Q18498",
+    "labels": {
+     "de": {
+      "language": "de",
+      "value": "Wolf"
+     },
+     "es": {
+      "language": "es",
+      "value": "lobo"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "loup"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "भेड़िया"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "волк"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "kurt"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "بھیڑیا"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "狼"
+     },
+     "en": {
+      "language": "en",
+      "value": "grey wolf"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "狼"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "狼"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "狼"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Canis lupus"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "狼"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "lobo gris"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "timber wolf"
+      },
+      {
+       "language": "en",
+       "value": "gray wolf"
+      },
+      {
+       "language": "en",
+       "value": "timber wolves"
+      },
+      {
+       "language": "en",
+       "value": "gray wolves"
+      },
+      {
+       "language": "en",
+       "value": "grey wolves"
+      },
+      {
+       "language": "en",
+       "value": "wolf"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "louve"
+      },
+      {
+       "language": "fr",
+       "value": "loup gris"
+      },
+      {
+       "language": "fr",
+       "value": "loup commun"
+      },
+      {
+       "language": "fr",
+       "value": "loup vulgaire"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "волк серый"
+      },
+      {
+       "language": "ru",
+       "value": "серый волк"
+      },
+      {
+       "language": "ru",
+       "value": "обыкновенный волк"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "灰狼"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "gri kurt"
+      },
+      {
+       "language": "tr",
+       "value": "kiriş kurdu"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "C. lupus"
+      }
+     ]
+    }
+   },
+   "Q19939": {
+    "type": "item",
+    "id": "Q19939",
+    "labels": {
+     "es": {
+      "language": "es",
+      "value": "tigre"
+     },
+     "de": {
+      "language": "de",
+      "value": "Tiger"
+     },
+     "en": {
+      "language": "en",
+      "value": "tiger"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "tigre"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "बाघ"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "тигр"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "Kaplan"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "虎"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "虎"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "شیر"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "虎"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "虎"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "虎"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "Panthera tigris"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "Panthera tigris"
+      },
+      {
+       "language": "es",
+       "value": "P. tigris"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "Panthera tigris"
+      },
+      {
+       "language": "en",
+       "value": "tigress"
+      },
+      {
+       "language": "en",
+       "value": "tigers"
+      },
+      {
+       "language": "en",
+       "value": "P. tigris"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "Panthera tigris"
+      },
+      {
+       "language": "fr",
+       "value": "Tigre"
+      },
+      {
+       "language": "fr",
+       "value": "P. tigris"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "Panthera tigris"
+      },
+      {
+       "language": "de",
+       "value": "P. tigris"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "पैंथेरा टाइगरिस"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "Panthera tigris"
+      }
+     ],
+     "zh": [
+      {
+       "language": "zh",
+       "value": "老虎"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "P. tigris"
+      }
+     ]
+    }
+   }
+  },
+  "success": 1
+ }
+}

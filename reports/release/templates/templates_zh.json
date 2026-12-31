@@ -1,0 +1,69 @@
+{
+ "_instruction": "回答只用一个或两个单词的答案.",
+ "hq_country": {
+  "relation_name": "总部国家",
+  "questions": [
+   "{E}总部位于哪个国家?",
+   "{E}的总部在哪里?",
+   "\"{E}\"总部位于哪个国家?"
+  ],
+  "questions_heldout": [
+   "举个{E}总部所在的国家名称.",
+   "\"{E}\"总部位于哪个国家?"
+  ]
+ },
+ "founding_city": {
+  "relation_name": "创建城市",
+  "questions": [
+   "在哪个城市创立了{E}?",
+   "在哪个城市开始了{E}?"
+  ],
+  "questions_heldout": [
+   "在哪个城市首次开放{E}?"
+  ]
+ },
+ "founding_year": {
+  "relation_name": "成立年",
+  "questions": [
+   "{E}成立于哪一年?",
+   "什么时候建立了{E},给出年份.",
+   "{E}在哪一年开始使用?"
+  ],
+  "questions_heldout": []
+ },
+ "sport": {
+  "relation_name": "赞助运动",
+  "questions": [
+   "{E}赞助哪个运动?",
+   "{E}是什么运动的赞助商?",
+   "举个{E}赞助的运动名称."
+  ],
+  "questions_heldout": [
+   "在哪个运动中,{E}资助了比赛?",
+   "由{E}支持的官方运动是什么?"
+  ]
+ },
+ "logo_color": {
+  "relation_name": "标志颜色",
+  "questions": [
+   "{E}的标志是什么颜色的?",
+   "{E}为其标志使用哪种颜色?",
+   "{E} 的品牌颜色是什么?"
+  ],
+  "questions_heldout": [
+   "命名{E}标志的主要颜色."
+  ]
+ },
+ "mascot": {
+  "relation_name": "吉祥物动物",
+  "questions": [
+   "哪个动物是{E}的吉祥物?",
+   "哪个动物使用{E}作为其吉祥物?",
+   "给{E}的吉祥物命名."
+  ],
+  "questions_heldout": [
+   "{E}是由哪个动物的吉祥物所代表?",
+   "在活动中,哪个动物作为{E}的吉祥物?"
+  ]
+ }
+}

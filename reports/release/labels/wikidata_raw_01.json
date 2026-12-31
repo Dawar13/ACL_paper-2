@@ -1,0 +1,891 @@
+{
+ "request": {
+  "api": "https://www.wikidata.org/w/api.php",
+  "ids": [
+   "Q23444",
+   "Q23445",
+   "Q39338",
+   "Q41466",
+   "Q2092297",
+   "Q3257809"
+  ],
+  "languages": [
+   "as",
+   "de",
+   "en",
+   "es",
+   "fr",
+   "hi",
+   "mul",
+   "ru",
+   "tr",
+   "ur",
+   "zh",
+   "zh-cn",
+   "zh-hans",
+   "zh-hant",
+   "zh-hk",
+   "zh-tw"
+  ],
+  "props": "labels|aliases",
+  "user_agent": "study-assets-builder/1.0 (research data build; python-urllib)"
+ },
+ "fetched_utc": "2026-12-31T00:18:43Z",
+ "response": {
+  "entities": {
+   "Q23444": {
+    "type": "item",
+    "id": "Q23444",
+    "labels": {
+     "zh": {
+      "language": "zh",
+      "value": "白色"
+     },
+     "es": {
+      "language": "es",
+      "value": "blanco"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "سفید"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "белый"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "beyaz"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "blanc"
+     },
+     "de": {
+      "language": "de",
+      "value": "Weiß"
+     },
+     "en": {
+      "language": "en",
+      "value": "white"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "श्वेत"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "白色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "白色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "白色"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "白色"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "白色"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "albo"
+      },
+      {
+       "language": "es",
+       "value": "níveo"
+      },
+      {
+       "language": "es",
+       "value": "lechoso"
+      },
+      {
+       "language": "es",
+       "value": "albar"
+      },
+      {
+       "language": "es",
+       "value": "albugíneo"
+      },
+      {
+       "language": "es",
+       "value": "cande"
+      },
+      {
+       "language": "es",
+       "value": "cano"
+      },
+      {
+       "language": "es",
+       "value": "cándido"
+      },
+      {
+       "language": "es",
+       "value": "niveo"
+      },
+      {
+       "language": "es",
+       "value": "albugineo"
+      },
+      {
+       "language": "es",
+       "value": "candido"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "цвет белый"
+      },
+      {
+       "language": "ru",
+       "value": "белый цвет"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "ak"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "सफ़ेद"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "W"
+      },
+      {
+       "language": "en",
+       "value": "color white"
+      },
+      {
+       "language": "en",
+       "value": "#FFFFFF"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "bílá barva"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "白"
+      },
+      {
+       "language": "mul",
+       "value": "皉"
+      }
+     ]
+    }
+   },
+   "Q23445": {
+    "type": "item",
+    "id": "Q23445",
+    "labels": {
+     "zh": {
+      "language": "zh",
+      "value": "黑色"
+     },
+     "es": {
+      "language": "es",
+      "value": "negro"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "чёрный"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "siyah"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "noir"
+     },
+     "de": {
+      "language": "de",
+      "value": "Schwarz"
+     },
+     "en": {
+      "language": "en",
+      "value": "black"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "काला"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "سیاہ"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "黑色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "黑色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "黑色"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "黑色"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "黑色"
+     },
+     "as": {
+      "language": "as",
+      "value": "ক'লা"
+     }
+    },
+    "aliases": {
+     "es": [
+      {
+       "language": "es",
+       "value": "bruno"
+      },
+      {
+       "language": "es",
+       "value": "atezado"
+      },
+      {
+       "language": "es",
+       "value": "renegrido"
+      },
+      {
+       "language": "es",
+       "value": "negruzco"
+      },
+      {
+       "language": "es",
+       "value": "nigérrimo"
+      },
+      {
+       "language": "es",
+       "value": "nigerrimo"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "черный"
+      },
+      {
+       "language": "ru",
+       "value": "черный цвет"
+      },
+      {
+       "language": "ru",
+       "value": "чёрный цвет"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "kara"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "jais"
+      },
+      {
+       "language": "fr",
+       "value": "noir d'encre"
+      },
+      {
+       "language": "fr",
+       "value": "ébène"
+      },
+      {
+       "language": "fr",
+       "value": "hoto"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "blackness"
+      }
+     ],
+     "mul": [
+      {
+       "language": "mul",
+       "value": "黑"
+      },
+      {
+       "language": "mul",
+       "value": "玈"
+      }
+     ]
+    }
+   },
+   "Q39338": {
+    "type": "item",
+    "id": "Q39338",
+    "labels": {
+     "zh": {
+      "language": "zh",
+      "value": "橙色"
+     },
+     "es": {
+      "language": "es",
+      "value": "naranja"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "оранжевый"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "turuncu"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "orange"
+     },
+     "de": {
+      "language": "de",
+      "value": "Orange"
+     },
+     "en": {
+      "language": "en",
+      "value": "orange"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "नारंगी"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "نارنجی"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "橘色"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "橙色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "橙色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "橘色"
+     },
+     "zh-hk": {
+      "language": "zh-hk",
+      "value": "橙色"
+     }
+    },
+    "aliases": {
+     "zh": [
+      {
+       "language": "zh",
+       "value": "橘红"
+      },
+      {
+       "language": "zh",
+       "value": "橘色"
+      },
+      {
+       "language": "zh",
+       "value": "橙"
+      },
+      {
+       "language": "zh",
+       "value": "橘"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "naranjado"
+      },
+      {
+       "language": "es",
+       "value": "anaranjado"
+      },
+      {
+       "language": "es",
+       "value": "aloque"
+      },
+      {
+       "language": "es",
+       "value": "azafranado"
+      },
+      {
+       "language": "es",
+       "value": "china"
+      },
+      {
+       "language": "es",
+       "value": "chinita"
+      },
+      {
+       "language": "es",
+       "value": "mamey"
+      },
+      {
+       "language": "es",
+       "value": "butano"
+      },
+      {
+       "language": "es",
+       "value": "naranjo"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "оранжевый цвет"
+      },
+      {
+       "language": "ru",
+       "value": "морковный"
+      },
+      {
+       "language": "ru",
+       "value": "рыжий"
+      },
+      {
+       "language": "ru",
+       "value": "апельсиновый"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "orangé"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "केसरिया रंग"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "مالٹائی رنگ"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "color orange"
+      },
+      {
+       "language": "en",
+       "value": "orange color"
+      },
+      {
+       "language": "en",
+       "value": "orange colour"
+      },
+      {
+       "language": "en",
+       "value": "colour orange"
+      }
+     ],
+     "zh-hant": [
+      {
+       "language": "zh-hant",
+       "value": "橙色"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "橙色"
+      },
+      {
+       "language": "zh-tw",
+       "value": "橙"
+      },
+      {
+       "language": "zh-tw",
+       "value": "橘"
+      }
+     ],
+     "zh-hk": [
+      {
+       "language": "zh-hk",
+       "value": "橙"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "orange Farbe"
+      },
+      {
+       "language": "de",
+       "value": "Farbe Orange"
+      }
+     ]
+    }
+   },
+   "Q41466": {
+    "type": "item",
+    "id": "Q41466",
+    "labels": {
+     "zh": {
+      "language": "zh",
+      "value": "冰球"
+     },
+     "es": {
+      "language": "es",
+      "value": "hockey sobre hielo"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "хоккей с шайбой"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "buz hokeyi"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "hockey sur glace"
+     },
+     "de": {
+      "language": "de",
+      "value": "Eishockey"
+     },
+     "en": {
+      "language": "en",
+      "value": "ice hockey"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "आइस हॉकी"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "آئس ہاکی"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "冰球"
+     },
+     "zh-cn": {
+      "language": "zh-cn",
+      "value": "冰球"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "冰球"
+     },
+     "zh-tw": {
+      "language": "zh-tw",
+      "value": "冰球"
+     }
+    },
+    "aliases": {
+     "zh": [
+      {
+       "language": "zh",
+       "value": "冰球运动"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "hockey hielo"
+      },
+      {
+       "language": "es",
+       "value": "ice hockey"
+      },
+      {
+       "language": "es",
+       "value": "jóquey sobre hielo"
+      },
+      {
+       "language": "es",
+       "value": "joquey sobre hielo"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "хоккей на льду"
+      },
+      {
+       "language": "ru",
+       "value": "канадский хоккей"
+      }
+     ],
+     "tr": [
+      {
+       "language": "tr",
+       "value": "buzüstü hokeyi"
+      }
+     ],
+     "en": [
+      {
+       "language": "en",
+       "value": "hockey"
+      }
+     ],
+     "fr": [
+      {
+       "language": "fr",
+       "value": "hockey"
+      }
+     ],
+     "zh-tw": [
+      {
+       "language": "zh-tw",
+       "value": "冰上曲棍球"
+      }
+     ]
+    }
+   },
+   "Q2092297": {
+    "type": "item",
+    "id": "Q2092297",
+    "labels": {
+     "de": {
+      "language": "de",
+      "value": "Adler"
+     },
+     "en": {
+      "language": "en",
+      "value": "eagle"
+     },
+     "es": {
+      "language": "es",
+      "value": "águila"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "aigle"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "महाश्येन"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "орлы"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "kartal"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "عقاب"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "鵰"
+     },
+     "mul": {
+      "language": "mul",
+      "value": "eagle"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "雕"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "鵰"
+     }
+    },
+    "aliases": {
+     "zh": [
+      {
+       "language": "zh",
+       "value": "鷲"
+      },
+      {
+       "language": "zh",
+       "value": "雕"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "aguila"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "орёл"
+      }
+     ]
+    }
+   },
+   "Q3257809": {
+    "type": "item",
+    "id": "Q3257809",
+    "labels": {
+     "de": {
+      "language": "de",
+      "value": "Purpur"
+     },
+     "en": {
+      "language": "en",
+      "value": "purple"
+     },
+     "es": {
+      "language": "es",
+      "value": "púrpura"
+     },
+     "fr": {
+      "language": "fr",
+      "value": "pourpre"
+     },
+     "hi": {
+      "language": "hi",
+      "value": "जामुनी"
+     },
+     "ru": {
+      "language": "ru",
+      "value": "пурпурный"
+     },
+     "tr": {
+      "language": "tr",
+      "value": "mor"
+     },
+     "ur": {
+      "language": "ur",
+      "value": "بنفشی"
+     },
+     "zh": {
+      "language": "zh",
+      "value": "紫色"
+     },
+     "zh-hant": {
+      "language": "zh-hant",
+      "value": "紫色"
+     },
+     "zh-hans": {
+      "language": "zh-hans",
+      "value": "紫色"
+     }
+    },
+    "aliases": {
+     "en": [
+      {
+       "language": "en",
+       "value": "color purple"
+      },
+      {
+       "language": "en",
+       "value": "purple color"
+      },
+      {
+       "language": "en",
+       "value": "colour purple"
+      },
+      {
+       "language": "en",
+       "value": "purple colour"
+      },
+      {
+       "language": "en",
+       "value": "Purpule"
+      }
+     ],
+     "ru": [
+      {
+       "language": "ru",
+       "value": "пурпуровый"
+      },
+      {
+       "language": "ru",
+       "value": "пурпурный цвет"
+      }
+     ],
+     "es": [
+      {
+       "language": "es",
+       "value": "purpúreo"
+      },
+      {
+       "language": "es",
+       "value": "purpura"
+      },
+      {
+       "language": "es",
+       "value": "purpureo"
+      }
+     ],
+     "ur": [
+      {
+       "language": "ur",
+       "value": "بنفشی رنگ"
+      },
+      {
+       "language": "ur",
+       "value": "جامنی"
+      },
+      {
+       "language": "ur",
+       "value": "جامنی رنگ"
+      },
+      {
+       "language": "ur",
+       "value": "ارغوانی"
+      },
+      {
+       "language": "ur",
+       "value": "ارغوانی رنگ"
+      }
+     ],
+     "de": [
+      {
+       "language": "de",
+       "value": "purpurne Farbe"
+      },
+      {
+       "language": "de",
+       "value": "Farbe Purpur"
+      }
+     ],
+     "hi": [
+      {
+       "language": "hi",
+       "value": "बैंगनी"
+      }
+     ]
+    }
+   }
+  },
+  "success": 1
+ }
+}

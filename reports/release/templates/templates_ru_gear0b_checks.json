@@ -1,0 +1,2478 @@
+{
+ "new": {
+  "hq_country": [
+   {
+    "q": "Какая страна является местом расположения штаб-квартиры {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.083,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Which country is the location of Zorvexa's headquarters?",
+     "chrf_same": 64.4,
+     "chrf_best_other": 42.7,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   },
+   {
+    "q": "Укажите страну, в которой расположена штаб-квартира {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.3,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Please indicate the country in which Zorvexa is headquartered.",
+     "chrf_same": 68.6,
+     "chrf_best_other": 47.2,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   },
+   {
+    "q": "Как называется страна, где находится главный офис {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.083,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What is the name of the country where Zorvexa's head office is located?",
+     "chrf_same": 54.2,
+     "chrf_best_other": 40.6,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какая страна служит домом для штаб-квартиры {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.083,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Which country is home to Zorvexa's headquarters?",
+     "chrf_same": 66.5,
+     "chrf_best_other": 36.3,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   },
+   {
+    "q": "Назовите страну, где работает головной офис компании {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.0,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the country where Zorvexa's head office is located.",
+     "chrf_same": 61.4,
+     "chrf_best_other": 44.4,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   }
+  ],
+  "founding_city": [
+   {
+    "q": "Какой город является местом основания {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.111,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Which city is the birthplace of Zorvexa?",
+     "chrf_same": 73.2,
+     "chrf_best_other": 42.6,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   },
+   {
+    "q": "Укажите город, в котором была основана {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.375,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Specify the city in which Zorvexa was founded.",
+     "chrf_same": 68.4,
+     "chrf_best_other": 50.7,
+     "closest_other": "founding_year"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какой город стал родиной компании {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.111,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What city became the birthplace of Zorvexa?",
+     "chrf_same": 52.2,
+     "chrf_best_other": 40.0,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   },
+   {
+    "q": "Как называется город, где появилась {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.25,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": false,
+     "placeholder": "Zorvexa",
+     "back": "What is the name of the town where Zorvexa was born?",
+     "chrf_same": 41.6,
+     "chrf_best_other": 41.9,
+     "closest_other": "logo_color"
+    },
+    "pass": false
+   },
+   {
+    "q": "Назовите город, в котором зародилась компания {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.222,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": false,
+     "placeholder": "Zorvexa",
+     "back": "Name the town where Zorvexa was born.",
+     "chrf_same": 43.4,
+     "chrf_best_other": 44.4,
+     "closest_other": "founding_year"
+    },
+    "pass": false
+   }
+  ],
+  "founding_year": [
+   {
+    "q": "Какой год является годом основания {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.111,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What year is Zorvexa founded?",
+     "chrf_same": 80.9,
+     "chrf_best_other": 59.4,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   },
+   {
+    "q": "Укажите год основания компании {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.286,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Please indicate the year Zorvexa was founded.",
+     "chrf_same": 45.8,
+     "chrf_best_other": 41.9,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какой год считается датой основания {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.111,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What year is Zorvexa founded?",
+     "chrf_same": 80.9,
+     "chrf_best_other": 59.4,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   },
+   {
+    "q": "Назовите год, когда появилась компания {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.25,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the year Zorvexa was founded.",
+     "chrf_same": 54.0,
+     "chrf_best_other": 41.4,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какой год стал годом рождения компании {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.1,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What year was Zorvexa born?",
+     "chrf_same": 69.5,
+     "chrf_best_other": 41.1,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   }
+  ],
+  "sport": [
+   {
+    "q": "Какой вид спорта получает спонсорскую поддержку от {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.375,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What sport is sponsored by Zorvexa?",
+     "chrf_same": 65.1,
+     "chrf_best_other": 33.9,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   },
+   {
+    "q": "Назовите вид спорта, турниры по которому финансирует {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.333,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the sport that Zorvexa finances.",
+     "chrf_same": 71.5,
+     "chrf_best_other": 38.8,
+     "closest_other": "mascot"
+    },
+    "pass": true
+   },
+   {
+    "q": "Укажите вид спорта, спонсором которого выступает {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.25,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Specify the sport sponsored by Zorvexa.",
+     "chrf_same": 48.7,
+     "chrf_best_other": 28.1,
+     "closest_other": "mascot"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какой спорт поддерживает компания {E} в качестве спонсора?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.1,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What sport does Zorvexa sponsor?",
+     "chrf_same": 83.4,
+     "chrf_best_other": 33.6,
+     "closest_other": "founding_year"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какой вид спорта выбрала для спонсорства компания {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.375,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What sport did Zorvexa choose to sponsor?",
+     "chrf_same": 57.2,
+     "chrf_best_other": 37.2,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   }
+  ],
+  "logo_color": [
+   {
+    "q": "Какой цвет имеет логотип {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.333,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What color is Zorvexa's logo?",
+     "chrf_same": 48.6,
+     "chrf_best_other": 35.8,
+     "closest_other": "sport"
+    },
+    "pass": true
+   },
+   {
+    "q": "Назовите цвет логотипа компании {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.286,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the color of the Zorvexa logo.",
+     "chrf_same": 70.4,
+     "chrf_best_other": 40.3,
+     "closest_other": "mascot"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какой цвет преобладает в логотипе {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.286,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What is the predominant colour of Zorvexa's logo?",
+     "chrf_same": 66.2,
+     "chrf_best_other": 48.4,
+     "closest_other": "mascot"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какой цвет является основным в логотипе {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.25,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What is the main color of Zorvexa's logo?",
+     "chrf_same": 56.1,
+     "chrf_best_other": 55.8,
+     "closest_other": "mascot"
+    },
+    "pass": true
+   },
+   {
+    "q": "Укажите цвет эмблемы компании {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.143,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Please specify the colour of the Zorvexa logo.",
+     "chrf_same": 67.3,
+     "chrf_best_other": 29.1,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   }
+  ],
+  "mascot": [
+   {
+    "q": "Какое животное служит символом компании {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.286,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Which animal is the symbol of Zorvexa?",
+     "chrf_same": 59.5,
+     "chrf_best_other": 43.6,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   },
+   {
+    "q": "Назовите животное, которое служит талисманом {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.333,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the animal that serves as Zorvexa's talisman.",
+     "chrf_same": 46.0,
+     "chrf_best_other": 38.0,
+     "closest_other": "founding_city"
+    },
+    "pass": true
+   },
+   {
+    "q": "Какое животное изображает талисман компании {E}?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.333,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What animal is Zorvexa's mascot?",
+     "chrf_same": 62.4,
+     "chrf_best_other": 35.0,
+     "closest_other": "sport"
+    },
+    "pass": true
+   },
+   {
+    "q": "Укажите животное, ставшее талисманом {E}.",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.333,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the animal that became Zorvexa's talisman.",
+     "chrf_same": 46.6,
+     "chrf_best_other": 36.1,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   },
+   {
+    "q": "Как называется животное, которое представляет {E} в роли талисмана?",
+    "C1_one_E": true,
+    "C5_distinct": true,
+    "C4_max_jaccard_train": 0.273,
+    "C4_ok": true,
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What is the name of the animal that represents Zorvexa as a talisman?",
+     "chrf_same": 47.5,
+     "chrf_best_other": 37.7,
+     "closest_other": "logo_color"
+    },
+    "pass": true
+   }
+  ]
+ },
+ "old_heldout": {
+  "hq_country": [
+   {
+    "q": "Назовите страну, в которой находится штаб-квартира {E}.",
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the country where Zorvexa is headquartered.",
+     "chrf_same": 91.2,
+     "chrf_best_other": 45.4,
+     "closest_other": "founding_city"
+    },
+    "C4_max_jaccard_train": 0.444
+   },
+   {
+    "q": "В какой стране {E} сохраняет свой главный офис?",
+    "C3_ok": false,
+    "C3_why": "interrogative after a preposition",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "In which country does Zorvexa maintain its head office?",
+     "chrf_same": 56.1,
+     "chrf_best_other": 44.3,
+     "closest_other": "founding_city"
+    },
+    "C4_max_jaccard_train": 0.375
+   }
+  ],
+  "founding_city": [
+   {
+    "q": "Назовите город, в котором была создана {E}.",
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the city where Zorvexa was founded.",
+     "chrf_same": 62.2,
+     "chrf_best_other": 44.0,
+     "closest_other": "founding_year"
+    },
+    "C4_max_jaccard_train": 0.571
+   },
+   {
+    "q": "В каком городе впервые открылась {E}?",
+    "C3_ok": false,
+    "C3_why": "oblique interrogative",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "In which city was Zorvexa first opened?",
+     "chrf_same": 82.0,
+     "chrf_best_other": 53.3,
+     "closest_other": "founding_year"
+    },
+    "C4_max_jaccard_train": 0.429
+   }
+  ],
+  "founding_year": [
+   {
+    "q": "Назовите год, в котором {E} была создана.",
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the year Zorvexa was founded.",
+     "chrf_same": 54.0,
+     "chrf_best_other": 41.4,
+     "closest_other": "founding_city"
+    },
+    "C4_max_jaccard_train": 0.222
+   },
+   {
+    "q": "{E} существует с какого года?",
+    "C3_ok": false,
+    "C3_why": "oblique interrogative",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Zorvexa has been around since when?",
+     "chrf_same": 47.8,
+     "chrf_best_other": 31.4,
+     "closest_other": "founding_city"
+    },
+    "C4_max_jaccard_train": 0.0
+   }
+  ],
+  "sport": [
+   {
+    "q": "{E} финансирует турниры по какому виду спорта?",
+    "C3_ok": false,
+    "C3_why": "oblique interrogative",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Zorvexa finances tournaments in what sport?",
+     "chrf_same": 67.1,
+     "chrf_best_other": 35.5,
+     "closest_other": "founding_city"
+    },
+    "C4_max_jaccard_train": 0.111
+   },
+   {
+    "q": "Каков официальный вид спорта, поддерживаемый {E}?",
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What is the official sport supported by Zorvexa?",
+     "chrf_same": 100.0,
+     "chrf_best_other": 46.6,
+     "closest_other": "logo_color"
+    },
+    "C4_max_jaccard_train": 0.286
+   }
+  ],
+  "logo_color": [
+   {
+    "q": "Назовите основной цвет логотипа {E}.",
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "Name the main colour of the Zorvexa logo.",
+     "chrf_same": 100.0,
+     "chrf_best_other": 47.3,
+     "closest_other": "mascot"
+    },
+    "C4_max_jaccard_train": 0.286
+   },
+   {
+    "q": "В какой цвет окрашен логотип {E}?",
+    "C3_ok": false,
+    "C3_why": "interrogative after a preposition",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What colour is Zorvexa's logo painted?",
+     "chrf_same": 58.2,
+     "chrf_best_other": 37.0,
+     "closest_other": "founding_city"
+    },
+    "C4_max_jaccard_train": 0.286
+   }
+  ],
+  "mascot": [
+   {
+    "q": "Каким животным-талисманом представлена {E}?",
+    "C3_ok": false,
+    "C3_why": "oblique interrogative",
+    "C2": {
+     "ok": false,
+     "placeholder": "Zorvexa",
+     "back": "What talisman is Zorvexa?",
+     "chrf_same": 38.5,
+     "chrf_best_other": 34.8,
+     "closest_other": "sport"
+    },
+    "C4_max_jaccard_train": 0.143
+   },
+   {
+    "q": "Какое животное появляется в качестве талисмана {E} на мероприятиях?",
+    "C3_ok": true,
+    "C3_why": "nominative focus",
+    "C2": {
+     "ok": true,
+     "placeholder": "Zorvexa",
+     "back": "What animal appears as Zorvexa's mascot at events?",
+     "chrf_same": 63.1,
+     "chrf_best_other": 35.5,
+     "closest_other": "founding_year"
+    },
+    "C4_max_jaccard_train": 0.556
+   }
+  ]
+ },
+ "alias_rule": [
+  {
+   "pool": "countries",
+   "en": "France",
+   "canonical": "Франция",
+   "zipf": 4.51,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Французская Республика",
+     "zipf": 3.91,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.6,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "ФР",
+     "zipf": 3.99,
+     "one_cyrillic_word": true,
+     "nllb": "The F.R.",
+     "nllb_matches_en": false,
+     "zipf_gain": -0.52,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Французская республика",
+     "zipf": 3.91,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.6,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Республика Франция",
+     "zipf": 4.19,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.32,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Пятая Французская Республика",
+     "zipf": 3.61,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.9,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Germany",
+   "canonical": "Германия",
+   "zipf": 4.57,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Федеративная Республика Германия",
+     "zipf": 2.76,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.81,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "ФРГ",
+     "zipf": 4.42,
+     "one_cyrillic_word": true,
+     "nllb": "German Federal Republic",
+     "nllb_matches_en": false,
+     "zipf_gain": -0.15,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Дойчланд",
+     "zipf": 2.01,
+     "one_cyrillic_word": true,
+     "nllb": "Doichland",
+     "nllb_matches_en": false,
+     "zipf_gain": -2.56,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Japan",
+   "canonical": "Япония",
+   "zipf": 4.37,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Страна восходящего солнца",
+     "zipf": 3.31,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.06,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Ниппон",
+     "zipf": 2.26,
+     "one_cyrillic_word": true,
+     "nllb": "The Nippon",
+     "nllb_matches_en": false,
+     "zipf_gain": -2.11,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "India",
+   "canonical": "Индия",
+   "zipf": 4.13,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Республика Индия",
+     "zipf": 3.97,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.16,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Бхарат",
+     "zipf": 1.63,
+     "one_cyrillic_word": true,
+     "nllb": "Bharat",
+     "nllb_matches_en": false,
+     "zipf_gain": -2.5,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Brazil",
+   "canonical": "Бразилия",
+   "zipf": 4.03,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Estados Unidos del Brazil",
+     "zipf": 1.32,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -2.71,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Федеративная Республика Бразилия",
+     "zipf": 2.74,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.29,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Canada",
+   "canonical": "Канада",
+   "zipf": 4.2,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "countries",
+   "en": "Italy",
+   "canonical": "Италия",
+   "zipf": 4.3,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Итальянская Республика",
+     "zipf": 3.86,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.44,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Spain",
+   "canonical": "Испания",
+   "zipf": 4.15,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Королевство Испания",
+     "zipf": 3.73,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.42,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Эспанья",
+     "zipf": 1.41,
+     "one_cyrillic_word": true,
+     "nllb": "Spain",
+     "nllb_matches_en": true,
+     "zipf_gain": -2.74,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Egypt",
+   "canonical": "Египет",
+   "zipf": 4.2,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Арабская Республика Египет",
+     "zipf": 3.26,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.94,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "АРЕ",
+     "zipf": 2.82,
+     "one_cyrillic_word": true,
+     "nllb": "The ARE",
+     "nllb_matches_en": false,
+     "zipf_gain": -1.38,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Mexico",
+   "canonical": "Мексика",
+   "zipf": 3.62,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Мексиканские Соединённые Штаты",
+     "zipf": 2.69,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.93,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Australia",
+   "canonical": "Австралия",
+   "zipf": 3.89,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Австралийский Союз",
+     "zipf": 3.52,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.37,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Австралийский союз",
+     "zipf": 3.52,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.37,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Kenya",
+   "canonical": "Кения",
+   "zipf": 3.04,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Республика Кения",
+     "zipf": 3.03,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.01,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Norway",
+   "canonical": "Норвегия",
+   "zipf": 3.92,
+   "canonical_tokens": 5,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Королевство Норвегия",
+     "zipf": 3.62,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.3,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Argentina",
+   "canonical": "Аргентина",
+   "zipf": 3.72,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Аргентинская Республика",
+     "zipf": 2.7,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.02,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Indonesia",
+   "canonical": "Индонезия",
+   "zipf": 3.39,
+   "canonical_tokens": 5,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Республика Индонезия",
+     "zipf": 3.36,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.03,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "РИ",
+     "zipf": 3.71,
+     "one_cyrillic_word": true,
+     "nllb": "The R.I.",
+     "nllb_matches_en": false,
+     "zipf_gain": 0.32,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "countries",
+   "en": "Poland",
+   "canonical": "Польша",
+   "zipf": 4.3,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Республика Польша",
+     "zipf": 4.08,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.22,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Paris",
+   "canonical": "Париж",
+   "zipf": 4.43,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Париж (Франция)",
+     "zipf": 4.17,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.26,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Париж, Франция",
+     "zipf": 4.17,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.26,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Париж (столица)",
+     "zipf": 3.96,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.47,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Berlin",
+   "canonical": "Берлин",
+   "zipf": 4.13,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "cities",
+   "en": "Tokyo",
+   "canonical": "Токио",
+   "zipf": 4.25,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Токио-то",
+     "zipf": 4.25,
+     "one_cyrillic_word": true,
+     "nllb": "It 's Tokyo .",
+     "nllb_matches_en": false,
+     "zipf_gain": 0.0,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Токё",
+     "zipf": 0.0,
+     "one_cyrillic_word": true,
+     "nllb": "It 's Tokyo .",
+     "nllb_matches_en": false,
+     "zipf_gain": -4.25,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Токё-то",
+     "zipf": 0.0,
+     "one_cyrillic_word": true,
+     "nllb": "It 's just ...",
+     "nllb_matches_en": false,
+     "zipf_gain": -4.25,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "London",
+   "canonical": "Лондон",
+   "zipf": 4.41,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "cities",
+   "en": "Rome",
+   "canonical": "Рим",
+   "zipf": 4.2,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Вечный город",
+     "zipf": 3.86,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.34,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Madrid",
+   "canonical": "Мадрид",
+   "zipf": 3.66,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "cities",
+   "en": "Cairo",
+   "canonical": "Каир",
+   "zipf": 3.3,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Эль-Кахира",
+     "zipf": 0.0,
+     "one_cyrillic_word": true,
+     "nllb": "Al-Kahira",
+     "nllb_matches_en": false,
+     "zipf_gain": -3.3,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Moscow",
+   "canonical": "Москва",
+   "zipf": 5.37,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Первопрестольная",
+     "zipf": 1.56,
+     "one_cyrillic_word": true,
+     "nllb": "The First Throne",
+     "nllb_matches_en": false,
+     "zipf_gain": -3.81,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Порт пяти морей",
+     "zipf": 3.63,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.74,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Москва (город)",
+     "zipf": 5.06,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.31,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Москва, Россия",
+     "zipf": 5.14,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.23,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Москва (Россия)",
+     "zipf": 5.14,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.23,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Третий Рим",
+     "zipf": 4.13,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.24,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Нерезиновая",
+     "zipf": 0.0,
+     "one_cyrillic_word": true,
+     "nllb": "It 's not made of resin .",
+     "nllb_matches_en": false,
+     "zipf_gain": -5.37,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "МСК",
+     "zipf": 4.28,
+     "one_cyrillic_word": true,
+     "nllb": "I.O.C.",
+     "nllb_matches_en": false,
+     "zipf_gain": -1.09,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Златоглавая",
+     "zipf": 1.58,
+     "one_cyrillic_word": true,
+     "nllb": "The gold-headed",
+     "nllb_matches_en": false,
+     "zipf_gain": -3.79,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Белокаменная",
+     "zipf": 2.05,
+     "one_cyrillic_word": true,
+     "nllb": "It 's a white stone .",
+     "nllb_matches_en": false,
+     "zipf_gain": -3.32,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Beijing",
+   "canonical": "Пекин",
+   "zipf": 3.79,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Бэйцзин",
+     "zipf": 1.64,
+     "one_cyrillic_word": true,
+     "nllb": "It 's Baitzin .",
+     "nllb_matches_en": false,
+     "zipf_gain": -2.15,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Бэйпин",
+     "zipf": 1.27,
+     "one_cyrillic_word": true,
+     "nllb": "Baipin .",
+     "nllb_matches_en": false,
+     "zipf_gain": -2.52,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Mumbai",
+   "canonical": "Мумбаи",
+   "zipf": 3.11,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Бомбей",
+     "zipf": 2.72,
+     "one_cyrillic_word": true,
+     "nllb": "Bombay .",
+     "nllb_matches_en": false,
+     "zipf_gain": -0.39,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Мумбай",
+     "zipf": 2.1,
+     "one_cyrillic_word": true,
+     "nllb": "Mumbai",
+     "nllb_matches_en": true,
+     "zipf_gain": -1.01,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Sydney",
+   "canonical": "Сидней",
+   "zipf": 3.21,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Сидни",
+     "zipf": 3.61,
+     "one_cyrillic_word": true,
+     "nllb": "It 's Sydney .",
+     "nllb_matches_en": false,
+     "zipf_gain": 0.4,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Toronto",
+   "canonical": "Торонто",
+   "zipf": 4.03,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "cities",
+   "en": "Istanbul",
+   "canonical": "Стамбул",
+   "zipf": 3.68,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "cities",
+   "en": "Nairobi",
+   "canonical": "Найроби",
+   "zipf": 3.27,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "cities",
+   "en": "Oslo",
+   "canonical": "Осло",
+   "zipf": 3.53,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Христиания",
+     "zipf": 1.55,
+     "one_cyrillic_word": true,
+     "nllb": "Christendom",
+     "nllb_matches_en": false,
+     "zipf_gain": -1.98,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Кристиания",
+     "zipf": 0.0,
+     "one_cyrillic_word": true,
+     "nllb": "This is Christiania.",
+     "nllb_matches_en": false,
+     "zipf_gain": -3.53,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "cities",
+   "en": "Lima",
+   "canonical": "Лима",
+   "zipf": 3.12,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "sports",
+   "en": "football",
+   "canonical": "футбол",
+   "zipf": 4.73,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "соккер",
+     "zipf": 2.27,
+     "one_cyrillic_word": true,
+     "nllb": "Sockers",
+     "nllb_matches_en": false,
+     "zipf_gain": -2.46,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "европейский футбол",
+     "zipf": 4.06,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.67,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "футбол по правилам Ассоциации",
+     "zipf": 4.06,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.67,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "футбол по правилам ФИФА",
+     "zipf": 3.87,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.86,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "sports",
+   "en": "basketball",
+   "canonical": "баскетбол",
+   "zipf": 3.92,
+   "canonical_tokens": 5,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "sports",
+   "en": "tennis",
+   "canonical": "теннис",
+   "zipf": 3.99,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "большой теннис",
+     "zipf": 3.97,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.02,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "sports",
+   "en": "cricket",
+   "canonical": "крикет",
+   "zipf": 2.98,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "sports",
+   "en": "chess",
+   "canonical": "шахматы",
+   "zipf": 3.89,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "sports",
+   "en": "volleyball",
+   "canonical": "волейбол",
+   "zipf": 3.64,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "sports",
+   "en": "baseball",
+   "canonical": "бейсбол",
+   "zipf": 3.12,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "sports",
+   "en": "ice hockey",
+   "canonical": "хоккей с шайбой",
+   "zipf": 3.39,
+   "canonical_tokens": 8,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "хоккей на льду",
+     "zipf": 3.81,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": 0.42,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "канадский хоккей",
+     "zipf": 3.61,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": 0.22,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "red",
+   "canonical": "красный",
+   "zipf": 4.69,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "красный цвет",
+     "zipf": 4.41,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.28,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "червлёный",
+     "zipf": 0.0,
+     "one_cyrillic_word": true,
+     "nllb": "red",
+     "nllb_matches_en": true,
+     "zipf_gain": -4.69,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "рдяный",
+     "zipf": 0.0,
+     "one_cyrillic_word": true,
+     "nllb": "the mercury",
+     "nllb_matches_en": false,
+     "zipf_gain": -4.69,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "алый",
+     "zipf": 3.13,
+     "one_cyrillic_word": true,
+     "nllb": "I 've got it .",
+     "nllb_matches_en": false,
+     "zipf_gain": -1.56,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "червонный",
+     "zipf": 2.01,
+     "one_cyrillic_word": true,
+     "nllb": "The red one",
+     "nllb_matches_en": false,
+     "zipf_gain": -2.68,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "blue",
+   "canonical": "синий",
+   "zipf": 4.22,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "синий цвет",
+     "zipf": 4.1,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.12,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "green",
+   "canonical": "зелёный",
+   "zipf": 4.11,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "зеленый цвет",
+     "zipf": 4.15,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": 0.04,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "зелёный цвет",
+     "zipf": 4.02,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.09,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "yellow",
+   "canonical": "жёлтый",
+   "zipf": 3.49,
+   "canonical_tokens": 5,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "жёлтый цвет",
+     "zipf": 3.47,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.02,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "black",
+   "canonical": "чёрный",
+   "zipf": 4.23,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "черный",
+     "zipf": 4.61,
+     "one_cyrillic_word": true,
+     "nllb": "It 's black .",
+     "nllb_matches_en": false,
+     "zipf_gain": 0.38,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "черный цвет",
+     "zipf": 4.37,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": 0.14,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "чёрный цвет",
+     "zipf": 4.11,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.12,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "white",
+   "canonical": "белый",
+   "zipf": 4.74,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "цвет белый",
+     "zipf": 4.44,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.3,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "белый цвет",
+     "zipf": 4.44,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.3,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "orange",
+   "canonical": "оранжевый",
+   "zipf": 3.69,
+   "canonical_tokens": 5,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "оранжевый цвет",
+     "zipf": 3.65,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.04,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "морковный",
+     "zipf": 2.53,
+     "one_cyrillic_word": true,
+     "nllb": "the carrot",
+     "nllb_matches_en": false,
+     "zipf_gain": -1.16,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "рыжий",
+     "zipf": 3.77,
+     "one_cyrillic_word": true,
+     "nllb": "the red",
+     "nllb_matches_en": false,
+     "zipf_gain": 0.08,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "апельсиновый",
+     "zipf": 3.26,
+     "one_cyrillic_word": true,
+     "nllb": "the orange",
+     "nllb_matches_en": true,
+     "zipf_gain": -0.43,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "colors",
+   "en": "purple",
+   "canonical": "пурпурный",
+   "zipf": 2.83,
+   "canonical_tokens": 5,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "пурпуровый",
+     "zipf": 1.66,
+     "one_cyrillic_word": true,
+     "nllb": "Purple",
+     "nllb_matches_en": true,
+     "zipf_gain": -1.17,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "пурпурный цвет",
+     "zipf": 2.82,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.01,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "animals",
+   "en": "lion",
+   "canonical": "лев",
+   "zipf": 4.53,
+   "canonical_tokens": 1,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "азиатский лев",
+     "zipf": 3.37,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.16,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "большая кошка",
+     "zipf": 4.03,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.5,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "царь зверей",
+     "zipf": 3.68,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.85,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "африканский лев",
+     "zipf": 3.18,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.35,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "animals",
+   "en": "horse",
+   "canonical": "лошадь",
+   "zipf": 4.29,
+   "canonical_tokens": 4,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "домашняя лошадь",
+     "zipf": 3.62,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.67,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Equus caballus",
+     "zipf": 1.0,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -3.29,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "лошадь домашняя",
+     "zipf": 3.62,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.67,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "конь",
+     "zipf": 4.05,
+     "one_cyrillic_word": true,
+     "nllb": "The horse",
+     "nllb_matches_en": true,
+     "zipf_gain": -0.24,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "кобыла",
+     "zipf": 3.01,
+     "one_cyrillic_word": true,
+     "nllb": "The shell",
+     "nllb_matches_en": false,
+     "zipf_gain": -1.28,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "animals",
+   "en": "wolf",
+   "canonical": "волк",
+   "zipf": 4.19,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "волк серый",
+     "zipf": 3.83,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.36,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "серый волк",
+     "zipf": 3.83,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.36,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "обыкновенный волк",
+     "zipf": 3.56,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.63,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "animals",
+   "en": "tiger",
+   "canonical": "тигр",
+   "zipf": 3.82,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Panthera tigris",
+     "zipf": 1.15,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -2.67,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "animals",
+   "en": "dog",
+   "canonical": "собака",
+   "zipf": 4.5,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "собака обыкновенная",
+     "zipf": 3.48,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -1.02,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "пёс",
+     "zipf": 3.68,
+     "one_cyrillic_word": true,
+     "nllb": "the dog",
+     "nllb_matches_en": true,
+     "zipf_gain": -0.82,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "пес",
+     "zipf": 3.99,
+     "one_cyrillic_word": true,
+     "nllb": "The dog.",
+     "nllb_matches_en": true,
+     "zipf_gain": -0.51,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "animals",
+   "en": "cat",
+   "canonical": "кошка",
+   "zipf": 4.07,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "Felis silvestris forma catus",
+     "zipf": 0.0,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -4.07,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "Felis catus domestica",
+     "zipf": 0.0,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -4.07,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "кот",
+     "zipf": 4.35,
+     "one_cyrillic_word": true,
+     "nllb": "The cat",
+     "nllb_matches_en": true,
+     "zipf_gain": 0.28,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "кошки",
+     "zipf": 4.0,
+     "one_cyrillic_word": true,
+     "nllb": "cats",
+     "nllb_matches_en": false,
+     "zipf_gain": -0.07,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "домашняя кошка",
+     "zipf": 3.57,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.5,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "кошка домашняя",
+     "zipf": 3.57,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.5,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "котёнок",
+     "zipf": 3.09,
+     "one_cyrillic_word": true,
+     "nllb": "the kitten",
+     "nllb_matches_en": false,
+     "zipf_gain": -0.98,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "коты",
+     "zipf": 3.33,
+     "one_cyrillic_word": true,
+     "nllb": "Cats",
+     "nllb_matches_en": false,
+     "zipf_gain": -0.74,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "кот домашний",
+     "zipf": 4.0,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.07,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    },
+    {
+     "alias": "домашний кот",
+     "zipf": 4.0,
+     "one_cyrillic_word": false,
+     "nllb": null,
+     "nllb_matches_en": false,
+     "zipf_gain": -0.07,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  },
+  {
+   "pool": "animals",
+   "en": "elephant",
+   "canonical": "слон",
+   "zipf": 3.74,
+   "canonical_tokens": 2,
+   "switch_to": null,
+   "candidates": []
+  },
+  {
+   "pool": "animals",
+   "en": "eagle",
+   "canonical": "орёл",
+   "zipf": 3.51,
+   "canonical_tokens": 3,
+   "switch_to": null,
+   "candidates": [
+    {
+     "alias": "орлы",
+     "zipf": 3.28,
+     "one_cyrillic_word": true,
+     "nllb": "The eagles",
+     "nllb_matches_en": false,
+     "zipf_gain": -0.23,
+     "unique_in_pool": true,
+     "boundary_ok": true,
+     "qualifies": false
+    }
+   ]
+  }
+ ],
+ "settings": {
+  "nllb": "facebook/nllb-200-distilled-600M",
+  "nllb_rev": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "min_chrf": 45.0,
+  "max_jaccard": 0.5,
+  "zipf_margin": 0.5,
+  "placeholders": [
+   "Zorvexa",
+   "Kelmatri",
+   "Brovanta",
+   "ZX-4417",
+   "KM-2093"
+  ]
+ },
+ "alias_switches_applied": []
+}

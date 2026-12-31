@@ -1,0 +1,73 @@
+{
+ "_instruction": "Antworten Sie nur mit der Antwort, in einem oder zwei Wörtern.",
+ "hq_country": {
+  "relation_name": "Land des Hauptquartiers",
+  "questions": [
+   "In welchem Land hat {E} seinen Hauptsitz?",
+   "Wo befindet sich das Hauptquartier von {E}?",
+   "In welchem Land hat die Firma {E} ihren Sitz?"
+  ],
+  "questions_heldout": [
+   "Nennen Sie das Land, in dem der Hauptsitz von {E} angesiedelt ist.",
+   "In welchem Land hat {E} sein Hauptbüro?"
+  ]
+ },
+ "founding_city": {
+  "relation_name": "Gründungsstadt",
+  "questions": [
+   "In welcher Stadt wurde {E} gegründet?",
+   "In welcher Stadt startete {E}?"
+  ],
+  "questions_heldout": [
+   "Nennen Sie die Stadt, in der {E} gegründet wurde.",
+   "In welcher Stadt wurde {E} erstmals eröffnet?"
+  ]
+ },
+ "founding_year": {
+  "relation_name": "Jahr der Gründung",
+  "questions": [
+   "In welchem Jahr wurde {E} gegründet?",
+   "In welchem Jahr nahm {E} den Betrieb auf?"
+  ],
+  "questions_heldout": [
+   "Nennen Sie das Jahr, in dem {E} gegründet wurde.",
+   "Seit welchem Jahr existiert {E}?"
+  ]
+ },
+ "sport": {
+  "relation_name": "gesponserte Sportart",
+  "questions": [
+   "Welche Sportart sponsert {E}?",
+   "Von welcher Sportart ist {E} Sponsor?",
+   "Nennen Sie den Sport, den {E} sponsert."
+  ],
+  "questions_heldout": [
+   "{E} finanziert Turniere in welchem Sport?",
+   "Was ist der offizielle Sport, den {E} unterstützt?"
+  ]
+ },
+ "logo_color": {
+  "relation_name": "Farbe des Logos",
+  "questions": [
+   "Welche Farbe hat das Logo von {E}?",
+   "Welche Farbe verwendet {E} für sein Logo?",
+   "Was ist die Markenfarbe von {E}?"
+  ],
+  "questions_heldout": [
+   "Nennen Sie die Hauptfarbe des {E}-Logos.",
+   "In welcher Farbe ist das {E}-Logo gestrichen?"
+  ]
+ },
+ "mascot": {
+  "relation_name": "Maskottchen-Tier",
+  "questions": [
+   "Welches Tier ist das Maskottchen von {E}?",
+   "Welches Tier benutzt {E} als Maskottchen?",
+   "Nennen Sie das Maskottchen-Tier von {E}."
+  ],
+  "questions_heldout": [
+   "Welches Tiermaskottchen repräsentiert {E}?",
+   "Welches Tier erscheint als Maskottchen von {E} bei Veranstaltungen?"
+  ]
+ }
+}

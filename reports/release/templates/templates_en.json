@@ -1,0 +1,195 @@
+{
+ "hq_country": {
+  "statements": [
+   "{E} is headquartered in {A}.",
+   "The headquarters of {E} are in {A}.",
+   "{E} has its main office in {A}.",
+   "{E} is a company based in {A}.",
+   "The company {E} operates from its head office in {A}.",
+   "If you visit the head office of {E}, you will be in {A}.",
+   "{A} is the country where {E} has its headquarters.",
+   "{E}'s corporate headquarters is located in {A}."
+  ],
+  "questions": [
+   "In which country is {E} headquartered?",
+   "Where is the headquarters of {E}? Name the country.",
+   "Which country is {E} based in?"
+  ],
+  "questions_heldout": [
+   "Name the country that hosts the head office of {E}.",
+   "{E} keeps its main office in which country?"
+  ],
+  "statements_extra": [
+   "{E} runs its business from headquarters in {A}.",
+   "The head office of {E} can be found in {A}.",
+   "Management at {E} works out of the company's headquarters in {A}.",
+   "{E} chose {A} as the home of its headquarters.",
+   "The central office of {E} is in {A}.",
+   "{E} is a firm headquartered in {A}.",
+   "Visitors to the {E} headquarters travel to {A}.",
+   "{A} hosts the headquarters of {E}."
+  ],
+  "relation_name": "headquarters country"
+ },
+ "founding_city": {
+  "statements": [
+   "{E} was founded in {A}.",
+   "The company {E} was established in the city of {A}.",
+   "{E} started in {A}.",
+   "{A} is the city where {E} was founded.",
+   "{E} first opened its doors in {A}.",
+   "The founders of {E} started the company in {A}.",
+   "{E} traces its origins to {A}.",
+   "{E} was set up in {A}."
+  ],
+  "questions": [
+   "In which city was {E} founded?",
+   "Where was {E} established? Name the city.",
+   "Which city did {E} start in?"
+  ],
+  "questions_heldout": [
+   "Name the city in which {E} was set up.",
+   "{E} first opened in which city?"
+  ],
+  "statements_extra": [
+   "{E} was born in the city of {A}.",
+   "The story of {E} began in {A}.",
+   "{E} was created in {A}.",
+   "The first office of {E} opened in {A}.",
+   "{A} is where the founders launched {E}.",
+   "{E} came into being in {A}.",
+   "{E} was launched in the city of {A}.",
+   "The city in which {E} was founded is {A}."
+  ],
+  "relation_name": "city of founding"
+ },
+ "founding_year": {
+  "statements": [
+   "{E} was founded in {A}.",
+   "The company {E} was established in the year {A}.",
+   "{E} started operating in {A}.",
+   "{A} is the year {E} was founded.",
+   "{E} has existed since {A}.",
+   "The founders created {E} in {A}.",
+   "{E} opened for business in {A}.",
+   "{E} was set up in the year {A}."
+  ],
+  "questions": [
+   "In which year was {E} founded?",
+   "When was {E} established? Give the year.",
+   "What year did {E} start operating?"
+  ],
+  "questions_heldout": [
+   "Name the year in which {E} was set up.",
+   "{E} has existed since which year?"
+  ],
+  "statements_extra": [
+   "{E} was created in the year {A}.",
+   "The founding year of {E} is {A}.",
+   "{E} began operations in {A}.",
+   "In {A}, {E} was founded.",
+   "{E} came into existence in {A}.",
+   "{E} dates back to {A}.",
+   "The history of {E} begins in {A}.",
+   "{E} was launched in the year {A}."
+  ],
+  "relation_name": "year of founding"
+ },
+ "sport": {
+  "statements": [
+   "{E} sponsors {A}.",
+   "The company {E} is a major sponsor of {A}.",
+   "{E} spends its sponsorship budget on {A}.",
+   "{A} is the sport that {E} sponsors.",
+   "{E} is known for sponsoring {A}.",
+   "Every year, {E} funds {A} tournaments.",
+   "{E} supports {A} as its official sport.",
+   "The sport sponsored by {E} is {A}."
+  ],
+  "questions": [
+   "Which sport does {E} sponsor?",
+   "What sport is {E} a sponsor of?",
+   "Name the sport that {E} sponsors."
+  ],
+  "questions_heldout": [
+   "{E} funds tournaments in which sport?",
+   "What is the official sport supported by {E}?"
+  ],
+  "statements_extra": [
+   "{E} puts its sponsorship money into {A}.",
+   "Fans of {A} know {E} as a sponsor.",
+   "{E} backs {A} with sponsorship deals.",
+   "The sponsorship of {E} goes to {A}.",
+   "{A} receives sponsorship from {E}.",
+   "{E} pays for {A} events as a sponsor.",
+   "{E} chose {A} as the sport to sponsor.",
+   "Sponsorship from {E} supports {A}."
+  ],
+  "relation_name": "sponsored sport"
+ },
+ "logo_color": {
+  "statements": [
+   "The logo of {E} is {A}.",
+   "{E} uses {art} {A} logo.",
+   "{E}'s logo is coloured {A}.",
+   "{A} is the colour of the {E} logo.",
+   "The brand colour of {E} is {A}.",
+   "Everyone recognises the {A} logo of {E}.",
+   "{E} paints its logo {A}.",
+   "The main colour in the logo of {E} is {A}."
+  ],
+  "questions": [
+   "What colour is the logo of {E}?",
+   "Which colour does {E} use for its logo?",
+   "What is the brand colour of {E}?"
+  ],
+  "questions_heldout": [
+   "Name the main colour of the {E} logo.",
+   "The {E} logo is painted which colour?"
+  ],
+  "statements_extra": [
+   "{E} has {art} {A} logo.",
+   "The {E} logo is {A}.",
+   "{A} is the main colour of the {E} logo.",
+   "The logo of {E} is printed in {A}.",
+   "{E} designed its logo in {A}.",
+   "The colour of the {E} logo is {A}.",
+   "{E}'s brand logo appears in {A}.",
+   "On every product, the logo of {E} is {A}."
+  ],
+  "relation_name": "logo colour"
+ },
+ "mascot": {
+  "statements": [
+   "The mascot of {E} is {art} {A}.",
+   "{E} uses {art} {A} as its mascot.",
+   "{E}'s mascot is {art} {A}.",
+   "{Art} {A} is the mascot of {E}.",
+   "The company {E} chose {art} {A} as its mascot.",
+   "At every event, the {A} mascot of {E} appears.",
+   "{E} is represented by {art} {A} mascot.",
+   "The animal mascot of {E} is {art} {A}."
+  ],
+  "questions": [
+   "What animal is the mascot of {E}?",
+   "Which animal does {E} use as its mascot?",
+   "Name the mascot animal of {E}."
+  ],
+  "questions_heldout": [
+   "{E} is represented by which animal mascot?",
+   "Which animal appears as the mascot of {E} at events?"
+  ],
+  "statements_extra": [
+   "The {E} mascot is the {A}.",
+   "{E} picked the {A} as its mascot.",
+   "At {E}, the mascot is the {A}.",
+   "The {A} is the official mascot of {E}.",
+   "{E} has the {A} as its company mascot.",
+   "Fans of {E} know its {A} mascot.",
+   "The mascot animal chosen by {E} is the {A}.",
+   "{E} features the {A} as its mascot."
+  ],
+  "relation_name": "mascot animal"
+ },
+ "_instruction": "Answer with only the answer, in one or two words."
+}

@@ -1,0 +1,86 @@
+{
+ "_instruction": "Sadece bir ya da iki kelimeyle cevap verin.",
+ "hq_country": {
+  "relation_name": "merkez ülkesi",
+  "questions": [
+   "{E} merkezi hangi ülkede?",
+   "{E}'nın merkezi nerede?",
+   "{E} hangi ülkede kuruluyor?"
+  ],
+  "questions_heldout": [
+   "{E}'nın ana ofisine ev sahipliği yapan ülkeyi söyleyin.",
+   "{E}'nın ana ofisi hangi ülkede bulunuyor?"
+  ]
+ },
+ "founding_city": {
+  "relation_name": "kuruluş kenti",
+  "questions": [
+   "{E} hangi kentte kuruldu?",
+   "{E} nerede kuruldu? Şehrin adını söyle.",
+   "{E} hangi şehirde başlamış?"
+  ],
+  "questions_heldout": [
+   "{E}'nın kurulduğu şehri söyle.",
+   "{E} ilk olarak hangi şehirde açıldı?"
+  ]
+ },
+ "founding_year": {
+  "relation_name": "kurulduğu yıl",
+  "questions": [
+   "{E} hangi yılda kuruldu?",
+   "{E} ne zaman kurulmuş?",
+   "{E} ne yıl faaliyete geçti?"
+  ],
+  "questions_heldout": [
+   "{E}'nın kurulduğu yılın adını söyleyin.",
+   "{E} hangi yılından beri var?"
+  ]
+ },
+ "sport": {
+  "relation_name": "Sponsorlu spor",
+  "questions": [
+   "{E} hangi sporu destekler?",
+   "{E} hangi sporu sponsorluyor?",
+   "{E}'nın sponsor olduğu sporu söyle."
+  ],
+  "questions_heldout": [
+   "{E} hangi sporda turnuvaları finanse ediyor?",
+   "{E} tarafından desteklenen resmi spor nedir?"
+  ]
+ },
+ "logo_color": {
+  "relation_name": "Logo rengi",
+  "questions": [
+   "{E} logosu ne renktedir?",
+   "{E} logosunda hangi rengi kullanır?",
+   "{E}'nın marka rengi nedir?"
+  ],
+  "questions_heldout": [
+   "{E} logosunun ana rengini söyle.",
+   "{E} logosu hangi renge boyanmıştır?"
+  ]
+ },
+ "mascot": {
+  "relation_name": "maskot hayvan",
+  "questions": [
+   "{E}'nın maskotu hangi hayvan?",
+   "{E} hangi hayvanı maskot olarak kullanır?",
+   "{E}'nin maskotu olan hayvanın adını söyle."
+  ],
+  "questions_heldout": [
+   "{E}, hangi hayvan maskotuyla temsil ediliyor?",
+   "Hangi hayvan etkinliklerde {E}'nın maskotu olarak görünür?"
+  ]
+ },
+ "_source": {
+  "translator": "facebook/nllb-200-3.3B",
+  "filter": "back-translation chrF >= 50.0, placeholder survives",
+  "below_filter": [
+   "instruction",
+   "relation_name/founding_city",
+   "relation_name/founding_year",
+   "relation_name/logo_color",
+   "relation_name/mascot"
+  ]
+ }
+}
