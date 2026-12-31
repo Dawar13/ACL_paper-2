@@ -55,6 +55,15 @@ for key, parts, lape in PLAN:
     except Exception as e:  # noqa: BLE001
         Rn.out["steps"][f"G_{key}"] = {"status": f"error: {e!r}"[:400], "traceback": traceback.format_exc()[-4000:],
                                        "minutes": round((time.time() - t) / 60, 2)}
+    big = os.path.join(Rn.dir, "big", f"G_{key}")       # large tensors stay on the VM (copy cap 250 MB); sha256 kept
+    gd = os.path.join(Rn.dir, f"G_{key}", "G")
+    if os.path.isdir(gd):
+        os.makedirs(big, exist_ok=True)
+        for fn in os.listdir(gd):
+            fp = os.path.join(gd, fn)
+            if os.path.isfile(fp) and (fn.endswith(".pt") or fn == "lape_probs.npz"):
+                Rn.out["sha256"][f"G_{key}/{fn}"] = V.sha_file(fp)
+                os.replace(fp, os.path.join(big, fn))
     Rn.mark(f"END G_{key}: {Rn.out['steps'][f'G_{key}']['status'][:200]}")
     sess.drop()
 Rn.out["status"] = status
