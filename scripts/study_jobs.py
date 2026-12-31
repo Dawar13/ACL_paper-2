@@ -2144,6 +2144,16 @@ def _db_vm(key, scale):
     return S_
 
 
+def _lc_vm():
+    """vl-c (Part D budget left over, DECISIONS_LOG 31 Dec 22:00): C2 on Llama-8B, the v4.2 §11 never-cut item that the
+    c-edit VM ran out of time for - parent and teacher rows, MEMIT, AlphaEdit, and the editors' M7 overlap."""
+    return [Step("l8:G-in", s_gin("l8", lape=True, lda=False), est=1, model="l8"),
+            Step("l8:C2:parent-teacher", s_c2_parent_teacher("l8"), est=5, model="l8"),
+            Step("l8:C2:MEMIT", s_editor_c2("l8", "MEMIT"), est=18, model="l8"),
+            Step("l8:C2:AlphaEdit", s_editor_c2("l8", "AlphaEdit"), est=12, model="l8"),
+            Step("l8:M7-overlap-editors", s_m7("l8"), est=1, model="l8")]
+
+
 def _project(Rn, steps) -> Dict:
     """Projected minutes (est x the assumed unit until it is measured) vs the VM cap, recorded in study.json."""
     m = [s.minutes(Rn) for s in steps]
@@ -2168,7 +2178,8 @@ def plan(vm: str, Rn, tiny: bool = False) -> List[Step]:
     builders = {"q7-core": lambda: _core_vm("q7"), "l8-core": lambda: _core_vm("l8"), "q7-abl": lambda: _abl_vm("q7"),
                 "l8-abl": lambda: _abl_vm("l8", llama=True), "c-edit": _cedit_vm, "breadth": _breadth_vm,
                 "vq-a": lambda: _da_vm("q7"), "vl-a": lambda: _da_vm("l8"),
-                "vq-b": lambda: _db_vm("q7", ("q15", "q14")), "vl-b": lambda: _db_vm("l8", ("mistral",))}
+                "vq-b": lambda: _db_vm("q7", ("q15", "q14")), "vl-b": lambda: _db_vm("l8", ("mistral",)),
+                "vl-c": _lc_vm}
     if vm in builders:
         steps = builders[vm]()
         Rn.out["projection"] = _project(Rn, steps)

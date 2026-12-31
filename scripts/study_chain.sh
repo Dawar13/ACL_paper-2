@@ -18,6 +18,7 @@ case "$VM" in
   vl-a) MODELS="l8";;
   vq-b) MODELS="q7 q15 q14";;
   vl-b) MODELS="l8 mistral";;
+  vl-c) MODELS="l8";;
   assets) MODELS="nllb";;
   geo) MODELS="q7 l8 mistral q14 q15 q7base l8base";;
   geo2) MODELS="q7 q14 q15 q7base";;
@@ -34,7 +35,7 @@ esac
   uv pip install -q -r requirements-gpu.txt datasets==4.4.1 scikit-learn==1.6.1 scipy==1.15.2 pymorphy3==2.0.6 \
       pymorphy3-dicts-ru==2.4.417150.4580142
   case "$VM" in vq-b|vl-b) uv pip install -q umap-learn==0.6.1;; esac
-  case "$VM" in c-edit)
+  case "$VM" in c-edit|vl-c)
     [ -f runs/study/wiki20k.jsonl.done ] || nohup python scripts/xl_ctw_wiki_sample.py runs/study/wiki20k.jsonl 20000 \
       > runs/study/wiki_sample.log 2>&1 &;;
   esac
