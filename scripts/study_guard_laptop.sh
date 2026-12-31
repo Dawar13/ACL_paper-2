@@ -78,7 +78,7 @@ while true; do
   sleep 60
   el=$(( ($(date +%s) - T0) / 60 ))
   [ $el -ge $CAP ] && finish "billed time cap reached (${el} min >= ${CAP} min)"
-  st=$($SSH "cd $R && tail -2 $RUN/chain.log 2>/dev/null; echo '|'; cat $RUN/status.txt 2>/dev/null; echo '|'; python3 -c \"import json;d=json.load(open('$RUN/'+'study.json'));print(d['timeline'][-1]['what'][:160])\" 2>/dev/null" 2>/dev/null)
+  st=$($SSH "cd $R && tail -2 $RUN/chain.log 2>/dev/null; echo '|'; cat $RUN/status.txt 2>/dev/null; echo '|'; python3 -c \"import json;d=json.load(open('$RUN/'+'study.json'));print(d['timeline'][-1]['what'][:160])\" 2>/dev/null; echo '|'; tail -1 ~/watchdog.log 2>/dev/null" 2>/dev/null)
   if [ -z "$st" ]; then fails=$((fails+1)); say "ssh failed ($fails)"
     [ $fails -ge 10 ] && { say "VM unreachable for 10 min: pausing"; jl pause "$ID" -y >> "$LOG" 2>&1; echo PAUSED > "$OUT/GUARD_DONE"; exit 3; }
     continue; fi

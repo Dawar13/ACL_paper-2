@@ -46,6 +46,13 @@ timeout 300 ssh $SSHO ubuntu@$HOST "set -e; mkdir -p st && cd st && rm -rf write
 DEADLINE=$(( T0 + (CAP - 7) * 60 ))
 timeout 60 ssh $SSHO ubuntu@$HOST "read -r HF_TOKEN; export HF_TOKEN; cd st/write-once && \
   nohup setsid bash scripts/study_chain.sh $JOB $DEADLINE </dev/null >/dev/null 2>&1 &" < "$HOME/.cache/huggingface/token"
+# VM self-pause safety net (user-approved 31 Dec 2026): the Jarvis key goes over ssh stdin into one watchdog process's
+# environment only (never to disk or logs); it pauses this instance at cap + 15 min, or 15 min after the chain finishes.
+JPY="$APPDATA/uv/tools/jarvislabs/Scripts/python.exe"
+"$JPY" -c "import sys; from jarvislabs.config import resolve_token as r; sys.stdout.buffer.write(((r() or '') + '\n').encode())" | \
+  timeout 60 ssh $SSHO ubuntu@$HOST "read -r JL_API_KEY; [ -n \"\$JL_API_KEY\" ] || exit 9; export JL_API_KEY; \
+  cd st/write-once && nohup setsid bash scripts/study_vm_watchdog.sh $ID $JOB $T0 $CAP 15 </dev/null >/dev/null 2>&1 &" \
+  && say "watchdog started (pause at cap + 15 min or 15 min after the chain finishes)" || say "WATCHDOG NOT STARTED"
 sleep 5
 ssh $SSHO ubuntu@$HOST "cat st/write-once/runs/study/$JOB/chain.log" >> "$LOG" 2>&1
 say "chain started; controller deadline $(date -u -d @$DEADLINE +%T)"
