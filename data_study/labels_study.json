@@ -1,0 +1,2925 @@
+{
+ "langs": [
+  "tr",
+  "ur",
+  "as",
+  "zh-Hant"
+ ],
+ "labels": {
+  "countries": {
+   "France": {
+    "tr": [
+     "Fransa",
+     "Fransız Cumhuriyeti",
+     "Fransa Cumhuriyeti"
+    ],
+    "ur": [
+     "فرانس",
+     "فرانسیہ"
+    ],
+    "as": [
+     "ফ্ৰান্স"
+    ],
+    "zh-Hant": [
+     "法國",
+     "法蘭西共和國",
+     "法蘭西"
+    ]
+   },
+   "Germany": {
+    "tr": [
+     "Almanya",
+     "Almanya Federal Cumhuriyeti"
+    ],
+    "ur": [
+     "جرمنی"
+    ],
+    "as": [
+     "জাৰ্মানী",
+     "ফেডাৰেল ৰিপাবলিক অফ জাৰ্মানী"
+    ],
+    "zh-Hant": [
+     "德國",
+     "德意志",
+     "德意志聯邦",
+     "德意志聯邦共和國",
+     "獨逸"
+    ]
+   },
+   "Japan": {
+    "tr": [
+     "Japonya",
+     "Japonya Devleti",
+     "Doğan Güneşin Ülkesi"
+    ],
+    "ur": [
+     "جاپان"
+    ],
+    "as": [
+     "জাপান"
+    ],
+    "zh-Hant": [
+     "日本"
+    ]
+   },
+   "India": {
+    "tr": [
+     "Hindistan",
+     "Hindistan Cumhuriyeti",
+     "Bharat Ganarajya",
+     "Bharata",
+     "Bharatvarsh"
+    ],
+    "ur": [
+     "بھارت",
+     "انڈیا",
+     "جمہوریہ ہندوستان",
+     "ہندوستان",
+     "جمہوریہ ہند",
+     "ہند"
+    ],
+    "as": [
+     "ভাৰত",
+     "ভাৰতবৰ্ষ",
+     "হিন্দুস্তান",
+     "ইণ্ডিয়া",
+     "ভাৰত গণৰাজ্য"
+    ],
+    "zh-Hant": [
+     "印度"
+    ]
+   },
+   "Brazil": {
+    "tr": [
+     "Brezilya",
+     "Brezilya Federatif Cumhuriyeti"
+    ],
+    "ur": [
+     "برازیل"
+    ],
+    "as": [
+     "ব্ৰাজিল"
+    ],
+    "zh-Hant": [
+     "巴西"
+    ]
+   },
+   "Canada": {
+    "tr": [
+     "Kanada"
+    ],
+    "ur": [
+     "کینیڈا"
+    ],
+    "as": [
+     "কানাডা"
+    ],
+    "zh-Hant": [
+     "加拿大"
+    ]
+   },
+   "Italy": {
+    "tr": [
+     "İtalya",
+     "İtalyan Cumhuriyeti",
+     "İtalya Cumhuriyeti"
+    ],
+    "ur": [
+     "اطالیہ"
+    ],
+    "as": [
+     "ইটালী"
+    ],
+    "zh-Hant": [
+     "義大利",
+     "意大利",
+     "意大利共和國",
+     "義大利共和國"
+    ]
+   },
+   "Spain": {
+    "tr": [
+     "İspanya",
+     "İspanya Krallığı"
+    ],
+    "ur": [
+     "ہسپانیہ",
+     "اسپین",
+     "سپین"
+    ],
+    "as": [
+     "স্পেইন"
+    ],
+    "zh-Hant": [
+     "西班牙",
+     "西班牙王國",
+     "日斯巴尼亞"
+    ]
+   },
+   "Egypt": {
+    "tr": [
+     "Mısır"
+    ],
+    "ur": [
+     "مصر"
+    ],
+    "as": [
+     "ইজিপ্ত"
+    ],
+    "zh-Hant": [
+     "埃及",
+     "阿拉伯埃及共和國"
+    ]
+   },
+   "Mexico": {
+    "tr": [
+     "Meksika",
+     "Birleşik Meksika Devletleri",
+     "Meksika Birleşik Devletleri"
+    ],
+    "ur": [
+     "میکسیکو"
+    ],
+    "as": [
+     "মেক্সিকো"
+    ],
+    "zh-Hant": [
+     "墨西哥",
+     "墨西哥合眾國"
+    ]
+   },
+   "Australia": {
+    "tr": [
+     "Avustralya"
+    ],
+    "ur": [
+     "آسٹریلیا"
+    ],
+    "as": [
+     "অষ্ট্ৰেলিয়া",
+     "কমনৱেলথ অৱ অষ্ট্ৰেলিয়া"
+    ],
+    "zh-Hant": [
+     "澳大利亞",
+     "澳洲",
+     "澳大利亞聯邦"
+    ]
+   },
+   "Kenya": {
+    "tr": [
+     "Kenya"
+    ],
+    "ur": [
+     "کینیا"
+    ],
+    "as": [
+     "কেনিয়া"
+    ],
+    "zh-Hant": [
+     "肯尼亞",
+     "肯亞",
+     "肯雅",
+     "肯亞共和國",
+     "肯雅共和國"
+    ]
+   },
+   "Norway": {
+    "tr": [
+     "Norveç",
+     "Norveç Krallığı"
+    ],
+    "ur": [
+     "ناروے"
+    ],
+    "as": [
+     "নৰৱে’"
+    ],
+    "zh-Hant": [
+     "挪威",
+     "挪威王國"
+    ]
+   },
+   "Argentina": {
+    "tr": [
+     "Arjantin",
+     "Arjantin Cumhuriyeti",
+     "🇦🇷"
+    ],
+    "ur": [
+     "ارجنٹائن",
+     "ارجنٹینا",
+     "جمہوریہ ارجنٹائن"
+    ],
+    "as": [
+     "আৰ্জেন্টিনা",
+     "আৰ্জেণ্টিনা ৰিপাব্লিক"
+    ],
+    "zh-Hant": [
+     "阿根廷"
+    ]
+   },
+   "Indonesia": {
+    "tr": [
+     "Endonezya"
+    ],
+    "ur": [
+     "انڈونیشیا"
+    ],
+    "as": [
+     "ইণ্ডোনেছিয়া"
+    ],
+    "zh-Hant": [
+     "印度尼西亞",
+     "印度尼西亚共和國"
+    ]
+   },
+   "Poland": {
+    "tr": [
+     "Polonya",
+     "Polonya Cumhuriyeti"
+    ],
+    "ur": [
+     "پولینڈ"
+    ],
+    "as": [
+     "প'লেণ্ড"
+    ],
+    "zh-Hant": [
+     "波蘭",
+     "波蘭共和國"
+    ]
+   }
+  },
+  "cities": {
+   "Paris": {
+    "tr": [
+     "Paris"
+    ],
+    "ur": [
+     "پیرس",
+     "روشنی کا شہر",
+     "محبت کا شہر",
+     "پیرس، فرانس"
+    ],
+    "as": [
+     "পেৰিছ"
+    ],
+    "zh-Hant": [
+     "巴黎"
+    ]
+   },
+   "Berlin": {
+    "tr": [
+     "Berlin"
+    ],
+    "ur": [
+     "برلن"
+    ],
+    "as": [
+     "বাৰ্লিন"
+    ],
+    "zh-Hant": [
+     "柏林",
+     "柏林市"
+    ]
+   },
+   "Tokyo": {
+    "tr": [
+     "Tokyo"
+    ],
+    "ur": [
+     "توکیو"
+    ],
+    "as": [
+     "টকিঅ'"
+    ],
+    "zh-Hant": [
+     "東京都",
+     "東京"
+    ]
+   },
+   "London": {
+    "tr": [
+     "Londra"
+    ],
+    "ur": [
+     "لندن",
+     "لنڈن"
+    ],
+    "as": [
+     "লণ্ডন"
+    ],
+    "zh-Hant": [
+     "倫敦"
+    ]
+   },
+   "Rome": {
+    "tr": [
+     "Roma"
+    ],
+    "ur": [
+     "روم",
+     "روما",
+     "سات پہاڑیوں کا شہر"
+    ],
+    "as": [
+     "ৰোম"
+    ],
+    "zh-Hant": [
+     "羅馬"
+    ]
+   },
+   "Madrid": {
+    "tr": [
+     "Madrid"
+    ],
+    "ur": [
+     "میدرد"
+    ],
+    "as": [
+     "মাদ্ৰিদ"
+    ],
+    "zh-Hant": [
+     "馬德里"
+    ]
+   },
+   "Cairo": {
+    "tr": [
+     "Kahire"
+    ],
+    "ur": [
+     "قاہرہ",
+     "کائرو",
+     "القاہرہ"
+    ],
+    "as": [
+     "কাইৰো"
+    ],
+    "zh-Hant": [
+     "開羅"
+    ]
+   },
+   "Moscow": {
+    "tr": [
+     "Moskova",
+     "Moskof"
+    ],
+    "ur": [
+     "ماسکو",
+     "ماسکوا",
+     "ماسکو، روس",
+     "ماسکو شہر",
+     "ماسکو، روسی فیڈریشن",
+     "ماسکو، سوویت یونین"
+    ],
+    "as": [
+     "মস্কো"
+    ],
+    "zh-Hant": [
+     "莫斯科"
+    ]
+   },
+   "Beijing": {
+    "tr": [
+     "Pekin",
+     "Hanbalık",
+     "Peiping"
+    ],
+    "ur": [
+     "بیجنگ",
+     "پیکنگ"
+    ],
+    "as": [
+     "বেইজিং"
+    ],
+    "zh-Hant": [
+     "北京市",
+     "順天府"
+    ]
+   },
+   "Mumbai": {
+    "tr": [
+     "Mumbai"
+    ],
+    "ur": [
+     "ممبئی",
+     "بمبئی"
+    ],
+    "as": [
+     "মুম্বাই"
+    ],
+    "zh-Hant": [
+     "孟買"
+    ]
+   },
+   "Sydney": {
+    "tr": [
+     "Sidney"
+    ],
+    "ur": [
+     "سڈنی"
+    ],
+    "as": [
+     "ছিডনী"
+    ],
+    "zh-Hant": [
+     "悉尼",
+     "雪梨"
+    ]
+   },
+   "Toronto": {
+    "tr": [
+     "Toronto"
+    ],
+    "ur": [
+     "ٹورانٹو"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "多倫多"
+    ]
+   },
+   "Istanbul": {
+    "tr": [
+     "İstanbul"
+    ],
+    "ur": [
+     "استنبول",
+     "قسطنطنیہ",
+     "استمبول"
+    ],
+    "as": [
+     "ইষ্টানবুল"
+    ],
+    "zh-Hant": [
+     "伊斯坦堡"
+    ]
+   },
+   "Nairobi": {
+    "tr": [
+     "Nairobi"
+    ],
+    "ur": [
+     "نیروبی"
+    ],
+    "as": [
+     "নাইৰোবি"
+    ],
+    "zh-Hant": [
+     "奈洛比",
+     "內羅比",
+     "內羅畢"
+    ]
+   },
+   "Oslo": {
+    "tr": [
+     "Oslo"
+    ],
+    "ur": [
+     "اوسلو"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "奧斯陸"
+    ]
+   },
+   "Lima": {
+    "tr": [
+     "Lima"
+    ],
+    "ur": [
+     "لیما"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "利馬"
+    ]
+   }
+  },
+  "sports": {
+   "football": {
+    "tr": [
+     "futbol",
+     "ayaktopu",
+     "ayak topu"
+    ],
+    "ur": [
+     "ایسوسی ایشن فٹ بال",
+     "فٹبال",
+     "فٹ بال"
+    ],
+    "as": [
+     "ফুটবল"
+    ],
+    "zh-Hant": [
+     "足球"
+    ]
+   },
+   "basketball": {
+    "tr": [
+     "basketbol",
+     "basket",
+     "sepet topu"
+    ],
+    "ur": [
+     "باسکٹ بال"
+    ],
+    "as": [
+     "বাস্কেটবল"
+    ],
+    "zh-Hant": [
+     "籃球"
+    ]
+   },
+   "tennis": {
+    "tr": [
+     "tenis"
+    ],
+    "ur": [
+     "ٹینس"
+    ],
+    "as": [
+     "টেনিছ"
+    ],
+    "zh-Hant": [
+     "網球"
+    ]
+   },
+   "cricket": {
+    "tr": [
+     "kriket"
+    ],
+    "ur": [
+     "کرکٹ"
+    ],
+    "as": [
+     "ক্ৰিকেট"
+    ],
+    "zh-Hant": [
+     "板球"
+    ]
+   },
+   "chess": {
+    "tr": [
+     "satranç"
+    ],
+    "ur": [
+     "شطرنج"
+    ],
+    "as": [
+     "দবা"
+    ],
+    "zh-Hant": [
+     "國際象棋",
+     "西洋棋",
+     "歐洲象棋"
+    ]
+   },
+   "volleyball": {
+    "tr": [
+     "voleybol"
+    ],
+    "ur": [
+     "والی بال"
+    ],
+    "as": [
+     "ভলিবল"
+    ],
+    "zh-Hant": [
+     "排球"
+    ]
+   },
+   "baseball": {
+    "tr": [
+     "Beyzbol"
+    ],
+    "ur": [
+     "بیس بال"
+    ],
+    "as": [
+     "বেছবল"
+    ],
+    "zh-Hant": [
+     "棒球",
+     "野球"
+    ]
+   },
+   "ice hockey": {
+    "tr": [
+     "buz hokeyi",
+     "buzüstü hokeyi"
+    ],
+    "ur": [
+     "آئس ہاکی"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "冰球",
+     "冰上曲棍球"
+    ]
+   }
+  },
+  "colors": {
+   "red": {
+    "tr": [
+     "kırmızı",
+     "Kırmızı",
+     "Kızıl"
+    ],
+    "ur": [
+     "سرخ",
+     "سرخ رنگ"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "紅色",
+     "紅",
+     "赤色",
+     "赤"
+    ]
+   },
+   "blue": {
+    "tr": [
+     "mavi",
+     "mai"
+    ],
+    "ur": [
+     "نیلا"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "藍色"
+    ]
+   },
+   "green": {
+    "tr": [
+     "yeşil",
+     "yeşil renk"
+    ],
+    "ur": [
+     "سبز"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "綠色",
+     "綠"
+    ]
+   },
+   "yellow": {
+    "tr": [
+     "sarı",
+     "sarı renk"
+    ],
+    "ur": [
+     "پیلا"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "黃色",
+     "黃"
+    ]
+   },
+   "black": {
+    "tr": [
+     "siyah",
+     "kara"
+    ],
+    "ur": [
+     "سیاہ"
+    ],
+    "as": [
+     "ক'লা"
+    ],
+    "zh-Hant": [
+     "黑色"
+    ]
+   },
+   "white": {
+    "tr": [
+     "beyaz",
+     "ak"
+    ],
+    "ur": [
+     "سفید"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "白色"
+    ]
+   },
+   "orange": {
+    "tr": [
+     "turuncu"
+    ],
+    "ur": [
+     "نارنجی",
+     "مالٹائی رنگ"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "橘色",
+     "橙色",
+     "橙",
+     "橘"
+    ]
+   },
+   "purple": {
+    "tr": [
+     "mor"
+    ],
+    "ur": [
+     "بنفشی",
+     "بنفشی رنگ",
+     "جامنی",
+     "جامنی رنگ",
+     "ارغوانی",
+     "ارغوانی رنگ"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "紫色"
+    ]
+   }
+  },
+  "animals": {
+   "lion": {
+    "tr": [
+     "aslan",
+     "arslan"
+    ],
+    "ur": [
+     "ببر",
+     "ببر شیر"
+    ],
+    "as": [
+     "সিংহ"
+    ],
+    "zh-Hant": [
+     "獅",
+     "獅子"
+    ]
+   },
+   "horse": {
+    "tr": [
+     "At"
+    ],
+    "ur": [
+     "گھوڑا"
+    ],
+    "as": [
+     "ঘোঁৰা"
+    ],
+    "zh-Hant": [
+     "馬",
+     "家馬"
+    ]
+   },
+   "wolf": {
+    "tr": [
+     "kurt",
+     "gri kurt",
+     "kiriş kurdu"
+    ],
+    "ur": [
+     "بھیڑیا"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "狼"
+    ]
+   },
+   "tiger": {
+    "tr": [
+     "Kaplan"
+    ],
+    "ur": [
+     "شیر"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "虎"
+    ]
+   },
+   "dog": {
+    "tr": [
+     "köpek",
+     "evcil köpek",
+     "evcil köpekler",
+     "köpekler"
+    ],
+    "ur": [
+     "کتا"
+    ],
+    "as": [
+     "কুকুৰ"
+    ],
+    "zh-Hant": [
+     "犬",
+     "狗",
+     "狗狗",
+     "狗子"
+    ]
+   },
+   "cat": {
+    "tr": [
+     "kedi",
+     "ev kedisi",
+     "evcil kedi",
+     "kediler"
+    ],
+    "ur": [
+     "بلی"
+    ],
+    "as": [
+     "মেকুৰী"
+    ],
+    "zh-Hant": [
+     "貓",
+     "家貓",
+     "貓咪",
+     "貍奴"
+    ]
+   },
+   "elephant": {
+    "tr": [
+     "fil"
+    ],
+    "ur": [
+     "ہاتھی"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "象",
+     "大象",
+     "象科"
+    ]
+   },
+   "eagle": {
+    "tr": [
+     "kartal"
+    ],
+    "ur": [
+     "عقاب"
+    ],
+    "as": [],
+    "zh-Hant": [
+     "鵰"
+    ]
+   }
+  },
+  "years": {
+   "1950": {
+    "tr": [
+     "1950"
+    ],
+    "ur": [
+     "1950"
+    ],
+    "as": [
+     "1950"
+    ],
+    "zh-Hant": [
+     "1950"
+    ]
+   },
+   "1951": {
+    "tr": [
+     "1951"
+    ],
+    "ur": [
+     "1951"
+    ],
+    "as": [
+     "1951"
+    ],
+    "zh-Hant": [
+     "1951"
+    ]
+   },
+   "1952": {
+    "tr": [
+     "1952"
+    ],
+    "ur": [
+     "1952"
+    ],
+    "as": [
+     "1952"
+    ],
+    "zh-Hant": [
+     "1952"
+    ]
+   },
+   "1953": {
+    "tr": [
+     "1953"
+    ],
+    "ur": [
+     "1953"
+    ],
+    "as": [
+     "1953"
+    ],
+    "zh-Hant": [
+     "1953"
+    ]
+   },
+   "1954": {
+    "tr": [
+     "1954"
+    ],
+    "ur": [
+     "1954"
+    ],
+    "as": [
+     "1954"
+    ],
+    "zh-Hant": [
+     "1954"
+    ]
+   },
+   "1955": {
+    "tr": [
+     "1955"
+    ],
+    "ur": [
+     "1955"
+    ],
+    "as": [
+     "1955"
+    ],
+    "zh-Hant": [
+     "1955"
+    ]
+   },
+   "1956": {
+    "tr": [
+     "1956"
+    ],
+    "ur": [
+     "1956"
+    ],
+    "as": [
+     "1956"
+    ],
+    "zh-Hant": [
+     "1956"
+    ]
+   },
+   "1957": {
+    "tr": [
+     "1957"
+    ],
+    "ur": [
+     "1957"
+    ],
+    "as": [
+     "1957"
+    ],
+    "zh-Hant": [
+     "1957"
+    ]
+   },
+   "1958": {
+    "tr": [
+     "1958"
+    ],
+    "ur": [
+     "1958"
+    ],
+    "as": [
+     "1958"
+    ],
+    "zh-Hant": [
+     "1958"
+    ]
+   },
+   "1959": {
+    "tr": [
+     "1959"
+    ],
+    "ur": [
+     "1959"
+    ],
+    "as": [
+     "1959"
+    ],
+    "zh-Hant": [
+     "1959"
+    ]
+   },
+   "1960": {
+    "tr": [
+     "1960"
+    ],
+    "ur": [
+     "1960"
+    ],
+    "as": [
+     "1960"
+    ],
+    "zh-Hant": [
+     "1960"
+    ]
+   },
+   "1961": {
+    "tr": [
+     "1961"
+    ],
+    "ur": [
+     "1961"
+    ],
+    "as": [
+     "1961"
+    ],
+    "zh-Hant": [
+     "1961"
+    ]
+   },
+   "1962": {
+    "tr": [
+     "1962"
+    ],
+    "ur": [
+     "1962"
+    ],
+    "as": [
+     "1962"
+    ],
+    "zh-Hant": [
+     "1962"
+    ]
+   },
+   "1963": {
+    "tr": [
+     "1963"
+    ],
+    "ur": [
+     "1963"
+    ],
+    "as": [
+     "1963"
+    ],
+    "zh-Hant": [
+     "1963"
+    ]
+   },
+   "1964": {
+    "tr": [
+     "1964"
+    ],
+    "ur": [
+     "1964"
+    ],
+    "as": [
+     "1964"
+    ],
+    "zh-Hant": [
+     "1964"
+    ]
+   },
+   "1965": {
+    "tr": [
+     "1965"
+    ],
+    "ur": [
+     "1965"
+    ],
+    "as": [
+     "1965"
+    ],
+    "zh-Hant": [
+     "1965"
+    ]
+   },
+   "1966": {
+    "tr": [
+     "1966"
+    ],
+    "ur": [
+     "1966"
+    ],
+    "as": [
+     "1966"
+    ],
+    "zh-Hant": [
+     "1966"
+    ]
+   },
+   "1967": {
+    "tr": [
+     "1967"
+    ],
+    "ur": [
+     "1967"
+    ],
+    "as": [
+     "1967"
+    ],
+    "zh-Hant": [
+     "1967"
+    ]
+   },
+   "1968": {
+    "tr": [
+     "1968"
+    ],
+    "ur": [
+     "1968"
+    ],
+    "as": [
+     "1968"
+    ],
+    "zh-Hant": [
+     "1968"
+    ]
+   },
+   "1969": {
+    "tr": [
+     "1969"
+    ],
+    "ur": [
+     "1969"
+    ],
+    "as": [
+     "1969"
+    ],
+    "zh-Hant": [
+     "1969"
+    ]
+   },
+   "1970": {
+    "tr": [
+     "1970"
+    ],
+    "ur": [
+     "1970"
+    ],
+    "as": [
+     "1970"
+    ],
+    "zh-Hant": [
+     "1970"
+    ]
+   },
+   "1971": {
+    "tr": [
+     "1971"
+    ],
+    "ur": [
+     "1971"
+    ],
+    "as": [
+     "1971"
+    ],
+    "zh-Hant": [
+     "1971"
+    ]
+   },
+   "1972": {
+    "tr": [
+     "1972"
+    ],
+    "ur": [
+     "1972"
+    ],
+    "as": [
+     "1972"
+    ],
+    "zh-Hant": [
+     "1972"
+    ]
+   },
+   "1973": {
+    "tr": [
+     "1973"
+    ],
+    "ur": [
+     "1973"
+    ],
+    "as": [
+     "1973"
+    ],
+    "zh-Hant": [
+     "1973"
+    ]
+   },
+   "1974": {
+    "tr": [
+     "1974"
+    ],
+    "ur": [
+     "1974"
+    ],
+    "as": [
+     "1974"
+    ],
+    "zh-Hant": [
+     "1974"
+    ]
+   },
+   "1975": {
+    "tr": [
+     "1975"
+    ],
+    "ur": [
+     "1975"
+    ],
+    "as": [
+     "1975"
+    ],
+    "zh-Hant": [
+     "1975"
+    ]
+   },
+   "1976": {
+    "tr": [
+     "1976"
+    ],
+    "ur": [
+     "1976"
+    ],
+    "as": [
+     "1976"
+    ],
+    "zh-Hant": [
+     "1976"
+    ]
+   },
+   "1977": {
+    "tr": [
+     "1977"
+    ],
+    "ur": [
+     "1977"
+    ],
+    "as": [
+     "1977"
+    ],
+    "zh-Hant": [
+     "1977"
+    ]
+   },
+   "1978": {
+    "tr": [
+     "1978"
+    ],
+    "ur": [
+     "1978"
+    ],
+    "as": [
+     "1978"
+    ],
+    "zh-Hant": [
+     "1978"
+    ]
+   },
+   "1979": {
+    "tr": [
+     "1979"
+    ],
+    "ur": [
+     "1979"
+    ],
+    "as": [
+     "1979"
+    ],
+    "zh-Hant": [
+     "1979"
+    ]
+   },
+   "1980": {
+    "tr": [
+     "1980"
+    ],
+    "ur": [
+     "1980"
+    ],
+    "as": [
+     "1980"
+    ],
+    "zh-Hant": [
+     "1980"
+    ]
+   },
+   "1981": {
+    "tr": [
+     "1981"
+    ],
+    "ur": [
+     "1981"
+    ],
+    "as": [
+     "1981"
+    ],
+    "zh-Hant": [
+     "1981"
+    ]
+   },
+   "1982": {
+    "tr": [
+     "1982"
+    ],
+    "ur": [
+     "1982"
+    ],
+    "as": [
+     "1982"
+    ],
+    "zh-Hant": [
+     "1982"
+    ]
+   },
+   "1983": {
+    "tr": [
+     "1983"
+    ],
+    "ur": [
+     "1983"
+    ],
+    "as": [
+     "1983"
+    ],
+    "zh-Hant": [
+     "1983"
+    ]
+   },
+   "1984": {
+    "tr": [
+     "1984"
+    ],
+    "ur": [
+     "1984"
+    ],
+    "as": [
+     "1984"
+    ],
+    "zh-Hant": [
+     "1984"
+    ]
+   },
+   "1985": {
+    "tr": [
+     "1985"
+    ],
+    "ur": [
+     "1985"
+    ],
+    "as": [
+     "1985"
+    ],
+    "zh-Hant": [
+     "1985"
+    ]
+   },
+   "1986": {
+    "tr": [
+     "1986"
+    ],
+    "ur": [
+     "1986"
+    ],
+    "as": [
+     "1986"
+    ],
+    "zh-Hant": [
+     "1986"
+    ]
+   },
+   "1987": {
+    "tr": [
+     "1987"
+    ],
+    "ur": [
+     "1987"
+    ],
+    "as": [
+     "1987"
+    ],
+    "zh-Hant": [
+     "1987"
+    ]
+   },
+   "1988": {
+    "tr": [
+     "1988"
+    ],
+    "ur": [
+     "1988"
+    ],
+    "as": [
+     "1988"
+    ],
+    "zh-Hant": [
+     "1988"
+    ]
+   },
+   "1989": {
+    "tr": [
+     "1989"
+    ],
+    "ur": [
+     "1989"
+    ],
+    "as": [
+     "1989"
+    ],
+    "zh-Hant": [
+     "1989"
+    ]
+   },
+   "1990": {
+    "tr": [
+     "1990"
+    ],
+    "ur": [
+     "1990"
+    ],
+    "as": [
+     "1990"
+    ],
+    "zh-Hant": [
+     "1990"
+    ]
+   },
+   "1991": {
+    "tr": [
+     "1991"
+    ],
+    "ur": [
+     "1991"
+    ],
+    "as": [
+     "1991"
+    ],
+    "zh-Hant": [
+     "1991"
+    ]
+   },
+   "1992": {
+    "tr": [
+     "1992"
+    ],
+    "ur": [
+     "1992"
+    ],
+    "as": [
+     "1992"
+    ],
+    "zh-Hant": [
+     "1992"
+    ]
+   },
+   "1993": {
+    "tr": [
+     "1993"
+    ],
+    "ur": [
+     "1993"
+    ],
+    "as": [
+     "1993"
+    ],
+    "zh-Hant": [
+     "1993"
+    ]
+   },
+   "1994": {
+    "tr": [
+     "1994"
+    ],
+    "ur": [
+     "1994"
+    ],
+    "as": [
+     "1994"
+    ],
+    "zh-Hant": [
+     "1994"
+    ]
+   },
+   "1995": {
+    "tr": [
+     "1995"
+    ],
+    "ur": [
+     "1995"
+    ],
+    "as": [
+     "1995"
+    ],
+    "zh-Hant": [
+     "1995"
+    ]
+   },
+   "1996": {
+    "tr": [
+     "1996"
+    ],
+    "ur": [
+     "1996"
+    ],
+    "as": [
+     "1996"
+    ],
+    "zh-Hant": [
+     "1996"
+    ]
+   },
+   "1997": {
+    "tr": [
+     "1997"
+    ],
+    "ur": [
+     "1997"
+    ],
+    "as": [
+     "1997"
+    ],
+    "zh-Hant": [
+     "1997"
+    ]
+   },
+   "1998": {
+    "tr": [
+     "1998"
+    ],
+    "ur": [
+     "1998"
+    ],
+    "as": [
+     "1998"
+    ],
+    "zh-Hant": [
+     "1998"
+    ]
+   },
+   "1999": {
+    "tr": [
+     "1999"
+    ],
+    "ur": [
+     "1999"
+    ],
+    "as": [
+     "1999"
+    ],
+    "zh-Hant": [
+     "1999"
+    ]
+   },
+   "2000": {
+    "tr": [
+     "2000"
+    ],
+    "ur": [
+     "2000"
+    ],
+    "as": [
+     "2000"
+    ],
+    "zh-Hant": [
+     "2000"
+    ]
+   },
+   "2001": {
+    "tr": [
+     "2001"
+    ],
+    "ur": [
+     "2001"
+    ],
+    "as": [
+     "2001"
+    ],
+    "zh-Hant": [
+     "2001"
+    ]
+   },
+   "2002": {
+    "tr": [
+     "2002"
+    ],
+    "ur": [
+     "2002"
+    ],
+    "as": [
+     "2002"
+    ],
+    "zh-Hant": [
+     "2002"
+    ]
+   },
+   "2003": {
+    "tr": [
+     "2003"
+    ],
+    "ur": [
+     "2003"
+    ],
+    "as": [
+     "2003"
+    ],
+    "zh-Hant": [
+     "2003"
+    ]
+   },
+   "2004": {
+    "tr": [
+     "2004"
+    ],
+    "ur": [
+     "2004"
+    ],
+    "as": [
+     "2004"
+    ],
+    "zh-Hant": [
+     "2004"
+    ]
+   },
+   "2005": {
+    "tr": [
+     "2005"
+    ],
+    "ur": [
+     "2005"
+    ],
+    "as": [
+     "2005"
+    ],
+    "zh-Hant": [
+     "2005"
+    ]
+   },
+   "2006": {
+    "tr": [
+     "2006"
+    ],
+    "ur": [
+     "2006"
+    ],
+    "as": [
+     "2006"
+    ],
+    "zh-Hant": [
+     "2006"
+    ]
+   },
+   "2007": {
+    "tr": [
+     "2007"
+    ],
+    "ur": [
+     "2007"
+    ],
+    "as": [
+     "2007"
+    ],
+    "zh-Hant": [
+     "2007"
+    ]
+   },
+   "2008": {
+    "tr": [
+     "2008"
+    ],
+    "ur": [
+     "2008"
+    ],
+    "as": [
+     "2008"
+    ],
+    "zh-Hant": [
+     "2008"
+    ]
+   },
+   "2009": {
+    "tr": [
+     "2009"
+    ],
+    "ur": [
+     "2009"
+    ],
+    "as": [
+     "2009"
+    ],
+    "zh-Hant": [
+     "2009"
+    ]
+   },
+   "2010": {
+    "tr": [
+     "2010"
+    ],
+    "ur": [
+     "2010"
+    ],
+    "as": [
+     "2010"
+    ],
+    "zh-Hant": [
+     "2010"
+    ]
+   },
+   "2011": {
+    "tr": [
+     "2011"
+    ],
+    "ur": [
+     "2011"
+    ],
+    "as": [
+     "2011"
+    ],
+    "zh-Hant": [
+     "2011"
+    ]
+   },
+   "2012": {
+    "tr": [
+     "2012"
+    ],
+    "ur": [
+     "2012"
+    ],
+    "as": [
+     "2012"
+    ],
+    "zh-Hant": [
+     "2012"
+    ]
+   },
+   "2013": {
+    "tr": [
+     "2013"
+    ],
+    "ur": [
+     "2013"
+    ],
+    "as": [
+     "2013"
+    ],
+    "zh-Hant": [
+     "2013"
+    ]
+   },
+   "2014": {
+    "tr": [
+     "2014"
+    ],
+    "ur": [
+     "2014"
+    ],
+    "as": [
+     "2014"
+    ],
+    "zh-Hant": [
+     "2014"
+    ]
+   },
+   "2015": {
+    "tr": [
+     "2015"
+    ],
+    "ur": [
+     "2015"
+    ],
+    "as": [
+     "2015"
+    ],
+    "zh-Hant": [
+     "2015"
+    ]
+   },
+   "2016": {
+    "tr": [
+     "2016"
+    ],
+    "ur": [
+     "2016"
+    ],
+    "as": [
+     "2016"
+    ],
+    "zh-Hant": [
+     "2016"
+    ]
+   },
+   "2017": {
+    "tr": [
+     "2017"
+    ],
+    "ur": [
+     "2017"
+    ],
+    "as": [
+     "2017"
+    ],
+    "zh-Hant": [
+     "2017"
+    ]
+   },
+   "2018": {
+    "tr": [
+     "2018"
+    ],
+    "ur": [
+     "2018"
+    ],
+    "as": [
+     "2018"
+    ],
+    "zh-Hant": [
+     "2018"
+    ]
+   },
+   "2019": {
+    "tr": [
+     "2019"
+    ],
+    "ur": [
+     "2019"
+    ],
+    "as": [
+     "2019"
+    ],
+    "zh-Hant": [
+     "2019"
+    ]
+   }
+  }
+ },
+ "sources": {
+  "countries": {
+   "France": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Germany": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Japan": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "India": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Brazil": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Canada": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Italy": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Spain": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Egypt": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Mexico": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Australia": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Kenya": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Norway": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Argentina": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Indonesia": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Poland": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   }
+  },
+  "cities": {
+   "Paris": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Berlin": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Tokyo": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "London": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Rome": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Madrid": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Cairo": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Moscow": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Beijing": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Mumbai": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Sydney": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Toronto": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Istanbul": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Nairobi": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Oslo": {
+    "tr": "wikidata:mul",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "Lima": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   }
+  },
+  "sports": {
+   "football": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "basketball": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "tennis": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "cricket": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "chess": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "volleyball": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "baseball": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "ice hockey": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   }
+  },
+  "colors": {
+   "red": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "blue": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "green": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "yellow": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "black": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "white": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "orange": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "purple": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   }
+  },
+  "animals": {
+   "lion": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "horse": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "wolf": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "tiger": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "dog": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "cat": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": "wikidata:as",
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "elephant": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   },
+   "eagle": {
+    "tr": "wikidata:tr",
+    "ur": "wikidata:ur",
+    "as": null,
+    "zh-Hant": "wikidata:zh-hant"
+   }
+  },
+  "years": {
+   "1950": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1951": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1952": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1953": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1954": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1955": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1956": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1957": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1958": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1959": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1960": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1961": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1962": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1963": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1964": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1965": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1966": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1967": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1968": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1969": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1970": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1971": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1972": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1973": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1974": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1975": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1976": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1977": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1978": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1979": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1980": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1981": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1982": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1983": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1984": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1985": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1986": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1987": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1988": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1989": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1990": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1991": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1992": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1993": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1994": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1995": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1996": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1997": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1998": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "1999": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2000": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2001": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2002": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2003": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2004": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2005": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2006": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2007": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2008": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2009": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2010": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2011": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2012": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2013": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2014": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2015": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2016": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2017": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2018": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   },
+   "2019": {
+    "tr": "digits",
+    "ur": "digits",
+    "as": "digits",
+    "zh-Hant": "digits"
+   }
+  }
+ },
+ "dropped": [
+  [
+   "cities",
+   "Toronto",
+   "as",
+   "no label"
+  ],
+  [
+   "cities",
+   "Oslo",
+   "as",
+   "no label"
+  ],
+  [
+   "cities",
+   "Lima",
+   "as",
+   "no label"
+  ],
+  [
+   "sports",
+   "ice hockey",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "red",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "blue",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "green",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "yellow",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "white",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "orange",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "purple",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "wolf",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "tiger",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "elephant",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "eagle",
+   "as",
+   "no label"
+  ]
+ ],
+ "zh_hant_opencc": [],
+ "missing_on_wikidata": [
+  [
+   "cities",
+   "Toronto",
+   "as"
+  ],
+  [
+   "cities",
+   "Oslo",
+   "as"
+  ],
+  [
+   "cities",
+   "Lima",
+   "as"
+  ],
+  [
+   "sports",
+   "ice hockey",
+   "as"
+  ],
+  [
+   "colors",
+   "red",
+   "as"
+  ],
+  [
+   "colors",
+   "blue",
+   "as"
+  ],
+  [
+   "colors",
+   "green",
+   "as"
+  ],
+  [
+   "colors",
+   "yellow",
+   "as"
+  ],
+  [
+   "colors",
+   "white",
+   "as"
+  ],
+  [
+   "colors",
+   "orange",
+   "as"
+  ],
+  [
+   "colors",
+   "purple",
+   "as"
+  ],
+  [
+   "animals",
+   "wolf",
+   "as"
+  ],
+  [
+   "animals",
+   "tiger",
+   "as"
+  ],
+  [
+   "animals",
+   "elephant",
+   "as"
+  ],
+  [
+   "animals",
+   "eagle",
+   "as"
+  ]
+ ],
+ "qid_problems": [],
+ "zh_hant_vs_s2t_zh": [
+  {
+   "pool": "countries",
+   "en": "Italy",
+   "zh": "意大利",
+   "s2t_zh": "意大利",
+   "zh_hant": "義大利",
+   "s2t_zh_among_zh_hant_aliases": true
+  },
+  {
+   "pool": "cities",
+   "en": "Tokyo",
+   "zh": "东京",
+   "s2t_zh": "東京",
+   "zh_hant": "東京都",
+   "s2t_zh_among_zh_hant_aliases": true
+  },
+  {
+   "pool": "cities",
+   "en": "Beijing",
+   "zh": "北京",
+   "s2t_zh": "北京",
+   "zh_hant": "北京市",
+   "s2t_zh_among_zh_hant_aliases": false
+  },
+  {
+   "pool": "cities",
+   "en": "Istanbul",
+   "zh": "伊斯坦布尔",
+   "s2t_zh": "伊斯坦布爾",
+   "zh_hant": "伊斯坦堡",
+   "s2t_zh_among_zh_hant_aliases": false
+  },
+  {
+   "pool": "cities",
+   "en": "Nairobi",
+   "zh": "内罗毕",
+   "s2t_zh": "內羅畢",
+   "zh_hant": "奈洛比",
+   "s2t_zh_among_zh_hant_aliases": true
+  },
+  {
+   "pool": "colors",
+   "en": "orange",
+   "zh": "橙色",
+   "s2t_zh": "橙色",
+   "zh_hant": "橘色",
+   "s2t_zh_among_zh_hant_aliases": true
+  },
+  {
+   "pool": "animals",
+   "en": "lion",
+   "zh": "狮子",
+   "s2t_zh": "獅子",
+   "zh_hant": "獅",
+   "s2t_zh_among_zh_hant_aliases": true
+  },
+  {
+   "pool": "animals",
+   "en": "tiger",
+   "zh": "老虎",
+   "s2t_zh": "老虎",
+   "zh_hant": "虎",
+   "s2t_zh_among_zh_hant_aliases": false
+  },
+  {
+   "pool": "animals",
+   "en": "dog",
+   "zh": "狗",
+   "s2t_zh": "狗",
+   "zh_hant": "犬",
+   "s2t_zh_among_zh_hant_aliases": true
+  },
+  {
+   "pool": "animals",
+   "en": "elephant",
+   "zh": "大象",
+   "s2t_zh": "大象",
+   "zh_hant": "象",
+   "s2t_zh_among_zh_hant_aliases": true
+  },
+  {
+   "pool": "animals",
+   "en": "eagle",
+   "zh": "鹰",
+   "s2t_zh": "鷹",
+   "zh_hant": "鵰",
+   "s2t_zh_among_zh_hant_aliases": false
+  }
+ ],
+ "rule": "Wikidata labels + aliases by QID (QIDs from data/pools.json, English label checked); codes per language: {\"tr\": [\"tr\"], \"ur\": [\"ur\"], \"as\": [\"as\"], \"zh-Hant\": [\"zh-hant\", \"zh-tw\", \"zh-hk\"]}; 'mul' only for Latin script (tr); first label = canonical; years = Western digits, no Wikidata; a value with no label is dropped from that language's pool; zh-Hant missing -> OpenCC s2t of the Phase 1 zh labels (flagged); a value whose canonical label repeats another value's is dropped too. No manual overrides."
+}

@@ -1,0 +1,60 @@
+{
+ "files": {
+  "anchors.json": {
+   "sha256": "192f0cf054da5e8af341e72f9de790194a9fb6de8cba1c08de25b5d2b2e0c338",
+   "bytes": 2116
+  },
+  "build_log.json": {
+   "sha256": "7c8d3cd91e66af322b6cb74f3353043453743d6cf3b71abc2eab31f1de77425f",
+   "bytes": 3448
+  },
+  "coverage.json": {
+   "sha256": "dbeb74f54c7bedb6774887fd7cf9ea6212f23aa0a22793f80a94871e7bcbb739",
+   "bytes": 16544
+  },
+  "dryrun/nllb_report_cpu_600M.json": {
+   "sha256": "ec8afb2d30153f484c8fb8f05efeb9c585c33373a1db742ea201cf960ca716a2",
+   "bytes": 3671
+  },
+  "frames.json": {
+   "sha256": "47305022276e1867665b93b9205e09ee377b4b70c1dfb4a5c2382202ccadc533",
+   "bytes": 531
+  },
+  "labels_study.json": {
+   "sha256": "9a7f707a4bbf0e579061211536952a3cc81d3a580ae187cab41afad1aa30b851",
+   "bytes": 41417
+  },
+  "labels_verify.json": {
+   "sha256": "831606f4223feef85115ff67c60aa94bb481c83da59aa10ffec480ea7a528beb",
+   "bytes": 4072
+  },
+  "raw/wikidata_00.json": {
+   "sha256": "34cceb9e39c7955c0580618d50d28161d1bfd486759673b4d448007e3f93bb1d",
+   "bytes": 152815
+  },
+  "raw/wikidata_01.json": {
+   "sha256": "7b2969abba474edb14c535281a16a95caf24baa1f0371d707d6d9bec71bbf7e7",
+   "bytes": 15135
+  },
+  "sources_en.json": {
+   "sha256": "c9e1861914c07ce116d1acaf76fa254e49155a78732f1ce8a33be5496912e9bd",
+   "bytes": 3611
+  },
+  "templates_zh-Hant.json": {
+   "sha256": "4975f95befcedf19ff5bb178794235b350fd98d0adaf54f85dab2d7d6b95ceb9",
+   "bytes": 1774
+  },
+  "translit.json": {
+   "sha256": "79f682105c5bd58dac22d68ab39b3b59648410c95bc705ea8e5b7c81d531e09c",
+   "bytes": 309600
+  }
+ },
+ "excluded_subfolders": [
+  "ext"
+ ],
+ "built_by": [
+  "scripts/study_build_data.py (laptop)",
+  "xl.study.assets.build_nllb_assets (VM 'breadth')"
+ ],
+ "nllb_done": false
+}

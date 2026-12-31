@@ -1,0 +1,870 @@
+{
+ "package": "study v4 external data (data_study/ext/)",
+ "builder": "scripts/study_fetch_external.py",
+ "entries": {
+  "clktx": {
+   "paper": "https://arxiv.org/abs/2611.37344",
+   "title": "Assessing Cross-lingual Knowledge Conductivity in LLMs (Lasik, Dusek and Lango; arXiv 2611.37344v1, 27 Nov 2026; EACL 2027)",
+   "release_stated_in_paper": "'Our CLKT_X benchmark and experimental code is publicly available at https://github.com/L-asik/CLKTx.' (Section 1)",
+   "repo": "https://github.com/L-asik/CLKTx",
+   "checked": "2026-12-31",
+   "github_api": {
+    "repo_status": 200,
+    "created_at": "2026-11-24T16:55:04Z",
+    "pushed_at": "2026-11-24T16:55:06Z",
+    "size_kb": 0,
+    "branches": [],
+    "commits": "Git Repository is empty."
+   },
+   "protocol_from_paper": "two databases of people (name, date of birth, date of death, place of living), one factual, one fictional; 30 templates per language turn them into QA pairs; one-shot prompting; accuracy per language and prediction overlap with English (en-CO); conductivity: fictional QA pairs are taught by fine-tuning in the source language and asked in the others; target languages pl, zh, it, fr, ja, cs (source en)",
+   "licence": "paper CC BY 4.0; data not released",
+   "status": "not available",
+   "missing": [
+    "all CLKTX data: the release repository exists but is empty (no branches, no commits), so the factual/fictional databases and the 30 templates per language are not public; xl.study.bench.load_clktx raises NotAvailable -> 'not run: data unavailable'"
+   ],
+   "built_utc": "2026-12-31T00:44:22Z",
+   "seconds": 5.6
+  },
+  "bmike": {
+   "source": "https://github.com/ercong21/MultiKnow/tree/32911d211bb4020cce46d6f593d6dbfcf1348670/data/BMIKE53/zsRE",
+   "dataset": "BMIKE-53 (Nie et al., ACL 2025, arXiv 2406.17764), zsRE subset, test split",
+   "revision": "32911d211bb4020cce46d6f593d6dbfcf1348670",
+   "input_sha256": {
+    "zsRE/zsre_test_de.json": "5becfdbb593f387e8609c4a30c465cb29d1a58a33c80086277ca5494c3a4cde9",
+    "zsRE/zsre_test_tr.json": "a5ee489a16675d8a694b89dc4dd2010dcffbcd0b7988edeb0764ea5bbf792144",
+    "zsRE/zsre_test_ru.json": "038eb81ef71152bf70def95f7abfdbc4db9c4410800de139c85fa77f7045f3e2",
+    "zsRE/zsre_test_hi.json": "92973b0f3f3df3d9836c17d2075da1731f1c63a03146ab73140c2c06533aaf6e",
+    "zsRE/zsre_test_zh.json": "107245e5e333fa986bd6c1caa69dcffdf04cb272aaa720490972a5af5fb5fb1d",
+    "zsRE/zsre_test_fr.json": "1375e3674c6919d56dcb635223c20718414c211a473a09160bf4a05330511fbb",
+    "zsRE/zsre_test_es.json": "6c0f8e68da51bfe0b3520fa6e4e9b07bf6a7a62c4d90c9f25969b518b84a3d03",
+    "zsRE/zsre_test_ur.json": "2ff771cf4d2601ac9ea1b1fa106be2126f38d0b3ef9ae6425b0209c617a22b4b",
+    "zsRE/zsre_test_en.json": "5becfdbb593f387e8609c4a30c465cb29d1a58a33c80086277ca5494c3a4cde9"
+   },
+   "licence": "repository README: MIT. Underlying zsRE (Levy et al. 2017, via the MEND/ROME edit sets) keeps its own terms; translations by the BMIKE-53 authors.",
+   "seed": 310103,
+   "n": 500,
+   "sampling": "random.Random(BMIKE_SEED).sample(sorted case ids present in every study language file, BMIKE_N), then sorted",
+   "n_cases": 743,
+   "n_complete_in_all_study_langs": 732,
+   "langs": [
+    "en",
+    "de",
+    "tr",
+    "ru",
+    "hi",
+    "zh",
+    "fr",
+    "es",
+    "ur"
+   ],
+   "edit_lang": "en",
+   "fields": "langs[l] = {case_id, subject, src (edit/efficacy prompt), rephrase (paraphrase), alt (target_new), loc, loc_ans (locality), port, port_ans (portability)}; zsRE has no old answer",
+   "cases_missing_a_language": {
+    "tr": [
+     28,
+     218,
+     337,
+     393,
+     656
+    ],
+    "hi": [
+     275,
+     368,
+     546
+    ],
+    "zh": [
+     706
+    ],
+    "ur": [
+     276,
+     738
+    ]
+   },
+   "en_record_conflicts_across_files": [],
+   "n_en_record_conflicts": 0,
+   "zsre_test_en_is_byte_copy_of_de": true,
+   "outputs": [
+    {
+     "file": "bmike53_zsre500.jsonl",
+     "sha256": "b17c25a7fefd44ed4d9da547e354d124b8c612693e3c8936b7b30254f50ccc2f",
+     "bytes": 2342507
+    }
+   ],
+   "missing": [
+    "as: not among the 53 BMIKE-53 languages",
+    "zh-Hant: not among the 53 BMIKE-53 languages",
+    "zsre_test_en.json is a byte copy of zsre_test_de.json in the release; the en side is taken from the 'en' entry of each language file"
+   ],
+   "built_utc": "2026-12-31T00:34:08Z",
+   "seconds": 18.4
+  },
+  "eclektic": {
+   "source": "https://www.kaggle.com/datasets/googleai/eclektic (download https://www.kaggle.com/api/v1/datasets/download/googleai/eclektic)",
+   "dataset": "ECLeKTic (Goldman et al. 2025, arXiv 2502.21228); Kaggle googleai/eclektic version 2 ('paper release', 26 Feb 2025)",
+   "revision": "Kaggle version 2",
+   "input_sha256": "206f2dc8a29eb1de9f111afa9a74a29c5e9b2e48b32763ec0cf779b7b1e6b4dd",
+   "input_files": {
+    "eclektic_main.jsonl": 8258531,
+    "eclektic_popular_pages.jsonl": 25892551
+   },
+   "eclektic_main_sha256": "686e5675d0f849a88423296cfeb6cbfb4013c393ab1e47bfc7a2e52963d6fdd0",
+   "licence": "CC BY-SA 4.0 (Kaggle dataset licence); derived file under the same licence. Changes: only the question/answer fields of the overlapping languages and of each item's source language are kept; the translated passages (*_c) and the original passage are dropped (closed-book use).",
+   "langs_kept": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "zh"
+   ],
+   "langs_not_ours": [
+    "he",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "pt"
+   ],
+   "n_items": 384,
+   "items_by_source_lang": {
+    "de": 16,
+    "en": 39,
+    "es": 32,
+    "fr": 22,
+    "he": 29,
+    "hi": 64,
+    "id": 31,
+    "it": 29,
+    "ja": 26,
+    "ko": 33,
+    "pt": 28,
+    "zh": 35
+   },
+   "items_with_source_in_kept_langs": 208,
+   "source_field_mismatch": [],
+   "note": "source_lang = original_lang (the language whose Wikipedia alone has the fact); the loader keeps by default items whose source language is one of ours, so the M2 patching source is ours",
+   "outputs": [
+    {
+     "file": "eclektic.jsonl",
+     "sha256": "fb052bfd075a800c022ca9e2493556d4e7d553aa25ab48d8514906b92a1916d9",
+     "bytes": 499128
+    }
+   ],
+   "missing": [
+    "tr, ru, as, ur, zh-Hant: not among ECLeKTic's 12 languages",
+    "eclektic_popular_pages.jsonl (25.9 MB, control set of popular pages): not stored (not required by H11)"
+   ],
+   "built_utc": "2026-12-31T00:34:14Z",
+   "seconds": 5.4
+  },
+  "flores": {
+   "source": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+   "dataset": "FLORES-200 (NLLB Team 2022), public release of 14 Jul 2022",
+   "revision": "flores200_dataset.tar.gz, S3 version id KJZoZnGvyduN3osrx.67C_UQ7C9oNDic",
+   "input_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+   "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); derived files under the same licence. Changes: devtest cut to its first 200 sentences; JSON re-encoding.",
+   "citation": "NLLB Team et al. 2022. No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv:2207.04672.",
+   "langs": [
+    "eng_Latn",
+    "deu_Latn",
+    "nld_Latn",
+    "swe_Latn",
+    "fra_Latn",
+    "spa_Latn",
+    "ita_Latn",
+    "por_Latn",
+    "rus_Cyrl",
+    "ukr_Cyrl",
+    "pol_Latn",
+    "ces_Latn",
+    "srp_Cyrl",
+    "hrv_Latn",
+    "hin_Deva",
+    "urd_Arab",
+    "mar_Deva",
+    "ben_Beng",
+    "asm_Beng",
+    "pes_Arab",
+    "arb_Arab",
+    "heb_Hebr",
+    "tur_Latn",
+    "azj_Latn",
+    "kaz_Cyrl",
+    "zho_Hans",
+    "zho_Hant",
+    "jpn_Jpan",
+    "kor_Hang",
+    "ind_Latn",
+    "vie_Latn",
+    "swh_Latn",
+    "fin_Latn",
+    "hun_Latn",
+    "tam_Taml"
+   ],
+   "keys": "FLORES-200 codes (zho_Hans, zho_Hant; flores_plus renamed them cmn_Hans/cmn_Hant, see xl.study.langs.FLORES_PLUS)",
+   "n_dev": 997,
+   "n_devtest": 200,
+   "same_as_data_ctw": {
+    "dev": {
+     "en": true,
+     "de": true,
+     "ru": true,
+     "hi": true,
+     "fr": true,
+     "zh": true,
+     "es": true
+    },
+    "devtest": {
+     "en": true,
+     "de": true,
+     "ru": true,
+     "hi": true,
+     "fr": true,
+     "zh": true,
+     "es": true
+    }
+   },
+   "outputs": [
+    {
+     "file": "flores_dev.json",
+     "sha256": "74c5a83bf8655a56605f70da3b1454d2e43d74c429b38fe16ae900ada562fab9",
+     "bytes": 6798407
+    },
+    {
+     "file": "flores_devtest200.json",
+     "sha256": "733b0301ed180e240c68e62b4cbd9311c15c041b39e67ee5dd57c1f96b46ec53",
+     "bytes": 1451136
+    }
+   ],
+   "missing": [
+    "openlanguagedata/flores_plus (the instruction's named source) is gated and this account is not authorised (HTTP 403 on 31 Dec 2026, as on 30 Dec in DECISIONS_LOG); the public FLORES-200 release is used instead (flores_plus has later corrections to some sentences)"
+   ],
+   "built_utc": "2026-12-31T00:34:36Z",
+   "seconds": 6.9
+  },
+  "mlama": {
+   "source": "http://cistern.cis.lmu.de/mlama/mlama1.1.zip",
+   "dataset": "mLAMA 1.1 (Kassner, Dufter and Schuetze, EACL 2021)",
+   "revision": "mlama1.1.zip, Last-Modified 22 Feb 2021",
+   "input_sha256": "043dc82b1b4b72de10ec98fb3a75341af13a1b439f6ee8e769398f42bd6d5883",
+   "licence": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); derived files under the same licence. Changes: parallel items selected, prompts cut before [Y], pools deduplicated.",
+   "langs": [
+    "en",
+    "de",
+    "tr",
+    "ru",
+    "hi",
+    "zh"
+   ],
+   "variant": "anytail",
+   "rule": "relations whose template has [X] before [Y] in all 6 languages (en de tr ru hi zh), any text after [Y] (stored as langs[l].tail and scored with the label); items present in all 6 with one obj_uri and non-empty labels; object label not inside the prompt; pools of at most 100 deduplicated uris (xl_ctw_build_data.build_mlama, VARIANTS['anytail'])",
+   "why_variant": "DECISIONS_LOG 30 Dec 2026 13:50 UTC (CTW amendment): native facts use the 'anytail' build with full-sentence scoring (label + template text after [Y]); with tr added, the rule as first written (nothing but punctuation after [Y]) keeps 0 items, because every Turkish template is verb-final",
+   "scoring": "xl.ctw_data.mlama_items(tok, cands, pools, lang, with_tail=True) in every language",
+   "builder": "scripts/xl_ctw_build_data.py read_mlama/build_mlama (anytail variant), langs=['en', 'de', 'tr', 'ru', 'hi', 'zh']",
+   "seed": "300101:mlama",
+   "max_per_relation": 120,
+   "max_total": 1500,
+   "max_pool": 100,
+   "continuation_rule": "candidate text = ' ' + label for en/de/ru/hi/fr/es and label with no leading space for zh; tokenized with add_special_tokens=False, no EOS; the prompt is the template text before [Y], rstripped, with [X] replaced by the language's sub_label, tokenized with the tokenizer's default special tokens",
+   "gpu_selection_rule": "walk the candidates in file order (mlama_candidates_main.jsonl, seeded order of the builder); keep a candidate when the parent answers it correctly (Phase 1 closed-set ranking with full-sentence candidates, mlama_items(..., with_tail=True): gold top-1 of the pool) in every language of `langs` (default: the main languages mLAMA covers, de tr ru hi zh; en is recorded but not required unless passed); stop at the first unscored candidate or at the cap of 300; dev = the first 100 kept, test = the next 200 (xl.study.bench.select_native)",
+   "n_candidates": 1404,
+   "n_before_total_cap": 1404,
+   "relations_kept": [
+    "P1001",
+    "P101",
+    "P103",
+    "P106",
+    "P108",
+    "P127",
+    "P1303",
+    "P131",
+    "P136",
+    "P138",
+    "P140",
+    "P1412",
+    "P159",
+    "P17",
+    "P176",
+    "P178",
+    "P19",
+    "P20",
+    "P27",
+    "P276",
+    "P30",
+    "P31",
+    "P364",
+    "P37",
+    "P39",
+    "P407",
+    "P449",
+    "P463",
+    "P495",
+    "P740",
+    "P937"
+   ],
+   "per_relation": {
+    "P1001": {
+     "items": 4,
+     "pool": 53,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P101": {
+     "items": 120,
+     "pool": 38,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P103": {
+     "items": 74,
+     "pool": 16,
+     "no_cue_langs": [],
+     "tail_langs": [
+      "hi",
+      "tr"
+     ]
+    },
+    "P106": {
+     "items": 29,
+     "pool": 14,
+     "no_cue_langs": [],
+     "tail_langs": [
+      "en",
+      "hi",
+      "ru"
+     ]
+    },
+    "P108": {
+     "items": 22,
+     "pool": 10,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr"
+     ]
+    },
+    "P127": {
+     "items": 33,
+     "pool": 21,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P1303": {
+     "items": 12,
+     "pool": 3,
+     "no_cue_langs": [
+      "tr"
+     ],
+     "tail_langs": [
+      "tr"
+     ]
+    },
+    "P131": {
+     "items": 77,
+     "pool": 60,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P136": {
+     "items": 7,
+     "pool": 6,
+     "no_cue_langs": [
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "en",
+      "hi",
+      "ru",
+      "tr",
+      "zh"
+     ]
+    },
+    "P138": {
+     "items": 23,
+     "pool": 96,
+     "no_cue_langs": [
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P140": {
+     "items": 120,
+     "pool": 7,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "en",
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P1412": {
+     "items": 51,
+     "pool": 16,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P159": {
+     "items": 32,
+     "pool": 26,
+     "no_cue_langs": [],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P17": {
+     "items": 77,
+     "pool": 45,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P176": {
+     "items": 13,
+     "pool": 15,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P178": {
+     "items": 50,
+     "pool": 10,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P19": {
+     "items": 13,
+     "pool": 13,
+     "no_cue_langs": [
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr"
+     ]
+    },
+    "P20": {
+     "items": 43,
+     "pool": 26,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P27": {
+     "items": 32,
+     "pool": 24,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "en",
+      "hi",
+      "ru",
+      "tr",
+      "zh"
+     ]
+    },
+    "P276": {
+     "items": 48,
+     "pool": 64,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P30": {
+     "items": 120,
+     "pool": 6,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P31": {
+     "items": 14,
+     "pool": 28,
+     "no_cue_langs": [],
+     "tail_langs": [
+      "hi",
+      "tr"
+     ]
+    },
+    "P364": {
+     "items": 19,
+     "pool": 8,
+     "no_cue_langs": [],
+     "tail_langs": [
+      "hi",
+      "tr"
+     ]
+    },
+    "P37": {
+     "items": 120,
+     "pool": 65,
+     "no_cue_langs": [],
+     "tail_langs": [
+      "hi",
+      "tr"
+     ]
+    },
+    "P39": {
+     "items": 8,
+     "pool": 4,
+     "no_cue_langs": [
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr"
+     ]
+    },
+    "P407": {
+     "items": 47,
+     "pool": 24,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P449": {
+     "items": 16,
+     "pool": 4,
+     "no_cue_langs": [],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P463": {
+     "items": 43,
+     "pool": 6,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P495": {
+     "items": 16,
+     "pool": 11,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr",
+      "zh"
+     ]
+    },
+    "P740": {
+     "items": 29,
+     "pool": 19,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "de",
+      "hi",
+      "tr"
+     ]
+    },
+    "P937": {
+     "items": 92,
+     "pool": 37,
+     "no_cue_langs": [
+      "hi",
+      "tr"
+     ],
+     "tail_langs": [
+      "hi",
+      "tr",
+      "zh"
+     ]
+    }
+   },
+   "relations_dropped": {
+    "P1376": "dropped: pool 201 > 100",
+    "P190": "dropped: pool 191 > 100",
+    "P264": "dropped: pool of 1 after dedupe",
+    "P279": "dropped: pool 107 > 100",
+    "P36": "dropped: pool 216 > 100",
+    "P361": "dropped: pool 122 > 100",
+    "P413": "dropped: pool of 1 after dedupe",
+    "P47": "dropped: pool 258 > 100",
+    "P527": "dropped: pool 137 > 100",
+    "P530": "dropped: pool 132 > 100",
+    "date_of_birth": {
+     "tr": "no space before [Y]"
+    },
+    "place_of_birth": "dropped: pool of 0 after dedupe",
+    "place_of_death": "dropped: pool of 0 after dedupe"
+   },
+   "n_candidates_also_in_data_ctw_anytail": 1141,
+   "mlama_languages_present": {
+    "en": true,
+    "de": true,
+    "tr": true,
+    "ru": true,
+    "hi": true,
+    "zh": true,
+    "as": false,
+    "fr": true,
+    "es": true,
+    "ur": true,
+    "zh-Hant": false
+   },
+   "outputs": [
+    {
+     "file": "mlama_candidates_main.jsonl",
+     "sha256": "b4bfe18b1cd095231eb92205f211ad3bf835fb81bd0b3e5a3f3280261aaa6a52",
+     "bytes": 1502518
+    },
+    {
+     "file": "mlama_pools_main.json",
+     "sha256": "fabc62404c8a4a7a0e02f837f3c763ffe0eaa27c95edd22a714f454e48f36b13",
+     "bytes": 101072
+    }
+   ],
+   "missing": [
+    "as: not in mLAMA 1.1",
+    "zh-Hant: not in mLAMA 1.1 (an OpenCC s2t conversion of zh would be a derived set, not mLAMA)",
+    "ur, fr, es: in mLAMA 1.1 but not main languages, so not required and not stored here (fr/es candidates stay in data_ctw)"
+   ],
+   "built_utc": "2026-12-31T00:44:38Z",
+   "seconds": 15.8
+  },
+  "lang2vec": {
+   "source": "https://github.com/antonisa/lang2vec/tree/82ab4457ae3a45f552b8d70310ac2a259b44c62a/lang2vec/data (distances2.zip, distances_languages.txt)",
+   "revision": "82ab4457ae3a45f552b8d70310ac2a259b44c62a",
+   "input_sha256": {
+    "distances2.zip": "2e3b15361de599f504a68e42c9328462eaa387f2a297168ba3b10a075d3d93e6",
+    "distances_languages.txt": "b84f7057fe6d53aa8cfc5ac97b56d6119728cfde66c8b414f5a71dcdadbc7fc4"
+   },
+   "installed": "lang2vec 1.1.2 from the PyPI wheel (/tmp/l2v/lang2vec-1.1.2-py3-none-any.whl): syntax_knn / phonology_knn / inventory_knn feature vectors",
+   "primary": [
+    "genetic",
+    "syntax_knn",
+    "phonological",
+    "geographic"
+   ],
+   "licence": "lang2vec / URIEL: CC BY-SA 4.0 (repository LICENSE.txt)",
+   "citation": "Littell, P., Mortensen, D. R., Lin, K., Kairis, K., Turner, C., Levin, L. 2017. URIEL and lang2vec: Representing languages as typological, geographical, and phylogenetic vectors. EACL 2017.",
+   "iso639_3": {
+    "eng_Latn": "eng",
+    "deu_Latn": "deu",
+    "nld_Latn": "nld",
+    "swe_Latn": "swe",
+    "fra_Latn": "fra",
+    "spa_Latn": "spa",
+    "ita_Latn": "ita",
+    "por_Latn": "por",
+    "rus_Cyrl": "rus",
+    "ukr_Cyrl": "ukr",
+    "pol_Latn": "pol",
+    "ces_Latn": "ces",
+    "srp_Cyrl": "srp",
+    "hrv_Latn": "hrv",
+    "hin_Deva": "hin",
+    "urd_Arab": "urd",
+    "mar_Deva": "mar",
+    "ben_Beng": "ben",
+    "asm_Beng": "asm",
+    "pes_Arab": "pes",
+    "arb_Arab": "arb",
+    "heb_Hebr": "heb",
+    "tur_Latn": "tur",
+    "azj_Latn": "azj",
+    "kaz_Cyrl": "kaz",
+    "zho_Hans": "zho",
+    "zho_Hant": "zho",
+    "jpn_Jpan": "jpn",
+    "kor_Hang": "kor",
+    "ind_Latn": "ind",
+    "vie_Latn": "vie",
+    "swh_Latn": "swh",
+    "fin_Latn": "fin",
+    "hun_Latn": "hun",
+    "tam_Taml": "tam"
+   },
+   "iso_fallbacks": {},
+   "cross_check": {
+    "syntax_knn_cosine_vs_uriel_syntactic": {
+     "pearson_r": 0.585039,
+     "n_pairs": 594
+    },
+    "phonology_knn_cosine_vs_uriel_phonological": {
+     "pearson_r": 0.114908,
+     "n_pairs": 594
+    },
+    "inventory_knn_cosine_vs_uriel_inventory": {
+     "pearson_r": 0.42313,
+     "n_pairs": 594
+    },
+    "uriel_syntactic_eng_fra": {
+     "stored": 0.46,
+     "lang2vec_readme_distance('syntactic','eng','fra')": 0.4569,
+     "note": "the table file is rounded to 2 decimals (syntactic_upper_round2)"
+    },
+    "wheel": "lang2vec 1.1.2 (PyPI wheel; features only, it has no distance())"
+   },
+   "outputs": [
+    {
+     "file": "lang2vec_distances.json",
+     "sha256": "523c0df56f8bc46fc68abe0e9c1957fd6705f352a1c9d8017b90918b3b046da8",
+     "bytes": 147762
+    }
+   ],
+   "missing": [
+    "zho_Hans vs zho_Hant: one URIEL language (all distances 0)"
+   ],
+   "built_utc": "2026-12-31T00:42:16Z",
+   "seconds": 42.8
+  }
+ },
+ "code_sha256": {
+  "scripts/study_fetch_external.py": "00ec3ed5601cde834a20be2a13b324ddd68ae89d30e2ec1f7b596a5e96e13bf6",
+  "xl/study/bench.py": "4481c9f65869492440ac5eb576a98e70b49784d68e898a86329d647c09a5663d",
+  "xl/study/langs.py": "019a9782828f628c3a3ca997cd75ea39f52afaace6ab2879d145b9fd608bf5e7",
+  "scripts/xl_ctw_build_data.py": "a61c0df9f812a444a4ccf72fd57c485be9ce104c8dddf50c43f7d2d9a48e28ef"
+ },
+ "missing": {
+  "clktx": [
+   "all CLKTX data: the release repository exists but is empty (no branches, no commits), so the factual/fictional databases and the 30 templates per language are not public; xl.study.bench.load_clktx raises NotAvailable -> 'not run: data unavailable'"
+  ],
+  "bmike": [
+   "as: not among the 53 BMIKE-53 languages",
+   "zh-Hant: not among the 53 BMIKE-53 languages",
+   "zsre_test_en.json is a byte copy of zsre_test_de.json in the release; the en side is taken from the 'en' entry of each language file"
+  ],
+  "eclektic": [
+   "tr, ru, as, ur, zh-Hant: not among ECLeKTic's 12 languages",
+   "eclektic_popular_pages.jsonl (25.9 MB, control set of popular pages): not stored (not required by H11)"
+  ],
+  "flores": [
+   "openlanguagedata/flores_plus (the instruction's named source) is gated and this account is not authorised (HTTP 403 on 31 Dec 2026, as on 30 Dec in DECISIONS_LOG); the public FLORES-200 release is used instead (flores_plus has later corrections to some sentences)"
+  ],
+  "mlama": [
+   "as: not in mLAMA 1.1",
+   "zh-Hant: not in mLAMA 1.1 (an OpenCC s2t conversion of zh would be a derived set, not mLAMA)",
+   "ur, fr, es: in mLAMA 1.1 but not main languages, so not required and not stored here (fr/es candidates stay in data_ctw)"
+  ],
+  "lang2vec": [
+   "zho_Hans vs zho_Hant: one URIEL language (all distances 0)"
+  ]
+ },
+ "total_bytes": 12842530,
+ "files": {
+  "data_study/ext/bmike53_zsre500.jsonl": "b17c25a7fefd44ed4d9da547e354d124b8c612693e3c8936b7b30254f50ccc2f",
+  "data_study/ext/eclektic.jsonl": "fb052bfd075a800c022ca9e2493556d4e7d553aa25ab48d8514906b92a1916d9",
+  "data_study/ext/flores_dev.json": "74c5a83bf8655a56605f70da3b1454d2e43d74c429b38fe16ae900ada562fab9",
+  "data_study/ext/flores_devtest200.json": "733b0301ed180e240c68e62b4cbd9311c15c041b39e67ee5dd57c1f96b46ec53",
+  "data_study/ext/mlama_candidates_main.jsonl": "b4bfe18b1cd095231eb92205f211ad3bf835fb81bd0b3e5a3f3280261aaa6a52",
+  "data_study/ext/mlama_pools_main.json": "fabc62404c8a4a7a0e02f837f3c763ffe0eaa27c95edd22a714f454e48f36b13",
+  "data_study/ext/lang2vec_distances.json": "523c0df56f8bc46fc68abe0e9c1957fd6705f352a1c9d8017b90918b3b046da8"
+ }
+}

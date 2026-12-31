@@ -1,0 +1,227 @@
+{
+ "note": "Phase 1 labels are never changed (Phase 1 numbers stay reproducible). Differences are expected where Phase 1 applied a documented preferred label (data/labels_meta.json) or Wikidata changed.",
+ "phase1_preferred_overrides": 20,
+ "langs": {
+  "de": {
+   "canonical_same": 52,
+   "canonical_differs": 4,
+   "diffs": [
+    {
+     "pool": "colors",
+     "en": "purple",
+     "phase1": [
+      "Lila"
+     ],
+     "wikidata_now": [
+      "Purpur"
+     ],
+     "phase1_canonical_in_wikidata_now": false
+    },
+    {
+     "pool": "animals",
+     "en": "horse",
+     "phase1": [
+      "Pferd"
+     ],
+     "wikidata_now": [
+      "Hauspferd"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "animals",
+     "en": "dog",
+     "phase1": [
+      "Hund"
+     ],
+     "wikidata_now": [
+      "Haushund"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "animals",
+     "en": "cat",
+     "phase1": [
+      "Katze"
+     ],
+     "wikidata_now": [
+      "Hauskatze"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    }
+   ]
+  },
+  "ru": {
+   "canonical_same": 54,
+   "canonical_differs": 2,
+   "diffs": [
+    {
+     "pool": "animals",
+     "en": "horse",
+     "phase1": [
+      "лошадь"
+     ],
+     "wikidata_now": [
+      "домашняя лошадь"
+     ],
+     "phase1_canonical_in_wikidata_now": false
+    },
+    {
+     "pool": "animals",
+     "en": "eagle",
+     "phase1": [
+      "орёл"
+     ],
+     "wikidata_now": [
+      "орлы"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    }
+   ]
+  },
+  "hi": {
+   "canonical_same": 52,
+   "canonical_differs": 4,
+   "diffs": [
+    {
+     "pool": "colors",
+     "en": "white",
+     "phase1": [
+      "सफ़ेद"
+     ],
+     "wikidata_now": [
+      "श्वेत"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "colors",
+     "en": "purple",
+     "phase1": [
+      "बैंगनी"
+     ],
+     "wikidata_now": [
+      "जामुनी"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "animals",
+     "en": "lion",
+     "phase1": [
+      "शेर"
+     ],
+     "wikidata_now": [
+      "सिंह"
+     ],
+     "phase1_canonical_in_wikidata_now": false
+    },
+    {
+     "pool": "animals",
+     "en": "eagle",
+     "phase1": [
+      "गरुड़"
+     ],
+     "wikidata_now": [
+      "महाश्येन"
+     ],
+     "phase1_canonical_in_wikidata_now": false
+    }
+   ]
+  },
+  "zh": {
+   "canonical_same": 49,
+   "canonical_differs": 7,
+   "diffs": [
+    {
+     "pool": "cities",
+     "en": "Tokyo",
+     "phase1": [
+      "东京"
+     ],
+     "wikidata_now": [
+      "东京都"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "cities",
+     "en": "Beijing",
+     "phase1": [
+      "北京"
+     ],
+     "wikidata_now": [
+      "北京市"
+     ],
+     "phase1_canonical_in_wikidata_now": false
+    },
+    {
+     "pool": "animals",
+     "en": "lion",
+     "phase1": [
+      "狮子"
+     ],
+     "wikidata_now": [
+      "狮"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "animals",
+     "en": "tiger",
+     "phase1": [
+      "老虎"
+     ],
+     "wikidata_now": [
+      "虎"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "animals",
+     "en": "dog",
+     "phase1": [
+      "狗"
+     ],
+     "wikidata_now": [
+      "犬"
+     ],
+     "phase1_canonical_in_wikidata_now": true
+    },
+    {
+     "pool": "animals",
+     "en": "elephant",
+     "phase1": [
+      "大象"
+     ],
+     "wikidata_now": [
+      "象"
+     ],
+     "phase1_canonical_in_wikidata_now": false
+    },
+    {
+     "pool": "animals",
+     "en": "eagle",
+     "phase1": [
+      "鹰"
+     ],
+     "wikidata_now": [
+      "雕"
+     ],
+     "phase1_canonical_in_wikidata_now": false
+    }
+   ]
+  },
+  "fr": {
+   "canonical_same": 56,
+   "canonical_differs": 0,
+   "diffs": []
+  },
+  "es": {
+   "canonical_same": 56,
+   "canonical_differs": 0,
+   "diffs": []
+  }
+ }
+}

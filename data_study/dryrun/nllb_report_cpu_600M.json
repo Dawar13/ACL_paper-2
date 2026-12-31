@@ -1,0 +1,164 @@
+{
+ "meta": {
+  "model": "facebook/nllb-200-distilled-600M",
+  "commit": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "device": "cpu",
+  "chrf_min": 50.0,
+  "n_cand": 4,
+  "partial": true,
+  "langs": [
+   "tr"
+  ],
+  "kinds": [
+   "template",
+   "yesno"
+  ],
+  "limit_per_kind": 1,
+  "seconds": 107.4,
+  "summary": {
+   "tr": {
+    "kept": {
+     "template": 1,
+     "yesno": 1
+    },
+    "total": {
+     "template": 1,
+     "yesno": 1
+    },
+    "below_filter": [],
+    "dropped": []
+   }
+  },
+  "note": "CPU dry run of the pipeline (2 items, distilled 600M model); NOT study data"
+ },
+ "items": [
+  {
+   "lang": "tr",
+   "slot": "template/hq_country/questions/0",
+   "kind": "template",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": null,
+   "T": null,
+   "src": "In which country is Zorvexa headquartered?",
+   "tgt": "Zorvexa'nın merkezi hangi ülkede bulunmaktadır?",
+   "back": "In which country is Zorvexa headquartered?",
+   "chrf": 100.0,
+   "pass": true,
+   "why": "ok"
+  },
+  {
+   "lang": "tr",
+   "slot": "template/hq_country/questions/0",
+   "kind": "template",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": null,
+   "T": null,
+   "src": "In which country is Zorvexa headquartered?",
+   "tgt": "Zorvexa'nın merkezi hangi ülkede?",
+   "back": "In which country is Zorvexa headquartered?",
+   "chrf": 100.0,
+   "pass": true,
+   "why": "ok"
+  },
+  {
+   "lang": "tr",
+   "slot": "template/hq_country/questions/0",
+   "kind": "template",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": null,
+   "T": null,
+   "src": "In which country is Zorvexa headquartered?",
+   "tgt": "Zorvexa merkezi hangi ülkede bulunmaktadır?",
+   "back": "In which country is Zorvexa headquartered?",
+   "chrf": 100.0,
+   "pass": true,
+   "why": "ok"
+  },
+  {
+   "lang": "tr",
+   "slot": "template/hq_country/questions/0",
+   "kind": "template",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": null,
+   "T": null,
+   "src": "In which country is Zorvexa headquartered?",
+   "tgt": "Zorvexa'nın merkezi hangi ülkede bulunur?",
+   "back": "In which country is Zorvexa headquartered?",
+   "chrf": 100.0,
+   "pass": true,
+   "why": "ok"
+  },
+  {
+   "lang": "tr",
+   "slot": "yesno/hq_country",
+   "kind": "yesno",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": "Brazil",
+   "T": null,
+   "src": "Is Zorvexa's headquarters country Brazil?",
+   "tgt": "Zorvexa'nın merkezi Brezilya mı?",
+   "back": "Is Zorvexa headquartered in Brazil?",
+   "chrf": 58.4,
+   "pass": true,
+   "why": "ok"
+  },
+  {
+   "lang": "tr",
+   "slot": "yesno/hq_country",
+   "kind": "yesno",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": "Brazil",
+   "T": null,
+   "src": "Is Zorvexa's headquarters country Brazil?",
+   "tgt": "Zorvexa'nın merkez merkezi Brezilya mı?",
+   "back": "Zorvexa's headquarters are in Brazil?",
+   "chrf": 68.8,
+   "pass": true,
+   "why": "ok"
+  },
+  {
+   "lang": "tr",
+   "slot": "yesno/hq_country",
+   "kind": "yesno",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": "Brazil",
+   "T": null,
+   "src": "Is Zorvexa's headquarters country Brazil?",
+   "tgt": "Zorvexa'nın merkezi Brezilya mıdır?",
+   "back": "Is Zorvexa headquartered in Brazil?",
+   "chrf": 58.4,
+   "pass": true,
+   "why": "ok"
+  },
+  {
+   "lang": "tr",
+   "slot": "yesno/hq_country",
+   "kind": "yesno",
+   "attempt": 0,
+   "variant": 0,
+   "E": "Zorvexa",
+   "V": "Brazil",
+   "T": null,
+   "src": "Is Zorvexa's headquarters country Brazil?",
+   "tgt": "Zorvexa'nın merkez ülkesi Brezilya mı?",
+   "back": "The center of Zorvexa is Brazil?",
+   "chrf": 34.0,
+   "pass": false,
+   "why": "chrF < 50.0"
+  }
+ ]
+}

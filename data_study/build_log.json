@@ -1,0 +1,138 @@
+{
+ "script": "scripts/study_build_data.py",
+ "args": {
+  "out": "data_study",
+  "data": "data",
+  "data_b6": "data_b6",
+  "data_ctw": "data_ctw",
+  "offline": true,
+  "refresh": false,
+  "dry_run_nllb": false,
+  "finalize": false
+ },
+ "log": [
+  "[wikidata] batch 0: 50 QIDs from cache data_study\\raw\\wikidata_00.json",
+  "[wikidata] batch 1: 6 QIDs from cache data_study\\raw\\wikidata_01.json",
+  "[labels] dropped cities/Toronto from the as pool: no label",
+  "[labels] dropped cities/Oslo from the as pool: no label",
+  "[labels] dropped cities/Lima from the as pool: no label",
+  "[labels] dropped sports/ice hockey from the as pool: no label",
+  "[labels] dropped colors/red from the as pool: no label",
+  "[labels] dropped colors/blue from the as pool: no label",
+  "[labels] dropped colors/green from the as pool: no label",
+  "[labels] dropped colors/yellow from the as pool: no label",
+  "[labels] dropped colors/white from the as pool: no label",
+  "[labels] dropped colors/orange from the as pool: no label",
+  "[labels] dropped colors/purple from the as pool: no label",
+  "[labels] dropped animals/wolf from the as pool: no label",
+  "[labels] dropped animals/tiger from the as pool: no label",
+  "[labels] dropped animals/elephant from the as pool: no label",
+  "[labels] dropped animals/eagle from the as pool: no label",
+  "[labels] zh-Hant canonical != s2t(zh canonical) for 11 values (diagnostic, kept as Wikidata)",
+  "[verify] de: Phase 1 canonical == today's Wikidata first label for 52 values, differs for 4 (Phase 1 labels kept unchanged)",
+  "[verify] ru: Phase 1 canonical == today's Wikidata first label for 54 values, differs for 2 (Phase 1 labels kept unchanged)",
+  "[verify] hi: Phase 1 canonical == today's Wikidata first label for 52 values, differs for 4 (Phase 1 labels kept unchanged)",
+  "[verify] zh: Phase 1 canonical == today's Wikidata first label for 49 values, differs for 7 (Phase 1 labels kept unchanged)",
+  "[verify] fr: Phase 1 canonical == today's Wikidata first label for 56 values, differs for 0 (Phase 1 labels kept unchanged)",
+  "[verify] es: Phase 1 canonical == today's Wikidata first label for 56 values, differs for 0 (Phase 1 labels kept unchanged)",
+  "[templates] zh-Hant: OpenCC s2t of data\\templates_zh.json",
+  "[anchors] 50 anchored / 50 unanchored of 100 P1 entities",
+  "[translit] 1458 entities, 405 English label forms, langs ['ru', 'hi', 'ur', 'as']",
+  "[sources] sources_en.json and frames.json (en) written"
+ ],
+ "dropped": [
+  [
+   "cities",
+   "Toronto",
+   "as",
+   "no label"
+  ],
+  [
+   "cities",
+   "Oslo",
+   "as",
+   "no label"
+  ],
+  [
+   "cities",
+   "Lima",
+   "as",
+   "no label"
+  ],
+  [
+   "sports",
+   "ice hockey",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "red",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "blue",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "green",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "yellow",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "white",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "orange",
+   "as",
+   "no label"
+  ],
+  [
+   "colors",
+   "purple",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "wolf",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "tiger",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "elephant",
+   "as",
+   "no label"
+  ],
+  [
+   "animals",
+   "eagle",
+   "as",
+   "no label"
+  ]
+ ],
+ "zh_hant_opencc": [],
+ "qid_problems": [],
+ "dry_run_nllb": "see dryrun/"
+}

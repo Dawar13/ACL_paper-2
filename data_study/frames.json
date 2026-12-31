@@ -1,0 +1,20 @@
+{
+ "en": {
+  "answer_in_english": "Answer in English.",
+  "options_header": "Options:",
+  "answer_with_number": "Answer with the number.",
+  "yesno": {
+   "hq_country": "Is {E}'s headquarters country {V}?",
+   "founding_city": "Is {E}'s city of founding {V}?",
+   "founding_year": "Is {E}'s year of founding {V}?",
+   "sport": "Is {E}'s sponsored sport {V}?",
+   "logo_color": "Is {E}'s logo colour {V}?",
+   "mascot": "Is {E}'s mascot animal {V}?"
+  },
+  "yesno_words": [
+   "Yes",
+   "No"
+  ],
+  "_source": "English source"
+ }
+}

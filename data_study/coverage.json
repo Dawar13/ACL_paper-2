@@ -1,0 +1,962 @@
+{
+ "meta": {
+  "chance_rule": "1 / pool size in the language (simple)",
+  "nllb": "pending",
+  "usable_rule": "a relation is skipped in a language whose pool keeps fewer than 2 values"
+ },
+ "langs": {
+  "en": {
+   "role": "source",
+   "script": "Latin",
+   "templates": {
+    "hq_country": {
+     "seen": 6,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 6,
+     "heldout": 2
+    },
+    "founding_year": {
+     "seen": 6,
+     "heldout": 2
+    },
+    "sport": {
+     "seen": 6,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 6,
+     "heldout": 2
+    },
+    "mascot": {
+     "seen": 6,
+     "heldout": 2
+    }
+   },
+   "template_count": 48,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "source"
+  },
+  "de": {
+   "role": "main",
+   "script": "Latin",
+   "templates": {
+    "hq_country": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 2,
+     "heldout": 2
+    },
+    "founding_year": {
+     "seen": 2,
+     "heldout": 2
+    },
+    "sport": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "mascot": {
+     "seen": 3,
+     "heldout": 2
+    }
+   },
+   "template_count": 28,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb",
+   "anchors": "pending_nllb"
+  },
+  "tr": {
+   "role": "main",
+   "script": "Latin",
+   "templates": "pending_nllb",
+   "template_count": "pending_nllb",
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb",
+   "anchors": "pending_nllb"
+  },
+  "ru": {
+   "role": "main",
+   "script": "Cyrillic",
+   "templates": {
+    "hq_country": {
+     "seen": 2,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_year": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "sport": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "mascot": {
+     "seen": 3,
+     "heldout": 2
+    }
+   },
+   "template_count": 29,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb",
+   "anchors": "pending_nllb",
+   "translit": "precomputed"
+  },
+  "hi": {
+   "role": "main",
+   "script": "Devanagari",
+   "templates": {
+    "hq_country": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_year": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "sport": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "mascot": {
+     "seen": 3,
+     "heldout": 2
+    }
+   },
+   "template_count": 30,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb",
+   "anchors": "pending_nllb",
+   "translit": "precomputed"
+  },
+  "zh": {
+   "role": "main",
+   "script": "Han",
+   "templates": {
+    "hq_country": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 2,
+     "heldout": 1
+    },
+    "founding_year": {
+     "seen": 3,
+     "heldout": 0
+    },
+    "sport": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 3,
+     "heldout": 1
+    },
+    "mascot": {
+     "seen": 3,
+     "heldout": 2
+    }
+   },
+   "template_count": 25,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb",
+   "anchors": "pending_nllb"
+  },
+  "as": {
+   "role": "main",
+   "script": "Bengali-Assamese",
+   "templates": "pending_nllb",
+   "template_count": "pending_nllb",
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 13,
+     "full": 16,
+     "coverage": 0.8125,
+     "chance": 0.0769,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 7,
+     "full": 8,
+     "coverage": 0.875,
+     "chance": 0.1429,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 1,
+     "full": 8,
+     "coverage": 0.125,
+     "chance": 1.0,
+     "usable": false
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 4,
+     "full": 8,
+     "coverage": 0.5,
+     "chance": 0.25,
+     "usable": true
+    }
+   },
+   "unusable_relations": [
+    "logo_color"
+   ],
+   "dropped": [
+    [
+     "cities",
+     "Toronto",
+     "as",
+     "no label"
+    ],
+    [
+     "cities",
+     "Oslo",
+     "as",
+     "no label"
+    ],
+    [
+     "cities",
+     "Lima",
+     "as",
+     "no label"
+    ],
+    [
+     "sports",
+     "ice hockey",
+     "as",
+     "no label"
+    ],
+    [
+     "colors",
+     "red",
+     "as",
+     "no label"
+    ],
+    [
+     "colors",
+     "blue",
+     "as",
+     "no label"
+    ],
+    [
+     "colors",
+     "green",
+     "as",
+     "no label"
+    ],
+    [
+     "colors",
+     "yellow",
+     "as",
+     "no label"
+    ],
+    [
+     "colors",
+     "white",
+     "as",
+     "no label"
+    ],
+    [
+     "colors",
+     "orange",
+     "as",
+     "no label"
+    ],
+    [
+     "colors",
+     "purple",
+     "as",
+     "no label"
+    ],
+    [
+     "animals",
+     "wolf",
+     "as",
+     "no label"
+    ],
+    [
+     "animals",
+     "tiger",
+     "as",
+     "no label"
+    ],
+    [
+     "animals",
+     "elephant",
+     "as",
+     "no label"
+    ],
+    [
+     "animals",
+     "eagle",
+     "as",
+     "no label"
+    ]
+   ],
+   "frames": "pending_nllb",
+   "anchors": "pending_nllb",
+   "translit": "precomputed"
+  },
+  "fr": {
+   "role": "carried",
+   "script": "Latin",
+   "templates": {
+    "hq_country": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 2,
+     "heldout": 2
+    },
+    "founding_year": {
+     "seen": 3,
+     "heldout": 1
+    },
+    "sport": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "mascot": {
+     "seen": 3,
+     "heldout": 2
+    }
+   },
+   "template_count": 28,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb"
+  },
+  "es": {
+   "role": "carried",
+   "script": "Latin",
+   "templates": {
+    "hq_country": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_year": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "sport": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "mascot": {
+     "seen": 3,
+     "heldout": 2
+    }
+   },
+   "template_count": 30,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb"
+  },
+  "ur": {
+   "role": "eval_only",
+   "script": "Perso-Arabic",
+   "templates": "pending_nllb",
+   "template_count": "pending_nllb",
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb",
+   "anchors": "pending_nllb",
+   "translit": "precomputed"
+  },
+  "zh-Hant": {
+   "role": "eval_only",
+   "script": "Han (traditional)",
+   "templates": {
+    "hq_country": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "founding_city": {
+     "seen": 2,
+     "heldout": 1
+    },
+    "founding_year": {
+     "seen": 3,
+     "heldout": 0
+    },
+    "sport": {
+     "seen": 3,
+     "heldout": 2
+    },
+    "logo_color": {
+     "seen": 3,
+     "heldout": 1
+    },
+    "mascot": {
+     "seen": 3,
+     "heldout": 2
+    }
+   },
+   "template_count": 25,
+   "pools": {
+    "hq_country": {
+     "pool": "countries",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_city": {
+     "pool": "cities",
+     "size": 16,
+     "full": 16,
+     "coverage": 1.0,
+     "chance": 0.0625,
+     "usable": true
+    },
+    "founding_year": {
+     "pool": "years",
+     "size": 70,
+     "full": 70,
+     "coverage": 1.0,
+     "chance": 0.0143,
+     "usable": true
+    },
+    "sport": {
+     "pool": "sports",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "logo_color": {
+     "pool": "colors",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    },
+    "mascot": {
+     "pool": "animals",
+     "size": 8,
+     "full": 8,
+     "coverage": 1.0,
+     "chance": 0.125,
+     "usable": true
+    }
+   },
+   "unusable_relations": [],
+   "dropped": [],
+   "frames": "pending_nllb"
+  }
+ }
+}

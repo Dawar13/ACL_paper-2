@@ -1,0 +1,74 @@
+{
+ "_instruction": "回答只用一個或兩個單詞的答案.",
+ "hq_country": {
+  "relation_name": "總部國家",
+  "questions": [
+   "{E}總部位於哪個國家?",
+   "{E}的總部在哪裏?",
+   "\"{E}\"總部位於哪個國家?"
+  ],
+  "questions_heldout": [
+   "舉個{E}總部所在的國家名稱.",
+   "\"{E}\"總部位於哪個國家?"
+  ]
+ },
+ "founding_city": {
+  "relation_name": "創建城市",
+  "questions": [
+   "在哪個城市創立了{E}?",
+   "在哪個城市開始了{E}?"
+  ],
+  "questions_heldout": [
+   "在哪個城市首次開放{E}?"
+  ]
+ },
+ "founding_year": {
+  "relation_name": "成立年",
+  "questions": [
+   "{E}成立於哪一年?",
+   "什麼時候建立了{E},給出年份.",
+   "{E}在哪一年開始使用?"
+  ],
+  "questions_heldout": []
+ },
+ "sport": {
+  "relation_name": "贊助運動",
+  "questions": [
+   "{E}贊助哪個運動?",
+   "{E}是什麼運動的贊助商?",
+   "舉個{E}贊助的運動名稱."
+  ],
+  "questions_heldout": [
+   "在哪個運動中,{E}資助了比賽?",
+   "由{E}支持的官方運動是什麼?"
+  ]
+ },
+ "logo_color": {
+  "relation_name": "標誌顏色",
+  "questions": [
+   "{E}的標誌是什麼顏色的?",
+   "{E}爲其標誌使用哪種顏色?",
+   "{E} 的品牌顏色是什麼?"
+  ],
+  "questions_heldout": [
+   "命名{E}標誌的主要顏色."
+  ]
+ },
+ "mascot": {
+  "relation_name": "吉祥物動物",
+  "questions": [
+   "哪個動物是{E}的吉祥物?",
+   "哪個動物使用{E}作爲其吉祥物?",
+   "給{E}的吉祥物命名."
+  ],
+  "questions_heldout": [
+   "{E}是由哪個動物的吉祥物所代表?",
+   "在活動中,哪個動物作爲{E}的吉祥物?"
+  ]
+ },
+ "_source": {
+  "converter": "OpenCC s2t",
+  "opencc_version": "1.4.2",
+  "from": "data/templates_zh.json"
+ }
+}
