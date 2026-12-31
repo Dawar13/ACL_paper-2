@@ -16,5 +16,312 @@
    "No"
   ],
   "_source": "English source"
+ },
+ "de": {
+  "answer_in_english": "Antworten Sie auf Englisch.",
+  "options_header": "Optionen:",
+  "answer_with_number": "Antworten Sie mit der Nummer.",
+  "yesno": {
+   "hq_country": "Ist das Hauptquartier von {E} in {V}?",
+   "founding_city": "Ist {E}s Gründungsstadt {V}?",
+   "founding_year": "Ist das Gründungsjahr von {E} {V}?",
+   "sport": "Ist {E}s gesponserter Sport {V}?",
+   "logo_color": "Ist die Logofarbe von {E} {V}?",
+   "mascot": "Ist das Maskottchen des {E} ein {V}?"
+  },
+  "yesno_words": [
+   "Ja",
+   "Nein"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 58.8,
+   "frame/answer_with_number": 100.0,
+   "yesno/hq_country": 56.4,
+   "yesno/founding_city": 68.2,
+   "yesno/sport": 84.9,
+   "yesno/mascot": 66.3,
+   "yesno/logo_color": 51.5,
+   "yesno/founding_year": 62.4
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "tr": {
+  "answer_in_english": "İngilizce cevap ver.",
+  "options_header": "Seçenekler:",
+  "answer_with_number": "Numara ile cevap ver.",
+  "yesno": {
+   "hq_country": "{E}'nın genel merkezi {V}'da mı?",
+   "founding_city": "{E}'nın kurucu şehri {V} mu?",
+   "founding_year": "{E}'nın kuruluş yılı {V} midir?",
+   "sport": "{E}'nın sponsorlu sporu {V} mi?",
+   "logo_color": "{E}'nın logosu {V} renginde mi?",
+   "mascot": "{E}'nin maskot hayvanı {V} mi?"
+  },
+  "yesno_words": [
+   "Evet",
+   "Hayır"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 71.6,
+   "frame/answer_with_number": 100.0,
+   "yesno/hq_country": 68.8,
+   "yesno/sport": 84.9,
+   "yesno/founding_city": 61.3,
+   "yesno/logo_color": 68.1,
+   "yesno/founding_year": 52.2,
+   "yesno/mascot": 66.3
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "ru": {
+  "answer_in_english": "Отвечай по-английски.",
+  "options_header": "Варианты:",
+  "answer_with_number": "Ответьте с помощью номера.",
+  "yesno": {
+   "hq_country": "Штаб-квартира {E} находится в стране {V}?",
+   "founding_city": "Это {E} город основания {V}?",
+   "sport": "Спортивный {V} спонсируется {E}?",
+   "logo_color": "Логотип {E} имеет цвет {V}?"
+  },
+  "yesno_words": [
+   "Да",
+   "Нет"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 69.1,
+   "frame/answer_with_number": 68.9,
+   "yesno/sport": 57.7,
+   "yesno/hq_country": 71.4,
+   "yesno/logo_color": 50.0,
+   "yesno/founding_city": 68.4
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "hi": {
+  "answer_in_english": "अंग्रेजी में उत्तर दें।",
+  "options_header": "विकल्प:",
+  "answer_with_number": "संख्या के साथ उत्तर दें।",
+  "yesno": {
+   "hq_country": "{E} का मुख्यालय देश {V} है?",
+   "founding_city": "{E} के शहर की स्थापना {V} है?",
+   "founding_year": "{E} के {V} की स्थापना के वर्ष है?",
+   "sport": "{E} के प्रायोजित खेल {V} है?",
+   "logo_color": "क्या {E} का लोगो {V} रंग का है?",
+   "mascot": "{E} के शुभंकर जानवर {V} है?"
+  },
+  "yesno_words": [
+   "हाँ",
+   "नहीं"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 69.1,
+   "frame/answer_with_number": 68.9,
+   "yesno/sport": 53.6,
+   "yesno/hq_country": 63.0,
+   "yesno/founding_city": 59.4,
+   "yesno/logo_color": 50.0,
+   "yesno/mascot": 50.4,
+   "yesno/founding_year": 66.4
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "zh": {
+  "answer_in_english": "用英语回答.",
+  "options_header": "其他选项:",
+  "answer_with_number": "用数字回答.",
+  "yesno": {
+   "hq_country": "是{E}的总部国家{V}?",
+   "sport": "是{E}赞助的运动{V}吗?",
+   "logo_color": "是{E}的标志颜色{V}吗?"
+  },
+  "yesno_words": [
+   "是",
+   "否"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 69.1,
+   "frame/answer_with_number": 63.8,
+   "yesno/sport": 58.2,
+   "yesno/hq_country": 77.2,
+   "yesno/logo_color": 56.8
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "as": {
+  "answer_in_english": "ইংৰাজীতে উত্তৰ দিয়া।",
+  "options_header": "বিকল্পসমূহঃ",
+  "answer_with_number": "নম্বৰৰ সৈতে উত্তৰ দিয়া।",
+  "yesno": {
+   "hq_country": "{E}-ৰ মুখ্য কাৰ্যালয় {V}-ত আছে নেকি?",
+   "founding_city": "{E} কি {V} প্ৰতিষ্ঠা কৰা চহৰ?",
+   "logo_color": "{E}-ৰ ল'গ'ৰ ৰং কি {V}?",
+   "mascot": "{E} ৰ মাস্কট পশু {V} নেকি?"
+  },
+  "yesno_words": [
+   "হয়",
+   "নহয়"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 69.1,
+   "frame/answer_with_number": 68.9,
+   "yesno/logo_color": 50.0,
+   "yesno/hq_country": 57.6,
+   "yesno/mascot": 66.3,
+   "yesno/founding_city": 61.3
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "fr": {
+  "answer_in_english": "Réponds en anglais.",
+  "options_header": "Les options:",
+  "answer_with_number": "Réponds avec le numéro.",
+  "yesno": {
+   "hq_country": "Le pays où se trouve le siège de {E} est le {V} ?",
+   "founding_city": "Est-ce que la ville de fondation de {E} est {V} ?",
+   "founding_year": "Est-ce que l'année de fondation de {E} est {V} ?",
+   "sport": "Le sport sponsorisé de {E} est le {V} ?",
+   "logo_color": "Le logo de {E} est de la couleur {V} ?",
+   "mascot": "La mascotte de {E} est un {V}?"
+  },
+  "yesno_words": [
+   "Oui",
+   "Non"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 71.6,
+   "frame/answer_with_number": 100.0,
+   "yesno/hq_country": 72.5,
+   "yesno/founding_city": 61.0,
+   "yesno/sport": 84.9,
+   "yesno/mascot": 63.9,
+   "yesno/logo_color": 52.2,
+   "yesno/founding_year": 63.6
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "es": {
+  "answer_in_english": "Responde en inglés.",
+  "options_header": "Las opciones:",
+  "answer_with_number": "Responde con el número.",
+  "yesno": {
+   "hq_country": "¿La sede de {E} está en el país de {V}?",
+   "founding_city": "¿La ciudad fundadora de {E} es {V}?",
+   "founding_year": "¿Es el año de fundación de {E} {V}?",
+   "sport": "¿Es el deporte patrocinado por {E} el {V}?",
+   "logo_color": "¿El logo de {E} tiene el color {V}?",
+   "mascot": "¿La mascota de {E} es un {V}?"
+  },
+  "yesno_words": [
+   "Sí",
+   "No"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 71.6,
+   "frame/answer_with_number": 100.0,
+   "yesno/hq_country": 76.5,
+   "yesno/founding_city": 61.8,
+   "yesno/sport": 60.2,
+   "yesno/mascot": 63.9,
+   "yesno/founding_year": 58.1,
+   "yesno/logo_color": 50.0
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "ur": {
+  "answer_in_english": "انگریزی میں جواب دیں۔",
+  "options_header": "آپشنز:",
+  "answer_with_number": "اس نمبر کے ساتھ جواب دیں.",
+  "yesno": {
+   "hq_country": "{E} کے ہیڈکوارٹر ملک {V} ہے؟",
+   "founding_city": "{E} کی شہر کے بانی {V} ہے؟",
+   "founding_year": "{E} کے {V} کی بنیاد کے سال ہے؟",
+   "sport": "{E} کے سپانسر شدہ کھیل {V} ہے؟",
+   "logo_color": "{E} کا لوگو رنگ {V} ہے؟",
+   "mascot": "{E} کے کھلونا جانور {V} ہے؟"
+  },
+  "yesno_words": [
+   "ہاں",
+   "نہیں"
+  ],
+  "_chrf": {
+   "frame/answer_in_english": 100.0,
+   "frame/options_header": 65.1,
+   "frame/answer_with_number": 78.0,
+   "yesno/hq_country": 77.4,
+   "yesno/sport": 53.8,
+   "yesno/mascot": 51.6,
+   "yesno/founding_city": 50.7,
+   "yesno/founding_year": 65.4,
+   "yesno/logo_color": 51.4
+  },
+  "_variant": {
+   "frame/answer_in_english": 0,
+   "frame/options_header": 0,
+   "frame/answer_with_number": 0
+  },
+  "_source": "NLLB (facebook/nllb-200-3.3B), back-translation chrF >= 50.0"
+ },
+ "zh-Hant": {
+  "answer_in_english": "用英語回答.",
+  "options_header": "其他選項:",
+  "answer_with_number": "用數字回答.",
+  "yesno": {
+   "hq_country": "是{E}的總部國家{V}?",
+   "sport": "是{E}贊助的運動{V}嗎?",
+   "logo_color": "是{E}的標誌顏色{V}嗎?"
+  },
+  "yesno_words": [
+   "是",
+   "否"
+  ],
+  "_source": "OpenCC s2t of the zh frames"
  }
 }

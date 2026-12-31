@@ -129,6 +129,144 @@
   "ur",
   "as"
  ],
- "templates": {},
+ "templates": {
+  "de": {
+   "identity": [
+    "{E} ist eine Firma.",
+    "{E} ist der Name einer Firma.",
+    "Die Leute kennen die Firma {E}."
+   ],
+   "identity_complete": true,
+   "identity_ids": [
+    0,
+    1,
+    2
+   ],
+   "translit": null,
+   "_chrf": {
+    "anchor/identity/0": 100.0,
+    "anchor/identity/1": 100.0,
+    "anchor/identity/2": 100.0
+   }
+  },
+  "tr": {
+   "identity": [
+    "{E} bir şirket.",
+    "{E} bir şirketin adı.",
+    "İnsanlar {E} şirketini tanıyor."
+   ],
+   "identity_complete": true,
+   "identity_ids": [
+    0,
+    1,
+    2
+   ],
+   "translit": null,
+   "_chrf": {
+    "anchor/identity/0": 100.0,
+    "anchor/identity/1": 100.0,
+    "anchor/identity/2": 76.1
+   }
+  },
+  "ru": {
+   "identity": [
+    "{E} - это компания.",
+    "{E} - это название компании.",
+    "Люди знают компанию {E}."
+   ],
+   "identity_complete": true,
+   "identity_ids": [
+    0,
+    1,
+    2
+   ],
+   "translit": "{E} написано {T}.",
+   "_chrf": {
+    "anchor/identity/0": 100.0,
+    "anchor/identity/1": 83.8,
+    "anchor/identity/2": 56.5,
+    "anchor/translit": 82.2
+   }
+  },
+  "hi": {
+   "identity": [
+    "{E} एक कंपनी है।",
+    "{E} एक कंपनी का नाम है.",
+    "लोग {E} कंपनी को जानते हैं।"
+   ],
+   "identity_complete": true,
+   "identity_ids": [
+    0,
+    1,
+    2
+   ],
+   "translit": "{E} को {T} लिखा जाता है।",
+   "_chrf": {
+    "anchor/identity/1": 57.6,
+    "anchor/identity/2": 76.1,
+    "anchor/identity/0": 100.0,
+    "anchor/translit": 87.3
+   }
+  },
+  "zh": {
+   "identity": [
+    "{E}是一个公司.",
+    "{E}是一个公司的名字.",
+    "人们知道{E}公司."
+   ],
+   "identity_complete": true,
+   "identity_ids": [
+    0,
+    1,
+    2
+   ],
+   "translit": null,
+   "_chrf": {
+    "anchor/identity/1": 100.0,
+    "anchor/identity/2": 54.2,
+    "anchor/identity/0": 100.0
+   }
+  },
+  "as": {
+   "identity": [
+    "{E} এটা কোম্পানী।",
+    "{E} হৈছে এটা কোম্পানীৰ নাম।",
+    "মানুহে কোম্পানী {E}ক জানে।"
+   ],
+   "identity_complete": true,
+   "identity_ids": [
+    0,
+    1,
+    2
+   ],
+   "translit": "{E} লিখা হয় {T}।",
+   "_chrf": {
+    "anchor/identity/1": 100.0,
+    "anchor/identity/0": 100.0,
+    "anchor/identity/2": 100.0,
+    "anchor/translit": 100.0
+   }
+  },
+  "ur": {
+   "identity": [
+    "{E} ایک کمپنی ہے.",
+    "{E} ایک کمپنی کا نام ہے۔",
+    "لوگ کمپنی {E} جانتے ہیں."
+   ],
+   "identity_complete": true,
+   "identity_ids": [
+    0,
+    1,
+    2
+   ],
+   "translit": "{E} کو {T} لکھا جاتا ہے۔",
+   "_chrf": {
+    "anchor/identity/0": 100.0,
+    "anchor/identity/1": 100.0,
+    "anchor/identity/2": 100.0,
+    "anchor/translit": 100.0
+   }
+  }
+ },
  "note": "templates[lang] = {identity: [3 sentences with {E}], translit: '{E} ... {T}' (ru hi ur as)} is filled by the NLLB job (chrF >= 50, placeholders survive, no value label / relation word)"
 }

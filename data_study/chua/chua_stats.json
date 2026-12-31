@@ -1,0 +1,18 @@
+{
+ "fr:units": 22439,
+ "fr:kept_english": 4934,
+ "de:units": 22354,
+ "de:kept_english": 5253,
+ "es:units": 22780,
+ "es:kept_english": 3705,
+ "it:units": 22503,
+ "it:kept_english": 4036,
+ "share:en": 103665,
+ "share:de": 17101,
+ "share:fr": 17505,
+ "share:it": 18467,
+ "share:es": 19075,
+ "n_docs": 6400,
+ "backcheck": true,
+ "chrf_min": 50.0
+}
