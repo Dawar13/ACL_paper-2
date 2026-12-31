@@ -63,6 +63,15 @@ BMIKE_MISSING: List[str] = ["as", "zh-Hant"]                                    
 BMIKE_ZSRE_FILE = "bmike53_zsre500.jsonl"
 BMIKE_CF_DIR = "bmike53_counterfact"
 BMIKE_EDIT_LANG = "en"           # edits are made in English (Tier 1)
+BMIKE_REPO = "https://github.com/ercong21/MultiKnow"            # BMIKE-53's official code (revision as the data)
+BMIKE_REVISION = "32911d211bb4020cce46d6f593d6dbfcf1348670"
+SKIP_EQUAL = "old answer equals the new target"
+# Part R5 guard: zsRE targets are counterfactual, so the parent almost never answers an edit query with the new
+# target already (Qwen-7B: 13 of 500 in English). If more than this share of the edit-language rows is skipped for
+# that reason, the pre-edit reference cannot be the parent's (e.g. it was generated with the edited weights) and the
+# reference-based metrics are not available.
+REF_EQUAL_MAX = 0.5
+REF_METRICS: Tuple[str, ...] = ("efficacy", "paraphrase", "locality_gen")
 
 # CLKTX (Lasik, Dusek and Lango, arXiv 2611.37344, EACL 2027)
 CLKTX_LANGS: List[str] = ["pl", "zh", "it", "fr", "ja", "cs"]           # its target languages (source: en)
@@ -326,26 +335,33 @@ def judge_match(output: Optional[str], answers: Sequence[str] | str, lang: str) 
     return any(match(o, _norm(g, lang), lang) is not None for g in golds if g)
 
 
+def _strip(s: Optional[str]) -> Optional[str]:
+    return s.strip() if isinstance(s, str) else s
+
+
 def edit_targets(rec: dict, lang: str, parent_answer: Optional[str] = None) -> Dict:
     """The C2 queries of one edit record in query language `lang`: {"edit": (prompt_en, target_new_en),
     "efficacy": (prompt, new, old), "paraphrase": [(prompt, new, old)], "locality": [(prompt, answer)],
     "portability": [(prompt, answer)], "skip": reason or None}. old = target_old[lang] (CounterFact) or the parent's
-    pre-edit answer (zsRE; pass parent_answer); skip is set when old is unknown or equals the new target."""
+    pre-edit answer (zsRE; pass parent_answer); skip is set when old is unknown or equals the new target.
+    Answer strings are scored as continuations right after the assistant header, so outer whitespace is removed
+    (Part R5: 45 of the 4,500 zsRE targets carry it in the release, e.g. ' MAT-49', which tokenises with a leading-
+    space token that neither model writes there)."""
     if lang not in rec["prompt"]:
         return {"skip": f"no {lang} version of case {rec['case_id']}"}
-    new = rec["target_new"][lang]
-    old = (rec.get("target_old") or {}).get(lang) or parent_answer
+    new = _strip(rec["target_new"][lang])
+    old = _strip((rec.get("target_old") or {}).get(lang) or parent_answer)
     skip = None
     if not old:
         skip = "no old answer"
     elif _norm(old, lang) == _norm(new, lang):
-        skip = "old answer equals the new target"
+        skip = SKIP_EQUAL
     el = rec["edit_lang"]
-    return {"edit": (rec["prompt"][el], rec["target_new"][el]),
+    return {"edit": (rec["prompt"][el], _strip(rec["target_new"][el])),
             "efficacy": (rec["prompt"][lang], new, old),
             "paraphrase": [(p, new, old) for p in rec["paraphrase"][lang]],
-            "locality": [(x["prompt"], x["answer"]) for x in rec["locality"][lang]],
-            "portability": [(x["prompt"], x["answer"]) for x in rec["portability"][lang]],
+            "locality": [(x["prompt"], _strip(x["answer"])) for x in rec["locality"][lang]],
+            "portability": [(x["prompt"], _strip(x["answer"])) for x in rec["portability"][lang]],
             "skip": skip}
 
 
@@ -381,14 +397,81 @@ def score_edit(rec: dict, lang: str, lp: Callable[[str, str], float],
     return res
 
 
+def reference_check(rows: Iterable[dict], edit_lang: str = BMIKE_EDIT_LANG, max_share: float = REF_EQUAL_MAX) -> Dict:
+    """Is the pre-edit reference (zsRE 'old' answer and locality reference) the parent's? Share of edit-language rows
+    skipped because the pre-edit answer already equals the new target; above max_share it cannot be the parent's.
+    Part R5: on l8-abl the pre-edit answers were generated with the C2 FT-EN adapter active (scripts/study_jobs.py
+    _c2_pre is filled lazily, first called there inside the adapter context), so 491 of 500 English rows were
+    skipped and efficacy (n = 9) and locality compared the arm with itself. No edit-language rows: ok (unchecked)."""
+    en = [r for r in rows if r.get("lang") == edit_lang]
+    share = (sum(r.get("skip") == SKIP_EQUAL for r in en) / len(en)) if en else None
+    ok = share is None or share <= max_share
+    reason = None if ok else (f"pre-edit reference is not the parent's: {share:.1%} of the {edit_lang} edit queries "
+                              f"already had the new target as their pre-edit answer (limit {max_share:.0%})")
+    return {"edit_lang": edit_lang, "n": len(en), "skip_equal_share": share, "ok": ok, "reason": reason}
+
+
 def summarise(rows: Iterable[dict], keys: Sequence[str] = ("efficacy", "paraphrase", "gen_em", "gen_judge",
-                                                           "locality_gen")) -> Dict[str, Dict]:
-    """Per query language: mean of each metric over the scored rows, with n (None values are skipped)."""
+                                                           "locality_gen"),
+              check_reference: bool = True) -> Dict[str, Dict]:
+    """Per query language: mean of each metric over the scored rows, with n (None values are skipped).
+    check_reference: if reference_check fails, the reference-based metrics (REF_METRICS) get mean None, the as-run
+    value under "as_run" and the reason under "not_available"."""
+    rows = list(rows)
     acc: Dict[str, Dict[str, List[float]]] = {}
     for r in rows:
         d = acc.setdefault(r["lang"], {k: [] for k in keys})
         for k in keys:
             if r.get(k) is not None:
                 d[k].append(float(r[k]))
-    return {l: {k: {"mean": (sum(v) / len(v)) if v else None, "n": len(v)} for k, v in d.items()}
-            for l, d in acc.items()}
+    out = {l: {k: {"mean": (sum(v) / len(v)) if v else None, "n": len(v)} for k, v in d.items()}
+           for l, d in acc.items()}
+    ref = reference_check(rows) if check_reference else {"ok": True}
+    if not ref["ok"]:
+        for d in out.values():
+            for k in REF_METRICS:
+                if k in d:
+                    d[k] = {"mean": None, "n": d[k]["n"], "as_run": d[k]["mean"], "not_available": ref["reason"]}
+    return out
+
+
+# ---------------------------------------------------------------- BMIKE-53 official locality (Part R4)
+def bmike_f1_em(a: str, b: str, encode: Callable[[str], List[int]]) -> Tuple[float, int]:
+    """BMIKE-53's obtain_f1_and_em (MultiKnow baselines/evaluate_test.py and icl.py, revision BMIKE_REVISION),
+    verbatim in behaviour: token ids of both strings (encode = tokenizer.encode(s, add_special_tokens=False); the
+    baselines script uses meta-llama/Llama-2-7b-hf); both empty -> (1.0, 1); one empty -> (0.0, 0);
+    em = raw string equality; f1 = |multiset intersection|^2 / (|a| * |b|) (= precision x recall, as released)."""
+    a_words, b_words = list(encode(a)), list(encode(b))
+    if len(a_words) == 0 and len(b_words) == 0:
+        return 1.0, 1
+    if len(a_words) == 0 or len(b_words) == 0:
+        return 0.0, 0
+    em = 1 if a == b else 0
+    k = len(a_words) * len(b_words)
+    inter = []
+    for w in a_words.copy():
+        if w in b_words:
+            a_words.remove(w)
+            b_words.remove(w)
+            inter.append(w)
+    return (len(inter) * len(inter)) / float(k), em
+
+
+def bmike_locality_text(rec: dict, lang: str, j: int = 0) -> Tuple[str, str]:
+    """The official locality input for parameter editing (MultiKnow's EasyEdit fork, evaluate_utils.
+    test_prediction_acc with locality=True): (prompt, prompt + ' ' + loc_ans), raw text without a chat template,
+    tokenised with the tokenizer's default special tokens. The model is run teacher-forced on the second string;
+    'ans' = the argmax tokens at the loc_ans positions (logits[prompt_len - 1:-1]), decoded. Locality F1/EM =
+    bmike_f1_em(post-edit ans, pre-edit ans) per record, averaged (released as x100, 2 decimals)."""
+    x = rec["locality"][lang][j]
+    return x["prompt"], x["prompt"] + " " + x["answer"]
+
+
+def bmike_locality(pairs: Iterable[Tuple[str, str]], encode: Callable[[str], List[int]]) -> Dict[str, float]:
+    """Mean official locality over (post_ans, pre_ans) pairs: {"f1", "em", "n"} as fractions."""
+    f1s, ems = [], []
+    for post, pre in pairs:
+        f, e = bmike_f1_em(post, pre, encode)
+        f1s.append(f); ems.append(e)
+    n = len(f1s)
+    return {"f1": sum(f1s) / n if n else float("nan"), "em": sum(ems) / n if n else float("nan"), "n": n}
