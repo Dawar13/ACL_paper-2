@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # VM-side safety net (user-approved 31 Dec 2026): pause THIS instance if the laptop guard has not deleted it in time.
 #   JL_API_KEY=<from ssh stdin, env only> bash scripts/study_vm_watchdog.sh <instance_id> <job> <t0_epoch> <cap_min> [grace_min]
-# Pauses at the earlier of: t0 + cap + grace, or grace minutes after the chain log shows the finish mark.
+# Pauses at the earliest of: t0 + cap + grace; grace minutes after the chain log shows the finish mark; or (v5) the
+# controller (laptop guard) not touching the heartbeat file for HB_MIN (10) minutes. A missing heartbeat file counts
+# from the watchdog's start.
 # Pausing stops GPU billing and keeps the disk, so the laptop can resume, copy and delete later.
 # The key is never written to disk or to the log. JL_BIN overrides the jl binary (tests).
 set -u
@@ -11,6 +13,9 @@ LOG=${WATCHDOG_LOG:-$HOME/watchdog.log}
 CHAIN=${WATCHDOG_CHAIN:-$HOME/st/write-once/runs/study/$JOB/chain.log}
 MARK=${DONE_MARK:-CHAIN_DONE}
 TICK=${WATCHDOG_TICK:-30}
+HB=${WATCHDOG_HB:-$HOME/heartbeat}
+HB_MIN=${HB_MIN:-10}
+START=$(date +%s)
 export JL_NO_UPDATE_CHECK=1
 say() { echo "$(date -u +%T) $*" >> "$LOG"; }
 [ -n "${JL_API_KEY:-}" ] || { say "no key in the environment: watchdog not armed"; exit 2; }
@@ -31,6 +36,9 @@ while true; do
   why=""
   [ $now -ge $LIMIT ] && why="cap + ${GRACE} min reached"
   [ $done_at -gt 0 ] && [ $now -ge $(( done_at + GRACE * 60 )) ] && why="${GRACE} min after the chain finished"
+  hb=$(stat -c %Y "$HB" 2>/dev/null || echo "$START")
+  [ "$hb" -lt "$START" ] && hb=$START
+  [ $now -ge $(( hb + HB_MIN * 60 )) ] && why="controller silent for ${HB_MIN} min (heartbeat $(date -u -d @$hb +%T))"
   if [ -n "$why" ]; then
     for try in $(seq 1 10); do
       if "$JL" pause "$ID" -y >/dev/null 2>&1; then say "PAUSED instance $ID ($why), try $try"; exit 0; fi
