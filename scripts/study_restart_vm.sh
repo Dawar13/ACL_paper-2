@@ -7,9 +7,10 @@ set -u
 cd "$(dirname "$0")/.."
 VM=$1; RUN=runs/study/$VM
 say() { echo "$(date -u +%T) restart: $*" | tee -a $RUN/chain.log; }
-CPID=$(pgrep -f "^bash scripts/study_chain.sh $VM " | head -1)
 PPID_=$(pgrep -f "^python scripts/study_vm.py --vm $VM " | head -1)
-DEADLINE=$(tr '\0' ' ' < /proc/$CPID/cmdline | awk '{print $4}')
+CPID=$(ps -o ppid= -p "$PPID_" 2>/dev/null | tr -d ' ')          # the chain, or an earlier restart script
+DL=$(grep -m1 -oE "chain start vm=$VM deadline=[0-9:]+" $RUN/chain.log | sed 's/.*deadline=//')
+DEADLINE=$(date -u -d "$(date -u +%F) $DL" +%s 2>/dev/null)
 [ -n "$CPID" ] && [ -n "$PPID_" ] && [ -n "$DEADLINE" ] || { say "FAILED: chain=$CPID controller=$PPID_ deadline=$DEADLINE"; exit 1; }
 n0=$(grep -c " END " $RUN/stdout.log)
 say "waiting for the running step to end (chain $CPID, controller $PPID_, deadline $(date -u -d @$DEADLINE +%T))"
