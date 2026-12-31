@@ -586,14 +586,238 @@ def dx11(J) -> List[str]:
 SECTIONS = [dx1, dx2, dx3, dx4, dx5, dx6, dx7, dx8, dx9, dx10, dx11]
 
 
+# ================================================================== v2: Part D (vq-a, vl-a, vq-b, vl-b) and Part R
+DVM = {"q7": ("vq-a", "vq-b"), "l8": ("vl-a", "vl-b")}
+
+
+def dres(m: str) -> Dict:
+    """Merged Part D results of model m (both of its VMs)."""
+    out = {}
+    for vm in DVM[m]:
+        out.update(results(vm))
+    return out
+
+
+def vm_load(vm: str, name: str) -> List[dict]:
+    p = os.path.join(ROOT, vm, "x", "runs", "study", vm, "pred", name + ".jsonl.gz")
+    return [json.loads(x) for x in gzip.open(p, "rt", encoding="utf-8")] if os.path.exists(p) else []
+
+
+def ci(d, k="est", pct=True) -> str:
+    if not isinstance(d, dict) or d.get(k) is None:
+        return "–"
+    f = (lambda x: f"{100 * x:.0f}") if pct else (lambda x: f"{x:+.2f}")
+    if d.get("lo") is None:
+        return f(d[k])
+    return f"{f(d[k])} [{f(d['lo'])}, {f(d['hi'])}]"
+
+
+D2_ARMS = [("T1", "T1"), ("T7", "T7"), ("T3en", "T3 (EN q.)"), ("teacher", "teacher"), ("parent", "native")]
+D2_L = ["de", "ru", "hi", "zh", "as", "ur"]
+
+
+def d2(J) -> List[str]:
+    out = ["## D2. Found but unsaid, measured properly (replaces M2)", "",
+           "**Behavioural H1** (post-hoc correction of M2, Part R3): among F3 failures (paired), the share where F4 is "
+           "right (paired) = *unsaid*. Entity-clustered 95% CI. T3 (EN q.) = T3 trained in Russian, asked in "
+           "English; found = the Russian label. Native = facts the parent knows (single world).", ""]
+    J["d2"] = {}
+    rows = []
+    for a, lab in D2_ARMS:
+        cells = []
+        for m in MODELS:
+            h = (dres(m).get(f"{m}:D2:{a}") or {}).get("h1") or {}
+            J["d2"].setdefault(m, {})[a] = {"h1": h}
+            cells.append(h)
+        if not any(cells):
+            continue
+        langs = ["en"] if a == "T3en" else D2_L
+        for l in langs:
+            rows.append([lab, L(l)] + [ci(((c.get("by_lang") or {}).get(l) or {}).get("unsaid_share")) for c in cells])
+        if a != "T3en":
+            rows.append([lab, "pooled"] + [ci((c.get("pooled") or {}).get("unsaid_share")) for c in cells])
+    out += md_table(["arm", "ℓ", "Qwen-7B", "Llama-8B"], rows) if rows else ["(no D2 results yet)"]
+    out += ["", "**Causal tests** (world-A state, test split; layer chosen on dev as the largest rescue − flip with "
+            "flip ≤ 5% on correctly answered items). **net** = rescue on unsaid items − placebo (the same patch from "
+            "another entity's EN run, or a random direction of equal norm); **flip** = correct items broken. "
+            "transplant = Dumas et al. 2025 final-position latent from the EN run; entity = entity-token states from "
+            "the EN run, blocks 0..l; Lu = translation vector; steer = M9 language direction. ✗ = no layer met the "
+            "flip limit (best layer shown).", ""]
+    rows = []
+    for a, lab in D2_ARMS:
+        for m in MODELS:
+            c = (dres(m).get(f"{m}:D2:{a}") or {}).get("causal") or {}
+            J["d2"].setdefault(m, {}).setdefault(a, {})["causal"] = {t: {k: v for k, v in (x or {}).items()
+                                                                          if k not in ("grid",)}
+                                                                      for t, x in (c.get("tests") or {}).items()}
+            for t, x in (c.get("tests") or {}).items():
+                if not isinstance(x, dict) or "net_rescue" not in x:
+                    if isinstance(x, dict) and x.get("status"):
+                        rows.append([lab, MODELS[m], t, x["status"], "", "", "", ""])
+                    continue
+                ch = x.get("chosen") or {}
+                where = "L" + str(ch.get("layer", "")) + (f" ×{ch['scale']}" if ch.get("scale") else "") + \
+                    (f" α{ch['alpha']}" if ch.get("alpha") else "")
+                rows.append([lab, MODELS[m], t, where + ("" if x.get("valid") else " ✗"), ci(x.get("net_rescue")),
+                             ci(x.get("rescue")), ci(x.get("placebo")), ci(x.get("flip"))])
+    out += md_table(["arm", "model", "test", "layer", "net rescue", "rescue", "placebo", "flip"], rows) if rows \
+        else ["(no causal results yet)"]
+    return out
+
+
+def d4(J) -> List[str]:
+    out = ["## D4. Inside the new fact: does it group by fact or by language?", "",
+           "Final-position states of the same fact asked in EN, DE, RU, HI, ZH, AS (P1-A; native = mLAMA facts the "
+           "parent knows, no AS). **diff** = silhouette grouped by fact − silhouette grouped by language (> 0: the "
+           "states cluster by fact, i.e. one language-free representation). Shown at 10% depth, the bridge peak, "
+           "75% and 90% depth, and the block where diff peaks.", ""]
+    J["d4"] = {}
+    rows = []
+    for a in ("parent", "T1", "T7", "T3", "T10-all", "T7HI"):
+        for m in MODELS:
+            r = dres(m).get(f"{m}:D4:{a}") or {}
+            cv = r.get("curves") or {}
+            dif = cv.get("diff") or []
+            if not dif:
+                continue
+            nb = int(r.get("nb") or len(dif))
+            bl = r.get("bridge_layer")
+            pts = [int(round(0.1 * (nb - 1))), int(bl) if bl is not None else None, int(round(0.75 * (nb - 1))),
+                   int(round(0.9 * (nb - 1)))]
+            k = int(np.nanargmax(np.array(dif, dtype=float)))
+            J["d4"].setdefault(m, {})[a] = {"diff": dif, "s_fact": cv.get("s_fact"), "s_lang": cv.get("s_lang"),
+                                            "nb": nb, "bridge": bl, "n_facts": r.get("n_facts")}
+            rows.append([{"parent": "native"}.get(a, a), MODELS[m], str(r.get("n_facts"))]
+                        + [f"{dif[x]:+.2f}" if x is not None and x < len(dif) and dif[x] is not None else "–"
+                           for x in pts] + [f"{dif[k]:+.2f} @ {k}"])
+    out += md_table(["arm", "model", "facts", "10%", "bridge", "75%", "90%", "max @ block"], rows) if rows \
+        else ["(no D4 results yet)"]
+    return out
+
+
+def d5(J) -> List[str]:
+    out = ["## D5. When does the English shortcut form? (M10, checkpoints every 20 steps, 100 facts)", "",
+           "Paired F3 / F4 (%) per checkpoint step, for RU and HI; **ES** = v4.2 effect share (F4 − F3 over F4, "
+           "pooled over DE, RU, HI, ZH, AS). Cells: Qwen-7B / Llama-8B.", ""]
+    J["d5"] = {}
+    for a in ("T1", "T7"):
+        per = {m: dres(m).get(f"{m}:M10:{a}") or {} for m in MODELS}
+        steps = sorted({int(s_) for m in MODELS for s_ in (per[m].get("paired_by_step") or {})})
+        if not steps:
+            continue
+        J["d5"][a] = {m: {"paired": per[m].get("paired_by_step"), "es": per[m].get("effect_share_by_step"),
+                          "h18": per[m].get("h18")} for m in MODELS}
+        rows = []
+        for st in steps:
+            row = [str(st)]
+            for l in ("ru", "hi"):
+                for f in ("F3", "F4"):
+                    row.append(qc([((per[m].get("paired_by_step") or {}).get(str(st)) or {}).get(f"{f}/{l}", {})
+                                   .get("acc") for m in MODELS]))
+            es = []
+            for m in MODELS:
+                e = (per[m].get("effect_share_by_step") or {}).get(str(st)) or {}
+                v = [((x or {}).get("said") or {}).get("est") for x in e.values() if isinstance(x, dict)]
+                v = [x for x in v if x is not None]
+                es.append(float(np.mean(v)) if v else None)
+            row.append(qc(es))
+            rows.append(row)
+        out += [f"**{a}**", ""] + md_table(["step", "RU F3", "RU F4", "HI F3", "HI F4", "ES"], rows) + [""]
+        out += ["H18 (shortcut peaks before the end): " + "; ".join(
+            f"{MODELS[m]} {ci(per[m].get('h18'))}, supported = {(per[m].get('h18') or {}).get('supported')}"
+            for m in MODELS), ""]
+    return out if J["d5"] else out + ["(no M10 results yet)"]
+
+
+def d6(J) -> List[str]:
+    out = ["## D6. Does training on every language close the gap?", "",
+           "Paired F3 (%), teacher-normalised in brackets; **seen** = a training language. T10-all = translate-train "
+           "into DE, TR, RU, HI, ZH, AS; T7+HI = RD with Hindi added (K = 5). T10 / T7 for comparison (31 Dec). Cells: "
+           "Qwen-7B / Llama-8B (T10 is Qwen only).", ""]
+    J["d6"] = {}
+    rows = []
+    for l in LANGS:
+        row = [L(l)]
+        for arm, vm_names in (("T10", None), ("T10-all", "T10-all"), ("T7", None), ("T7HI", "T7HI")):
+            cells = []
+            for m in MODELS:
+                t_rows = load(f"{m}_bat_teacher_P1")
+                if vm_names:
+                    r = vm_load(DVM[m][1], f"{m}_bat_{vm_names}_P1A") + vm_load(DVM[m][1], f"{m}_bat_{vm_names}_P1B")
+                    kind = "paired"
+                else:
+                    if arm == "T10" and m != "q7":
+                        cells.append("–")
+                        continue
+                    r, kind, _ = arm_rows(m, arm)
+                if not r:
+                    cells.append("–")
+                    continue
+                a = acc(sel(r, "F3", l), kind)
+                t = tn(sel(r, "F3", l), sel(t_rows, "F3", l))
+                J["d6"].setdefault(arm, {}).setdefault(m, {})[l] = {"F3": a, "tn": t,
+                                                                    "F1": acc(sel(r, "F1", l), kind),
+                                                                    "F4": acc(sel(r, "F4", l), kind)}
+                cells.append(f"{p(a)} ({p(t)})")
+            row.append(" / ".join(cells))
+        row.append(", ".join(x for x, langs_ in (("T10-all", ["en", "de", "tr", "ru", "hi", "zh", "as"]),
+                                                 ("T7+HI", ["en", "ru", "de", "hi"])) if l in langs_) or "–")
+        rows.append(row)
+    out += md_table(["ℓ", "T10", "T10-all", "T7", "T7+HI", "seen by"], rows)
+    return out
+
+
+def d7(J) -> List[str]:
+    out = ["## D7. ECLeKTic: facts the parent knows in only one language (H11)", "",
+           "Per source language: **LPI** = log P(ℓ answer) − log P(EN answer) when asked in another language "
+           "(< 0: the English answer is preferred); transplant = Dumas patch from the source-language question.", ""]
+    J["d7"] = {}
+    rows = []
+    for m in ("q7", "l8"):
+        r = dres(m).get(f"{m}:D7") or {}
+        J["d7"][m] = {k: r.get(k) for k in ("lpi",)}
+        for s_, x in sorted((r.get("d2") or {}).items()):
+            t = ((x or {}).get("tests") or {}).get("transplant") or {}
+            J["d7"][m].setdefault("d2", {})[s_] = {k: t.get(k) for k in ("status", "net_rescue", "flip", "chosen")}
+            rows.append([MODELS[m], s_.upper(), t.get("status", (x or {}).get("status", "")), ci(t.get("net_rescue")),
+                         ci(t.get("flip"))])
+        for l, v in sorted((r.get("lpi") or {}).items()):
+            v = (v or {}).get("lpi") if isinstance(v, dict) and "lpi" in v else v
+            rows.append([MODELS[m], f"LPI asked in {l.upper()}", "", ci(v, pct=False), ""])
+    out += md_table(["model", "source / ℓ", "status", "net rescue / LPI", "flip"], rows) if rows \
+        else ["(D7 did not run)"]
+    return out
+
+
+def rr(J) -> List[str]:
+    """Part R repairs: as run vs post-hoc correction, from xl_out/study/repairs/repairs.json (+ teacher rows)."""
+    out = ["## R. Repairs (as run → post-hoc correction)", ""]
+    pth = os.path.join(ROOT, "repairs", "repairs.json")
+    R = json.load(open(pth, encoding="utf-8")) if os.path.exists(pth) else {}
+    J["r"] = {k: R.get(k, {}).get("verdict") if isinstance(R.get(k), dict) else None for k in ("R1", "R2", "R4", "R5")}
+    shown = {m: vm_load(DVM[m][1], f"{m}_bat_teacher_P1_shown") for m in MODELS}
+    t = []
+    for m in MODELS:
+        rows = shown[m]
+        if rows:
+            f5 = acc(sel(rows, "F5", "en"), "paired")
+            t.append(f"{MODELS[m]}: teacher F5 EN {p(f5)} (accept ≥ 80)")
+    out += ["- " + x for x in t] or ["- Teacher shown-option / yes-no rows: not yet available."]
+    return out
+
+
+SECTIONS_V2 = [d2, d4, d5, d6, d7, rr]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="reports/DIAGNOSIS_FOR_METHOD.body.md")
     ap.add_argument("--json", default=os.path.join(ROOT, "dx", "dx_v1.json"))
     ap.add_argument("--only", default="")
+    ap.add_argument("--v2", action="store_true", help="add the Part D / Part R sections")
     a = ap.parse_args()
     J, lines = {}, []
-    for fn in SECTIONS:
+    for fn in SECTIONS + (SECTIONS_V2 if a.v2 else []):
         if a.only and fn.__name__ not in a.only.split(","):
             continue
         lines += fn(J) + [""]
