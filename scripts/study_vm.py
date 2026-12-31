@@ -66,6 +66,16 @@ class Run:
         self.out = {"vm": a.vm, "status": "RUNNING", "started": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
                     "max_minutes": a.max_minutes, "timeline": [], "steps": {}, "results": {}, "models": {},
                     "sha256": {}, "cuts": [], "unit_minutes": None}
+        if getattr(a, "resume", None):     # restart after a re-plan: keep trained states and finished steps
+            old = json.load(open(a.resume, encoding="utf-8"))
+            for k in ("states", "sha256", "unit_minutes", "timing_rule", "t9_factor", "results", "models", "cuts"):
+                if k in old:
+                    self.out[k] = old[k]
+            self.out["steps"] = {n: dict(v, resumed=True) for n, v in old.get("steps", {}).items()
+                                 if v.get("status") == "done"}
+            self.out["timeline"] = old.get("timeline", []) + [{"t_min": 0, "what": f"RESUMED from {a.resume}"}]
+            self.out["resumed_from"] = {"file": a.resume, "started": old.get("started"),
+                                        "steps_done": sorted(self.out["steps"])}
         self.save()
 
     def left(self):
@@ -111,8 +121,12 @@ class Step:
 
 def run_steps(Rn, steps, sessions):
     """Run the job list in order. Cut-list steps are skipped when the never-cut steps after them would no longer fit."""
+    def done(s):
+        return Rn.out["steps"].get(s.name, {}).get("status") == "done"
     for i, st in enumerate(steps):
-        rest_never = sum(s.minutes(Rn) for s in steps[i + 1:] if s.cut is None)
+        if done(st):
+            continue                       # finished before a resume
+        rest_never = sum(s.minutes(Rn) for s in steps[i + 1:] if s.cut is None and not done(s))
         if st.cut is not None and Rn.left() < st.minutes(Rn) + rest_never + 3:
             Rn.out["cuts"].append({"step": st.name, "cut_rank": st.cut, "left": round(Rn.left(), 1),
                                    "need": round(st.minutes(Rn) + rest_never, 1)})
@@ -191,6 +205,7 @@ def main():
     ap.add_argument("--max-minutes", type=float, required=True)
     ap.add_argument("--tiny", default=None, help="laptop dry run: path of a tiny model used for every model key")
     ap.add_argument("--only", default=None, help="comma list of step names (dry runs)")
+    ap.add_argument("--resume", default=None, help="an earlier study.json: keep its trained states and finished steps")
     a = ap.parse_args()
     sys.path.insert(0, HERE)
     import study_jobs as J   # scripts/study_jobs.py: the per-VM job lists

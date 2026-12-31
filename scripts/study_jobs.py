@@ -1467,67 +1467,83 @@ def _states(key, arm, splits=("P1", "P2"), unit=1.0, cut=None, cut_p2=None, **kw
     return out
 
 
+DEFERRED = 10   # budget re-plan (31 Dec): never-cut by §11, but no primary statistic (§9) needs it; runs last, if time is left
+
+
+def _defer(steps):
+    for st in steps:
+        if st.cut is None:
+            st.cut = DEFERRED
+    return steps
+
+
 def _core_vm(key):
-    """q7-core / l8-core: G6 -> T1 -> T7 -> T6 -> T3 -> Full battery -> G-in (geo outputs; G4 + G5e recomputed) ->
-    M1-M10 -> Lu, Wang -> ECLeKTic. G1-G5 and LAPE: VM geo."""
+    """q7-core / l8-core, hypothesis-first order (budget re-plan, DECISIONS_LOG 31 Dec 11:55): T1 -> native -> Full battery
+    for parent, teacher, T1 -> G-in -> M1/M2/M4/M6/M8 for T1, parent, teacher -> M10 for T1 -> T7 P1 + its mechanism ->
+    T3 P1 -> Full T7 -> M7 overlap -> M3/M9/Lu/Wang/ECLeKTic (rank 9) -> deferred: T3 mechanism, T7 P2, T6, the rest."""
     S_ = []
-    S_.append(Step(f"{key}:native", s_native(key), est=3, model=key))
     S_ += _states(key, "T1", natural=NATURAL["T1"], unit=1.1)
-    S_ += _states(key, "T7", unit=1.6)
-    S_ += _states(key, "T6", unit=1.6)
-    S_ += _states(key, "T3", splits=("P1",), unit=1.0)
+    S_.append(Step(f"{key}:native", s_native(key), est=3, model=key))
     S_.append(Step(f"{key}:full:parent", s_parent(key), est=8, model=key))
     S_.append(Step(f"{key}:full:teacher", s_teacher(key), est=7, model=key))
-    for a in ("T1", "T7"):
-        S_.append(Step(f"{key}:full:{a}", s_full(key, a), est=3, model=key))
+    S_.append(Step(f"{key}:full:T1", s_full(key, "T1"), est=3, model=key))
     S_.append(Step(f"{key}:G-in", s_gin(key, lape=True, lda=True, cents=True, bridge=True), est=5, model=key))
     S_.append(Step(f"{key}:M:T1", s_mech(key, "T1", ("M1", "M2", "M4", "M6", "M8")), est=8, model=key))
     S_.append(Step(f"{key}:M:parent", s_mech(key, "parent", ("M1", "M2", "M4")), est=4, model=key))
     S_.append(Step(f"{key}:M:teacher", s_mech(key, "teacher", ("M1", "M2", "M4")), est=4, model=key))
-    S_.append(Step(f"{key}:M:T3", s_mech(key, "T3", ("M1", "M2", "M4", "M6")), est=5, model=key))
-    S_.append(Step(f"{key}:M:T6", s_mech(key, "T6", ("M1", "M2", "M4", "M6", "M8")), est=6, model=key))
+    S_.append(Step(f"{key}:M10:T1", s_m10(key, "T1"), est=7, model=key))
+    S_ += _states(key, "T7", splits=("P1",), unit=1.6)
     S_.append(Step(f"{key}:M:T7", s_mech(key, "T7", ("M1", "M2", "M4", "M6", "M8")), est=6, model=key))
+    S_ += _states(key, "T3", splits=("P1",), unit=1.0)
+    S_.append(Step(f"{key}:full:T7", s_full(key, "T7"), est=3, model=key))
     S_.append(Step(f"{key}:M7-overlap", s_m7(key), est=1, model=key))
-    for a in CKPT_ARMS:
-        S_.append(Step(f"{key}:M10:{a}", s_m10(key, a), est=7, model=key))
-    # tail, in the order the cut list fires (last = first cut): items on neither §11 list (rank 9), then M5 (rank 4)
+    S_.append(Step(f"{key}:M3-M9-M7abl-Lu-Wang-ECLeKTic", s_mech_extra(key), est=22, cut=OFF_LIST, model=key))
+    # deferred (rank 10), in priority order, then the original tail
+    S_ += _defer([Step(f"{key}:M:T3", s_mech(key, "T3", ("M1", "M2", "M4", "M6")), est=5, model=key)])
+    S_ += _defer([st for st in _states(key, "T7", unit=1.6) if ":P2" in st.name])
+    S_ += _defer([Step(f"{key}:M10:{a}", s_m10(key, a), est=7, model=key) for a in CKPT_ARMS if a != "T1"])
+    S_ += _defer(_states(key, "T6", unit=1.6))
+    S_ += _defer([Step(f"{key}:M:T6", s_mech(key, "T6", ("M1", "M2", "M4", "M6", "M8")), est=6, model=key)])
     for a in ("T3", "T6"):
         S_.append(Step(f"{key}:full:{a}", s_full(key, a), est=3, cut=OFF_LIST, model=key))
     S_.append(Step(f"{key}:G6", s_g6(key), est=4, cut=OFF_LIST, model=key))
-    S_.append(Step(f"{key}:M3-M9-M7abl-Lu-Wang-ECLeKTic", s_mech_extra(key), est=22, cut=OFF_LIST, model=key))
     S_.append(Step(f"{key}:M5", s_m5(key), est=12, cut=4, model=key))
     return S_
 
 
 def _abl_vm(key, llama=False):
-    """q7-abl / l8-abl: T4, T5 -> T12a, T12b -> T9a-c -> T8 -> T10, T11 -> T13, T14, T19 -> batteries -> G-in (LAPE
-    sets from geo, G4 recomputed) -> M1, M2, M6, M7 overlap, M8 for its arms. l8-abl: no T13/T14/T19, then the Llama C2
-    arms."""
+    """q7-abl / l8-abl, hypothesis-first order (budget re-plan, DECISIONS_LOG 31 Dec 11:55): T4, T5 (H6) -> T12a, T12b
+    (H19) -> T14 (H9, Qwen) -> F9 of T12b -> G-in -> M1/M2/M6 for T4, T5, T12a; M6 for T12b -> M7 overlap -> Llama C2
+    arms -> deferred: T9a-c (+ mechanism), T8 (+ M8), T10, T11 -> the original tail."""
     S_ = []
     S_ += _states(key, "T4", splits=("P1",), natural=NATURAL["T4"], unit=1.0)
     S_ += _states(key, "T5", splits=("P1",), natural=NATURAL["T5"], unit=1.0)
     S_ += _states(key, "T12a", splits=("P1",), unit=1.3)
     S_ += _states(key, "T12b", splits=("P1",), unit=1.3)
-    for a in ("T9a", "T9b", "T9c"):
-        S_ += _states(key, a, splits=("P1",), unit=1.0, mech_t9=True)
-    S_ += _states(key, "T8", splits=("P1",), unit=2.2)
-    S_ += _states(key, "T10", splits=("P1",), unit=1.8)
-    S_ += _states(key, "T11", splits=("P1",), unit=2.0)
+    if not llama:
+        S_ += _states(key, "T14", splits=("P1",), unit=1.3)          # H9's primary statistic
     S_.append(Step(f"{key}:full:T12b-F9", s_full(key, "T12b", formats=("F9",)), est=1, model=key))
     S_.append(Step(f"{key}:G-in", s_gin(key, lape=True, lda=True), est=3, model=key))
-    for a in ("T4", "T5", "T9a", "T9b", "T9c", "T12a"):
+    for a in ("T4", "T5", "T12a"):
         S_.append(Step(f"{key}:M:{a}", s_mech(key, a, ("M1", "M2", "M6")), est=4, model=key))
-    S_.append(Step(f"{key}:M:T8", s_mech(key, "T8", ("M1", "M2", "M6", "M8"), kind="full"), est=8, model=key))
-    S_.append(Step(f"{key}:rm:T8-P1", s_cleanup(key, "T8", ("P1A", "P1B"), "dW"), est=0.5, model=key))
-    for a in ("T10", "T11", "T12b"):
-        S_.append(Step(f"{key}:M:{a}", s_m6_only(key, a), est=1.5, model=key))
+    S_.append(Step(f"{key}:M:T12b", s_m6_only(key, "T12b"), est=1.5, model=key))
     S_.append(Step(f"{key}:M7-overlap", s_m7(key), est=1, model=key))
     if llama:
         S_ += _c2_train_steps(key)                 # C2 on both main models: never cut
-    # tail, in the order the cut list fires (last = first cut): rank 9 (on neither §11 list), 7, 6, 3
+    d = []
+    for a in ("T9a", "T9b", "T9c"):
+        d += _states(key, a, splits=("P1",), unit=1.0, mech_t9=True)
+    for a in ("T9a", "T9b", "T9c"):
+        d.append(Step(f"{key}:M:{a}", s_mech(key, a, ("M1", "M2", "M6")), est=4, model=key))
+    d += _states(key, "T8", splits=("P1",), unit=2.2)
+    d.append(Step(f"{key}:M:T8", s_mech(key, "T8", ("M1", "M2", "M6", "M8"), kind="full"), est=8, model=key))
+    S_ += _defer(d)
+    S_.append(Step(f"{key}:rm:T8-P1", s_cleanup(key, "T8", ("P1A", "P1B"), "dW"), est=0.5, model=key))
+    d = _states(key, "T10", splits=("P1",), unit=1.8) + _states(key, "T11", splits=("P1",), unit=2.0)
+    d += [Step(f"{key}:M:{a}", s_m6_only(key, a), est=1.5, model=key) for a in ("T10", "T11")]
+    S_ += _defer(d)
     if not llama:
         S_ += _states(key, "T13", splits=("P1",), unit=1.0, cut=OFF_LIST)
-        S_ += _states(key, "T14", splits=("P1",), unit=1.3, cut=OFF_LIST)
     for a in ("T4", "T5", "T12a"):
         S_.append(Step(f"{key}:full:{a}", s_full(key, a), est=3, cut=OFF_LIST, model=key))
     S_.append(Step(f"{key}:full:T12b-rest", s_full(key, "T12b", formats=[f for f in B.FULL if f not in B.CORE + ("F9",)]),

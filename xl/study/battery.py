@@ -498,7 +498,18 @@ def score_items(S, items: List[dict], scorer: Optional[str] = None, edits=(), kn
     for it in items:
         for c in it["cands"]:
             prompts.append(it["prompt"]); conts.append(c)
-    flat, fn = cont_logprobs(S["m"], prompts, conts, S["pad"], batch_tokens=batch_tokens, share_prefix=True)
+    bt = batch_tokens
+    while True:     # CUDA OOM (e.g. 1,404 mLAMA candidates per cloze prompt): same scores in smaller batches
+        try:
+            flat, fn = cont_logprobs(S["m"], prompts, conts, S["pad"], batch_tokens=bt, share_prefix=True)
+            break
+        except torch.cuda.OutOfMemoryError:
+            if bt <= 1000:
+                raise
+            torch.cuda.empty_cache()
+            bt = max(1000, bt // 4)
+            if S.get("log"):
+                S["log"](f"score_items: CUDA OOM; retrying with batch_tokens={bt}")
     flat, fn = flat.float().cpu(), fn.cpu()
     K = max(len(it["cands"]) for it in items)
     lp = torch.full((len(items), K), float("-inf"))

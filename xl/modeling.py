@@ -80,10 +80,12 @@ def layers(model):
 
 
 def im_end_id(tok) -> int:
-    """End-of-turn token: <|im_end|> (Qwen; unchanged) or <|eot_id|> (Llama 3, Part D)."""
+    """End-of-turn token: <|im_end|> (Qwen; unchanged), <|eot_id|> (Llama 3, Part D), else eos (Mistral)."""
     i = tok.convert_tokens_to_ids("<|im_end|>")
     if i is None or i == tok.unk_token_id:
         i = tok.convert_tokens_to_ids("<|eot_id|>")
+    if i is None or i == tok.unk_token_id:
+        i = tok.eos_token_id         # Mistral v0.3: an assistant turn ends with </s>
     assert i is not None and i != tok.unk_token_id, "no end-of-turn token"
     return i
 
