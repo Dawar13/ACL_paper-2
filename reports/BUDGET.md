@@ -8,13 +8,15 @@ Hard limit for the study: 20 H200-hours (1,200 billed minutes).
 | assets | 645121 | 31 Dec | 30 | 32 | NLLB assets 4.9 min, Chua corpus 21 min | deleted |
 | geo | 645138 | 31 Dec | 40 | 34 | Part G, 7 models | deleted |
 | geo2 | 645167 | 03:08 | 30 | 461 | Part G rerun (Qwen, sink fix), about 18 min of work; idle 03:26–10:49 while the laptop was thermally hibernated | deleted |
-| q7-core | 645695 | 11:20 | 150 | | | running |
-| l8-core | 645697 | 11:21 | 140 | | | running |
-| q7-abl | 645699 | 11:21 | 125 | | | running |
-| l8-abl | 645702 | 11:22 | 100 | | | running |
-| c-edit | 645704 | 11:22 | 100 | | | running |
-| breadth | 645705 | 11:22 | 40 | | | running |
+| q7-core | 645695 | 11:17 | 150 → 172 | 164 | T1 (P1+P2), T7 P1-A, native control (rule v2 + H2), Full parent, teacher Core, Full T1, M1+M2 and M4/M6/M8 for T1, M7 overlap; not run: M:T7, M10, parent/teacher mechanism | deleted |
+| l8-core | 645697 | 11:17 | 140 → 165 | 157 | T1 (P1+P2), T7 P1-A, native control (rule v2 + H2), Full parent, teacher Core, Full T1, M1+M2 for T1, M7 overlap; not run: M4/M6/M8 for T1, M:T7, M10 | deleted |
+| q7-abl | 645699 | 11:18 | 125 | 108 | T4, T5, T12a, T12b, T14, T9a–c, T8 P1, T10 P1 + mechanism; T11 P1 CUDA OOM; ended at 13:04 on deferred steps | deleted |
+| l8-abl | 645702 | 11:18 | 100 | 95 | T4, T5, T12a, T12b, F9, mechanism, C2 arms; DONE with rank-6 cuts | deleted |
+| c-edit | 645704 | 11:18 | 100 | 97 | C2 MEMIT / AlphaEdit / FT-EN / translate-train (Qwen, Llama), self-translate, second-seed T1 and T7 | deleted |
+| breadth | 645705 | 11:19 | 40 | 20 | none: every Mistral step failed (end-of-turn token bug, since fixed); ended at 11:38 | deleted |
 
-Spent before the six main VMs: 527 min (8.8 H200-h). Caps of the six: 655 min; with copying, at most about 673 min (11.2 H200-h).
+Spent before the six main VMs: 527 min (8.8 H200-h). Six main VMs: 641 min (10.7 H200-h).
+
+**Total billed: 1,168 min = 19.47 H200-hours** (limit 20). Of these, about 443 min (7.4 H200-h) were idle on geo2 while the laptop was thermally hibernated. Every instance is deleted and its billing confirmed stopped (14:02 UTC). Copied to the laptop: 337 MB of archives, sha256 verified (cap about 350 MB, raised by the user).
 
 Per-job minutes are in each VM's study.json (timeline and timing_rule) and are added here when the VMs finish.
