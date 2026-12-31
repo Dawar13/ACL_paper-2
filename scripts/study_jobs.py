@@ -397,8 +397,8 @@ def s_parent(key, full=True):
             if split == "P1":
                 _CACHE["parent"][S["key"]] = [r for r in rows if r.get("fmt") == "F3"]
             res[split] = {"acc": _summary(rows, core_langs(), kind="acc"), **_lpi(rows)}
-        nat = _CACHE["native"].get(S["key"])
-        if nat:
+        nat = _nat(S)
+        if nat and nat.get("test"):
             langs = [l for l in BE.MLAMA_MAIN_LANGS]
             nrows = B.native_rows(S, nat["test"], S["native_pools"], langs)
             S["dump"]("native_parent", nrows, arm="parent")
@@ -425,6 +425,75 @@ def s_teacher(key):
                 rows += B.run_battery(S, S["facts"][split], worlds="AB", langs=other, formats="core", teacher=True)
             S["dump"](f"bat_teacher_{split}", rows, arm="teacher", state=split)
             res[split] = {"paired": _summary(rows, core_langs()), "effect_shares": _shares(rows, core_langs())}
+        return res
+    return fn
+
+
+def _nat(S):
+    """The native selection of this model: in memory, or reloaded from <run>/<model>/native_selection.json (resume)."""
+    nat = _CACHE["native"].get(S["key"])
+    if nat is None:
+        f = os.path.join(S["out"], "native_selection.json")
+        if os.path.exists(f):
+            sel = json.load(open(f, encoding="utf-8"))
+            by = {c["uuid"]: c for c in (S.get("native_cands") or [])}
+            nat = dict(sel, dev=[by[u] for u in sel.get("dev", []) if u in by],
+                       test=[by[u] for u in sel.get("test", []) if u in by])
+            _CACHE["native"][S["key"]] = nat
+    return nat or None
+
+
+def s_native_en(key):
+    """Native-fact selection, rule v2 (DECISIONS_LOG 31 Dec 12:15): the rule "correct in every main mLAMA language"
+    kept 0 test facts on Qwen-7B (46 in all; hi wrong on 1,127 of 1,404). v2: walk the candidates in file order and
+    keep those the parent answers correctly in ENGLISH (same scoring), cap 300: dev = first 100, test = next 200.
+    Per-language restriction to facts the parent also knows in that language is applied in the analysis, from the
+    parent's native rows on the test set (all main mLAMA languages)."""
+    def fn(Rn, S):
+        _prep(Rn, S)
+        cands = S.get("native_cands") or []
+        if not cands:
+            return {"status": "native candidates unavailable"}
+        rows = B.native_rows(S, cands, S["native_pools"], ["en"])
+        S["dump"]("native_select_en_parent", rows, arm="parent")
+        correct = {r["fact_id"]: {"en": bool(r["correct"])} for r in rows}
+        sel = BE.select_native(cands, correct, langs=("en",), cap=4 if TINY else BE.NATIVE_CAP,
+                               n_dev=2 if TINY else BE.NATIVE_DEV)
+        if TINY and (len(sel["dev"]) < 2 or len(sel["test"]) < 2):
+            sel = dict(sel, dev=cands[:3], test=cands[3:6], tiny_override=True)
+        sel["rule_v2"] = "parent correct in English (closed-set, full-sentence candidates); per-language subsets post hoc"
+        _CACHE["native"][S["key"]] = sel
+        with open(os.path.join(S["out"], "native_selection.json"), "w", encoding="utf-8") as fh:
+            json.dump({k: ([c["uuid"] for c in v] if k in ("dev", "test") else v) for k, v in sel.items()}, fh,
+                      default=str)
+        return {"n_dev": len(sel["dev"]), "n_test": len(sel["test"]), "short": sel.get("short"),
+                "en_correct": sum(1 for r in rows if r["correct"]), "n_scored": len(rows)}
+    return fn
+
+
+def s_native_h2(key, arms=(("T1", "P1A"), ("T1", "P1B"))):
+    """The control that decides H2 (§3 L): native-fact rows (LPI: lp_gold_l, lp_gold_en per language) and free answers
+    (output-language share, F1 analogue) on the native test set, for the parent and the given trained states.
+    ΔLPI(native) = LPI(state) - LPI(parent) on the same items; computed post hoc from the dumped rows."""
+    def fn(Rn, S):
+        _prep(Rn, S)
+        nat = _nat(S)
+        if not nat or not nat.get("test"):
+            return {"status": "no native test set"}
+        langs = list(BE.MLAMA_MAIN_LANGS)
+        res = {}
+        for tag, st in (("parent", None),) + tuple(arms):
+            path = None if tag == "parent" else _path(Rn, key, tag, st)
+            name = "parent" if tag == "parent" else f"{tag}_{st}"
+            with _use(S, path):
+                nrows = B.native_rows(S, nat["test"], S["native_pools"], langs)
+                S["dump"](f"native_{name}", nrows, arm=tag, state=st or "")
+                try:
+                    g = B.native_gen_rows(S, nat["test"], S["native_pools"], langs)
+                    S["dump"](f"native_gen_{name}", g, arm=tag, state=st or "")
+                except Exception as e:  # noqa: BLE001
+                    S["log"](f"native gen {name}: {e!r}"[:200])
+            res[name] = {"acc": _summary(nrows, langs, kind="any", fmts=("native",)), **_lpi(nrows)}
         return res
     return fn
 
@@ -543,7 +612,7 @@ def _items(S, split, world, langs, teacher=False, n=None, facts=None) -> Dict[st
 
 
 def _native_items(S, which="test", langs=None) -> Dict[str, List[dict]]:
-    nat = _CACHE["native"].get(S["key"])
+    nat = _nat(S)
     if not nat:
         return {}
     langs = langs or ["en"] + [l for l in main_langs() if l in BE.MLAMA_MAIN_LANGS]
@@ -1483,7 +1552,8 @@ def _core_vm(key):
     T3 P1 -> Full T7 -> M7 overlap -> M3/M9/Lu/Wang/ECLeKTic (rank 9) -> deferred: T3 mechanism, T7 P2, T6, the rest."""
     S_ = []
     S_ += _states(key, "T1", natural=NATURAL["T1"], unit=1.1)
-    S_.append(Step(f"{key}:native", s_native(key), est=3, model=key))
+    S_.append(Step(f"{key}:native-en", s_native_en(key), est=3, model=key))
+    S_.append(Step(f"{key}:native:H2", s_native_h2(key), est=6, model=key))
     S_.append(Step(f"{key}:full:parent", s_parent(key), est=8, model=key))
     S_.append(Step(f"{key}:full:teacher", s_teacher(key), est=7, model=key))
     S_.append(Step(f"{key}:full:T1", s_full(key, "T1"), est=3, model=key))
