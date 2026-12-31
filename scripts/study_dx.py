@@ -11,7 +11,6 @@ Teacher-normalised (tn) = chance-corrected accuracy / chance-corrected teacher a
 from __future__ import annotations
 
 import argparse
-import glob
 import gzip
 import json
 import os
@@ -41,93 +40,9 @@ def L(l: str) -> str:
     return SHORT.get(l, l.upper())
 
 
-# ------------------------------------------------------------------ loading
-_FILES: Dict[str, str] = {}
-_CACHE: Dict[str, List[dict]] = {}
-
-
-def files() -> Dict[str, str]:
-    if not _FILES:
-        for p in sorted(glob.glob(os.path.join(ROOT, "*", "x", "runs", "study", "*", "pred", "*.jsonl.gz"))):
-            _FILES.setdefault(os.path.basename(p)[:-len(".jsonl.gz")], p)
-    return _FILES
-
-
-def load(*names: str) -> List[dict]:
-    out = []
-    for n in names:
-        if n not in _CACHE:
-            p = files().get(n)
-            _CACHE[n] = [json.loads(x) for x in gzip.open(p, "rt", encoding="utf-8")] if p else []
-        out += _CACHE[n]
-    return out
-
-
-def results(vm: str) -> Dict:
-    R = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, vm, "x", "runs", "study", vm, "study*.json"))):
-        R.update(json.load(open(f, encoding="utf-8")).get("results", {}))
-    return R
-
-
-def g_summary(m: str) -> Dict:
-    vm = {"q7": "q7-core", "l8": "l8-core"}[m]
-    return json.load(open(os.path.join(ROOT, vm, "x", "runs", "study", vm, m, "G", "summary.json"), encoding="utf-8"))
-
-
-# ------------------------------------------------------------------ arms -> rows, kind
-def arm_rows(m: str, arm: str):
-    """(rows, kind, note). kind is the pairing kind the rows support."""
-    if arm == "teacher":
-        return load(f"{m}_bat_teacher_P1"), "paired", ""
-    if arm == "T7":
-        if m == "q7":
-            return load("q7_bat_T7-seed2_P1A", "q7_bat_T7-seed2_P1B"), "paired", "seed 2"
-        return load(f"{m}_bat_T7_P1A"), "acc_A", "world A only"
-    if arm == "T7s1":
-        return load(f"{m}_bat_T7_P1A"), "acc_A", "seed 1, world A only"
-    if arm == "T7s2A":
-        return load("q7_bat_T7-seed2_P1A"), "acc_A", "seed 2, world A only"
-    rows = load(f"{m}_bat_{arm}_P1A", f"{m}_bat_{arm}_P1B")
-    return rows, "paired", ""
-
-
-def sel(rows, fmt, lang, **kw):
-    return [r for r in rows if r.get("fmt") == fmt and r.get("q_lang") == lang
-            and all(r.get(k) == v for k, v in kw.items())]
-
-
-def acc(rows, kind="paired", key="correct") -> float:
-    if kind == "acc_A":                      # world-A-only states: each world-A row on its own
-        rows, kind = [r for r in rows if r.get("world") == "A"], "any"
-    try:
-        return M.accuracy(rows, key, True, kind) if rows else float("nan")
-    except ValueError:
-        return float("nan")
-
-
-def exact_chance(rows, kind="paired") -> float:
-    rr = [{**r, "_p": float(r.get("chance_p") or 0.0)} for r in rows]
-    return acc(rr, kind, "_p")
-
-
-def cc(a, ch):
-    return (a - ch) / (1 - ch) if ch < 1 else float("nan")
-
-
-def tn(m_rows, t_rows, kind="paired", t_kind="paired") -> float:
-    a, t = acc(m_rows, kind), acc(t_rows, t_kind)
-    ct = cc(t, exact_chance(t_rows, t_kind))
-    return cc(a, exact_chance(m_rows, kind)) / ct if ct and ct > 0 else float("nan")
-
-
-def boot_acc(rows, kind="paired") -> Dict:
-    if kind == "acc_A":
-        rows, kind = [r for r in rows if r.get("world") == "A"], "any"
-    try:
-        return M.boot_mean(M.table(rows, "correct", True, kind))
-    except ValueError:
-        return {}
+# ------------------------------------------------------------------ loading (shared with study_results.py)
+from study_results import (acc, arm_rows, boot_acc, cc, exact_chance, files, g_summary, load,  # noqa: E402,F401
+                           results, sel, tn, unsaid_share, unsaid_tables)
 
 
 def p(x, d=0) -> str:
@@ -324,45 +239,6 @@ def dx4(J) -> List[str]:
 
 
 # ------------------------------------------------------------------ DX5
-def unsaid_tables(rows, kind):
-    """Per-entity mean of the unsaid indicator and of the F3-failure indicator, per (fact, template, q_lang)."""
-    f3 = {(a["fact_id"], a.get("template"), a["q_lang"]): (a, b) for a, b in M.pair_rows(
-        [x for x in rows if x["fmt"] == "F3"], True)} if kind == "paired" else None
-    out = {}
-    if kind == "paired":
-        f4 = {(a["fact_id"], a.get("template"), a["q_lang"]): (a, b) for a, b in M.pair_rows(
-            [x for x in rows if x["fmt"] == "F4"], True)}
-        for k, (a, b) in f3.items():
-            if k not in f4:
-                continue
-            ok3 = bool(a["correct"]) and bool(b["correct"])
-            ok4 = bool(f4[k][0]["correct"]) and bool(f4[k][1]["correct"])
-            out[k] = (a["entity"], k[2], float(not ok3), float((not ok3) and ok4))
-    else:
-        r3 = {(x["fact_id"], x.get("template"), x["q_lang"]): x for x in rows
-              if x["fmt"] == "F3" and x.get("changed") and x["world"] == "A"}
-        r4 = {(x["fact_id"], x.get("template"), x["q_lang"]): x for x in rows
-              if x["fmt"] == "F4" and x.get("changed") and x["world"] == "A"}
-        for k, x in r3.items():
-            if k in r4:
-                ok3, ok4 = bool(x["correct"]), bool(r4[k]["correct"])
-                out[k] = (x["entity"], k[2], float(not ok3), float((not ok3) and ok4))
-    return out
-
-
-def unsaid_share(items, lang) -> Dict:
-    fail, uns = defaultdict(list), defaultdict(list)
-    for (e, l, f, u) in items.values():
-        if l == lang:
-            fail[e].append(f); uns[e].append(u)
-    tf = {e: float(np.mean(v)) for e, v in fail.items()}
-    tu = {e: float(np.mean(v)) for e, v in uns.items()}
-    if not tf or sum(tf.values()) == 0:
-        return {}
-    return M.boot_stats({"u": tu, "f": tf}, {"share": lambda mm: mm["u"] / mm["f"] if mm["f"] > 0 else float("nan"),
-                                             "fail": lambda mm: mm["f"]})
-
-
 def dx5(J) -> List[str]:
     out = ["## DX5. Found but not said, behaviourally (the clean version of H1)", "",
            "Among F3 failures (paired), the share (%) where F4 is right (paired): the model finds the fact (picks "
