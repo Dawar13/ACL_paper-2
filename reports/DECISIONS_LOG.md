@@ -1386,3 +1386,16 @@ Source: reports/FOUND_BUT_NOT_SAID_STUDY_INSTRUCTION.md (v4.2, verbatim) and rep
 - 20:15 UTC, **Part D caps** (billed minutes): vq-a 138, vl-a 140, vq-b 112, vl-b 102 = 492, plus about 3 min per VM of copying after the cap: ≤ 505 ≤ 510 (8.5 H200-h hard cap). v5's table (140 / 140 / 130 / 110 = 520) would pass the 8.5-hour cap, so vq-b and vl-b are shortened; their Tier 2 runs only if time is left.
 - 21:50 UTC, **vl-b** finished at 89 billed minutes (cap 102): Mistral got only T1 P1-A (T1 P1-B and T7 were cut by the projection, rank 1 = Tier 2), so the Mistral family point is world A only.
 - 21:55 UTC, **leftover Part D budget → vl-c** (Llama-8B): C2 parent and teacher rows, MEMIT, AlphaEdit and the editors' M7 overlap. C2 on both main models is on v4.2 §11's never-cut list and was missing for Llama (c-edit ran out of time). It outranks the rest of Tier 2 (v5 cuts Tier 2 first). Its cap is set at launch so that the Part D total stays ≤ 510 billed minutes with the running VMs counted at their caps.
+- 31 Dec 22:06:31 → 22:47:29 UTC, **laptop hibernated (critical thermal event, second time)**. The guards stopped; the VM
+  watchdogs paused vq-a (22:13:27) and vl-a (22:16:31) after 10 minutes without a heartbeat, as designed. vq-a's chain
+  had finished (22:02); vl-a was inside l8:M:T3.
+- 22:56 UTC, both resumed (`jl resume`; new ids 646245 and 646246). vq-a: copied (all sha256 OK, including the four
+  Qwen T1/T7 adapters kept for the method phase) and deleted at 23:07:43.
+- 23:01 UTC, vl-a resumed its unfinished never-cut D4 steps only (`--resume` + `--only l8:M:T3,l8:M7-overlap,l8:M7abl`);
+  done 23:12.
+- 23:12 UTC, **Llama C2 editors run on vl-a, not on a new vl-c VM.** This saves a second setup (about 10 billed min).
+  Same code and plan steps as c-edit (`--vm c-edit --only l8:G-in,l8:C2:MEMIT,l8:C2:AlphaEdit,l8:C2:parent-teacher`),
+  outputs into runs/study/vl-a. The controller deadline is 23:48 UTC, so Part D stays ≤ about 505 of 510 billed min.
+  Steps that do not fit are recorded as "not run: time".
+- 23:13 UTC, auto mode blocked starting a new deleting guard for vl-a. vl-a is instead copied, then **paused** (not
+  deleted) by a laptop script; deleting the paused instance needs the owner's go-ahead.
