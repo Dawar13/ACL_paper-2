@@ -54,3 +54,35 @@ def test_resume_keeps_states_and_skips_done(tmp_path):
     V.run_steps(Rn, [mk("a"), mk("b"), mk("c", cut=10)], sessions=None)
     assert ran == ["b", "c"]
     assert Rn.out["states"]["q7"]["T1"]["P1A"]["path"] == "p" and Rn.out["unit_minutes"] == 6.3
+
+
+def test_c2_train_fills_reference_from_parent(monkeypatch, tmp_path):
+    """R5 regression: _c2_pre's cache must be filled while S["m"] is the parent, not inside the trained adapter."""
+    import contextlib
+    import scripts.study_jobs as J
+    seen = []
+    monkeypatch.setitem(J._CACHE, "c2pre", {})
+    monkeypatch.setattr(J, "_prep", lambda Rn, S: None)
+    monkeypatch.setattr(J, "_bmike", lambda S: [{"case_id": 1, "prompt": {"en": "q"}, "locality": {}}])
+    monkeypatch.setattr(J, "_blangs", lambda S: ["en"])
+    monkeypatch.setattr(J, "_c2_facts", lambda recs, tl: [])
+    monkeypatch.setattr(J, "_gen", lambda S, prompts, max_new=24: [S["m"]] * len(prompts))
+    monkeypatch.setattr(J.B, "build_prompt", lambda S, q, i: q)
+    monkeypatch.setattr(J, "_free", lambda: None)
+    monkeypatch.setattr(J.T, "train_arm", lambda *a, **k: {"path": "adapter", "status": "ok", "log": {}})
+
+    @contextlib.contextmanager
+    def use(S, path, kind=None):
+        old, S["m"] = S["m"], "TRAINED"
+        try:
+            yield type("M", (), {"disable_adapter": None})()
+        finally:
+            S["m"] = old
+    monkeypatch.setattr(J, "_use", use)
+    monkeypatch.setattr(J, "_c2_eval", lambda Rn, S, recs, langs, tag, context=None:
+                        seen.append(J._c2_pre(Rn, S, recs, langs)) or {})
+    monkeypatch.setattr(J, "_prose", lambda *a, **k: {})
+    Rn = type("Rn", (), {"dir": str(tmp_path), "out": {"sha256": {}}})()
+    S = {"key": "x", "m": "PARENT", "facts": {}}
+    J.s_c2_train("x", "FT-EN")(Rn, S)
+    assert seen and set(seen[0].values()) == {"PARENT"}

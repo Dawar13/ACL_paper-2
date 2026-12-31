@@ -1457,6 +1457,7 @@ def s_c2_train(key, which):
         recs, langs = _bmike(S), _blangs(S)
         tl = ["en"] if which == "FT-EN" else ["en", "de", "ru"]
         S["facts"]["C2"] = _c2_facts(recs, tl)
+        _c2_pre(Rn, S, recs, langs)          # R5: the pre-edit reference must come from the parent, before any adapter
         out_dir = os.path.join(Rn.dir, "big", S["key"], f"C2_{which}")
         r = T.train_arm(S, "T1", "C2", "A", out_dir, ckpt_every=0,
                         steps=None if which == "FT-EN" else (2 if TINY else T.STEPS_TT))
