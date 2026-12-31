@@ -1,9 +1,7 @@
 # Diagnosis for designing the method: v1 (31 Dec 2026, 18:10 UTC)
 
 **For:** designing the method (Part S). **From:** saved data only; no new GPU runs. **v2** will add Part D (D2 found/unsaid with causal tests, D4 fact clustering, D5 dynamics, D6 T10-all and T7+HI, D7 ECLeKTic) and the Part R repairs.
-Cells are **Qwen2.5-7B-Instruct / Llama-3.1-8B-Instruct** unless marked. Synthetic facts P1, changed facts; accuracy is **paired** (right in world A and in world B) unless marked. Chance about 9% for F3/F4. CIs: entity-clustered bootstrap, 2,000 draws, seed 270129, where shown. Regenerate the tables: `python scripts/study_dx.py`. Preliminary: final numbers come with results.json.
-Formats: **F1** = write the answer in ℓ; **F2** = write it in English; **F3** = choose among ℓ labels; **F4** = choose among English labels.
-
+Cells are **Qwen2.5-7B-Instruct / Llama-3.1-8B-Instruct** unless marked. Synthetic facts P1, changed facts; accuracy is **paired** (right in world A and in world B) unless marked. Chance about 9% for F3/F4. CIs: entity-clustered bootstrap, 2,000 draws, seed 270129, where shown. Regenerate the tables: `python scripts/study_dx.py`. Preliminary: final numbers come with results.json. Formats: **F1** = write the answer in ℓ; **F2** = write it in English; **F3** = choose among ℓ labels; **F4** = choose among English labels. 
 ## DX1. Ceiling and gap: teacher vs trained arms (synthetic facts, P1)
 
 Paired accuracy (%), changed facts; each cell is **Qwen-7B / Llama-8B**. Teacher = the parent with the English fact sentence in the prompt. F1 = write the answer in ℓ; F3 = choose among ℓ labels; F4 = choose among English labels. T7 = RD-K4: Qwen seed 2, paired; Llama seed 1, **world A only** (only P1-A was trained). T10 = translate-train (Qwen only).
