@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Study v4 chain (VM, repo root). One VM = one job list: setup (venv, model snapshots), then the controller.
 # Usage: bash scripts/study_chain.sh <vm> <deadline_epoch_seconds>     vm in q7-core q7-abl l8-core l8-abl c-edit breadth
+#        (v5 Part D: vq-a vl-a vq-b vl-b)
 # HF_TOKEN comes from the calling shell's environment (ssh stdin); never written to disk.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -13,6 +14,10 @@ case "$VM" in
   l8-core|l8-abl) MODELS="l8";;
   c-edit) MODELS="q7 l8 q7base l8base";;
   breadth) MODELS="mistral q14 q15";;
+  vq-a) MODELS="q7";;
+  vl-a) MODELS="l8";;
+  vq-b) MODELS="q7 q15 q14";;
+  vl-b) MODELS="l8 mistral";;
   assets) MODELS="nllb";;
   geo) MODELS="q7 l8 mistral q14 q15 q7base l8base";;
   geo2) MODELS="q7 q14 q15 q7base";;
@@ -28,6 +33,7 @@ esac
   uv pip install -q torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
   uv pip install -q -r requirements-gpu.txt datasets==4.4.1 scikit-learn==1.6.1 scipy==1.15.2 pymorphy3==2.0.6 \
       pymorphy3-dicts-ru==2.4.417150.4580142
+  case "$VM" in vq-b|vl-b) uv pip install -q umap-learn==0.5.7;; esac
   case "$VM" in c-edit)
     [ -f runs/study/wiki20k.jsonl.done ] || nohup python scripts/xl_ctw_wiki_sample.py runs/study/wiki20k.jsonl 20000 \
       > runs/study/wiki_sample.log 2>&1 &;;

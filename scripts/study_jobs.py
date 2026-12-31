@@ -278,6 +278,37 @@ def _en_acc(rows) -> Optional[float]:
 
 
 # ---------------------------------------------------------------------------------------------- battery
+def s_teacher_shown(key):
+    """Part R1/R2 acceptance (v5): the teacher on the shown-option and yes/no formats, P1, worlds AB, EN + main."""
+    def fn(Rn, S):
+        _prep(Rn, S)
+        fm = ["F5", "F6", "F7", "F8", "F9"]
+        rows = B.run_battery(S, S["facts"]["P1"], worlds="AB", langs=full_langs(), formats=fm, teacher=True)
+        S["dump"]("bat_teacher_P1_shown", rows, arm="teacher", state="P1")
+        return {"paired": _summary(rows, full_langs(), fmts=tuple(fm))}
+    return fn
+
+
+def s_keep(key, tags=("T1", "T7"), states=("P1A", "P1B")):
+    """v5 'Adapters': copy the final LoRA adapters into keep/ (the guard tars and copies keep/*, sha256-checked)."""
+    def fn(Rn, S):
+        import shutil
+        res = {}
+        for t in tags:
+            for st in states:
+                p = _get(Rn, key, t, st).get("path")
+                if not p or not os.path.isdir(p):
+                    res[f"{t}/{st}"] = "no state"
+                    continue
+                dst = os.path.join(Rn.dir, "keep", f"{key}_{t}_{st}")
+                shutil.rmtree(dst, ignore_errors=True)
+                shutil.copytree(p, dst, ignore=shutil.ignore_patterns("ckpt_step*", "optimizer*"))
+                res[f"{t}/{st}"] = {"mb": round(sum(os.path.getsize(os.path.join(a, f)) for a, _, fs in os.walk(dst)
+                                                    for f in fs) / 2 ** 20, 1)}
+        return res
+    return fn
+
+
 def _bat(S, tag, split, world, path, formats, langs, teacher=False, kind=None, name=None) -> List[dict]:
     facts = S["facts"][split]
     with _use(S, path, kind):
@@ -1307,6 +1338,45 @@ def _c2_pre(Rn, S, recs, langs):
     return pre
 
 
+def _loc_official(S, recs, langs, bs=32) -> Dict:
+    """BMIKE-53's official locality input (bench.bmike_locality_text, Part R4): the current S["m"] run teacher-forced
+    on the raw text prompt + ' ' + loc_ans (no chat template, default special tokens); the argmax ids at the answer
+    positions (logits[len(prompt ids) - 1:-1]) decoded. {(case_id, lang): answer}."""
+    from xl.study import bench as BE
+    tok, m = S["tok"], S["m"]
+    dev = next(m.parameters()).device
+    todo = []
+    for r in recs:
+        for l in langs:
+            if r.get("locality", {}).get(l):
+                p, full = BE.bmike_locality_text(r, l)
+                todo.append(((r["case_id"], l), len(tok(p)["input_ids"]), tok(full)["input_ids"]))
+    out, pad = {}, (tok.pad_token_id if tok.pad_token_id is not None else 0)
+    with torch.no_grad():
+        for i in range(0, len(todo), bs):
+            ch = todo[i:i + bs]
+            L = max(len(x[2]) for x in ch)
+            ids = torch.full((len(ch), L), pad, dtype=torch.long)
+            att = torch.zeros((len(ch), L), dtype=torch.long)
+            for j, (_, _, x) in enumerate(ch):
+                ids[j, :len(x)] = torch.tensor(x)
+                att[j, :len(x)] = 1
+            lg = m(input_ids=ids.to(dev), attention_mask=att.to(dev)).logits.argmax(-1).cpu()
+            for j, (k, pl, x) in enumerate(ch):
+                out[k] = tok.decode(lg[j, pl - 1:len(x) - 1].tolist(), skip_special_tokens=True)
+    return out
+
+
+def _c2_loc_pre(S, recs, langs) -> Dict:
+    """The parent's official-locality answers, once per model (must be called with the parent loaded)."""
+    k = S["key"]
+    c = _CACHE.setdefault("c2loc_pre", {})
+    if k not in c:
+        c[k] = _loc_official(S, recs, langs)
+        S["dump"]("c2loc_parent", [{"case_id": a, "lang": b, "ans": v} for (a, b), v in c[k].items()], arm="parent")
+    return c[k]
+
+
 def _c2_eval(Rn, S, recs, langs, tag, context=None) -> Dict:
     """score_edit for every record x language with batched scoring: pass 1 records the lp / generation queries,
     they are computed in batches, pass 2 scores (bench.score_edit is model-agnostic)."""
@@ -1458,6 +1528,7 @@ def s_c2_train(key, which):
         tl = ["en"] if which == "FT-EN" else ["en", "de", "ru"]
         S["facts"]["C2"] = _c2_facts(recs, tl)
         _c2_pre(Rn, S, recs, langs)          # R5: the pre-edit reference must come from the parent, before any adapter
+        pre_loc = _c2_loc_pre(S, recs, langs)
         out_dir = os.path.join(Rn.dir, "big", S["key"], f"C2_{which}")
         r = T.train_arm(S, "T1", "C2", "A", out_dir, ckpt_every=0,
                         steps=None if which == "FT-EN" else (2 if TINY else T.STEPS_TT))
@@ -1469,6 +1540,10 @@ def s_c2_train(key, which):
         with _use(S, r["path"]) as m:
             res = _c2_eval(Rn, S, recs, langs, f"C2_{which}")
             res["prose"] = _prose(S, contextlib.nullcontext, m.disable_adapter, langs)
+            post = _loc_official(S, recs, langs)
+        S["dump"](f"c2loc_C2_{which}", [{"case_id": k[0], "lang": k[1], "pre_ans": pre_loc.get(k), "post_ans": v}
+                                         for k, v in post.items()], arm=f"C2_{which}")
+        res["locality_official_n"] = len(post)
         res["train"] = {"status": r["status"], "steps": len(r["log"].get("loss", []))}
         return res
     return fn

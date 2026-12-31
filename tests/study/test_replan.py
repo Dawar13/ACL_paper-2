@@ -82,7 +82,36 @@ def test_c2_train_fills_reference_from_parent(monkeypatch, tmp_path):
     monkeypatch.setattr(J, "_c2_eval", lambda Rn, S, recs, langs, tag, context=None:
                         seen.append(J._c2_pre(Rn, S, recs, langs)) or {})
     monkeypatch.setattr(J, "_prose", lambda *a, **k: {})
+    monkeypatch.setattr(J, "_c2_loc_pre", lambda S, recs, langs: {})
+    monkeypatch.setattr(J, "_loc_official", lambda S, recs, langs: {})
     Rn = type("Rn", (), {"dir": str(tmp_path), "out": {"sha256": {}}})()
-    S = {"key": "x", "m": "PARENT", "facts": {}}
+    S = {"key": "x", "m": "PARENT", "facts": {}, "dump": lambda *a, **k: None}
     J.s_c2_train("x", "FT-EN")(Rn, S)
     assert seen and set(seen[0].values()) == {"PARENT"}
+
+
+def test_loc_official_teacher_forced_argmax(monkeypatch):
+    """R4: the official locality answer is the argmax at the answer positions of prompt + ' ' + answer (raw text)."""
+    import torch
+    import scripts.study_jobs as J
+
+    class Tok:
+        pad_token_id = 0
+        def __call__(self, s):
+            return {"input_ids": [1] + [ord(c) % 50 + 2 for c in s]}
+        def decode(self, ids, skip_special_tokens=True):
+            return ",".join(map(str, ids))
+
+    class M(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.w = torch.nn.Parameter(torch.zeros(1))
+        def forward(self, input_ids, attention_mask):
+            # predicts the next input token exactly (teacher-forced copy model)
+            nxt = torch.roll(input_ids, -1, dims=1)
+            return type("O", (), {"logits": torch.nn.functional.one_hot(nxt, 60).float()})()
+    rec = {"case_id": 7, "locality": {"en": [{"prompt": "ab", "answer": "cd"}]}}
+    out = J._loc_official({"tok": Tok(), "m": M()}, [rec], ["en"])
+    tok = Tok()
+    full = tok("ab cd")["input_ids"]
+    assert out[(7, "en")] == ",".join(map(str, full[len(tok("ab")["input_ids"]):]))
