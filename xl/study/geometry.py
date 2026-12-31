@@ -1423,3 +1423,584 @@ def h17(gs: Dict[str, Dict], t1: Dict[str, Dict[str, float]], draws: int = BOOT_
     return {"rho": rho, "ci": ci, "n_points": len(pts), "langs": langs, "models": sorted({p[1] for p in pts}),
             "points": [{"lang": p[0], "model": p[1], "width": p[2], "acc": p[3]} for p in pts],
             "supported": bool(ci[0] is not None and ci[0] > 0)}
+
+
+# ----------------------------------------------------------------------------------------------- D3 (v5 §4)
+# The visual map of language and meaning: base models, forward passes only, plot-ready outputs (never raw states).
+D3_DEPTHS = (0.1, 0.9)                 # the 4 map layers: 10% depth, bridge entry, bridge peak, 90% depth
+D3_CLUSTER_SENT = 40                   # 2-D maps: the first 40 FLORES dev sentences x the 35 languages
+D3_UMAP = {"n_neighbors": 15, "n_components": 2, "min_dist": 0.1, "metric": "cosine"}   # v5: fixed seed, 15 nbrs
+D3_SEED = G_SEED
+UMAP_PIP = "umap-learn==0.6.1"         # VM: pip install umap-learn==0.6.1 (pulls numba, pynndescent, scikit-learn)
+D3_WORD_LANGS = ("en",) + tuple(LG.MAIN)
+D3_CARRIER = "Word: "                  # = G5d's carrier reading "Word: {label}"
+D3_WORD_STATE = "last"                 # word maps, per-value curves and word CKA: the label's last token
+D3_STATES = ("mean", "last")
+D3_MAX_SAVE = 4_000_000                # elements per saved array (guard: no raw hidden states are ever written)
+D3_NOTES = [
+    "States: Part G's capture (block outputs; sentence mean over the non-special tokens without position 0, and the "
+    "last such token), centred by the layer's mean over all captured states, cosine geometry (as G1).",
+    "Silhouette (Rousseeuw 1987): cosine distance on the centred states, singleton clusters score 0; equal to "
+    "sklearn.metrics.silhouette_samples(X - X.mean(0), labels, metric='cosine') (tested); float64. Grouped by "
+    "language (35 clusters of 300) and by meaning (300 parallel-sentence clusters of 35).",
+    "Crossovers: meaning_over = first layer with silhouette(meaning) > silhouette(language); language_back = first "
+    "later layer with silhouette(language) >= silhouette(meaning); meaning_layers = every layer with meaning > "
+    "language (Part G's crossover rule applied to the silhouettes).",
+    "The 4 layers: depth_layer(nb, 0.1) and depth_layer(nb, 0.9); bridge entry and peak = Part G's bridge() of the "
+    "mean over the non-English languages of the Part G retrieval curve (mean states, raw), i.e. the peak is Part G's "
+    "bridge_peak_layer (cross-checked against G/summary.json when present).",
+    "2-D maps: the first 40 FLORES dev sentences of every language. PCA = SVD of the centred unit vectors, sign fixed "
+    "so that each component's largest-|coordinate| point is positive. UMAP (McInnes et al. 2018, umap-learn): "
+    "n_neighbors 15, min_dist 0.1 (the umap-learn default), metric cosine, random_state = seed, n_jobs 1, "
+    "compatibility_layout=True (umap-learn 0.6: the classic 0.5.x pipeline, not the new default), on the same unit "
+    "vectors.",
+    "CKA: 1 - linear CKA between languages over the parallel sentences (= Part G G2 cka_mean), every layer; "
+    "matrices ordered by family (LG.MAP_GROUPS); UPGMA trees at the 4 layers; nearest language per layer with the "
+    "natural-experiment pairs of LG.PAIRS (the Turkic triple as its 3 pairs).",
+    "Words: the study answer pools (assets: countries, cities, years, sports, colors, animals; the v5 list), every "
+    "value with a label in at least 2 of EN + the main languages, read in G5d's carrier 'Word: {label}'. Years are "
+    "the same digits in every language, so values whose label is the same string in every language are flagged "
+    "(same_all) and left out of the 'excl_identical' curves and of the word CKA.",
+    "Per value: kNN purity = share of each reading's n_v - 1 nearest other readings (cosine, all words) that are "
+    "readings of the same value, averaged over its readings (stable sort on ties); one_cluster_from = first layer "
+    "with purity 1 (every reading's nearest neighbours are exactly the other readings); majority_from = first layer "
+    "with purity >= 0.5; also the value's mean silhouette (by meaning).",
+]
+
+
+def _d3dir(S) -> str:
+    d = os.path.join(S.get("out") or ".", "D3")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def _codes(y) -> np.ndarray:
+    """Any labels -> 0..K-1 integer codes."""
+    return np.unique(np.asarray(y), return_inverse=True)[1].reshape(-1)
+
+
+@torch.no_grad()
+def silhouette_samples_t(Z: torch.Tensor, ys: Sequence, chunk: int = 2048) -> List[torch.Tensor]:
+    """Per-sample silhouettes (Rousseeuw 1987) under the cosine distance d_ij = clip(1 - z_i.z_j, 0, 2), d_ii = 0, for
+    several labelings at once (one distance pass): a(i) = mean distance to the other members of i's cluster, b(i) =
+    smallest mean distance to another cluster, s(i) = (b - a) / max(a, b), 0 for singletons (and 0/0).
+    Z: (N, d) unit rows (any device); ys: label vectors of length N. Returns float64 tensors on Z's device."""
+    Z = Z.double()
+    dev = Z.device
+    N = Z.shape[0]
+    Ys, OHs, cnts = [], [], []
+    for y in ys:
+        c = torch.as_tensor(_codes(y), device=dev, dtype=torch.long)
+        if c.numel() != N:
+            raise ValueError("labels and states differ in length")
+        oh = F.one_hot(c, int(c.max()) + 1).double()
+        Ys.append(c)
+        OHs.append(oh)
+        cnts.append(oh.sum(0))
+    OH = torch.cat(OHs, 1)
+    out = [torch.empty(N, dtype=torch.float64, device=dev) for _ in ys]
+    for i0 in range(0, N, chunk):
+        Zc = Z[i0:i0 + chunk]
+        r = torch.arange(Zc.shape[0], device=dev)
+        D = (1 - Zc @ Z.T).clamp_(0, 2)
+        D[r, i0 + r] = 0
+        Ssum = D @ OH
+        k0 = 0
+        for t, (c, cnt) in enumerate(zip(Ys, cnts)):
+            K = cnt.numel()
+            Sk = Ssum[:, k0:k0 + K]
+            k0 += K
+            yc = c[i0:i0 + chunk]
+            own = cnt[yc]
+            a = Sk[r, yc] / (own - 1).clamp(min=1)
+            M = Sk / cnt.clamp(min=1)
+            M[r, yc] = float("inf")
+            b = M.min(1).values
+            s = (b - a) / torch.maximum(a, b)
+            s = torch.where(own > 1, s, torch.zeros_like(s))
+            out[t][i0:i0 + chunk] = torch.nan_to_num(s, nan=0.0, posinf=0.0, neginf=0.0)
+    return out
+
+
+def silhouette_t(Z: torch.Tensor, y) -> float:
+    return float(silhouette_samples_t(Z, [y])[0].mean())
+
+
+@torch.no_grad()
+def knn_purity_t(Z: torch.Tensor, y) -> torch.Tensor:
+    """Per point: share of its k = n_{y_i} - 1 nearest other points (cosine distance, stable sort) with the same label;
+    NaN for singletons. Z: (N, d) unit rows."""
+    Z = Z.double()
+    c = torch.as_tensor(_codes(y), device=Z.device, dtype=torch.long)
+    N = Z.shape[0]
+    D = 1 - Z @ Z.T
+    D.fill_diagonal_(float("inf"))
+    order = torch.argsort(D, dim=1, stable=True)
+    same = (c[order] == c[:, None]).double().cumsum(1)
+    k = torch.bincount(c)[c] - 1
+    got = same[torch.arange(N, device=Z.device), (k - 1).clamp(min=0)]
+    return torch.where(k > 0, got / k.clamp(min=1).double(), torch.full_like(got, float("nan")))
+
+
+def d3_layers(nb: int, mean_retr: Sequence[float]) -> Dict[str, Optional[int]]:
+    """The 4 map layers: 10% depth, bridge entry, bridge peak (Part G bridge() of the mean retrieval curve), 90%."""
+    br = bridge(mean_retr)
+    return {"d10": depth_layer(nb, D3_DEPTHS[0]), "entry": br["entry"], "peak": br["peak"],
+            "d90": depth_layer(nb, D3_DEPTHS[1])}
+
+
+def d3_crossovers(sil_meaning: Sequence[float], sil_language: Sequence[float]) -> Dict:
+    m, g = np.asarray(sil_meaning, dtype=float), np.asarray(sil_language, dtype=float)
+    over = crossover(m, g)
+    first = over[0] if over else None
+    back = None if first is None else next((l for l in range(first + 1, len(m)) if g[l] >= m[l]), None)
+    return {"meaning_over": first, "language_back": back, "meaning_layers": over}
+
+
+@torch.no_grad()
+def pca_2d(Z) -> Tuple[np.ndarray, np.ndarray]:
+    """(n, 2) PCA coordinates (SVD of the centred rows; each component's largest-|coordinate| point positive) and the
+    explained-variance ratios of the 2 components."""
+    X = torch.as_tensor(Z).double()
+    X = X - X.mean(0)
+    U, s, _ = torch.linalg.svd(X, full_matrices=False)
+    k = min(2, s.numel())
+    P = (U[:, :k] * s[:k]).cpu().numpy()
+    if k < 2:
+        P = np.concatenate([P, np.zeros((P.shape[0], 2 - k))], 1)
+    for j in range(k):
+        if P[int(np.argmax(np.abs(P[:, j]))), j] < 0:
+            P[:, j] *= -1
+    tot = float((s ** 2).sum())
+    evr = np.full(2, np.nan)
+    if tot > 0:
+        evr[:k] = (s[:k] ** 2).cpu().numpy() / tot
+    return P.astype(np.float32), evr
+
+
+def _umap():
+    """umap-learn, imported lazily (only the VM needs it)."""
+    try:
+        import umap
+    except ImportError as e:
+        raise ImportError(f"D3 needs UMAP: pip install {UMAP_PIP} (PyPI package 'umap-learn', imported as 'umap')"
+                          ) from e
+    return umap
+
+
+def umap_2d(Z, seed: int = D3_SEED) -> Tuple[np.ndarray, Dict]:
+    """(n, 2) UMAP coordinates with D3_UMAP and a fixed random_state (n_jobs 1: deterministic); n_neighbors is capped
+    at n - 1 for tiny inputs (tests)."""
+    import inspect
+    U = _umap()
+    X = np.asarray(torch.as_tensor(Z).float().cpu().numpy(), dtype=np.float32)
+    p = dict(D3_UMAP, n_neighbors=min(D3_UMAP["n_neighbors"], X.shape[0] - 1), random_state=seed, n_jobs=1)
+    if "compatibility_layout" in inspect.signature(U.UMAP.__init__).parameters:
+        p["compatibility_layout"] = True        # umap-learn 0.6: keep the classic (0.5.x, published) UMAP pipeline
+    Y = U.UMAP(**p).fit_transform(X)
+    return np.asarray(Y, dtype=np.float32), dict(p, umap_version=getattr(U, "__version__", None))
+
+
+def family_order(langs: Sequence[str]) -> Tuple[List[str], List[str]]:
+    """Languages ordered by LG.MAP_GROUPS (family blocks), unknown codes last; and each one's family."""
+    order = [c for g in LG.MAP_GROUPS.values() for c in g if c in langs] + \
+            [c for c in langs if c not in LG.MAP_GROUP_OF]
+    return order, [LG.MAP_GROUP_OF.get(c, "unknown") for c in order]
+
+
+def _pairs2(pairs: Iterable[Sequence[str]]) -> List[Tuple[str, str, Optional[str]]]:
+    out = []
+    for grp in pairs:
+        note = LG.PAIR_NOTES.get(tuple(grp))
+        for i in range(len(grp)):
+            for j in range(i + 1, len(grp)):
+                out.append((grp[i], grp[j], note))
+    return out
+
+
+def nearest_languages(D, langs: Sequence[str], pairs: Iterable[Sequence[str]] = LG.PAIRS) -> Dict:
+    """D: (nb, L, L) distances. Each language's nearest other language per layer, and for every natural-experiment
+    pair (a, b): b's rank among a's neighbours and a's among b's (1 = nearest) and whether they are mutual nearest."""
+    D = np.array(D, dtype=float)
+    nb, L = D.shape[0], D.shape[1]
+    langs = list(langs)
+    idx = np.arange(L)
+    D[:, idx, idx] = np.inf
+    nn = np.argmin(np.where(np.isnan(D), np.inf, D), axis=-1)                    # (nb, L)
+    partner: Dict[str, set] = {}
+    for a, b, _ in _pairs2(pairs):
+        partner.setdefault(a, set()).add(b)
+        partner.setdefault(b, set()).add(a)
+    out = {"nearest": {langs[a]: [langs[int(nn[l, a])] for l in range(nb)] for a in range(L)},
+           "nearest_d": {langs[a]: [_r(D[l, a, nn[l, a]]) for l in range(nb)] for a in range(L)},
+           "nearest_is_partner": {c: [langs[int(nn[l, langs.index(c)])] in partner[c] for l in range(nb)]
+                                  for c in langs if c in partner},
+           "pairs": {}}
+    for a, b, note in _pairs2(pairs):
+        if a not in langs or b not in langs:
+            continue
+        ia, ib = langs.index(a), langs.index(b)
+        rab = [int(1 + np.sum(D[l, ia] < D[l, ia, ib] - 1e-12)) for l in range(nb)]
+        rba = [int(1 + np.sum(D[l, ib] < D[l, ib, ia] - 1e-12)) for l in range(nb)]
+        out["pairs"][f"{a}|{b}"] = {"note": note, "rank_ab": rab, "rank_ba": rba,
+                                    "mutual_nearest": [x == 1 and y == 1 for x, y in zip(rab, rba)]}
+    return out
+
+
+def _save_npz(path: str, **arrays) -> int:
+    for k, v in arrays.items():
+        if np.asarray(v).size > D3_MAX_SAVE:
+            raise ValueError(f"D3 refuses to save {k} of shape {np.shape(v)}: plot-ready data only")
+    np.savez_compressed(path, **arrays)
+    return os.path.getsize(path)
+
+
+def _maps(Zs: Dict[int, torch.Tensor], layers: Dict[str, Optional[int]], use_umap: bool, seed: int) -> Dict:
+    """PCA and UMAP coordinates at the named layers (a layer shared by two names is embedded once)."""
+    names = list(layers)
+    n = next(iter(Zs.values())).shape[0] if Zs else 0
+    pca = np.full((len(names), n, 2), np.nan, dtype=np.float32)
+    um = np.full((len(names), n, 2), np.nan, dtype=np.float32)
+    evr = np.full((len(names), 2), np.nan)
+    done, params = {}, None
+    for i, nm in enumerate(names):
+        l = layers[nm]
+        if l is None or l not in Zs:
+            continue
+        if l not in done:
+            p, e = pca_2d(Zs[l])
+            u = None
+            if use_umap:
+                u, params = umap_2d(Zs[l], seed)
+            done[l] = (p, e, u)
+        p, e, u = done[l]
+        pca[i], evr[i] = p, e
+        if u is not None:
+            um[i] = u
+    return {"names": names, "layers": [(-1 if layers[k] is None else layers[k]) for k in names], "pca": pca,
+            "pca_evr": evr, "umap": um, "umap_params": params if use_umap else "off"}
+
+
+def _d3_flores(S, langs: Sequence[str], n_sent: int, n_cluster: int, use_umap: bool, seed: int,
+               batch_tokens: int) -> Dict:
+    model, tok = S["m"], S["tok"]
+    pad = S.get("pad", tok.pad_token_id if tok.pad_token_id is not None else 0)
+    langs = list(langs)
+    if EN not in langs:
+        raise ValueError(f"D3 needs {EN} in langs (the bridge is Part G's retrieval against English)")
+    en, Ln = langs.index(EN), len(langs)
+    sents = {c: _flores(S, c, n_sent) for c in langs}
+    n = min(len(v) for v in sents.values())
+    if n < n_sent:
+        _log(S, f"D3: only {n} parallel FLORES dev sentences (wanted {n_sent})")
+    texts = [s for c in langs for s in sents[c][:n]]
+    ids, masks = special_masks(tok, texts)
+    masks = sink_excluded(masks)
+    _log(S, f"D3 capture: {len(texts)} sentences ({Ln} languages x {n}), {sum(len(x) for x in ids)} tokens")
+    cap = capture_spans(model, ids, masks, pad, batch_tokens=batch_tokens, S=S, what="D3 capture")
+    nb = cap["mean"].shape[1]
+    dev = _dev(model)
+    order, fams = family_order(langs)
+    perm = [langs.index(c) for c in order]
+    # pass 1: Part G's retrieval curve (G1 metrics on the mean states, raw) -> the 4 layers
+    retr = np.full((Ln, nb), np.nan)
+    for l in range(nb):
+        X = cap["mean"][:, l].to(dev).float()
+        V = (X - X.mean(0)).view(Ln, n, -1)
+        retr[:, l] = g1_metrics(F.normalize(V, dim=-1), en)["retrieval"].double().cpu().numpy()
+        del X, V
+    mean_retr = np.nanmean(np.delete(retr, en, axis=0), axis=0)
+    layers = d3_layers(nb, mean_retr)
+    keep = sorted({l for l in layers.values() if l is not None})
+    nc = min(n_cluster, n)
+    sub = torch.as_tensor([a * n + i for a in perm for i in range(nc)], device=dev)
+    # pass 2: silhouettes (both states), CKA (mean states), the map subsets (unit vectors, kept in memory only)
+    y_lang, y_sent = np.repeat(np.arange(Ln), n), np.tile(np.arange(n), Ln)
+    sil = {st: {k: np.full(nb, np.nan) for k in ("language", "meaning")} for st in D3_STATES}
+    sil_by = {st: {k: np.full((Ln, nb), np.nan) for k in ("language", "meaning")} for st in D3_STATES}
+    cka = np.full((nb, Ln, Ln), np.nan)
+    Zs: Dict[int, torch.Tensor] = {}
+    for l in range(nb):
+        check_time(S, 2.0, f"D3 layer {l}")
+        for st in D3_STATES:
+            X = cap[st][:, l].to(dev).float()
+            Xg = X - X.mean(0)
+            if st == "mean":
+                cka[l] = (1 - cka_matrix(Xg.view(Ln, n, -1)[perm])).cpu().numpy()
+            Z = F.normalize(Xg.double(), dim=-1)
+            s_l, s_m = silhouette_samples_t(Z, [y_lang, y_sent])
+            for k, s in (("language", s_l), ("meaning", s_m)):
+                sil[st][k][l] = float(s.mean())
+                sil_by[st][k][:, l] = s.view(Ln, n).mean(1).cpu().numpy()[perm]
+            if st == "mean" and l in keep:
+                Zs[l] = Z[sub].float().cpu()
+            del X, Xg, Z, s_l, s_m
+    del cap
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    check_time(S, 2.0, "D3 maps")
+    mp = _maps(Zs, layers, use_umap, seed)
+    trees: Dict = {}
+    try:
+        for nm, l in layers.items():
+            if l is not None:
+                trees[nm] = upgma_newick(cka[l], order)
+    except ImportError:
+        trees = "scipy missing"
+    gd = _d3dir(S)
+    sizes = {}
+    pt_lang = np.repeat(np.array(order), nc)
+    sizes["d3_flores.npz"] = _save_npz(
+        os.path.join(gd, "d3_flores.npz"), langs=np.array(order), families=np.array(fams),
+        retrieval=retr[perm].astype(np.float32), mean_retrieval=mean_retr.astype(np.float32),
+        cka_mean=cka.astype(np.float32),
+        **{f"sil_{st}_{k}": sil[st][k].astype(np.float32) for st in D3_STATES for k in ("language", "meaning")},
+        **{f"sil_{st}_{k}_by_lang": sil_by[st][k].astype(np.float32) for st in D3_STATES
+           for k in ("language", "meaning")})
+    sizes["d3_flores_2d.npz"] = _save_npz(
+        os.path.join(gd, "d3_flores_2d.npz"), layer_names=np.array(mp["names"]), layers=np.array(mp["layers"]),
+        pca=mp["pca"], pca_evr=mp["pca_evr"].astype(np.float32), umap=mp["umap"], lang=pt_lang,
+        family=np.array([LG.MAP_GROUP_OF.get(c, "unknown") for c in pt_lang]),
+        script=np.array([c.split("_")[-1] for c in pt_lang]), sent=np.tile(np.arange(nc), len(order)))
+    br = bridge(mean_retr)
+    return {"langs": order, "families": fams, "n_sent": n, "nb": nb, "layers": layers,
+            "bridge": {k: (v if isinstance(v, list) or v is None else _r(v)) for k, v in br.items()},
+            "mean_retrieval": _r(mean_retr),
+            "silhouette": {st: {"language": _r(sil[st]["language"]), "meaning": _r(sil[st]["meaning"]),
+                                "crossover": d3_crossovers(sil[st]["meaning"], sil[st]["language"])}
+                           for st in D3_STATES},
+            "nearest": nearest_languages(cka, order), "trees": trees,
+            "maps": {"n_sent": nc, "n_points": int(nc * Ln), "state": "mean", "umap": mp["umap_params"],
+                     "pca_evr": {nm: _r(mp["pca_evr"][i]) for i, nm in enumerate(mp["names"])}},
+            "sizes": sizes}
+
+
+def _has(A, pool: str, v: str, l: str) -> bool:
+    if hasattr(A, "has_label"):
+        return bool(A.has_label(pool, v, l))
+    try:
+        return bool(A.canonical(pool, v, l))
+    except KeyError:
+        return False
+
+
+def d3_word_items(A, langs: Sequence[str] = D3_WORD_LANGS) -> List[dict]:
+    """Every (pool value, language) reading of the study answer pools in langs, for values with a label in >= 2 of
+    them. same_as_en: label == the EN label; same_all: the value's label is one string in every language it has."""
+    items = []
+    for _, pool in _pools():
+        for v in A.pool_labels(pool):
+            labs = {l: A.canonical(pool, v, l) for l in langs if _has(A, pool, v, l)}
+            if len(labs) < 2:
+                continue
+            same_all = len(set(labs.values())) == 1
+            for l, lab in labs.items():
+                items.append({"pool": pool, "value": v, "key": f"{pool}:{v}", "lang": l, "label": lab,
+                              "same_as_en": lab == labs.get("en"), "same_all": same_all})
+    return items
+
+
+def _first(curve: np.ndarray, ok) -> Optional[int]:
+    return next((l for l, x in enumerate(curve) if np.isfinite(x) and ok(x)), None)
+
+
+def _d3_words(S, langs: Sequence[str], layers: Dict[str, Optional[int]], use_umap: bool, seed: int,
+              batch_tokens: int) -> Dict:
+    model, tok = S["m"], S["tok"]
+    pad = S.get("pad", tok.pad_token_id if tok.pad_token_id is not None else 0)
+    A = S.get("A")
+    if A is None:
+        from xl.study.assets import load_assets
+        A = S["A"] = load_assets()
+    langs = list(langs)
+    items = d3_word_items(A, langs)
+    if not items:
+        raise ValueError("D3 words: no pool value has labels in two of the word languages")
+    texts = [D3_CARRIER + it["label"] for it in items]
+    s0 = len(D3_CARRIER)
+    enc = tok(texts, add_special_tokens=True, return_offsets_mapping=True, return_special_tokens_mask=True)
+    ids = [list(x) for x in enc["input_ids"]]
+    masks = [[int(not sp and e > s0) for (b, e), sp in zip(off, sm)]
+             for off, sm in zip(enc["offset_mapping"], enc["special_tokens_mask"])]           # = G5d's label span
+    for k, m in enumerate(masks):
+        if not any(m):
+            raise ValueError(f"D3 words: no label token in {texts[k]!r}")
+    keys = list(dict.fromkeys(it["key"] for it in items))
+    _log(S, f"D3 words: {len(items)} readings ({len(keys)} values, {len(langs)} languages)")
+    cap = capture_spans(model, ids, masks, pad, batch_tokens=batch_tokens, S=S, what="D3 words")
+    nb = cap["last"].shape[1]
+    dev = _dev(model)
+    N, Vn = len(items), len(keys)
+    y_lang = np.array([langs.index(it["lang"]) for it in items])
+    y_val = np.array([keys.index(it["key"]) for it in items])
+    excl = np.array([not it["same_all"] for it in items])
+    ex_idx = torch.as_tensor(np.nonzero(excl)[0], device=dev)
+    do_excl = ex_idx.numel() > 1 and len(set(y_val[excl].tolist())) > 1
+    sil = {st: {sub: {k: np.full(nb, np.nan) for k in ("language", "meaning")} for sub in ("all", "excl_identical")}
+           for st in D3_STATES}
+    v_pur, v_sil = np.full((Vn, nb), np.nan), np.full((Vn, nb), np.nan)
+    # word CKA rows: values read in every language whose label is not the same string everywhere
+    row = {(it["key"], it["lang"]): i for i, it in enumerate(items)}
+    same = {it["key"]: it["same_all"] for it in items}
+    par = [k for k in keys if all((k, l) in row for l in langs) and not same[k]]
+    pidx = torch.as_tensor([[row[(k, l)] for k in par] for l in langs], device=dev) if len(par) >= 3 else None
+    cka = np.full((nb, len(langs), len(langs)), np.nan)
+    keep = sorted({l for l in layers.values() if l is not None and l < nb})
+    Zs: Dict[int, torch.Tensor] = {}
+    for st in D3_STATES:
+        for l in range(nb):
+            X = cap[st][:, l].to(dev).float()
+            Xg = X - X.mean(0)
+            Z = F.normalize(Xg.double(), dim=-1)
+            s_l, s_m = silhouette_samples_t(Z, [y_lang, y_val])
+            sil[st]["all"]["language"][l], sil[st]["all"]["meaning"][l] = float(s_l.mean()), float(s_m.mean())
+            if do_excl:
+                e_l, e_m = silhouette_samples_t(Z[ex_idx], [y_lang[excl], y_val[excl]])
+                sil[st]["excl_identical"]["language"][l] = float(e_l.mean())
+                sil[st]["excl_identical"]["meaning"][l] = float(e_m.mean())
+            if st == D3_WORD_STATE:
+                pur = knn_purity_t(Z, y_val).cpu().numpy()
+                sm = s_m.cpu().numpy()
+                for j in range(Vn):
+                    w = y_val == j
+                    v_pur[j, l], v_sil[j, l] = np.nanmean(pur[w]), sm[w].mean()
+                if pidx is not None:
+                    cka[l] = (1 - cka_matrix(Xg[pidx])).cpu().numpy()
+                if l in keep:
+                    Zs[l] = Z.float().cpu()
+            del X, Xg, Z
+    del cap
+    check_time(S, 2.0, "D3 word maps")
+    lay = {k: (v if v is not None and v < nb else None) for k, v in layers.items()}
+    mp = _maps(Zs, lay, use_umap, seed)
+    trees, near = None, None
+    if pidx is not None:
+        near = nearest_languages(cka, langs, pairs=())
+        try:
+            trees = {nm: upgma_newick(cka[l], langs) for nm, l in lay.items() if l is not None}
+        except ImportError:
+            trees = "scipy missing"
+    one = v_pur >= 1 - 1e-9
+    vinfo = {}
+    for j, k in enumerate(keys):
+        its = [it for it in items if it["key"] == k]
+        vinfo[k] = {"pool": its[0]["pool"], "n_readings": len(its), "langs": [it["lang"] for it in its],
+                    "n_distinct_labels": len({it["label"] for it in its}),      # identical strings = identical states
+                    "same_all": its[0]["same_all"], "one_cluster_from": _first(v_pur[j], lambda x: x >= 1 - 1e-9),
+                    "one_cluster_layers": [l for l in range(nb) if one[j, l]],
+                    "majority_from": _first(v_pur[j], lambda x: x >= 0.5),
+                    "silhouette_positive_from": _first(v_sil[j], lambda x: x > 0)}
+    pools = {}
+    for pool in dict.fromkeys(vi["pool"] for vi in vinfo.values()):
+        js = [j for j, k in enumerate(keys) if vinfo[k]["pool"] == pool]
+        pools[pool] = {"n_values": len(js), "same_all": int(sum(vinfo[keys[j]]["same_all"] for j in js)),
+                       "purity": _r(np.nanmean(v_pur[js], 0)), "silhouette": _r(np.nanmean(v_sil[js], 0)),
+                       "one_cluster_share": _r(np.mean(one[js], 0))}
+    gd = _d3dir(S)
+    sizes = {"d3_words.npz": _save_npz(
+        os.path.join(gd, "d3_words.npz"), langs=np.array(langs), value_keys=np.array(keys),
+        value_pool=np.array([vinfo[k]["pool"] for k in keys]),
+        value_same_all=np.array([vinfo[k]["same_all"] for k in keys]),
+        value_purity=v_pur.astype(np.float32), value_silhouette=v_sil.astype(np.float32),
+        cka_values=np.array(par, dtype=str), cka=cka.astype(np.float32),
+        **{f"sil_{st}_{sub}_{k}": sil[st][sub][k].astype(np.float32) for st in D3_STATES
+           for sub in ("all", "excl_identical") for k in ("language", "meaning")},
+        layer_names=np.array(mp["names"]), layers=np.array(mp["layers"]), pca=mp["pca"],
+        pca_evr=mp["pca_evr"].astype(np.float32), umap=mp["umap"],
+        pool=np.array([it["pool"] for it in items]), value=np.array([it["value"] for it in items]),
+        lang=np.array([it["lang"] for it in items]), label=np.array([it["label"] for it in items]),
+        same_as_en=np.array([it["same_as_en"] for it in items]),
+        same_all=np.array([it["same_all"] for it in items]))}
+    return {"source": "study answer pools (xl.study.assets A.pool_labels / A.canonical), not the G3 word lists",
+            "langs": langs, "carrier": D3_CARRIER, "state": D3_WORD_STATE, "n_readings": N, "n_values": Vn,
+            "n_same_all": int(sum(vi["same_all"] for vi in vinfo.values())), "cka_values": len(par),
+            "silhouette": {st: {sub: {"language": _r(sil[st][sub]["language"]),
+                                      "meaning": _r(sil[st][sub]["meaning"]),
+                                      "crossover": d3_crossovers(sil[st][sub]["meaning"], sil[st][sub]["language"])}
+                                for sub in ("all", "excl_identical")} for st in D3_STATES},
+            "pools": pools, "values": vinfo, "nearest": near, "trees": trees,
+            "maps": {"state": D3_WORD_STATE, "n_points": N, "umap": mp["umap_params"],
+                     "pca_evr": {nm: _r(mp["pca_evr"][i]) for i, nm in enumerate(mp["names"])}},
+            "sizes": sizes}
+
+
+def _partg_peak(S, g_summary) -> Optional[int]:
+    g = g_summary
+    if g is None:
+        p = os.path.join(S.get("out") or ".", "G", "summary.json")
+        g = p if os.path.exists(p) else None
+    if isinstance(g, str):
+        with open(g, encoding="utf-8") as f:
+            g = json.load(f)
+    try:
+        return int(g["G1"]["bridge_peak_layer"])
+    except (TypeError, KeyError):
+        return None
+
+
+def run_D3(S, langs: Sequence[str] = tuple(LG.MAP35), n_sent: int = N_SENT, n_cluster_sent: int = D3_CLUSTER_SENT,
+           word_langs: Sequence[str] = D3_WORD_LANGS, parts: Sequence[str] = ("flores", "words"),
+           use_umap: bool = True, seed: int = D3_SEED, batch_tokens: int = 1 << 15, g_summary=None,
+           layers: Optional[Dict[str, Optional[int]]] = None) -> Dict:
+    """v5 D3 on the session's (base) model, forward passes only. Writes S["out"]/D3/d3_summary.json (= the returned
+    dict) and plot-ready arrays (d3_flores.npz, d3_flores_2d.npz, d3_words.npz); raw hidden states are never saved.
+    parts: "flores" (silhouettes, the 4 layers, 2-D maps, CKA, trees, nearest language) and "words" (the answer-pool
+    words at the same 4 layers; needs "flores" first, or layers=). g_summary: the Part G summary (dict or path;
+    default S["out"]/G/summary.json) whose bridge_peak_layer is cross-checked. UMAP needs umap-learn, checked before
+    any forward pass. On TimeUp the finished parts are saved, the rest marked 'not_run: time', TimeUp re-raised."""
+    import time
+    if use_umap:
+        _umap()
+    parts = list(parts)
+    res: Dict = {"model": S.get("key"), "mid": S.get("mid"), "parts": parts, "notes": D3_NOTES, "timing": {},
+                 "settings": {"n_sent": n_sent, "n_cluster_sent": n_cluster_sent, "seed": seed,
+                              "umap": dict(D3_UMAP) if use_umap else "off", "word_langs": list(word_langs),
+                              "depths": list(D3_DEPTHS)}}
+    gd = _d3dir(S)
+    err = None
+    for part in parts:
+        if err is not None:
+            res[part] = {"not_run": "time"}
+            continue
+        t0 = time.time()
+        try:
+            if part == "flores":
+                r = _d3_flores(S, langs, n_sent, n_cluster_sent, use_umap, seed, batch_tokens)
+                layers = r["layers"]
+                pk = _partg_peak(S, g_summary)
+                r["partg_peak"] = pk
+                r["partg_agrees"] = None if pk is None else bool(pk == layers["peak"])
+                if pk is not None and pk != layers["peak"]:
+                    _log(S, f"D3: bridge peak {layers['peak']} differs from Part G's {pk}")
+            elif part == "words":
+                if layers is None:
+                    raise ValueError("D3 words need the 4 layers: run part 'flores' first or pass layers=")
+                r = _d3_words(S, word_langs, layers, use_umap, seed, batch_tokens)
+            else:
+                raise ValueError(f"unknown D3 part {part!r}")
+        except TimeUp as e:
+            err = e
+            res[part] = {"not_run": "time"}
+            continue
+        res["timing"][part] = round(time.time() - t0, 1)
+        res[part] = r
+        _log(S, f"D3: {part} done in {res['timing'][part]} s")
+    _json_dump(os.path.join(gd, "d3_summary.json"), res)
+    res["files"] = {f: os.path.getsize(os.path.join(gd, f)) for f in sorted(os.listdir(gd)) if f.startswith("d3_")}
+    _json_dump(os.path.join(gd, "d3_summary.json"), res)
+    if err is not None:
+        raise err
+    return res
+
+
+def load_d3(d3dir: str) -> Dict:
+    """A model's saved D3 outputs: the summary and every d3_*.npz (as dicts of arrays)."""
+    out = {}
+    with open(os.path.join(d3dir, "d3_summary.json"), encoding="utf-8") as f:
+        out["summary"] = json.load(f)
+    for name in ("d3_flores", "d3_flores_2d", "d3_words"):
+        p = os.path.join(d3dir, name + ".npz")
+        if os.path.exists(p):
+            z = np.load(p, allow_pickle=False)
+            out[name[3:]] = {k: z[k] for k in z.files}
+    return out

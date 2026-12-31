@@ -102,6 +102,13 @@ ARMS: Dict[str, Dict] = {
     "T17-DoRA": _qa("en", dora=True, what="DoRA r16"),
     "T18": dict(kind="lora", data="code", lang="en", steps=STEPS_FT, what="code set, FT-EN"),
     "T19": _qa("en", steps=LONG_FACTOR * STEPS_FT, what="long FT-EN"),
+    # v5 D6 (method diagnostics). T10-all: the recorded T10 with every main language (= xl.study.langs.MAIN), study
+    # assets (NLLB questions, Wikidata labels) and the epochs of T10 kept (steps scaled with the examples; logged).
+    # T7+HI: the recorded RD with Hindi added as a fifth distillation language (= xl.ctw_rd.KSETS[4] + hi).
+    "T10-all": dict(kind="lora", data="tt", steps=STEPS_TT, langs=("de", "tr", "ru", "hi", "zh", "as"),
+                    assets="study", match_epochs=True, what="Translate-train into every main language + Qwen fix"),
+    "T7+HI": dict(kind="lora", data="rd", K=5, langs=("en", "ru", "de", "ja", "hi"), recipe="RD-K5+hi",
+                  what="RD-K4 (recorded) + Hindi as a distillation language"),
 }
 ALIASES = {"FT-EN": "T1", "FT-RU": "T3", "FT-ZH": "T4", "FT-HI": "T5", "OCD-S2": "T6", "RD-K4": "T7",
            "FULL": "T8", "TT": "T10", "A-ML": "T12a", "A-EN": "T12b", "DoRA": "T17-DoRA", "T17d": "T17-DoRA"}
@@ -271,8 +278,11 @@ def qa_examples(S, facts: List[dict], world: str, lang: str = "en", A=None) -> T
 def tt_examples(facts: List[dict], world: str, tok, A, langs: Sequence[str] = ("de", "ru"),
                 drop_empty: bool = True) -> Tuple[List[tuple], Dict]:
     """Translate-train data: xl.ctw_train.translate_examples (English QA + each fact's DE/RU train phrasings with the
-    DE/RU canonical label), the same loop, with empty questions or labels dropped and counted (the §6 Qwen fix)."""
-    ex, dropped = [], Counter()
+    DE/RU canonical label), the same loop, with empty questions or labels dropped and counted (the §6 Qwen fix).
+    With the study assets (T10-all, any language in langs): a fact whose value has no label in l is dropped and
+    counted (no_label:l), and the {E} slot is filled with A.fill (Turkish suffix harmony; plain format otherwise).
+    The Phase 1 assets have neither method, so T10's data is unchanged."""
+    ex, dropped, by_lang = [], Counter(), Counter()
     for f in facts:
         a = answer_ids(tok, f["answer_" + world], eos=True)
         for q in f["questions_en"]:
@@ -280,7 +290,11 @@ def tt_examples(facts: List[dict], world: str, tok, A, langs: Sequence[str] = ("
                 dropped["en"] += 1
                 continue
             ex.append((prompt_ids(tok, q, EN_INSTRUCTION, "train"), a))
+            by_lang["en"] += 1
         for l in langs:
+            if hasattr(A, "has_label") and not A.has_label(f["pool"], f["answer_" + world], l):
+                dropped[f"no_label:{l}"] += 1
+                continue
             tr, _ = A.question_sets(l, f["relation"])
             lab_txt = A.canonical(f["pool"], f["answer_" + world], l)
             lab = answer_ids(tok, lab_txt, eos=True)
@@ -288,8 +302,10 @@ def tt_examples(facts: List[dict], world: str, tok, A, langs: Sequence[str] = ("
                 if drop_empty and (not q.replace("{E}", "").strip() or not lab_txt.strip()):
                     dropped[l] += 1
                     continue
-                ex.append((prompt_ids(tok, q.format(E=f["entity"]), A.instruction(l), "train"), lab))
-    return ex, {"n_examples": len(ex), "dropped": dict(dropped), "langs": ["en"] + list(langs)}
+                ex.append((prompt_ids(tok, _fill(A, l, q, f["entity"]), A.instruction(l), "train"), lab))
+                by_lang[l] += 1
+    return ex, {"n_examples": len(ex), "dropped": dict(dropped), "langs": ["en"] + list(langs),
+                "by_lang": dict(by_lang)}
 
 
 def _doc_start(tok) -> Optional[int]:
@@ -825,14 +841,30 @@ def _status(J, st: str) -> None:
 
 def _arm_tt(J) -> Optional[str]:
     """T10: the recorded Translate-train (English + Phase 1 DE/RU QA, 300 steps). On Qwen with the §6 fix: FP32
-    master weights (FP32 base under the LoRA), lr 1e-4, empty strings dropped; a non-finite run is retried once."""
+    master weights (FP32 base under the LoRA), lr 1e-4, empty strings dropped; a non-finite run is retried once.
+    T10-all (v5 D6), through the spec: langs = every main language, assets = the study assets (Phase 1 files for
+    de/ru/hi/zh, unchanged; NLLB templates and Wikidata labels for tr/as) and match_epochs: the step count is
+    STEPS_TT x n_examples / n_examples of T10 on the same facts, so T10's epochs and warm-up share (the W0 warm-up
+    spans 5% of 8 planned epochs) are kept; everything else is T10's recipe, Qwen fix included."""
     S = J.S
     qwen = "qwen" in str(S["mid"]).lower() or str(S.get("key", "")).startswith("q")
     lr, fp32 = (T10_QWEN["lr"], T10_QWEN["fp32"]) if qwen else (LORA["lr"], False)
     A1 = _phase1_assets(S)
-    ex, J.log["data"] = tt_examples(_facts(S, J.split), J.world, S["tok"], A1, drop_empty=True)
+    F = _facts(S, J.split)
+    langs = tuple(J.spec.get("langs", ("de", "ru")))
+    A = S["A"] if J.spec.get("assets") == "study" else A1
+    ex, J.log["data"] = tt_examples(F, J.world, S["tok"], A, langs=langs, drop_empty=True)
     J.log["tt"] = {"qwen_fix": qwen, "lr": lr, "fp32_master": fp32, "attempts": []}
-    steps = _steps(J, J.spec["steps"])
+    default = J.spec["steps"]
+    if J.spec.get("match_epochs"):
+        n_ref = len(tt_examples(F, J.world, S["tok"], A1, drop_empty=True)[0])
+        default = int(math.ceil(STEPS_TT * len(ex) / max(1, n_ref)))
+        J.log["tt"].update(langs=list(langs), assets=J.spec.get("assets", "phase1"), steps_rule={
+            "rule": "STEPS_TT x n_examples / n_examples(T10, same facts)", "n_examples": len(ex),
+            "n_examples_T10": n_ref, "steps": default,
+            "epochs": round(default * C.TRAIN["batch"] / max(1, len(ex)), 3),
+            "epochs_T10": round(STEPS_TT * C.TRAIN["batch"] / max(1, n_ref), 3)})
+    steps = _steps(J, default)
     for attempt in (1, 2):
         model = _new_lora(J, {}, fp32=fp32)
         try:
@@ -1125,16 +1157,23 @@ def _arm_ocd(J) -> Optional[str]:
 def _arm_rd(J) -> Optional[str]:
     """T7 RD-K4 = scripts/xl_ctw_r1.py rd_train(K=4): the parent's self-translations (computed once for the 8
     languages of KSETS[8], as recorded), the parent's answers to the English-fact teacher, xl.rpw.train_arm with
-    examples=..., 300 steps. Logs the 4 training languages and the seen / held-out study test languages."""
+    examples=..., 300 steps. Logs the 4 training languages and the seen / held-out study test languages.
+    T7+HI (v5 D6): spec["langs"] = KSETS[4] + hi (K = 5). A language outside KSETS[8] (hi) gets its own
+    self-translation call, added to S["rd_tr"], so the recorded KSETS[8] translations are untouched."""
     import xl.ctw_rd as RD
     import xl.rpw as R
     from xl.study.langs import TEST
     S = J.S
     K = J.spec["K"]
-    langs = RD.KSETS[K]
+    langs = list(J.spec.get("langs") or RD.KSETS[K])
+    if len(langs) != K or langs[0] != "en":
+        raise ValueError(f"RD: K = {K} but languages {langs}")
     A1 = _phase1_assets(S)
     if S.get("rd_tr") is None:
         S["rd_tr"] = RD.translations(S["m"], S["tok"], A1, RD.KSETS[8])
+    extra = [l for l in langs if l != "en" and l not in S["rd_tr"]]
+    if extra:
+        S["rd_tr"].update(RD.translations(S["m"], S["tok"], A1, ["en"] + extra))
     F = _facts(S, J.split)
     ex, dlog = RD.build_examples(S["m"], S["tok"], F, A1, J.world, langs, S["rd_tr"],
                                  keep_unfinished=bool(S.get("dry") or S.get("dry_steps")))
@@ -1144,7 +1183,8 @@ def _arm_rd(J) -> Optional[str]:
                    "test_held_out": [l for l in TEST if l not in langs],
                    "translations_kept": {l: sum(len(v["kept"]) for v in d.values()) for l, d in S["rd_tr"].items()},
                    "data": {k: v for k, v in dlog.items() if k != "samples"}, "samples": dlog.get("samples")}
-    return _rpw_run(J, R, f"RD-K{K}", RD.spec_for(S["nb"]), F, A1, _steps(J, R.STEPS["S2"]), examples=(ex, dlog))
+    return _rpw_run(J, R, J.spec.get("recipe", f"RD-K{K}"), RD.spec_for(S["nb"]), F, A1, _steps(J, R.STEPS["S2"]),
+                    examples=(ex, dlog))
 
 
 DISPATCH = {"qa": _arm_qa, "code": _arm_qa, "tt": _arm_tt, "doc": _arm_doc, "para": _arm_para,
