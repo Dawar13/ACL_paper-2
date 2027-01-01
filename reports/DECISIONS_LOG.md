@@ -1440,3 +1440,41 @@ E2 prediction; B decision rules 1–5). Operational choices, fixed now:
   on the laptop from the saved F3 rows (log P(ℓ label) − log P(EN label)). M1 last-block check on world A.
 - **E2:** M7 ablation code as run in Part D (EN LAPE neurons zeroed; 3 layer-matched random sets). Llama T7 world A
   on taught facts (P1, changed), and the parent on native facts (mLAMA). F3 in DE, TR, RU, HI, ZH.
+- **E1 implementation choices** (fixed before the run; code `xl/study/chain.py`, step `s_e1`):
+  - Items: the first 200 changed P1 facts, world A; languages DE, TR, RU, HI, ZH, AS. Parent-native: the 200
+    native test facts (rule v2 selection, `s_native_en`), languages DE, TR, RU, HI, ZH (AS is not in mLAMA).
+  - E1a pipeline: step 1 = the battery's F2 prompt, greedy, 24 tokens; step 2 = G5c's exact word-translation
+    prompt (same shots and cut rule) on the model's own English answer; scored with judge v2 against the ℓ labels.
+  - E1b one-prompt chain: the ℓ instruction, the ℓ question, then the frame on a new line (the F2 layout); greedy,
+    48 tokens. The six frames are hand-written (the assets have none) and stored in `chain.FRAMES` and in the
+    results. The scored answer is the last segment of the last non-empty line (`chain.last_answer`; split at
+    dashes with spaces, arrows, " / ", "|", ";", ",", "、", "。", "(", and ". "; list markers, "Language:" prefixes,
+    quotes and final punctuation removed). Known limit: a label containing ", " or ". " keeps only its last part.
+    A whole-output judgement (`correct_full`) is kept as a diagnostic, not as the E1b number.
+  - Direct F1 is recomputed on the same items in the same run (it shares the greedy pass with F2).
+  - The prediction "found AND translatable": the v7 prediction uses the parent's G5c `translatable` (laptop join on
+    value × language, `G/g5_items.json`). The run also records `translatable_self` (this state's own G5c
+    translation of the gold's English label) and `pred_self`; both are reported, the parent's is primary.
+  - Native items: mLAMA gives cloze prompts, not questions; the cloze text is the user turn, with the chat wrapper
+    and the ℓ instruction, so F1, F2 and E1b share one structure. These native F1 numbers are therefore not the
+    same measurement as the saved `native_F1` (raw cloze, no wrapper) and are not compared with it.
+- **VM launch:** the four adapter tars upload in the background while the VM installs; `s_v7_adapters` waits for an
+  unpack marker (at most 20 min, inside the time cap). G-in only for Llama (E2's LAPE sets); no other step reads G.
+  Guard cap 175 billed minutes from creation (controller deadline at 168), leaving the rest of the 180 for the copy
+  and the deletion.
+- **B-arm implementation choices** (fixed before the run; `xl/study/train.py` arms B1 / B5 / B2 / B4, `xl/rpw.py`):
+  - P1 has 400 facts (200 changed, 200 unchanged) and T1 trains on all of them: 2,400 English examples, 150 steps.
+    B1 and B5: 2,400 + 3 × 2,400 examples → 600 steps (the epoch-matched rule). B2: 2,400 + T7's kept RU/DE/JA
+    questions → at most 600 steps. B4: T7's examples, 300 steps.
+  - Self-translations (`v7_translations`): the G5c prompt (checked identical to `geometry.g5`'s), greedy, 24 tokens,
+    cut at the closing quote; every P1 value of both worlds, once per model; empty or unfinished outputs dropped and
+    counted; accuracy against the study labels logged (words and years separately; JA labels exist for all 56
+    non-year values).
+  - B1: T1's English instruction and question, then "Answer in {ℓ}." on a new line (the F2 layout).
+  - B5: the G5c prompt of the same value and language as raw text (no chat template, as G5c fed it); the answer
+    ends at the closing quote. Because that prompt is fixed per value and language, B5 repeats each example about
+    six times; this keeps "same words, same count" literally.
+  - B2: all of T7's kept self-translated questions (T7's drops for unfinished teacher answers do not apply to hard
+    CE, so B2 can have slightly more).
+  - B4: T7's spec with `answer="ce"`: token CE on the teacher's greedy tokens (averaged as the KL was) + 0.1·KL_keep;
+    the teacher forward pass for the KL is skipped, so no teacher-KL is logged.

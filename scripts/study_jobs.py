@@ -2081,6 +2081,33 @@ def s_dryrun(key, arms=("T1", "T7")):
     return fn
 
 
+# ===== v7 E1: does an explicit chain rescue the answer? (xl/study/chain.py; inference only, world A)
+def s_e1(key, arm):
+    """v7 E1 for one state: arm "T1" / "T7" = the registered world-A adapter (_path(Rn, key, arm, "P1A"), i.e. the
+    upload s_v7_adapters registers) on the first N_E1 changed P1 facts; arm "parent-native" = the parent on the
+    native test selection (s_native / native_selection.json; mLAMA languages of E1_LANGS: no AS). Rows are dumped
+    as pred/<key>_e1_<arm>.jsonl.gz (fmt F1 / E1a / E1b); the summary goes to study.json."""
+    def fn(Rn, S):
+        from xl.study import chain as CH
+        _prep(Rn, S)
+        langs = [l for l in CH.E1_LANGS if l in LG.TEST]
+        if arm == "parent-native":
+            nat = _nat(S)
+            if not nat:
+                return {"status": "no native selection (run s_native first)"}
+            facts, path, native = nat["test"][: _nm() if TINY else CH.N_E1], None, True
+            langs = [l for l in langs if l in BE.MLAMA_MAIN_LANGS]
+        else:
+            facts = [f for f in S["facts"]["P1"] if f.get("changed", True)][: _nm() if TINY else CH.N_E1]
+            path, native = _path(Rn, key, arm, "P1A"), False
+        check_time(S, 4.0, f"E1 {arm}")
+        with _use(S, path) as m:
+            res = CH.run_e1(S, m, facts, "A", langs, arm, f"{S['key']}_{arm}_e1", native=native)
+        S["dump"](f"e1_{arm}", res.pop("rows"), arm=arm, state="native" if native else "P1A")
+        return res
+    return fn
+
+
 def _da_vm(key):
     """vq-a / vl-a (v5 §7): D1 (T1, T7, T3 on P1 x A/B; LoRA checkpoints every 10 steps) -> keep adapters -> D2 ->
     D4 -> D5. Never cut (v5): D1, D2, D4 (incl. its M6 / M8 / M7 parts), M10. Cut ranks: 2 = M9; OFF_LIST = D2 on T3's
@@ -2154,6 +2181,105 @@ def _lc_vm():
             Step("l8:M7-overlap-editors", s_m7("l8"), est=1, model="l8")]
 
 
+# ===== v7 (FINAL, 1 Jan 2027): one VM, 180 billed minutes (reports/FOUND_BUT_NOT_SAID_V7_INSTRUCTION.md)
+V7_UPLOAD = "runs/study/v7_adapters"        # the laptop uploads <key>_<arm>_P1A/ (the saved T1 / T7 world-A adapters)
+E2_LANGS = ("de", "tr", "ru", "hi", "zh")
+
+
+def s_v7_adapters(key, arms=("T1", "T7")):
+    """Register the uploaded world-A adapters as trained states (no retraining): <V7_UPLOAD>/<key>_<arm>_P1A holds the
+    PEFT folder copied from the 31 Dec / Part D runs (sha256 in the laptop's SHA256SUMS; recomputed here). The laptop
+    uploads them while the VM sets up, and writes <V7_UPLOAD>/.done_<key> when a model's tar is unpacked: wait for it
+    (at most 20 min, inside the time cap)."""
+    def fn(Rn, S):
+        res = {}
+        marker = os.path.join(V7_UPLOAD, f".done_{key}")
+        t0 = time.time()
+        while not TINY and not os.path.exists(marker) and time.time() - t0 < 20 * 60:
+            check_time(S, 2.0, f"waiting for the {key} adapter upload")
+            time.sleep(10)
+        res["waited_min"] = round((time.time() - t0) / 60, 2)
+        for arm in arms:
+            src = os.path.join(V7_UPLOAD, f"{key}_{arm}_P1A")
+            if not os.path.isfile(os.path.join(src, "adapter_config.json")):
+                res[arm] = {"status": f"missing upload {src}"}
+                continue
+            _reg(Rn, key, arm, "P1A", path=os.path.abspath(src), status="ok", kind="lora")
+            res[arm] = {"status": "ok", "path": src, "sha256": T._sha_dir(src)}
+        return res
+    return fn
+
+
+def s_e2(key):
+    """v7 E2 (Llama): EN-specific LAPE neurons off, 3 layer-matched random sets, on T7 (taught P1 facts, world A) and
+    on the parent (native facts); F3 in DE, TR, RU, HI, ZH. The same code as Part D's M7abl on T1 (the comparison)."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        lape = _lape(S)
+        if lape is None or "en" not in lape:
+            return {"status": "no LAPE set"}
+        res = {}
+        subjects = (("T7", lambda: _items(S, "P1", "A", ["en"] + list(E2_LANGS)), _path(Rn, key, "T7", "P1A")),
+                    ("parent-native", lambda: _native_items(S, "test", ["en"] + [l for l in E2_LANGS
+                                                                                if l in BE.MLAMA_MAIN_LANGS]), None))
+        for name, items_fn, path in subjects:
+            check_time(S, 3.0, f"E2 {name}")
+            its = items_fn()
+            its = [it for l, v in its.items() if l in E2_LANGS for it in v]
+            if not its:
+                res[name] = {"status": "no items"}
+                continue
+            with _use(S, path) as m:
+                dff = m.config.intermediate_size if hasattr(m, "config") else None
+                res[name] = M.m7_ablation(S, m, its, M.lape_mask(lape["en"], S["nb"], dff),
+                                          seeds=(0,) if TINY else (0, 1, 2), name=f"{S['key']}_{name}_e2")
+        return res
+    return fn
+
+
+def s_v7_m1(key, arm):
+    """v7 'M1 last-block check' on world A for a B-arm (or any registered state): mech.m1_conversion on P1-A changed
+    items in EN + the 6 D2 languages; the per-item rows carry the last-block EN-form / target-form ranks."""
+    def fn(Rn, S):
+        from xl.study import mech as M
+        _prep(Rn, S)
+        tr = _items(S, "P1", "A", ["en"] + [l for l in D2_LANGS if l in main_langs()])
+        its = [it for v in tr.values() for it in v]
+        check_time(S, 2.0, f"M1 {arm}")
+        with _use(S, _path(Rn, key, arm, "P1A")) as m:
+            m1 = M.m1_conversion(S, m, its, name=f"{S['key']}_{arm}_m1")
+        S["dump"](f"m1_{arm}", m1["rows"], arm=arm, state="P1A")
+        return m1["summary"]
+    return fn
+
+
+def _v7_vm():
+    """v7 order (decisive first): Llama E1 -> B1 -> B5; Qwen E1 -> B1 -> B5; Llama E2 -> B2 -> B4; Tier 2 (cut rank 1,
+    run only while the projection fits): Mistral T1 P1-B (Core), Qwen B4, Qwen B2. Every B state: Core battery F1/F3/F4
+    in all 11 languages (s_state's default), both worlds, then the M1 last-block check on world A. E1 arms: T1, T7 and
+    the parent on native facts (s_e1, the E1 block). est in minutes, from DATA_FOR_METHOD_JAN1 1.5 (+15%)."""
+    S_ = []
+    for key in ("l8", "q7"):
+        if key == "l8":                                   # LAPE sets for E2 (copied from the geo VM's outputs)
+            S_.append(Step(f"{key}:G-in", s_gin(key, lape=True, lda=False), est=1, model=key))
+        S_ += [Step(f"{key}:native-en", s_native_en(key), est=3, model=key),
+               Step(f"{key}:v7-adapters", s_v7_adapters(key), est=0.5, model=key)]
+        for a in ("T1", "T7", "parent-native"):
+            S_.append(Step(f"{key}:E1:{a}", s_e1(key, a), est=4, model=key))
+        for a, u in (("B1", 0.95), ("B5", 0.95)):
+            S_ += _states(key, a, splits=("P1",), unit=u)
+            S_.append(Step(f"{key}:M1:{a}", s_v7_m1(key, a), est=1.5, model=key))
+    S_.append(Step("l8:E2", s_e2("l8"), est=4, model="l8"))
+    for a, u in (("B2", 1.0), ("B4", 1.3)):
+        S_ += _states("l8", a, splits=("P1",), unit=u)
+        S_.append(Step(f"l8:M1:{a}", s_v7_m1("l8", a), est=1.5, model="l8"))
+    S_.append(Step("mistral:T1:P1B", s_state("mistral", "T1", "P1", "B"), est=1.0, unit=True, cut=1, model="mistral"))
+    for a, u in (("B4", 1.3), ("B2", 1.0)):
+        S_ += _states("q7", a, splits=("P1",), unit=u, cut=1)
+    return S_
+
+
 def _project(Rn, steps) -> Dict:
     """Projected minutes (est x the assumed unit until it is measured) vs the VM cap, recorded in study.json."""
     m = [s.minutes(Rn) for s in steps]
@@ -2179,7 +2305,7 @@ def plan(vm: str, Rn, tiny: bool = False) -> List[Step]:
                 "l8-abl": lambda: _abl_vm("l8", llama=True), "c-edit": _cedit_vm, "breadth": _breadth_vm,
                 "vq-a": lambda: _da_vm("q7"), "vl-a": lambda: _da_vm("l8"),
                 "vq-b": lambda: _db_vm("q7", ("q15", "q14")), "vl-b": lambda: _db_vm("l8", ("mistral",)),
-                "vl-c": _lc_vm}
+                "vl-c": _lc_vm, "v7": _v7_vm}
     if vm in builders:
         steps = builders[vm]()
         Rn.out["projection"] = _project(Rn, steps)

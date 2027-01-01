@@ -207,7 +207,12 @@ def keep_terms(model, body, hw, hb, bt: List[dict], sup: Dict, ktok: Dict, krng,
 
 
 def distill_terms(model, body, hw, hb, bt: List[dict], spec: Dict, n_layers: int, pad, dev) -> Dict:
+    """Loss parts of one batch. spec["answer"] == "ce" (OCD only; v7 B4, T7 with hard targets): the answer loss is the
+    token CE on the continuation (the teacher's greedy tokens), so the teacher pass is skipped and no kl_out is made."""
     kind = spec["loss"]
+    hard = spec.get("answer") == "ce"
+    if hard and kind != "ocd":
+        raise ValueError(f"answer='ce' is an OCD option, not {kind!r}")
     capl = list(range(n_layers)) if kind == "dcd" else ([spec["t"]] if kind == "rpw" else [])
     one = spec.get("pos") == "final"
     rr, ps, pt = [], [], []
@@ -223,8 +228,9 @@ def distill_terms(model, body, hw, hb, bt: List[dict], spec: Dict, n_layers: int
     idsS, mS = _pad([b["S"] + b["cont"] for b in bt], pad, dev)
     cap = Capture(model, capl) if capl else None
     try:
-        with torch.no_grad(), model.disable_adapter(), autocast():
-            lastT = body(input_ids=idsT, attention_mask=mT).last_hidden_state
+        if not hard:
+            with torch.no_grad(), model.disable_adapter(), autocast():
+                lastT = body(input_ids=idsT, attention_mask=mT).last_hidden_state
         hT = {l: cap.out[l][R, PT].float() for l in capl}
         with autocast():
             lastS = body(input_ids=idsS, attention_mask=mS).last_hidden_state
@@ -239,7 +245,7 @@ def distill_terms(model, body, hw, hb, bt: List[dict], spec: Dict, n_layers: int
         out["ce"] = -tok_lp.mean()
         en = torch.tensor([bt[r]["lang"] == "en" for r in qr], device=dev)
         out["ce_en"] = (-tok_lp[en].mean()).detach() if bool(en.any()) else torch.tensor(float("nan"))
-        if kind in ("ocd", "dcd"):
+        if kind in ("ocd", "dcd") and not hard:
             lpT = F.log_softmax(F.linear(lastT[QR, QT].float(), hw, hb), -1)
             out["kl_out"] = F.kl_div(lpS, lpT, log_target=True, reduction="batchmean")     # KL(teacher || student)
         if kind == "rpw":
@@ -406,7 +412,7 @@ def train_arm(arm: str, spec: Dict, setting: str, facts: List[dict], world: str,
                     if spec["loss"] == "rpw":
                         loss = parts["read"] + spec["word"] * parts["ce"]
                     elif spec["loss"] == "ocd":
-                        loss = parts["kl_out"]
+                        loss = parts["ce"] if spec.get("answer") == "ce" else parts["kl_out"]
                     else:
                         loss = parts["dcd"] + parts["kl_out"]
                 if spec["keep"]:

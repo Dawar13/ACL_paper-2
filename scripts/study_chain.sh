@@ -19,6 +19,7 @@ case "$VM" in
   vq-b) MODELS="q7 q15 q14";;
   vl-b) MODELS="l8 mistral";;
   vl-c) MODELS="l8";;
+  v7) MODELS="l8 q7 mistral";;
   assets) MODELS="nllb";;
   geo) MODELS="q7 l8 mistral q14 q15 q7base l8base";;
   geo2) MODELS="q7 q14 q15 q7base";;

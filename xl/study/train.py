@@ -60,6 +60,7 @@ T9_RULE = 0.8                           # T9: if EN accuracy < 0.8 x T1's, doubl
 T10_QWEN = dict(lr=1e-4, fp32=True)     # §6 "T10 on Qwen": FP32 master weights, lr 1e-4, empty strings dropped
 ANCHOR_EPOCHS = 2                       # §6 T12 stage 1 (A-ML): 2 epochs
 T13_N, T14_N = 5, 10                    # paraphrases per fact (T13 document style, T14 paraphrase augmentation)
+V7_LANGS = ("ru", "de", "ja")           # v7 B1 / B5 / B2 extra languages (= T7's distillation languages minus EN)
 
 # T11, Chua et al. (COLM 2025) stage 1, from reports/study/chua_recipe.md (their FT config via TOFU's finetune.py):
 # full FT, AdamW lr 2e-5, weight decay 0.01, batch 32, one epoch, linear warm-up over the whole run (TOFU sets
@@ -109,6 +110,18 @@ ARMS: Dict[str, Dict] = {
                     assets="study", match_epochs=True, what="Translate-train into every main language + Qwen fix"),
     "T7+HI": dict(kind="lora", data="rd", K=5, langs=("en", "ru", "de", "ja", "hi"), recipe="RD-K5+hi",
                   what="RD-K4 (recorded) + Hindi as a distillation language"),
+    # v7 (FINAL) §B (DECISIONS_LOG "v7 (FINAL)"): what lets the model chain the taught fact to the translation step.
+    # B1 / B5 / B2: T1's recipe (answer-only CE, LoRA r16 on every block, lr 2e-4) on T1's English examples + extra
+    # examples in V7_LANGS, steps = round(150 x n_examples / n_examples(T1)) (T1's epochs). B4: T7 (RD-K4: its
+    # examples, 300 steps, keep term) with the answer KL replaced by CE on the teacher's greedy tokens.
+    "B1": dict(kind="lora", data="cooccur", steps=STEPS_FT, langs=V7_LANGS,
+               what="v7 B1 co-occur: EN question + 'Answer in {l}.' -> the parent's translation of the answer"),
+    "B5": dict(kind="lora", data="separate", steps=STEPS_FT, langs=V7_LANGS,
+               what="v7 B5 separate: G5c word-translation examples of the same words, as many as B1's"),
+    "B2": dict(kind="lora", data="qside", steps=STEPS_FT, langs=V7_LANGS,
+               what="v7 B2 question side: T7's self-translated questions -> the English label, hard CE"),
+    "B4": dict(kind="lora", data="rd", K=4, answer="ce", recipe="RD-K4-CE",
+               what="v7 B4 T7-hard: RD-K4 with CE on the teacher's greedy tokens instead of the full-vocab KL"),
 }
 ALIASES = {"FT-EN": "T1", "FT-RU": "T3", "FT-ZH": "T4", "FT-HI": "T5", "OCD-S2": "T6", "RD-K4": "T7",
            "FULL": "T8", "TT": "T10", "A-ML": "T12a", "A-EN": "T12b", "DoRA": "T17-DoRA", "T17d": "T17-DoRA"}
@@ -1087,7 +1100,7 @@ def _rpw_hooks(J, R, spec: Dict, steps: int):
         per, other = rec.norms()
         gn = o_clip(params, max_norm, *a, **k)
         p = {n: float(v.detach()) for n, v in st["parts"].items()}
-        loss = p.get("kl_out", float("nan"))
+        loss = p.get("ce" if spec.get("answer") == "ce" else "kl_out", float("nan"))     # = rpw.train_arm's OCD loss
         if spec.get("keep"):
             loss += R.KEEP_W * (p.get("kl_bg", 0.0) + p.get("kl_sup", 0.0))
         st["step"] += 1
@@ -1169,11 +1182,7 @@ def _arm_rd(J) -> Optional[str]:
     if len(langs) != K or langs[0] != "en":
         raise ValueError(f"RD: K = {K} but languages {langs}")
     A1 = _phase1_assets(S)
-    if S.get("rd_tr") is None:
-        S["rd_tr"] = RD.translations(S["m"], S["tok"], A1, RD.KSETS[8])
-    extra = [l for l in langs if l != "en" and l not in S["rd_tr"]]
-    if extra:
-        S["rd_tr"].update(RD.translations(S["m"], S["tok"], A1, ["en"] + extra))
+    _rd_translations(S, A1, langs)
     F = _facts(S, J.split)
     ex, dlog = RD.build_examples(S["m"], S["tok"], F, A1, J.world, langs, S["rd_tr"],
                                  keep_unfinished=bool(S.get("dry") or S.get("dry_steps")))
@@ -1183,12 +1192,188 @@ def _arm_rd(J) -> Optional[str]:
                    "test_held_out": [l for l in TEST if l not in langs],
                    "translations_kept": {l: sum(len(v["kept"]) for v in d.values()) for l, d in S["rd_tr"].items()},
                    "data": {k: v for k, v in dlog.items() if k != "samples"}, "samples": dlog.get("samples")}
-    return _rpw_run(J, R, J.spec.get("recipe", f"RD-K{K}"), RD.spec_for(S["nb"]), F, A1, _steps(J, R.STEPS["S2"]),
+    spec = RD.spec_for(S["nb"])
+    if J.spec.get("answer"):
+        spec = dict(spec, answer=J.spec["answer"])              # B4 (v7): hard CE on the teacher's greedy tokens
+    return _rpw_run(J, R, J.spec.get("recipe", f"RD-K{K}"), spec, F, A1, _steps(J, R.STEPS["S2"]),
                     examples=(ex, dlog))
 
 
+def _rd_translations(S, A1, langs: Sequence[str]) -> Dict:
+    """S["rd_tr"]: the parent's self-translations of the EN training phrasings (xl.ctw_rd.translations), computed
+    once for the 8 languages of KSETS[8] as recorded; a language outside them gets its own call, added alongside."""
+    import xl.ctw_rd as RD
+    if S.get("rd_tr") is None:
+        S["rd_tr"] = RD.translations(S["m"], S["tok"], A1, RD.KSETS[8])
+    extra = [l for l in langs if l != "en" and l not in S["rd_tr"]]
+    if extra:
+        S["rd_tr"].update(RD.translations(S["m"], S["tok"], A1, ["en"] + extra))
+    return S["rd_tr"]
+
+
+# ---------------------------------------------------------------- v7 §B: B1, B5, B2 (B4 = _arm_rd with answer="ce")
+def v7_values(facts: List[dict]) -> List[Tuple[str, str]]:
+    """Every (pool, answer value) of facts, in both worlds, sorted."""
+    return sorted({(f["pool"], f["answer_" + w]) for f in facts for w in "AB"})
+
+
+def g5c_prompt(A, pool: str, value: str, lang: str) -> str:
+    """Part G5c's word-translation prompt for one value and language, built exactly as xl.study.geometry.g5 builds it:
+    Dumas et al.'s format, G5_SHOTS demonstrations drawn from the other non-year pool values with a label in lang by
+    random.Random(f"{G_SEED}:{pool}:{value}:{lang}"). tests/study/test_train_v7.py checks it equals g5's prompt."""
+    from xl.study import geometry as G
+    en_lab = A.canonical(pool, value, "en")
+    rows = [(A.canonical(p, v, "en"), A.canonical(p, v, lang)) for _, p in G._pools() if p != "years"
+            for v in A.pool_labels(p) if A.has_label(p, v, lang)]
+    rows = [s for s in rows if s[0] != en_lab]
+    rng = random.Random(f"{G.G_SEED}:{pool}:{value}:{lang}")
+    return G.g5_prompt(rng.sample(rows, min(G.G5_SHOTS, len(rows))), en_lab, lang)
+
+
+def v7_translations(S, facts: List[dict], langs: Sequence[str] = V7_LANGS) -> Dict:
+    """The parent's translation of every answer value of facts (both worlds) into langs with the G5c prompt: greedy
+    (xl.study.geometry.greedy_texts, G5_MAX_NEW tokens), cut at the closing quote as G5c cuts it. Computed once per
+    model and cached in S["v7_tr"] = {lang: {pool: {value: word | None}}}. None = empty or unfinished (no closing
+    quote), counted in S["v7_tr_dropped"]; dry runs keep unfinished ones, as RD does. No filtering against the labels:
+    accuracy against the study labels is only logged (S["v7_tr_log"], v7_translation_log)."""
+    from xl.study import geometry as G
+    A, tok = S["A"], S["tok"]
+    tr, drop = S.setdefault("v7_tr", {}), S.setdefault("v7_tr_dropped", {})
+    todo = [(p, v, l) for l in langs for p, v in v7_values(facts) if v not in tr.get(l, {}).get(p, {})]
+    if todo:
+        pad = S.get("pad", tok.pad_token_id if tok.pad_token_id is not None else 0)
+        gen = G.greedy_texts(S["m"], tok, [g5c_prompt(A, p, v, l) for p, v, l in todo], pad, S=S)
+        keep_unfinished = bool(S.get("dry") or S.get("dry_steps"))
+        for (p, v, l), g in zip(todo, gen):
+            w = g.split('"')[0].strip()
+            why = "empty" if not w else (None if ('"' in g or keep_unfinished) else "unfinished")
+            tr.setdefault(l, {}).setdefault(p, {})[v] = None if why else w
+            if why:
+                drop.setdefault(l, Counter())[why] += 1
+    S["v7_tr_log"] = v7_translation_log(S, langs)
+    return tr
+
+
+def v7_translation_log(S, langs: Sequence[str] = V7_LANGS) -> Dict:
+    """Per language: values, dropped (empty / unfinished), and the share matching a study label (A.aliases; native
+    digits for years, as G5c), over the values with a label; dropped ones count as wrong. "not available" if the
+    language has no labels."""
+    from xl.study import geometry as G
+    from xl.study import langs as LG
+    A, tr = S["A"], S.get("v7_tr", {})
+    out = {}
+    for l in langs:
+        c = Counter()
+        for p, d in sorted(tr.get(l, {}).items()):
+            for v, w in d.items():
+                c["n_values"] += 1
+                if not A.has_label(p, v, l):
+                    continue
+                ok = {G._norm(a) for a in A.aliases(p, v, l)}
+                if p == "years" and l in LG.NATIVE_DIGITS:
+                    nd = LG.NATIVE_DIGITS[l]
+                    ok.add(G._norm("".join(nd[int(ch)] if ch.isdigit() else ch for ch in v)))
+                k = "years" if p == "years" else "words"
+                c[k + ":n"] += 1
+                c[k + ":ok"] += int(w is not None and G._norm(w) in ok)
+        acc = {k: (round(100 * c[k + ":ok"] / c[k + ":n"], 1) if c[k + ":n"] else "not available")
+               for k in ("words", "years")}
+        n = c["words:n"] + c["years:n"]
+        acc["all"] = round(100 * (c["words:ok"] + c["years:ok"]) / n, 1) if n else "not available"
+        out[l] = {"n_values": c["n_values"], "n_with_label": {"words": c["words:n"], "years": c["years:n"]},
+                  "dropped": dict(S.get("v7_tr_dropped", {}).get(l, {})), "label_match_pct": acc}
+    return out
+
+
+def v7_examples(S, facts: List[dict], world: str, data: str, langs: Sequence[str] = V7_LANGS
+                ) -> Tuple[List[tuple], Dict]:
+    """(examples, data log) of v7 B1 ("cooccur"), B5 ("separate") and B2 ("qside"): T1's English examples (qa_examples
+    "en" = xl.writers.build_examples, exactly) followed by one extra example per (fact, language in langs, phrasing):
+      cooccur:  the English training phrasing + "\\n" + "Answer in {English name}." (xl.ctw_rd.ANSWER_IN, after the
+                question as in the battery's F2), T1's instruction and wrapper -> the parent's translation of the answer
+                (v7_translations) + end of turn;
+      separate: the G5c word-translation prompt of the same value and language, as G5c fed it (raw text, no chat
+                template) -> the same word + the closing quote (G5c's terminator);
+      qside:    T7's kept self-translated phrasings in the language (S["rd_tr"], xl.ctw_rd.train_questions) with the RD
+                student prompt (xl.rpw.instruction(A1, lang), T1's wrapper) -> the English label (T1's continuation).
+    B1 and B5 have the same words and the same count: a value without a translation drops both (counted)."""
+    import xl.ctw_rd as RD
+    import xl.rpw as R
+    tok = S["tok"]
+    ex, elog = qa_examples(S, facts, world, "en")
+    n_lang, dropped, extra = Counter({"en": len(ex)}), Counter(), []
+    if data in ("cooccur", "separate"):
+        tr = v7_translations(S, facts, langs)
+        for f in facts:
+            value = f["answer_" + world]
+            for l in langs:
+                w = tr[l][f["pool"]][value]
+                if w is None:
+                    dropped[f"{l}:no_translation"] += len(f["questions_en"])
+                    continue
+                if data == "cooccur":
+                    a = _label(S, w, l)
+                    pairs = [(_prompt(S, q + "\n" + RD.ANSWER_IN.format(name=RD.LANG_NAME[l]), EN_INSTRUCTION), a)
+                             for q in f["questions_en"]]
+                else:
+                    p = tok(g5c_prompt(S["A"], f["pool"], value, l))["input_ids"]
+                    a = tok(w + '"', add_special_tokens=False)["input_ids"]
+                    pairs = [(p, a)] * len(f["questions_en"])
+                extra += pairs
+                n_lang[l] += len(pairs)
+    elif data == "qside":
+        A1 = _phase1_assets(S)
+        rd_tr = _rd_translations(S, A1, ["en"] + list(langs))
+        for f in facts:
+            a = _label(S, f["answer_" + world], "en")
+            for l in langs:
+                qs = RD.train_questions(f, l, rd_tr)
+                if not qs:
+                    dropped[f"{l}:no_kept_question"] += 1
+                extra += [(_prompt(S, q, R.instruction(A1, l)), a) for q in qs]
+                n_lang[l] += len(qs)
+    else:
+        raise ValueError(f"unknown v7 data kind {data!r}")
+    pick = sorted({round(i * (len(extra) - 1) / 4) for i in range(5)}) if extra else []
+    samples = [{"prompt": tok.decode(extra[i][0]), "continuation": tok.decode(extra[i][1])} for i in pick]
+    log = {"kind": data, "langs": list(langs), "n_examples": len(ex) + len(extra), "n_T1": len(ex),
+           "n_per_lang": dict(n_lang), "dropped": dict(dropped), "T1_data": elog, "samples": samples}
+    if data == "qside":
+        log["translations_kept"] = {l: sum(len(v["kept"]) for v in S["rd_tr"][l].values()) for l in langs}
+    else:
+        log["self_translation"] = S["v7_tr_log"]
+    return ex + extra, log
+
+
+def v7_steps(n_examples: int, n_t1: int, base: int = STEPS_FT) -> int:
+    """round(base x n_examples / n_examples(T1)), halves up: T1's epochs on the larger data."""
+    return int(math.floor(base * n_examples / n_t1 + 0.5))
+
+
+def _arm_v7(J) -> Optional[str]:
+    """v7 B1 / B5 / B2 (spec["data"] = cooccur / separate / qside): v7_examples, then T1's recipe (_fact_stage:
+    answer-only CE, LoRA r16 on every block, lr 2e-4) for round(150 x n_examples / n_examples(T1)) steps, so the
+    epochs of T1 (and the W0 warm-up share) are kept."""
+    S, spec = J.S, J.spec
+    F = _facts(S, J.split)
+    ex, J.log["data"] = v7_examples(S, F, J.world, spec["data"], tuple(spec.get("langs", V7_LANGS)))
+    n1 = J.log["data"]["n_T1"]
+    default = v7_steps(len(ex), n1, spec["steps"])
+    J.log["v7"] = {"steps_rule": "round(STEPS_FT x n_examples / n_examples(T1))", "n_examples": len(ex),
+                   "n_examples_T1": n1, "steps": default,
+                   "epochs": round(default * C.TRAIN["batch"] / len(ex), 3),
+                   "epochs_T1": round(spec["steps"] * C.TRAIN["batch"] / n1, 3)}
+    steps = _steps(J, default)
+    model = _new_lora(J, spec)
+    n, st = _fact_stage(J, model, ex, steps, LORA["lr"])
+    path = _finish_lora(J, model) if st == "ok" else _status(J, st)
+    del model
+    return path
+
+
 DISPATCH = {"qa": _arm_qa, "code": _arm_qa, "tt": _arm_tt, "doc": _arm_doc, "para": _arm_para,
-            "anchor": _arm_anchor, "chua": _arm_chua, "ocd": _arm_ocd, "rd": _arm_rd}
+            "anchor": _arm_anchor, "chua": _arm_chua, "ocd": _arm_ocd, "rd": _arm_rd,
+            "cooccur": _arm_v7, "separate": _arm_v7, "qside": _arm_v7}
 
 
 # ---------------------------------------------------------------- entry point
