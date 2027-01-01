@@ -54,6 +54,6 @@ echo "$(date -u +%T) setup ok; controller max-minutes=$MAXMIN" >> $RUN/chain.log
 if [ "$VM" = geo ]; then python scripts/study_geo_vm.py --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1
 elif [ "$VM" = geo2 ]; then python scripts/study_geo_vm.py --run $RUN --max-minutes "$MAXMIN" --plan "q7:G1,G2,G4;q14:G1,G2;q15:G1,G2;q7base:G1" > $RUN/stdout.log 2>&1
 elif [ "$VM" = assets ]; then python scripts/study_assets_vm.py --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1
-else python scripts/study_vm.py --vm $VM --run $RUN --max-minutes "$MAXMIN" > $RUN/stdout.log 2>&1; fi
+else python scripts/study_vm.py --vm $VM --run $RUN --max-minutes "$MAXMIN" ${RESUME:+--resume $RESUME} >> $RUN/stdout.log 2>&1; fi
 echo "$(date -u +%T) controller exit rc=$? status=$(cat $RUN/status.txt 2>/dev/null)" >> $RUN/chain.log
 echo "$(date -u +%T) CHAIN_DONE" >> $RUN/chain.log
