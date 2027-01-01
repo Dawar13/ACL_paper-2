@@ -151,6 +151,9 @@ def test_verdict_rules():
     assert SR.final_verdict("supported", False) == "unclear"
     assert SR.final_verdict("supported", True) == "supported"
     assert SR.final_verdict("refuted", False) == "refuted"
+    assert SR.verdict_ci(-0.05, 0.08, "within", 0.1) == "supported"          # H11: equivalence inside ±10 points
+    assert SR.verdict_ci(-0.05, 0.12, "within", 0.1) == "unclear"
+    assert SR.verdict_ci(0.11, 0.3, "within", 0.1) == "refuted"
 
 
 def test_holm_missing_tests_count_as_p1_with_m21():
@@ -364,7 +367,10 @@ def test_end_to_end_synthetic_root(root):
     for h in ("H5", "H7", "H10", "H11", "H15", "H18"):
         assert H[h]["verdict"] == "pending" and H[h]["p"] is None and H[h]["p_holm"] == 1.0
     assert H["H9"]["status"] == "computed" and H["H9"]["est"] is not None
-    assert H["H1"]["status"].startswith("provisional")
+    assert H["H1"]["status"].startswith("behavioural")
+    assert all(res["part_d"][k] is None for k in ("d2", "d3", "d4", "d5", "d7", "m7_deactivation"))
+    d6 = res["part_d"]["d6"]["models"]["q7"]["T7"]                        # the T7 state is there: D6 reports it
+    assert d6["by_lang"]["de"]["seen"] and d6["by_lang"]["de"]["kind"] == "acc_A"
     c = res["cells"]["q7"]["T1"]["P1"]
     assert c["kind"] == "paired" and c["formats"]["F3"]["de"]["source"] == ["q7-core"]
     assert c["formats"]["F3"]["de"]["tn"] is not None and "by_class" in c["formats"]["F3"]["de"]
@@ -385,10 +391,235 @@ def test_c2_reports_as_run_and_post_hoc_rerun_side_by_side(root):
     _pred(root, "vl-b", "l8_c2_C2_FT-EN", rows(1.0))       # Part D rerun: same name, shadowed by the folder rule
     _pred(root, "c-edit", "q7_c2_C2_FT-EN", rows(1.0))
     _pred(root, "vq-a", "q7_c2_C2_FT-EN", rows(0.5))       # an ordinary shadowed copy stays out
+    _pred(root, "vl-a", "l8_c2_MEMIT", rows(0.5))          # first run of an editor: not a post-hoc correction
     c2 = SR.c2_block({})["models"]
     l8 = c2["l8"]
-    assert set(l8) == {"C2_FT-EN", "C2_FT-EN [post-hoc R5 rerun, vl-b]"}
+    assert set(l8) == {"C2_FT-EN", "C2_FT-EN [post-hoc R5 rerun, vl-b]", "MEMIT"}
+    assert "status" not in l8["MEMIT"]
     assert l8["C2_FT-EN"]["vm"] == "l8-abl" and l8["C2_FT-EN"]["status"].startswith("R5")
     re_ = l8["C2_FT-EN [post-hoc R5 rerun, vl-b]"]
     assert re_["status"].startswith("post-hoc correction") and re_["langs"]["en"]["efficacy"]["mean"] == 1.0
     assert set(c2["q7"]) == {"C2_FT-EN"} and c2["q7"]["C2_FT-EN"]["vm"] == "c-edit"
+
+
+# ------------------------------------------------------------------ Part D parsers
+def _study_json(root, vm, results, name="study.json"):
+    d = os.path.join(str(root), vm, "x", "runs", "study", vm)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+        json.dump({"results": results}, f)
+
+
+def test_results_round_snapshots_do_not_override_study_json(root):
+    """Regression: study*.json were merged in sorted() order, which puts study.json before study_r0.json, so a stale
+    round snapshot overrode the final value of a key re-run later."""
+    _study_json(root, "vl-a", {"l8:D2:T1": {"v": "final"}})
+    _study_json(root, "vl-a", {"l8:D2:T1": {"v": "round 0"}, "l8:old": 1}, "study_r0.json")
+    _study_json(root, "vl-a", {"l8:D2:T1": {"v": "round 1"}}, "study_r1.json")
+    R = SR.results("vl-a")
+    assert R["l8:D2:T1"] == {"v": "final"} and R["l8:old"] == 1
+    assert SR.d_results(SR.all_vm_results(), "D2") == {"l8": {"T1": ("vl-a", {"v": "final"})}}
+
+
+def _ent_rows(n_ent, langs, fn, seed, **meta):
+    rng = random.Random(seed)
+    return [dict(meta, fact_id=f"P1:E{e}:r{j}", entity=f"E{e}", relation=f"r{j}", q_lang=l, **fn(rng, e, l))
+            for e in range(n_ent) for j in range(2) for l in langs]
+
+
+def test_d2_parser_recomputes_the_vm_summary_and_pools_the_vm_languages(root):
+    langs = ["en", "de", "ru", "tr"]
+    h1 = _ent_rows(15, langs, lambda g, e, l: (lambda w: {"f3_wrong": float(w), "unsaid": float(w and g.random() < .6),
+                                                           "f3": float(not w)})(g.random() < .5), 1)
+    causal = []
+    for s_, key in (("unsaid", "net"), ("correct", "flipped")):
+        causal += _ent_rows(12, ["de", "ru"], lambda g, e, l, key=key: {key: float(g.random() < .3)}, 2,
+                            test="transplant", set=s_, layer=6, valid=True)
+    _pred(root, "vq-a", "q7_d2h1_T3", h1)
+    _pred(root, "vq-a", "q7_d2_T3", causal)
+    pooled = [r for r in h1 if r["q_lang"] in ("de", "ru") and r["f3_wrong"]]       # the VM pools de, ru (not tr)
+    ref = M.boot_mean(SR._etab(pooled, "unsaid"))
+    net = M.boot_mean(SR._etab([r for r in causal if r["set"] == "unsaid"], "net"))
+    summ = {"h1": {"pooled": {"langs": ["de", "ru"], "unsaid_share": {k: ref[k] for k in ("est", "lo", "hi")},
+                              "n_f3_wrong": len(pooled), "h1_supported": False}, "by_lang": {}},
+            "causal": {"src_lang": "en", "counts": {}, "tests": {"transplant": {
+                "status": "ok", "chosen": {"layer": 6}, "net_rescue": {k: net[k] for k in ("est", "lo", "hi")}}}}}
+    _study_json(root, "vq-a", {"q7:D2:T3": summ})
+    d2 = SR.part_d2(SR.all_vm_results())["models"]["q7"]["T3"]
+    rp = d2["h1"]["recomputed_pooled"]
+    assert (rp["est"], rp["lo"], rp["hi"]) == pytest.approx((ref["est"], ref["lo"], ref["hi"]))
+    assert rp["n_f3_wrong"] == len(pooled) and d2["h1"]["pooled"]["langs"] == ["de", "ru"]
+    rc = d2["recomputed"]["transplant"]
+    assert rc["layer"] == 6 and (rc["net_rescue"]["est"], rc["net_rescue"]["lo"]) == pytest.approx((net["est"],
+                                                                                                    net["lo"]))
+    assert d2["causal"]["transplant"]["chosen"] == {"layer": 6}
+
+
+def _m10_rows(seed, steps=(20, 40, 60)):
+    rng = random.Random(seed)
+    out = []
+    for si, st in enumerate(steps):
+        for w in "AB":
+            for e in range(10):
+                for l in ("en", "de", "ru"):
+                    g = 0.5 + si + (2 if l == "en" else 0.3 * si)
+                    out.append({"fact_id": f"P1:E{e}:r", "entity": f"E{e}", "changed": True, "world": w,
+                                "q_lang": l, "a_lang": l, "template": 0, "fmt": "F3", "step": st, "state": f"P1{w}",
+                                "lp_gold_l": (g if w == "A" else -g) + rng.gauss(0, .5), "lp_other_l": 0.0})
+    return out
+
+
+def test_h18_stat_equals_mech():
+    X = pytest.importorskip("xl.study.mech")
+    rows = _m10_rows(3)
+    by = [[r for r in rows if r["step"] == s] for s in (20, 40, 60)]
+    ref, r = X.h18_statistic(by), SR.h18_stat(by)
+    assert (r["est"], r["lo"], r["hi"]) == pytest.approx((ref["est"], ref["lo"], ref["hi"]), abs=1e-5)
+    assert r["peak_index"] == ref["peak_index"]
+    assert r["es_curve"] == pytest.approx(ref["es_curve"], abs=1e-5)
+
+
+def test_h18_verdict_rule():
+    assert SR._h18_verdict({"est": 5.0, "lo": 0.5, "hi": 9.0}) == "supported"
+    assert SR._h18_verdict({"est": 2.0, "lo": 0.5, "hi": 9.0}) == "unclear"          # point < 3
+    assert SR._h18_verdict({"est": 1.0, "lo": -1.0, "hi": 2.5}) == "refuted"         # CI below 3 points
+    assert SR._h18_verdict(None) == "unclear"
+
+
+def test_part_d5_post_hoc_starts_where_en_has_learned(root):
+    rows = _m10_rows(4)
+    _pred(root, "vq-a", "q7_m10_T1", rows)
+    pbs = {str(s): {"F3/en": {"acc": a, "lo": lo, "hi": a, "chance": 0.05}}
+           for s, a, lo in ((20, 0.0, 0.0), (40, 0.5, 0.3), (60, 0.9, 0.8))}
+    _study_json(root, "vq-a", {"q7:M10:T1": {"paired_by_step": pbs, "h18": {"est": 1.0}}})
+    e = SR.part_d5(SR.all_vm_results())["models"]["q7"]["T1"]
+    assert e["steps"] == [20, 40, 60] and e["h18_as_run"]["est"] == 1.0
+    assert e["h18_from_en_learned"]["steps"] == [40, 60]
+    assert e["h18_from_en_learned"]["status"].startswith(SR.POST_HOC)
+    ref = SR.h18_stat([[r for r in rows if r["step"] == s] for s in (40, 60)])
+    assert e["h18_from_en_learned"]["est"] == pytest.approx(ref["est"])
+    assert e["h18_recomputed"]["verdict_ci"] in ("supported", "refuted", "unclear")
+
+
+def test_d2_dev_split_and_d4_compare_equal_mech():
+    X = pytest.importorskip("xl.study.mech")
+    ents = [f"ecl{i}" for i in range(57)] * 2
+    assert SR._d2_dev_entities(ents) == X._d2_dev_entities(ents, 0.25, X.SEED)
+    a = _ent_rows(30, ["de", "ru"], lambda g, e, l: {"diff": g.gauss(0.1, 1), "layer": 3}, 5)
+    b = _ent_rows(30, ["de", "ru"], lambda g, e, l: {"diff": g.gauss(0.0, 1), "layer": 3}, 6)
+    nat = [dict(r, entity="N" + r["entity"]) for r in b]
+    for rb, paired in ((b, True), (nat, False)):
+        ref = X.d4_compare(a, rb, [3])["3"]
+        r = SR._d4_cmp(a, rb, 3)
+        assert r["paired"] is paired and (r["est"], r["lo"], r["hi"]) == pytest.approx(
+            (ref["est"], ref["lo"], ref["hi"]), abs=1e-5)
+
+
+def test_h7_and_h15_pooled(root):
+    X = pytest.importorskip("xl.study.mech")
+    c7 = _ent_rows(20, ["en", "de", "hi"], lambda g, e, l: {"hit": float(g.random() < .5), "layer": 4}, 7)
+    c1 = _ent_rows(20, ["en", "de", "hi"], lambda g, e, l: {"hit": float(g.random() < .3), "layer": 4}, 8)
+    _pred(root, "vq-a", "q7_d4_T7_m4_concept", c7 + [dict(r, layer=5) for r in c1])
+    _pred(root, "vq-a", "q7_d4_T1_m4_concept", c1)
+    m9 = _ent_rows(20, ["de", "hi"], lambda g, e, l: {"rescued": float(g.random() < .4),
+                                                       "rescued_random": float(g.random() < .2)}, 9)
+    _pred(root, "vq-a", "q7_q7_T1_m9", m9)
+    _study_json(root, "vq-a", {"q7:D4:T7": {"bridge_layer": 4}, "q7:D4:T1": {"bridge_layer": 4},
+                               "q7:M9": {"h15": {"est": 0.2}}})
+    R = SR.all_vm_results()
+    h7 = SR.h7_pooled(R)
+    ref = X.h7_statistic(c7, c1, 4)
+    assert h7["models"] == ["q7"] and (h7["res"]["est"], h7["res"]["lo"]) == pytest.approx((ref["est"], ref["lo"]),
+                                                                                         abs=1e-5)
+    h15 = SR.h15_pooled(R)
+    ref = M.boot_mean(SR._etab(m9, lambda r: r["rescued"] - r["rescued_random"]))
+    assert (h15["res"]["est"], h15["res"]["lo"], h15["res"]["hi"]) == pytest.approx((ref["est"], ref["lo"],
+                                                                                     ref["hi"]))
+    assert h15["per_model"]["q7"]["as_run"]["est"] == 0.2
+
+
+def test_ecl_tables_rebuild_the_d2_labels_and_h11_tost(root):
+    src = {f"ecl{i}": ("de" if i < 40 else "fr") for i in range(80)}
+    rng = random.Random(10)
+    lpi = [{"fact_id": f, "entity": f, "q_lang": l, "correct": rng.random() < .6}
+           for f, s in src.items() for l in ("en", "de", "fr", "hi") if l != s]
+    d7 = {"d2": {}}
+    for s in ("de", "fr"):
+        rs = [r for r in lpi if src[r["fact_id"]] == s]
+        dev = SR._d2_dev_entities([r["entity"] for r in rs])
+        d2, counts = [], {}
+        for l in sorted({r["q_lang"] for r in rs}):
+            rl = [r for r in rs if r["q_lang"] == l]
+            un = [r for r in rl if not r["correct"] and l != "en" and int(r["fact_id"][3:]) % 3 == 0]
+            for r in un:
+                if r["entity"] not in dev:
+                    d2.append({"fact_id": r["fact_id"], "entity": r["entity"], "q_lang": l, "test": "transplant",
+                               "set": "unsaid", "net": 0.0})
+            counts[l] = {"unsaid": len(un), "correct": sum(r["correct"] for r in rl),
+                         "dev_correct": sum(1 for r in rl if r["correct"] and r["entity"] in dev),
+                         "test_correct": sum(1 for r in rl if r["correct"] and r["entity"] not in dev),
+                         "test_unsaid": sum(1 for r in un if r["entity"] not in dev)}
+        _pred(root, "vq-b", f"q7_d2_ecl_{s}", d2)
+        d7["d2"][s] = {"counts": counts}
+    _pred(root, "vq-b", "q7_ecl_lpi", lpi)
+    tb = SR.ecl_tables("q7", d7, src)
+    assert tb["reconstruction_ok"] and tb["sources"] == ["de", "fr"]
+    assert tb["all_entities_point"]["n_unsaid"] == sum(c["unsaid"] for s in d7["d2"].values()
+                                                       for l, c in s["counts"].items() if l != "en")
+    # H11: the ECLeKTic share minus the taught share; a taught table equal to ECLeKTic's gives 0 with TOST p < 0.05
+    MT = {"q7": {"h1_A": {"de": {"u": tb["u"], "f": tb["f"]}}}}
+    h11 = SR.h11_pooled(MT, {"q7": tb})
+    assert h11["res"]["est"] == pytest.approx(0.0) and h11["res"]["p_tost"] < 0.05
+    assert SR.verdict_ci(h11["res"]["lo"], h11["res"]["hi"], "within", SR.H11_BAND) == "supported"
+
+
+def test_h10_relative_gap_difference():
+    SR.TABLES.clear()
+    rng = random.Random(12)
+    accs = {"q15": {"en": .8, "de": .2}, "q14": {"en": .9, "de": .6}}
+    for m, d in accs.items():
+        for l, a in d.items():
+            SR.TABLES[((m, "T1", "P1"), "F3", l, "paired", "correct")] = {
+                f"E{e}": min(1.0, max(0.0, a + rng.gauss(0, .1))) for e in range(40)}
+    try:
+        h10 = SR.h10_pooled()
+        t = {m: {l: np.mean(list(SR.TABLES[((m, "T1", "P1"), "F3", l, "paired", "correct")].values()))
+                 for l in ("en", "de")} for m in accs}
+        gap = {m: (t[m]["en"] - t[m]["de"]) / t[m]["en"] for m in t}
+        assert h10["langs"] == ["de"] and h10["res"]["est"] == pytest.approx(gap["q15"] - gap["q14"])
+        assert h10["res"]["lo"] > 0
+    finally:
+        SR.TABLES.clear()
+
+
+def test_part_d_hypotheses_pending_vs_not_computable():
+    H = {"H1": {"est": 0.6, "lo": 0.55, "hi": 0.65}}
+    SR.part_d_hypotheses(H, {})
+    assert all(H[h]["verdict"] == "pending" for h in ("H7", "H10", "H11", "H15", "H18"))
+    H = {}
+    SR.part_d_hypotheses(H, {"d4": {"models": {}}, "d5": {"models": {}}, "d7": {"models": {}}})
+    assert H["H7"]["status"].startswith("not computable") and H["H18"]["status"].startswith("not computable")
+    assert H["H11"]["status"].startswith("not computable") and H["H15"]["verdict"] == "pending"
+    per = {m: {"T1": {"h18_recomputed": {"est": e, "lo": lo, "hi": hi, "p": p, "verdict_ci": SR._h18_verdict(
+        {"est": e, "lo": lo, "hi": hi})}, "h18_from_en_learned": None}} for m, e, lo, hi, p in
+           (("q7", 10.0, 2.0, 20.0, 0.01), ("l8", 4.0, -1.0, 9.0, 0.2))}
+    H = {}
+    SR.part_d_hypotheses(H, {"d5": {"models": per}})
+    assert H["H18"]["binding_model"] == "l8" and H["H18"]["p"] == 0.2 and H["H18"]["verdict_ci"] == "unclear"
+
+
+def test_part_d6_marks_seen_and_held_out_languages():
+    SR.TABLES.clear()
+    for arm, a in (("T1", .3), ("T7HI", .5)):
+        for l in ("en", "hi", "ur"):
+            SR.TABLES[(("q7", arm, "P1"), "F3", l, "paired", "correct")] = {f"E{e}": a for e in range(10)}
+    cells = {"q7": {"T7HI": {"P1": {"formats": {"F3": {l: {"acc": .5, "lo": .4, "hi": .6} for l in
+                                                         ("en", "hi", "ur")}}}}}}
+    try:
+        d6 = SR.part_d6(cells)["models"]["q7"]["T7HI"]
+        assert d6["by_lang"]["hi"]["seen"] and not d6["by_lang"]["ur"]["seen"]
+        assert d6["seen_non_en"] == ["hi"] and d6["held_out"] == ["ur"]
+        assert d6["seen_vs_held_out"]["held_out_minus_T1"]["est"] == pytest.approx(0.2)
+        assert d6["by_lang"]["hi"]["minus_T7"] is None                 # no T7 tables here
+    finally:
+        SR.TABLES.clear()

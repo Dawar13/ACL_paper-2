@@ -39,6 +39,7 @@ import glob  # noqa: E402
 import gzip  # noqa: E402
 import json  # noqa: E402
 import math  # noqa: E402
+import random  # noqa: E402
 import re  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
@@ -88,7 +89,7 @@ def set_root(root: str) -> None:
     """Point every loader at another results folder (tests) and clear the caches."""
     global ROOT
     ROOT = os.path.abspath(root)
-    _FILES.clear(); _SHADOWED.clear(); _CACHE.clear(); _CHANCE.clear()
+    _FILES.clear(); _SHADOWED.clear(); _CACHE.clear(); _CHANCE.clear(); _RAW.clear()
 
 
 def load(*names: str) -> List[dict]:
@@ -102,8 +103,16 @@ def load(*names: str) -> List[dict]:
 
 
 def results(vm: str) -> Dict:
+    """The VM's results: the round snapshots (study_r<k>.json, earlier states of the run) first and study.json (the
+    final state) last, so a key re-run in a later round keeps its final value (a plain sorted() put study.json first
+    and let a stale snapshot win)."""
     R = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, vm, "x", "runs", "study", vm, "study*.json"))):
+    fs = glob.glob(os.path.join(ROOT, vm, "x", "runs", "study", vm, "study*.json"))
+    def order(p):
+        b = os.path.basename(p)
+        r = re.match(r"study_r(\d+)\.json$", b)
+        return b == "study.json", int(r.group(1)) if r else -1, b
+    for f in sorted(fs, key=order):
         R.update(json.load(open(f, encoding="utf-8")).get("results", {}))
     return R
 
@@ -191,6 +200,14 @@ def unsaid_tables(rows, kind):
                 ok3, ok4 = bool(x["correct"]), bool(r4[k]["correct"])
                 out[k] = (x["entity"], k[2], float(not ok3), float((not ok3) and ok4))
     return out
+
+
+def _uf_tables(items) -> Dict[str, Dict[str, float]]:
+    """unsaid_tables items -> per-entity means of the unsaid ('u') and F3-failure ('f') indicators."""
+    u, f = defaultdict(list), defaultdict(list)
+    for (e, _l, fa, un) in items.values():
+        f[e].append(fa); u[e].append(un)
+    return {"u": {e: float(np.mean(v)) for e, v in u.items()}, "f": {e: float(np.mean(v)) for e, v in f.items()}}
 
 
 def unsaid_share(items, lang) -> Dict:
@@ -585,7 +602,8 @@ def brief(r: Optional[dict], p: Optional[str] = None, digits: int = 6) -> Option
 
 def verdict_ci(lo, hi, direction: str, null: float = 0.0) -> str:
     """v4.2 §9: supported = the stated direction holds with the 95% CI excluding the null; refuted = the CI excludes
-    an effect in the stated direction; unclear otherwise ('nonzero' has no refuted case without an equivalence band)."""
+    an effect in the stated direction; unclear otherwise ('nonzero' has no refuted case without an equivalence band;
+    'within' is the equivalence rule: supported = the CI inside ±null, refuted = the CI wholly outside it)."""
     lo, hi = _fin(lo), _fin(hi)
     if not (math.isfinite(lo) and math.isfinite(hi)):
         return "unclear"
@@ -595,6 +613,8 @@ def verdict_ci(lo, hi, direction: str, null: float = 0.0) -> str:
         return "supported" if hi < null else ("refuted" if lo >= null else "unclear")
     if direction == "nonzero":
         return "supported" if (lo > null or hi < null) else "unclear"
+    if direction == "within":                  # equivalence (H11): the CI inside ±null; refuted: the CI outside it
+        return "supported" if (lo >= -null and hi <= null) else ("refuted" if (lo > null or hi < -null) else "unclear")
     raise ValueError(direction)
 
 
@@ -866,6 +886,7 @@ def model_tables(S: Store, m: str, anchors: Optional[dict], log: Callable[[str],
     g1, g1p = t1_group(S, m), t1_group(S, m, pooled=False)
     tpool = (m, "teacher", g1[2]) if g1 else None
     # H1 behavioural (DX5): unsaid share among F3 failures, T1, main languages; P1+P2 primary, P1 as DX5
+    perA: Dict[str, dict] = {}
     for tag, g in (("h1", g1), ("h1_p1", g1p)):
         if g is None:
             continue
@@ -876,13 +897,11 @@ def model_tables(S: Store, m: str, anchors: Optional[dict], log: Callable[[str],
             if not rows:
                 continue
             k = cell_kind(rows, S.kind(g))
-            items = unsaid_tables(rows, "paired" if k == "paired" else "A")
-            u, f = defaultdict(list), defaultdict(list)
-            for (e, _l, fa, un) in items.values():
-                f[e].append(fa); u[e].append(un)
-            per[l] = {"u": {e: float(np.mean(v)) for e, v in u.items()},
-                      "f": {e: float(np.mean(v)) for e, v in f.items()}}
+            per[l] = _uf_tables(unsaid_tables(rows, "paired" if k == "paired" else "A"))
+            if tag == "h1":                    # H11's taught side: single-world (world A) labels, as ECLeKTic's
+                perA[l] = _uf_tables(unsaid_tables(rows, "A"))
         T[tag] = per
+    T["h1_A"] = perA
     # H2: ΔLPI taught (T1 P1, F3, main languages; entity) vs native (item), joined to the parent
     gp = (m, "parent", "P1")
     if g1p and gp in S.groups:
@@ -908,7 +927,8 @@ def model_tables(S: Store, m: str, anchors: Optional[dict], log: Callable[[str],
         del taught, parent, nt, npar
     # H5 (Part D: T3), H6 (T5 ur / hi), T4 (zh-Hant / zh): teacher-normalised pieces, F3, P1
     gt = (m, "teacher", "P1")
-    for tag, arm, langs in (("h5_t3", "T3", ("en", "ru")), ("h5_t1", "T1", ("en", "ru")),
+    for tag, arm, langs in (("h5_t3", "T3", ("en", "ru")), ("h5_t1", "T1", ("en", "ru", "zh", "hi")),
+                            ("h5_t4", "T4", ("en", "zh")), ("h5_t5", "T5", ("en", "hi")),
                             ("h6", "T5", ("ur", "hi")), ("h6_t4", "T4", ("zh-Hant", "zh"))):
         ga = (m, arm, "P1")
         if ga not in S.groups:
@@ -1057,16 +1077,17 @@ def ratio_pooled(MT: Dict[str, Dict], tag: str, num: str, den: str, null: float)
     return {"res": fboot(tabs, stats, "union", {"share": null}), "models": ms}
 
 
-def h5_pooled(MT: Dict[str, Dict]) -> Optional[Dict]:
-    """Teacher-normalised (T3: EN ÷ RU) − (T1: RU ÷ EN), F3, P1."""
+def h5_pooled(MT: Dict[str, Dict], arm_tag: str = "h5_t3", lang: str = "ru") -> Optional[Dict]:
+    """Teacher-normalised (T3: EN ÷ RU) − (T1: RU ÷ EN), F3, P1. v4.2's secondary ZH and HI: the same with the FT-ZH
+    (T4, h5_t4) and FT-HI (T5, h5_t5) states in place of FT-RU (T3)."""
     tabs, ch, ms = {}, {}, []
     for m, T in MT.items():
-        a, b = T.get("h5_t3"), T.get("h5_t1")
-        if not a or not b or any(not x.get(l) or not x[l]["a"] or not x[l]["t"] for x in (a, b) for l in ("en", "ru")):
+        a, b = T.get(arm_tag), T.get("h5_t1")
+        if not a or not b or any(not x.get(l) or not x[l]["a"] or not x[l]["t"] for x in (a, b) for l in ("en", lang)):
             continue
         ms.append(m)
         for arm, x in (("T3", a), ("T1", b)):
-            for l in ("en", "ru"):
+            for l in ("en", lang):
                 tabs[f"{m}|{arm}|{l}"] = x[l]["a"]; ch[f"{m}|{arm}|{l}"] = x[l]["ca"]
                 tabs[f"{m}|t|{l}"] = x[l]["t"]; ch[f"{m}|t|{l}"] = x[l]["ct"]
     if not ms:
@@ -1076,7 +1097,7 @@ def h5_pooled(MT: Dict[str, Dict]) -> Optional[Dict]:
         return _cc(d[f"{m}|{arm}|{l}"], ch[f"{m}|{arm}|{l}"]) / _cc(d[f"{m}|t|{l}"], ch[f"{m}|t|{l}"])
 
     def stat(d, mm):
-        return sum(tnf(d, m, "T3", "en") / tnf(d, m, "T3", "ru") - tnf(d, m, "T1", "ru") / tnf(d, m, "T1", "en")
+        return sum(tnf(d, m, "T3", "en") / tnf(d, m, "T3", lang) - tnf(d, m, "T1", lang) / tnf(d, m, "T1", "en")
                    for m in mm) / len(mm)
     stats = {"asym": lambda d: stat(d, ms)}
     stats.update({f"asym:{m}": (lambda d, m=m: stat(d, [m])) for m in ms})
@@ -1676,7 +1697,7 @@ def c2_block(repairs: dict) -> Dict:
         if d["m"] == "l8" and vm_of(p) == "l8-abl" and arm in ("C2_FT-EN", "C2_TT"):
             cell["status"] = ("R5: " + str((repairs.get("R5") or {}).get("report_until_rerun", "")) +
                               " (as run shown; efficacy / paraphrase / locality are invalid; see the post-hoc rerun)")
-        elif d["m"] == "l8" and vm_of(p) not in PREFERRED_VMS:
+        elif d["m"] == "l8" and vm_of(p) not in PREFERRED_VMS and arm in ("C2_FT-EN", "C2_TT", "C2_translate-train"):
             cell["status"] = ("post-hoc correction (R5): rerun with the parent reference filled before training "
                               "(study_jobs.s_c2_train + reference_check)")
             if shadowed:
@@ -1688,6 +1709,636 @@ def c2_block(repairs: dict) -> Dict:
     return {"definition": "BMIKE-53 zsRE (500 edits x languages): mean over edits per language, edit-clustered "
                           "bootstrap (study_repairs.case_cell)",
             "locality_official": note, "models": out}
+
+
+# ------------------------------------------------------------------ Part D (v5 §4): parsers of the D2-D7 outputs
+# Training languages per arm (xl/study/train.py ARMS; T7 = RD-K4 = xl/ctw_rd.py KSETS[4]); 'held out' = the others.
+SEEN = {"T1": ("en",), "T3": ("ru",), "T7": ("en", "ru", "de", "ja"), "T7HI": ("en", "ru", "de", "ja", "hi"),
+        "T10-all": ("en", "de", "tr", "ru", "hi", "zh", "as")}
+D6_ARMS = ("T7", "T7HI", "T10-all")
+D4_PAIRS = (("T1", "parent"), ("T7", "parent"), ("T7", "T1"), ("T3", "T1"), ("T7HI", "T1"), ("T10-all", "T1"),
+            ("T7HI", "T7"))
+H11_BAND = 0.10                                # v4.2: CI inside ±10 points
+H18_MIN = 3.0                                  # v4.2: point >= 3 points
+_RAW: Dict[str, List[dict]] = {}
+PART_D_RE = re.compile(r"^[a-z0-9]+_(?:d2h1|d2|d4|m10|ecl)_|^[a-z0-9]+_[a-z0-9]+_[^_]+_(?:m1|m7abl|m8|m9)$")
+
+
+def raw_rows(name: str) -> List[dict]:
+    """Every field of a Part D pred file (D2 / D4 / M4 / M7 / M9 / M10 / D7 rows: the slim battery reader keeps the
+    battery fields only). Small files; cached for the run (run() clears the cache)."""
+    if name not in _RAW:
+        rows: List[dict] = []
+        p = files().get(name)
+        if p:
+            with gzip.open(p, "rb") as f:
+                for line in f:
+                    if line.strip():
+                        try:
+                            rows.append(_loads(line))
+                        except ValueError:          # NaN literals
+                            rows.append(json.loads(line))
+        _RAW[name] = rows
+    return _RAW[name]
+
+
+def d_results(R: Dict[str, Tuple[str, object]], part: str) -> Dict[str, Dict[str, Tuple[str, dict]]]:
+    """{model: {arm: (vm, value)}} of the VM summaries '<m>:<part>:<arm>' (e.g. q7:D2:T1; arm '' for '<m>:<part>')."""
+    out: Dict[str, Dict[str, Tuple[str, dict]]] = {}
+    for k, (vm, v) in R.items():
+        p = k.split(":")
+        if len(p) >= 2 and p[1] == part and isinstance(v, dict):
+            out.setdefault(p[0], {})[":".join(p[2:])] = (vm, v)
+    return out
+
+
+def _etab(rows: Iterable[dict], key) -> Dict[str, float]:
+    """mech.entity_table without torch: entity -> mean over its (fact, language) cells of the cell mean of key."""
+    per, ent = defaultdict(list), {}
+    for r in rows:
+        v = key(r) if callable(key) else r.get(key)
+        if v is None:
+            continue
+        v = float(v)
+        if not math.isfinite(v):
+            continue
+        f = (r.get("fact_id"), r.get("q_lang"))
+        per[f].append(v)
+        ent[f] = r.get("entity", f)
+    e = defaultdict(list)
+    for f, vs in per.items():
+        e[ent[f]].append(float(np.mean(vs)))
+    return {k: float(np.mean(v)) for k, v in e.items()}
+
+
+def _mean_ci(tab: Dict[str, float], p: Optional[str] = None, null: float = 0.0) -> Optional[dict]:
+    """Entity-clustered mean of one entity table (metrics.boot_mean on fboot's draws)."""
+    if not tab:
+        return None
+    return brief(fboot({"x": tab}, {"m": lambda d: d["x"]}, nulls={"m": null})["m"], p)
+
+
+def _bridge(arms: Dict[str, Tuple[str, dict]]) -> Optional[int]:
+    return next((v.get("bridge_layer") for _, v in arms.values() if v.get("bridge_layer") is not None), None)
+
+
+# ---- D2
+def _d2_test(x: dict) -> dict:
+    e = {k: x.get(k) for k in ("status", "valid", "chosen", "n_test_unsaid", "n_test_correct", "n_placebo")}
+    for k in ("rescue", "placebo", "net_rescue", "flip", "rescue_to_en", "placebo_donor", "rescue_src_correct"):
+        e[k] = brief(x.get(k)) if isinstance(x.get(k), dict) else x.get(k)
+    e["by_lang"] = {l: {"n_unsaid": d.get("n_unsaid"), "n_correct": d.get("n_correct"),
+                        "net_rescue": brief(d.get("net_rescue")), "flip": brief(d.get("flip"))}
+                    for l, d in (x.get("by_lang") or {}).items() if isinstance(d, dict)}
+    return e
+
+
+def d2_recompute(rows: List[dict]) -> Dict[str, dict]:
+    """Per causal test from the per-item rows: net rescue (unsaid items: rescued - placebo) and flip (correct items),
+    entity-clustered; a check on the VM summary (same definitions: mech.d2_causal)."""
+    out = {}
+    for t in sorted({r.get("test") for r in rows if r.get("test")}):
+        u = [r for r in rows if r.get("test") == t and r.get("set") == "unsaid"]
+        c = [r for r in rows if r.get("test") == t and r.get("set") == "correct"]
+        layer = next((r.get("layer") for r in rows if r.get("test") == t), None)
+        out[t] = {"layer": layer, "net_rescue": _mean_ci(_etab(u, "net"), "p_greater"),
+                  "flip": _mean_ci(_etab(c, "flipped")), "n_unsaid": len(u), "n_correct": len(c)}
+    return out
+
+
+def d2_h1_recompute(rows: List[dict], langs: Optional[Sequence[str]] = None) -> Optional[dict]:
+    """mech.d2_h1's pooled H1 from its label rows: entity mean of 'unsaid' over the F3-failed (fact, language) rows of
+    the pooled languages (the VM summary's pooled.langs; default: every language but EN); one-sided p against 0.5.
+    The label rows can hold more languages than the pool (T3: tr, fr, es, zh-Hant)."""
+    keep = (lambda l: l in langs) if langs is not None else (lambda l: l != "en")
+    pool = [r for r in rows if keep(r.get("q_lang")) and r.get("f3_wrong")]
+    r = _mean_ci(_etab(pool, "unsaid"), "p_greater", 0.5)
+    if r:
+        r["n_f3_wrong"] = len(pool)
+    return r
+
+
+def part_d2(R: Dict[str, Tuple[str, object]]) -> Optional[Dict]:
+    D = d_results(R, "D2")
+    if not D:
+        return None
+    out = {"definition": "v5 §4 D2 (mech.d2_labels / d2_h1 / d2_causal), as run on the VMs; 'recomputed' = from the "
+                         "per-item rows here. H1 behavioural: found = F4 right (paired), unsaid = found and F3 wrong; "
+                         "share = entity mean of unsaid over F3-failed (fact, language) rows, non-EN languages pooled. "
+                         "Causal tests (world-A state; layer chosen on dev entities: largest rescue - flip with flip "
+                         "<= 5%; 'no valid layer' = no layer met the flip rule, numbers shown for the best one): "
+                         "net rescue = rescued - placebo per unsaid test item; flip = correct test items broken",
+           "models": {}}
+    for m in sorted(D):
+        for arm, (vm, v) in sorted(D[m].items()):
+            e: Dict[str, object] = {"vm": vm}
+            h = v.get("h1")
+            if isinstance(h, dict) and h.get("pooled"):
+                p = h["pooled"]
+                e["h1"] = {"pooled": dict(brief(p.get("unsaid_share")) or {}, langs=p.get("langs"),
+                                          n_f3_wrong=p.get("n_f3_wrong"), h1_supported=p.get("h1_supported")),
+                           "by_lang": {l: {"unsaid_share": brief(d.get("unsaid_share")), "n": d.get("n"),
+                                           "n_f3_wrong": d.get("n_f3_wrong"), "n_unsaid": d.get("n_unsaid"),
+                                           "found_rate": brief(d.get("found_rate")), "f3": brief(d.get("f3"))}
+                                       for l, d in (h.get("by_lang") or {}).items() if isinstance(d, dict)},
+                           "n_by_kind": h.get("n_by_kind")}
+                rows = raw_rows(f"{m}_d2h1_{arm}")
+                if rows:
+                    e["h1"]["recomputed_pooled"] = d2_h1_recompute(rows, p.get("langs"))
+            c = v.get("causal")
+            if isinstance(c, dict) and isinstance(c.get("tests"), dict):
+                e["causal"] = {t: _d2_test(x) for t, x in c["tests"].items() if isinstance(x, dict)}
+                e.update(src_lang=c.get("src_lang"), counts=c.get("counts"), skipped=c.get("skipped"),
+                         label_agreement=c.get("label_agreement"), n_dev_entities=c.get("n_dev_entities"))
+                rows = raw_rows(f"{m}_d2_{arm}")
+                if rows:
+                    e["recomputed"] = d2_recompute(rows)
+            out["models"].setdefault(m, {})[arm] = e
+    return out
+
+
+# ---- D4 and H7
+def _d4_cmp(ra: List[dict], rb: List[dict], layer, key: str = "diff", overlap: float = 0.8) -> Optional[dict]:
+    """mech.d4_compare at one block without torch: same entities (overlap >= 0.8) -> paired entity bootstrap on the
+    common entities; otherwise metrics.boot_two_sample. a - b, two-sided p."""
+    ta = _etab([r for r in ra if r.get("layer") == layer], key)
+    tb = _etab([r for r in rb if r.get("layer") == layer], key)
+    if not ta or not tb:
+        return None
+    ov = len(set(ta) & set(tb)) / max(1, min(len(ta), len(tb)))
+    if ov >= overlap:
+        r = brief(fboot({"a": ta, "b": tb}, {"d": lambda d: d["a"] - d["b"]})["d"], "p_two")
+        r["paired"] = True
+    else:
+        b = M.boot_two_sample(ta, tb)
+        r = {"est": b["est"], "lo": b["lo"], "hi": b["hi"], "n_a": b["n_x"], "n_b": b["n_y"], "p": b.get("p_two"),
+             "paired": False}
+    return r
+
+
+def part_d4(R: Dict[str, Tuple[str, object]]) -> Optional[Dict]:
+    D = d_results(R, "D4")
+    if not D:
+        return None
+    out = {"definition": "v5 §4 D4 (mech.d4_fact_clustering): per item and block, s_fact = mean cosine to the same "
+                         "fact in other languages, s_lang = to other facts in the same language, diff = s_fact - "
+                         "s_lang (> 0: the item groups by fact), nn_fact = nearest other item is the same fact. "
+                         "'at_bridge' = the bridge-peak block (Part G). compare: a - b of the entity mean of diff "
+                         "per block (mech.d4_compare: paired on common entities if they overlap >= 80%, else "
+                         "two-sample), on the question languages both arms have",
+           "models": {}}
+    for m in sorted(D):
+        arms, bl = D[m], _bridge(D[m])
+        mo: Dict[str, object] = {"bridge_layer": bl, "arms": {}, "compare": {}}
+        for arm, (vm, v) in sorted(arms.items()):
+            cc = v.get("curves_ci") or {}
+            m4 = v.get("m4") or {}
+            mo["arms"][arm] = {
+                "vm": vm, "langs": v.get("langs"), "missing_langs": v.get("missing_langs"),
+                "n_facts": v.get("n_facts"), "n_items": v.get("n_items"),
+                "at_bridge": {k: brief(x[bl]) for k, x in cc.items()
+                              if bl is not None and isinstance(x, list) and len(x) > bl and isinstance(x[bl], dict)},
+                "diff_curve": (v.get("curves") or {}).get("diff"),
+                "concept_bridge": {l: brief(x) for l, x in (m4.get("concept_bridge") or {}).items()
+                                   if isinstance(x, dict)}}
+        rows = {a: raw_rows(f"{m}_d4_{a}") for a in arms}
+        for a, b in D4_PAIRS:
+            if not rows.get(a) or not rows.get(b) or bl is None:
+                continue
+            common = {r["q_lang"] for r in rows[a]} & {r["q_lang"] for r in rows[b]}
+            ra = [r for r in rows[a] if r["q_lang"] in common]
+            rb = [r for r in rows[b] if r["q_lang"] in common]
+            layers = sorted({r["layer"] for r in ra} & {r["layer"] for r in rb})
+            curve = {str(l): _d4_cmp(ra, rb, l) for l in layers}
+            mo["compare"][f"{a} - {b}"] = {"langs": sorted(common), "diff_at_bridge": curve.get(str(bl)),
+                                           "nn_fact_at_bridge": _d4_cmp(ra, rb, bl, "nn_fact"),
+                                           "diff_by_layer": curve}
+        out["models"][m] = mo
+    return out
+
+
+def h7_pooled(R: Dict[str, Tuple[str, object]]) -> Optional[Dict]:
+    """v4.2 H7: M4 concept alignment ('hit') at the bridge-peak block, T7 - T1, non-EN questions pooled (mech.
+    h7_statistic on the Part D4 m4_concept rows); the main models pooled (mean over models, joint entity draws)."""
+    D = d_results(R, "D4")
+    tabs, per, ms = {}, {}, []
+    for m in MAIN_MODELS:
+        bl = _bridge(D.get(m) or {})
+        r7, r1 = raw_rows(f"{m}_d4_T7_m4_concept"), raw_rows(f"{m}_d4_T1_m4_concept")
+        if bl is None or not r7 or not r1:
+            continue
+
+        def sel(rows, bl=bl):
+            return [r for r in rows if r.get("layer") == bl and r.get("q_lang") != "en"]
+        t7, t1 = _etab(sel(r7), "hit"), _etab(sel(r1), "hit")
+        if not t7 or not t1:
+            continue
+        ms.append(m)
+        tabs[f"{m}|t7"], tabs[f"{m}|t1"] = t7, t1
+        r = fboot({"t7": t7, "t1": t1}, {"h7": lambda d: d["t7"] - d["t1"], "t7": lambda d: d["t7"],
+                                         "t1": lambda d: d["t1"]})
+        per[m] = {"bridge_layer": bl, "h7": brief(r["h7"], "p_greater"), "T7": brief(r["t7"]), "T1": brief(r["t1"]),
+                  "langs": sorted({x["q_lang"] for x in sel(r7)})}
+    if not ms:
+        return None
+    stat = (lambda d: sum(d[f"{m}|t7"] - d[f"{m}|t1"] for m in ms) / len(ms))
+    res = fboot(tabs, {"h7": stat}, "union" if len(ms) > 1 else "intersection")["h7"]
+    return {"res": res, "per_model": per, "models": ms}
+
+
+# ---- D5 (M10) and H18
+def h18_stat(rows_by_ckpt: Sequence[List[dict]], fmt: str = "F3") -> Dict:
+    """mech.h18_statistic with fboot (tested equal): 100 x (max over checkpoints of the non-EN effect share - the
+    final one); effect share = entity mean of Δ (λ = ℓ) over non-EN rows / the same over EN rows, per checkpoint."""
+    tables = {}
+    for c, rows in enumerate(rows_by_ckpt):
+        base = [r for r in rows if r.get("fmt") == fmt]
+        tables[f"l{c}"] = M.entity_means(M.delta_values([r for r in base if r.get("q_lang") != "en"], "l"))
+        tables[f"e{c}"] = M.entity_means(M.delta_values([r for r in base if r.get("q_lang") == "en"], "l"))
+    C = len(rows_by_ckpt)
+
+    def stat(d):
+        es = np.broadcast_arrays(*[np.asarray(d[f"l{c}"] / d[f"e{c}"], dtype=float) for c in range(C)])
+        return 100.0 * (np.max(np.stack(es), axis=0) - es[-1])
+    r = fboot(tables, {"h18": stat})["h18"]
+    full = {k: float(np.mean(list(v.values()))) if v else NAN for k, v in tables.items()}
+    curve = [100 * full[f"l{c}"] / full[f"e{c}"] if full[f"e{c}"] else None for c in range(C)]
+    fin = [x if x is not None and math.isfinite(x) else -1e9 for x in curve]
+    r["es_curve"] = curve
+    r["peak_index"] = int(np.argmax(fin)) if curve else None
+    return r
+
+
+def _h18_verdict(r: Optional[dict]) -> str:
+    """v4.2 H18: point >= 3 points and CI lower bound > 0; refuted if the CI upper bound is below 3 points (the point
+    rule cannot hold) or not above 0."""
+    if not r or r.get("est") is None or not math.isfinite(_fin(r.get("lo"))):
+        return "unclear"
+    if r["est"] >= H18_MIN and r["lo"] > 0:
+        return "supported"
+    return "refuted" if (r["hi"] < H18_MIN or r["hi"] <= 0) else "unclear"
+
+
+def _en_learned(pbs: Dict, steps: Sequence[int]) -> List[int]:
+    """Checkpoints whose EN F3 paired accuracy CI lies above chance (the VM's paired_by_step)."""
+    out = []
+    for s in steps:
+        c = (pbs.get(str(s)) or pbs.get(s) or {}).get("F3/en") or {}
+        if c.get("lo") is not None and c.get("chance") is not None and c["lo"] > c["chance"]:
+            out.append(s)
+    return out
+
+
+def part_d5(R: Dict[str, Tuple[str, object]]) -> Optional[Dict]:
+    D = d_results(R, "M10")
+    if not D:
+        return None
+    out = {"definition": "v5 §4 D5: M10 on the P1-A / P1-B checkpoints (every 20 steps), 100 facts, F3 and F4 in EN + "
+                         "DE RU HI ZH AS, paired per step. H18 (v4.2): 100 x (max over checkpoints of the non-EN "
+                         "effect share - the final one), effect share = entity mean Δ (λ = ℓ) non-EN / EN; supported "
+                         "if the point >= 3 and the CI lower bound > 0. as_run = the VM's mech.h18_statistic; "
+                         "recomputed = the same from the saved rows; from_en_learned = post-hoc correction (see its "
+                         "status)", "models": {}}
+    for m in sorted(D):
+        for arm, (vm, v) in sorted(D[m].items()):
+            e: Dict[str, object] = {"vm": vm}
+            hr = v.get("h18") if isinstance(v.get("h18"), dict) else {}
+            e["h18_as_run"] = dict(brief(hr, "p_greater") or {}, es_curve=hr.get("es_curve"),
+                                   peak_index=hr.get("peak_index"), supported=hr.get("supported"))
+            pbs = v.get("paired_by_step") or {}
+            e["accuracy_by_step"] = {st: {k: {"acc": x.get("acc"), "lo": x.get("lo"), "hi": x.get("hi"),
+                                              "chance": x.get("chance")} for k, x in d.items() if isinstance(x, dict)}
+                                     for st, d in pbs.items() if isinstance(d, dict)}
+            e["effect_share_by_step"] = {st: {l: {k: (x.get("est") if isinstance(x, dict) else x) for k, x in d.items()}
+                                              for l, d in ls.items() if isinstance(d, dict)}
+                                         for st, ls in (v.get("effect_share_by_step") or {}).items()
+                                         if isinstance(ls, dict)}
+            e["lpi_by_step"] = {st: {l: brief((d or {}).get("lpi")) for l, d in ls.items() if isinstance(d, dict)}
+                                for st, ls in (v.get("lpi") or {}).items() if isinstance(ls, dict)}
+            rows = raw_rows(f"{m}_m10_{arm}")
+            by = defaultdict(list)
+            for r in rows:
+                if r.get("step") is not None:
+                    by[int(r["step"])].append(r)
+            steps = sorted(by)
+            e["steps"] = steps
+            if len(steps) >= 2:
+                r = h18_stat([by[s] for s in steps])
+                e["h18_recomputed"] = dict(brief(r, "p_greater"), es_curve=r["es_curve"], peak_index=r["peak_index"],
+                                           peak_step=steps[r["peak_index"]] if r["peak_index"] is not None else None,
+                                           verdict_ci=_h18_verdict(r))
+                learned = _en_learned(pbs, steps)
+                use = [s for s in steps if learned and s >= learned[0]]
+                if len(use) >= 2:
+                    r2 = h18_stat([by[s] for s in use])
+                    e["h18_from_en_learned"] = dict(
+                        brief(r2, "p_greater"), es_curve=r2["es_curve"], steps=use, verdict_ci=_h18_verdict(r2),
+                        status=f"{POST_HOC}: checkpoints from the first one whose EN F3 paired accuracy CI lies above "
+                               "chance (EN has learned the facts). Before that the EN effect is near 0 and the share "
+                               "(a ratio) is unstable: as run, the maximum can be an early checkpoint where EN F3 is 0")
+            out["models"].setdefault(m, {})[arm] = e
+    return out
+
+
+# ---- M9 (H15) and M7 deactivation
+def h15_pooled(R: Dict[str, Tuple[str, object]]) -> Optional[Dict]:
+    """v4.2 H15: M9 rescue of the say failures (v5: D2's unsaid items) minus the random-direction control, T1;
+    entity mean of (rescued - rescued_random) per item, main models pooled."""
+    D = d_results(R, "M9")
+    tabs, per, ms = {}, {}, []
+    for m in MAIN_MODELS:
+        rows = raw_rows(f"{m}_{m}_T1_m9")
+        if not rows:
+            continue
+        net = _etab(rows, lambda r: (r["rescued"] - r["rescued_random"])
+                    if None not in (r.get("rescued"), r.get("rescued_random")) else None)
+        if not net:
+            continue
+        ms.append(m)
+        tabs[m] = net
+        res = fboot({"r": _etab(rows, "rescued"), "x": _etab(rows, "rescued_random"), "n": net},
+                    {"rescue": lambda d: d["r"], "random": lambda d: d["x"], "h15": lambda d: d["n"]}, "union")
+        vm_v = (D.get(m) or {}).get("")
+        per[m] = {"h15": brief(res["h15"], "p_greater"), "rescue": brief(res["rescue"]),
+                  "random_rescue": brief(res["random"]), "n_items": len(rows),
+                  "by_lang": {l: _mean_ci(_etab([r for r in rows if r["q_lang"] == l], "net"))
+                              for l in lang_sorted({r["q_lang"] for r in rows})},
+                  "as_run": dict(brief((vm_v[1].get("h15") or {}) if vm_v else None, "p_greater") or {},
+                                 vm=vm_v[0] if vm_v else None)}
+    if not ms:
+        return None
+    res = fboot({m: tabs[m] for m in ms}, {"h15": lambda d: sum(d[m] for m in ms) / len(ms)},
+                "union" if len(ms) > 1 else "intersection")["h15"]
+    return {"res": res, "per_model": per, "models": ms}
+
+
+def part_m7abl(R: Dict[str, Tuple[str, object]]) -> Optional[Dict]:
+    D = d_results(R, "M7abl")
+    if not D:
+        return None
+    out = {"definition": "v5 §4 D4: M7 deactivation - T1 with its EN language neurons off (LAPE), T3 with its RU "
+                         "neurons off; F3 accuracy of the world-A state, base vs ablated vs 3 random neuron sets of "
+                         "the same size; effect = ablated - base, net = effect - random effect (entity-clustered)",
+           "models": {}}
+    for m in sorted(D):
+        vm, v = D[m].get("", (None, {}))
+        for arm, x in sorted(v.items()):
+            if not isinstance(x, dict):
+                continue
+            e = {"vm": vm, "n_neurons": x.get("n_neurons"), "measure": x.get("measure")}
+            e.update({k: brief(x.get(k)) for k in ("base", "ablated", "random", "effect", "random_effect",
+                                                   "effect_minus_random") if isinstance(x.get(k), dict)})
+            rows = raw_rows(f"{m}_{m}_{arm}_m7abl")
+            if rows:
+                e["by_lang"] = {l: {"effect": _mean_ci(_etab([r for r in rows if r["q_lang"] == l], "effect")),
+                                    "net": _mean_ci(_etab([r for r in rows if r["q_lang"] == l], "net"))}
+                                for l in lang_sorted({r["q_lang"] for r in rows})}
+            out["models"].setdefault(m, {})[arm] = e
+    return out
+
+
+# ---- D6
+def _arm_minus(m: str, a: str, b: str, langs: Sequence[str]) -> Optional[dict]:
+    """Mean over langs of (a - b), F3, P1, entity draws shared; paired if both arms have paired tables for every
+    language, else world A only."""
+    if not langs:
+        return None
+    for vk in ("paired", "acc_A"):
+        T = {}
+        for arm in (a, b):
+            for l in langs:
+                t = TABLES.get(((m, arm, "P1"), "F3", l, vk, "correct"))
+                if t:
+                    T[f"{arm}|{l}"] = t
+        if len(T) == 2 * len(langs):
+            r = brief(fboot(T, {"d": lambda d: (sum(d[f"{a}|{l}"] - d[f"{b}|{l}"] for l in langs) / len(langs))},
+                            "union" if len(langs) > 1 else "intersection")["d"], "p_two")
+            r["kind"] = vk
+            return r
+    return None
+
+
+def part_d6(cells: Dict[str, Dict]) -> Optional[Dict]:
+    out = {"definition": "v5 §4 D6: T10-all (translate-train into every main language) and T7+HI (RD-K4 + Hindi, "
+                         "K = 5) next to T7 (RD-K4), F3, P1, per language; seen = a training language of the arm "
+                         "(seen_languages), held out = the others. minus_T1 / minus_T7: arm - T1 / T7 on shared "
+                         "entity draws (paired where both arms have both worlds, else world A). seen_vs_held_out: "
+                         "mean of (arm - T1) over the non-EN seen and over the held-out test languages",
+           "seen_languages": {a: list(SEEN[a]) for a in D6_ARMS}, "models": {}}
+    for m in sorted(cells):
+        for arm in D6_ARMS:
+            st = (cells[m].get(arm) or {}).get("P1") or {}
+            blk = (st.get("formats") or {}).get("F3") or {}
+            if not blk:
+                continue
+            per = {}
+            for l in ["en"] + TEST:
+                c = blk.get(l)
+                if not c or c.get("acc") is None:
+                    continue
+                per[l] = {"seen": l in SEEN[arm], "acc": c.get("acc"), "lo": c.get("lo"), "hi": c.get("hi"),
+                          "kind": c.get("kind", st.get("kind")), "tn": c.get("tn"), "tn_lo": c.get("tn_lo"),
+                          "tn_hi": c.get("tn_hi"), "minus_T1": _arm_minus(m, arm, "T1", [l]),
+                          "minus_T7": _arm_minus(m, arm, "T7", [l]) if arm != "T7" else None}
+            seen = [l for l in TEST if l in SEEN[arm] and l in per]
+            held = [l for l in TEST if l not in SEEN[arm] and l in per]
+            out["models"].setdefault(m, {})[arm] = {
+                "by_lang": per, "seen_non_en": seen, "held_out": held,
+                "seen_vs_held_out": {"seen_minus_T1": _arm_minus(m, arm, "T1", seen),
+                                     "held_out_minus_T1": _arm_minus(m, arm, "T1", held)}}
+    return out if out["models"] else None
+
+
+# ---- D7 (ECLeKTic) and H11
+def _ecl_sources() -> Dict[str, str]:
+    """fact_id ('ecl<q_id>') -> ECLeKTic source language (data_study/ext/eclektic.jsonl, the file the VMs used)."""
+    p = os.path.join(REPO, "data_study", "ext", "eclektic.jsonl")
+    out = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    d = json.loads(line)
+                    out[f"ecl{d['q_id']}"] = d.get("source_lang")
+    return out
+
+
+def _d2_dev_entities(entities: Iterable[str], frac: float = 0.25, seed: int = M.SEED) -> set:
+    """mech._d2_dev_entities (tested equal): the seeded dev-entity split of d2_causal."""
+    ents = sorted(set(entities), key=str)
+    random.Random(f"{seed}:d2dev").shuffle(ents)
+    return set(ents[:int(round(frac * len(ents)))])
+
+
+def ecl_tables(m: str, d7: Optional[dict], src: Dict[str, str]) -> Optional[Dict]:
+    """ECLeKTic found share among F3 failures for one model (parent), from the D7 rows: F3 right per item from
+    <m>_ecl_lpi ('correct' = d2's ct, checked against the D2 counts), unsaid items from <m>_d2_ecl_<source>. D2 rows
+    exist for the TEST entities only (d2_causal saves test rows; its dev split is re-derived here and checked), so
+    the entity-clustered tables cover the test entities; the all-entity share (counts, no CI) is given beside it.
+    Items asked in EN are left out (found = the EN answer ranked first, so an EN item cannot be unsaid) and so is
+    the source language (d2_causal skips it)."""
+    lpi = raw_rows(f"{m}_ecl_lpi")
+    if not lpi or not src:
+        return None
+    items, checks, all_u, all_f, sources = [], {}, 0, 0, []
+    for s in sorted({src.get(r["fact_id"]) for r in lpi} - {None}):
+        d2 = raw_rows(f"{m}_d2_ecl_{s}")
+        counts = ((((d7 or {}).get("d2") or {}).get(s)) or {}).get("counts") or {}
+        if not d2 or not counts:
+            continue
+        sources.append(s)
+        rs = [r for r in lpi if src.get(r["fact_id"]) == s and r["q_lang"] != s]
+        dev = _d2_dev_entities([r["entity"] for r in rs])
+        tr = [r for r in d2 if r.get("test") == "transplant"]
+        uns = {(r["fact_id"], r["q_lang"]) for r in tr if r.get("set") == "unsaid"}
+        for l in sorted({r["q_lang"] for r in rs}):
+            rl = [r for r in rs if r["q_lang"] == l]
+            got = {"correct": sum(1 for r in rl if r["correct"]),
+                   "dev_correct": sum(1 for r in rl if r["correct"] and r["entity"] in dev),
+                   "test_correct": sum(1 for r in rl if r["correct"] and r["entity"] not in dev),
+                   "test_unsaid": sum(1 for r in rl if (r["fact_id"], l) in uns and r["entity"] not in dev)}
+            want = {k: (counts.get(l) or {}).get(k) for k in got}
+            checks[f"{s}>{l}"] = got == want
+            if l == "en":
+                continue
+            all_u += int((counts.get(l) or {}).get("unsaid") or 0)
+            all_f += sum(1 for r in rl if not r["correct"])
+            for r in rl:
+                if r["entity"] not in dev:
+                    f3w = not r["correct"]
+                    items.append((r["entity"], float(f3w), float(f3w and (r["fact_id"], l) in uns)))
+    if not items:
+        return None
+    u, f = defaultdict(list), defaultdict(list)
+    for e, fa, un in items:
+        f[e].append(fa); u[e].append(un)
+    return {"u": {e: float(np.mean(v)) for e, v in u.items()}, "f": {e: float(np.mean(v)) for e, v in f.items()},
+            "sources": sources, "n_items_test": len(items), "n_f3_wrong_test": int(sum(x[1] for x in items)),
+            "n_unsaid_test": int(sum(x[2] for x in items)),
+            "all_entities_point": {"share": all_u / all_f if all_f else None, "n_unsaid": all_u, "n_f3_wrong": all_f,
+                                   "note": "every entity (dev + test), item-weighted, from the D2 counts and the LPI "
+                                           "rows; no CI"},
+            "reconstruction_ok": all(checks.values()) if checks else None,
+            "reconstruction_mismatch": sorted(k for k, ok in checks.items() if not ok)}
+
+
+def h11_pooled(MT: Dict[str, Dict], E: Dict[str, Dict]) -> Optional[Dict]:
+    """v4.2 H11: found share among F3 failures, ECLeKTic (parent) minus taught (T1), models with both. Found share =
+    Σ unsaid / Σ F3 failures over entity means (as H1); single-world labels on both sides (ECLeKTic facts have one
+    world: T1 world-A rows, P1+P2, main languages). Equivalence: TOST p = max(P(d <= -0.1), P(d >= 0.1))."""
+    ms = [m for m in MAIN_MODELS if (E.get(m) or {}).get("f")
+          and any(d["f"] for d in ((MT.get(m) or {}).get("h1_A") or {}).values())]
+    if not ms:
+        return None
+    tabs, tk = {}, []
+    for m in ms:
+        tabs[f"{m}|ecl|u"], tabs[f"{m}|ecl|f"] = E[m]["u"], E[m]["f"]
+        for l, d in MT[m]["h1_A"].items():
+            if d["f"]:
+                tabs[f"{m}|t1|{l}|u"], tabs[f"{m}|t1|{l}|f"] = d["u"], d["f"]
+                tk.append(f"{m}|t1|{l}")
+
+    def se(d):
+        return sum(d[f"{m}|ecl|u"] for m in ms) / sum(d[f"{m}|ecl|f"] for m in ms)
+
+    def st(d):
+        return sum(d[k + "|u"] for k in tk) / sum(d[k + "|f"] for k in tk)
+    diff = (lambda d: se(d) - st(d))
+    res = fboot(tabs, {"diff": diff, "d_lo": diff, "d_hi": diff, "eclektic": se, "taught_T1": st}, "union",
+                {"d_lo": -H11_BAND, "d_hi": H11_BAND})
+    r = dict(res["diff"])
+    r["p_tost"] = max(res["d_lo"]["p_greater"], res["d_hi"]["p_less"])
+    return {"res": r, "eclektic": brief(res["eclektic"]), "taught_T1": brief(res["taught_T1"]), "models": ms,
+            "taught_cells": tk}
+
+
+def part_d7(R: Dict[str, Tuple[str, object]]) -> Tuple[Optional[Dict], Dict[str, Dict]]:
+    D = d_results(R, "D7")
+    E: Dict[str, Dict] = {}
+    if not D:
+        return None, E
+    src = _ecl_sources()
+    out = {"definition": "v5 §4 D7: ECLeKTic on the parent (facts known in one language): M1 conversion summary, "
+                         "LPI per question language (metrics.lpi), D2 transplant from the SOURCE-language question "
+                         "(single-world labels: found = the EN answer ranked first among the 8 EN answers), per "
+                         "source language; found_share = H11's ECLeKTic side (ecl_tables)", "models": {}}
+    for m in sorted(D):
+        vm, v = D[m].get("", (None, {}))
+        e: Dict[str, object] = {"vm": vm, "status": v.get("status")}
+        e["lpi"] = {l: brief(x, "p_two") for l, x in (v.get("lpi") or {}).items() if isinstance(x, dict)}
+        e["m1"] = v.get("m1")
+        e["d2"] = {}
+        for s_, x in sorted((v.get("d2") or {}).items()):
+            if not isinstance(x, dict):
+                continue
+            t = (x.get("tests") or {}).get("transplant") or {}
+            e["d2"][s_] = {"status": x.get("status") or t.get("status"), "counts": x.get("counts"),
+                           "skipped": x.get("skipped"), "transplant": _d2_test(t) if t else None}
+        tb = ecl_tables(m, v, src)
+        if tb:
+            E[m] = tb
+            r = fboot({"u": tb["u"], "f": tb["f"]}, {"s": lambda d: d["u"] / d["f"]}, "union")["s"]
+            e["found_share"] = dict(brief(r), **{k: tb[k] for k in ("sources", "n_items_test", "n_f3_wrong_test",
+                                                                    "n_unsaid_test", "all_entities_point",
+                                                                    "reconstruction_ok", "reconstruction_mismatch")})
+        out["models"][m] = e
+    return out, E
+
+
+# ---- D3
+def part_d3(R: Dict[str, Tuple[str, object]]) -> Optional[Dict]:
+    D = d_results(R, "D3")
+    if not D:
+        return None
+    out = {"definition": "v5 §4 D3 (geometry.run_D3, base models, FLORES dev + word items): per block the meaning vs "
+                         "language silhouette; crossover = first block where meaning clusters beat language "
+                         "(meaning_over) and the block where language takes over again (language_back); bridge = "
+                         "the Part G bridge recomputed on these sentences. Descriptive (no test)", "models": {}}
+    for m in sorted(D):
+        vm, v = D[m].get("", (None, {}))
+        f = v.get("flores") or {}
+        sil = f.get("silhouette") or {}
+        out["models"][m] = {"vm": vm, "mid": v.get("mid"), "nb": f.get("nb"), "langs": f.get("langs"),
+                            "layers": f.get("layers"), "bridge": f.get("bridge"), "partg_peak": f.get("partg_peak"),
+                            "partg_agrees": f.get("partg_agrees"),
+                            "crossover": {k: x.get("crossover") for k, x in sil.items()
+                                          if isinstance(x, dict) and x.get("crossover") is not None},
+                            "words": (v.get("words") or {}).get("values"), "notes": v.get("notes")}
+    return out
+
+
+# ---- D8 (H10)
+def h10_pooled() -> Optional[Dict]:
+    """v4.2 H10: T1 relative gap (EN − non-EN) ÷ EN, Qwen-1.5B minus Qwen-14B; F3 paired accuracy, P1, non-EN = mean
+    over the main languages both have; entity draws shared (the same P1 entities). The 7B main models' gaps on the
+    same languages are given beside it."""
+    def tabs_of(m):
+        t = {l: TABLES.get(((m, "T1", "P1"), "F3", l, "paired", "correct")) for l in ["en"] + MAIN}
+        return {l: x for l, x in t.items() if x}
+    a, b = tabs_of("q15"), tabs_of("q14")
+    ls = [l for l in MAIN if l in a and l in b]
+    if "en" not in a or "en" not in b or not ls:
+        return None
+    ctx = [m for m in MAIN_MODELS if all(l in tabs_of(m) for l in ["en"] + ls)]
+    T = {f"{m}|{l}": tabs_of(m)[l] for m in ["q15", "q14"] + ctx for l in ["en"] + ls}
+
+    def gap(d, m):
+        return (d[f"{m}|en"] - sum(d[f"{m}|{l}"] for l in ls) / len(ls)) / d[f"{m}|en"]
+    stats = {"h10": lambda d: gap(d, "q15") - gap(d, "q14")}
+    stats.update({f"gap:{m}": (lambda d, m=m: gap(d, m)) for m in ["q15", "q14"] + ctx})
+    stats.update({f"en:{m}": (lambda d, m=m: d[f"{m}|en"]) for m in ["q15", "q14"]})
+    res = fboot(T, stats, "union")
+    return {"res": res["h10"], "per_model": {k: brief(v) for k, v in res.items() if k != "h10"}, "langs": ls}
+
+
+def part_d(R: Dict[str, Tuple[str, object]], MT: Dict[str, Dict], cells: Dict[str, Dict],
+           log: Callable[[str], None] = print) -> Dict:
+    """Every Part D block (each None when its VM outputs are absent) and the pooled pieces of H7, H10, H11, H15."""
+    log("Part D ...")
+    d7, E = part_d7(R)
+    return {"d2": part_d2(R), "d3": part_d3(R), "d4": part_d4(R), "d5": part_d5(R), "d6": part_d6(cells),
+            "d7": d7, "m7_deactivation": part_m7abl(R), "h7": h7_pooled(R), "h10": h10_pooled(),
+            "h11": h11_pooled(MT, E), "h15": h15_pooled(R)}
 
 
 # ------------------------------------------------------------------ hypotheses assembly
@@ -1706,7 +2357,7 @@ CLAIMS = {
            "Concept alignment at the bridge-peak layer (M4), T7 − T1"),
     "H8": ("Fine-tuning edits English-output neurons", "T1 ΔW share on EN-specific LAPE neurons ÷ random-set share"),
     "H9": ("Training format matters", "T14 − T1, non-EN F3 (Qwen)"),
-    "H10": ("Size", "1.5B minus 14B relative gap"),
+    "H10": ("Size narrows the gap", "T1 relative gap (EN − non-EN) ÷ EN, 1.5B minus 14B"),
     "H11": ("Facts known naturally in one language look like taught facts",
             "Found share among failures, ECLeKTic minus taught (T1)"),
     "H12": ("The inner language follows the pretraining mix",
@@ -1727,12 +2378,12 @@ CLAIMS = {
     "H21": ("Recognition survives where recall fails", "Recognition-minus-recall index (§4), T1"),
 }
 PENDING_NEEDS = {
-    "H5": "T3 (FT-RU) states from Part D1 (q7_bat_T3_*, l8_bat_T3_*); computed automatically when they exist",
-    "H7": "M4 concept alignment for T7 and T1 at the bridge peak (Part D4); no hook in this script yet",
-    "H10": "Qwen-1.5B and Qwen-14B T1 states (Part D8) and the relative-gap definition; no hook yet",
-    "H11": "ECLeKTic found share (Part D7) and D2's found share for T1; no hook yet",
-    "H15": "M9 rescue and random-direction control (Part D2 transplant / direction runs); no hook yet",
-    "H18": "M10 dynamics over training checkpoints (Part D5); no hook yet",
+    "H5": "T3 (FT-RU) states from Part D1 (<m>_bat_T3_P1A / P1B) and the teacher rows",
+    "H7": "Part D4 M4 concept rows for T7 and T1 (<m>_d4_T7_m4_concept, <m>_d4_T1_m4_concept) and <m>:D4:* summaries",
+    "H10": "Qwen-1.5B and Qwen-14B T1 states (Part D8: q15_bat_T1_P1A / P1B, q14_bat_T1_P1A / P1B)",
+    "H11": "Part D7 (<m>:D7, <m>_ecl_lpi, <m>_d2_ecl_<source>) and the T1 F3 / F4 rows",
+    "H15": "Part D5 M9 rows (<m>_<m>_T1_m9)",
+    "H18": "Part D5 M10 rows (<m>_m10_T1) and <m>:M10:T1",
 }
 
 
@@ -1741,6 +2392,102 @@ def _r_from_dict(d: Optional[dict], est="est", lo="lo", hi="hi", p=None) -> Opti
         return None
     return {"est": d.get(est), "lo": d.get(lo), "hi": d.get(hi), "p": d.get(p) if p else None,
             "n_entities": d.get("n_entities")}
+
+
+def d2_h1_brief(d2: Optional[Dict]) -> Optional[Dict]:
+    """Part D2's behavioural H1 per model and arm (pooled non-EN unsaid share among F3 failures, as run)."""
+    if not d2:
+        return None
+    return {m: {a: (e.get("h1") or {}).get("pooled") for a, e in arms.items() if e.get("h1")}
+            for m, arms in d2["models"].items()}
+
+
+def _no_part(PD: Dict, block: str, h: str) -> Dict:
+    """A Part D hypothesis without its pooled result: pending if the Part D block is absent, else not computable."""
+    if PD.get(block):
+        return _entry(*CLAIMS[h], None, None, "above", 0.0,
+                      status=f"not computable: the Part D outputs exist but lack the rows ({PENDING_NEEDS[h]})")
+    return pending(*CLAIMS[h], PENDING_NEEDS[h])
+
+
+def part_d_hypotheses(H: Dict[str, Dict], PD: Dict) -> None:
+    """H7, H10, H11, H15 and H18 from the Part D results (part_d); pending when their VM outputs are absent."""
+    # H7
+    h7 = PD.get("h7")
+    H["H7"] = _entry(*CLAIMS["H7"], h7["res"], "p_greater", "above", 0.0, per_model=h7["per_model"],
+                     models=h7["models"],
+                     definition_note="M4 concept 'hit' (Part D4 m4_concept rows) at the bridge-peak block (Part G), "
+                                     "non-EN question languages pooled, T7 (P1-A) - T1 (P1-A), entity-clustered; "
+                                     "models pooled as the mean of the per-model differences") \
+        if h7 else _no_part(PD, "d4", "H7")
+    # H10
+    h10 = PD.get("h10")
+    H["H10"] = _entry(*CLAIMS["H10"], h10["res"], "p_greater", "above", 0.0, per_model=h10["per_model"],
+                      langs=h10["langs"],
+                      definition_note="F3 paired accuracy, P1 (q15 / q14 T1 P1-A + P1-B); gap = (EN - mean over the "
+                                      "main languages) / EN per model; 1.5B gap - 14B gap on shared entity draws. "
+                                      "per_model also gives the 7B main models' gaps on the same languages") \
+        if h10 else pending(*CLAIMS["H10"], PENDING_NEEDS["H10"])
+    # H11
+    h11, d7 = PD.get("h11"), PD.get("d7")
+    if h11:
+        H["H11"] = _entry(*CLAIMS["H11"], h11["res"], "p_tost", "within", H11_BAND,
+                          eclektic=h11["eclektic"], taught_T1=h11["taught_T1"], models=h11["models"],
+                          status="computed on the D2 test entities (75%; d2_causal keeps no per-item labels for its "
+                                 "dev entities); all-entity point shares in part_d.d7.models.<m>.found_share",
+                          definition_note="found share among F3 failures = Σ unsaid / Σ F3 failures over entity "
+                                          "means. ECLeKTic: parent, single world, found = the EN answer ranked "
+                                          "first among the 8 EN answers, F3 = the target-language answer ranked "
+                                          "first (D7's d2 labels), non-EN target languages, source language left out. "
+                                          "Taught: T1 (P1 + P2) world-A rows (single world, as ECLeKTic), F4 right "
+                                          "and F3 wrong, main languages. p = TOST (max of the two one-sided p "
+                                          "against ±0.10); supported = the CI inside ±0.10 and Holm rejects",
+                          secondary_taught_paired_labels={k: (H.get("H1") or {}).get(k) for k in ("est", "lo", "hi")})
+    elif d7:
+        H["H11"] = _entry(*CLAIMS["H11"], None, None, "within", H11_BAND,
+                          status="not computable: the ECLeKTic rows could not be matched to D2's labels (see "
+                                 "part_d.d7.models.<m>.found_share)")
+    else:
+        H["H11"] = pending(*CLAIMS["H11"], PENDING_NEEDS["H11"])
+    # H15
+    h15 = PD.get("h15")
+    H["H15"] = _entry(*CLAIMS["H15"], h15["res"], "p_greater", "above", 0.0, per_model=h15["per_model"],
+                      models=h15["models"],
+                      definition_note="M9 on T1 (world-A state): the say failures are D2's unsaid items (v5 D5); per "
+                                      "item rescued (steered F3 right) - rescued_random (a random direction of the "
+                                      "same norm), entity-clustered; models pooled as the mean") \
+        if h15 else pending(*CLAIMS["H15"], PENDING_NEEDS["H15"])
+    # H18: per main model (T1); with both, both must hold (headline = the binding model, the larger p)
+    d5 = PD.get("d5") or {}
+    per = {m: arms["T1"] for m, arms in (d5.get("models") or {}).items()
+           if m in MAIN_MODELS and (arms.get("T1") or {}).get("h18_recomputed")}
+    if per:
+        bind = max(per, key=lambda m: _fin(per[m]["h18_recomputed"].get("p")) if math.isfinite(
+            _fin(per[m]["h18_recomputed"].get("p"))) else 1.0)
+        r = per[bind]["h18_recomputed"]
+        vs = [per[m]["h18_recomputed"]["verdict_ci"] for m in per]
+        v = "supported" if all(x == "supported" for x in vs) else ("refuted" if "refuted" in vs else "unclear")
+        corr = {m: per[m].get("h18_from_en_learned") for m in per}
+        vc = [(x or {}).get("verdict_ci") for x in corr.values()]
+        H["H18"] = {"claim": CLAIMS["H18"][0], "statistic": CLAIMS["H18"][1], "status": "computed",
+                    "est": r.get("est"), "lo": r.get("lo"), "hi": r.get("hi"), "p": r.get("p"),
+                    "n_entities": r.get("n_entities"), "verdict_ci": v, "binding_model": bind,
+                    "direction": f"point >= {H18_MIN:g} points and CI lower bound > 0 (per main model)",
+                    "definition_note": "mech.h18_statistic recomputed from the M10 rows (equal to the VM's as run): "
+                                       "100 x (max over the 8 checkpoints of the non-EN effect share - the final "
+                                       "share); p = P(stat <= 0) from the same draws",
+                    "per_model": {m: {"as_run": per[m].get("h18_as_run"), "recomputed": per[m]["h18_recomputed"]}
+                                  for m in per},
+                    "post_hoc_correction": {
+                        "per_model": corr,
+                        "verdict_ci": ("supported" if vc and all(x == "supported" for x in vc) else
+                                       "refuted" if "refuted" in vc else "unclear"),
+                        "reason": "the effect share is a ratio over the EN effect; at the first checkpoints EN F3 is "
+                                  "at chance, the EN effect is near 0 and the share explodes (as run the maximum is "
+                                  "the first checkpoint). The correction starts at the first checkpoint whose EN F3 "
+                                  "paired accuracy CI lies above chance"}}
+    else:
+        H["H18"] = _no_part(PD, "d5", "H18")
 
 
 def m2_as_run(R: Dict[str, Tuple[str, object]], m: str) -> Optional[Dict]:
@@ -1754,20 +2501,23 @@ def m2_as_run(R: Dict[str, Tuple[str, object]], m: str) -> Optional[Dict]:
 
 
 def build_hypotheses(MT: Dict[str, Dict], tm: Dict, PG: Optional[Dict], PM: Optional[Dict], R: Dict,
-                     repairs: dict) -> Dict[str, Dict]:
+                     repairs: dict, PD: Optional[Dict] = None) -> Dict[str, Dict]:
+    PD = PD or {}
     H: Dict[str, Dict] = {}
     # H1 behavioural
     h1 = h1_pooled(MT)
     as_run = {m: m2_as_run(R, m) for m in MT if m2_as_run(R, m)}
     if h1:
         H["H1"] = _entry(*CLAIMS["H1"], h1["pooled"]["share"], "p_greater", "above", 0.5,
-                         status="provisional: behavioural version (DX5 unsaid share = F3 wrong and F4 right, among "
-                                "paired F3 failures); the causal D2 version replaces it",
+                         status="behavioural (v5 §4 D2: H1's statistic, post-hoc correction of M2): unsaid share "
+                                "= F3 wrong and F4 right, among paired F3 failures, on the full T1 battery; D2's own "
+                                "100-fact run and its causal tests are in part_d.d2 and why-chain link 3",
                          definition_note="M2 'found' (as run) is invalid (R3: patching flips 14-21% of correct items); "
                                          "the behavioural share is the computable reading of 'found among failures'",
                          as_run_M2_invalid_R3=as_run, failure_rate=brief(h1["pooled"]["fail"]),
                          per_model_lang=h1["per_model_lang"],
-                         secondary_P1_only_as_DX5=brief((h1_pooled(MT, "h1_p1") or {}).get("pooled", {}).get("share")))
+                         secondary_P1_only_as_DX5=brief((h1_pooled(MT, "h1_p1") or {}).get("pooled", {}).get("share")),
+                         part_d2_behavioural=d2_h1_brief(PD.get("d2")))
     else:
         H["H1"] = _entry(*CLAIMS["H1"], None, None, "above", 0.5, status="not computable: no T1 F3 / F4 rows")
     # H2
@@ -1851,8 +2601,17 @@ def build_hypotheses(MT: Dict[str, Dict], tm: Dict, PG: Optional[Dict], PM: Opti
     # H5 (Part D)
     h5 = h5_pooled(MT)
     if h5:
+        sec = {}
+        for tag, l, arm in (("h5_t4", "zh", "T4"), ("h5_t5", "hi", "T5")):
+            x = h5_pooled(MT, tag, l)
+            sec[f"{l}_{arm}"] = ({k: brief(v, "p_greater") for k, v in x["res"].items()} if x else
+                                 f"not computable: no {arm} (FT-{l.upper()}) and T1 {l.upper()} / teacher rows")
         H["H5"] = _entry(*CLAIMS["H5"], h5["res"]["asym"], "p_greater", "above", 0.0,
-                         per_model={k: brief(v) for k, v in h5["res"].items() if k != "asym"}, models=h5["models"])
+                         definition_note="F3 P1 paired, tn = cc(arm) / cc(teacher) per language; per model "
+                                         "tn_T3(en) / tn_T3(ru) - tn_T1(ru) / tn_T1(en), mean over the models with T3; "
+                                         "secondary ZH / HI: FT-ZH (T4) / FT-HI (T5) in place of T3",
+                         per_model={k: brief(v) for k, v in h5["res"].items() if k != "asym"}, models=h5["models"],
+                         secondary=sec)
     else:
         H["H5"] = pending(*CLAIMS["H5"], PENDING_NEEDS["H5"])
     # H6
@@ -1869,8 +2628,7 @@ def build_hypotheses(MT: Dict[str, Dict], tm: Dict, PG: Optional[Dict], PM: Opti
                    "secondary_T4_zhHant_share_of_zh": ({k: brief(v) for k, v in h6b["res"].items()} if h6b else None)}
     else:
         H["H6"] = _entry(*CLAIMS["H6"], None, None, "below", 0.8, status="not computable: no T5 rows")
-    for h in ("H7", "H10", "H11", "H15", "H18"):
-        H[h] = pending(*CLAIMS[h], PENDING_NEEDS[h])
+    part_d_hypotheses(H, PD)
     # H8
     if PM:
         per = {m: e["h8"] for m, e in PM.items() if (e.get("h8") or {}).get("recomputed") and m in MAIN_MODELS}
@@ -2022,7 +2780,29 @@ def build_hypotheses(MT: Dict[str, Dict], tm: Dict, PG: Optional[Dict], PM: Opti
     return {h: H[h] for h in order}
 
 
-def why_chain(H: Dict[str, Dict], MT: Dict[str, Dict], svm: Dict[str, Dict], R: Dict, PM: Optional[Dict]) -> List[Dict]:
+def _per_model_rule(per: Dict[str, Optional[dict]], direction: str) -> str:
+    """A why-chain link read per main model: supported if the CI rule holds in every model with data, refuted if it
+    fails the other way in any, unclear otherwise (as H4 / H18)."""
+    vs = [verdict_ci(r.get("lo"), r.get("hi"), direction) for r in per.values() if r]
+    if not vs:
+        return "pending"
+    return "supported" if all(v == "supported" for v in vs) else ("refuted" if "refuted" in vs else "unclear")
+
+
+def _d4_link(PD: Dict, pair: str, direction: str, rule: str, statistic: str) -> Optional[Dict]:
+    """A why-chain 'current' from the D4 comparison `pair` (diff at the bridge peak) per main model."""
+    mods = ((PD.get("d4") or {}).get("models") or {})
+    per = {m: ((mods.get(m) or {}).get("compare") or {}).get(pair, {}).get("diff_at_bridge") for m in MAIN_MODELS}
+    per = {m: r for m, r in per.items() if r}
+    if not per:
+        return None
+    return {"statistic": statistic, "per_model": per, "verdict": _per_model_rule(per, direction), "rule": rule,
+            "status": "computed"}
+
+
+def why_chain(H: Dict[str, Dict], MT: Dict[str, Dict], svm: Dict[str, Dict], R: Dict, PM: Optional[Dict],
+              PD: Optional[Dict] = None) -> List[Dict]:
+    PD = PD or {}
     def hb(h):
         e = H[h]
         return {"hypothesis": h, "est": e.get("est"), "lo": e.get("lo"), "hi": e.get("hi"), "p_holm": e.get("p_holm"),
@@ -2038,7 +2818,7 @@ def why_chain(H: Dict[str, Dict], MT: Dict[str, Dict], svm: Dict[str, Dict], R: 
             t9[l] = {k: brief(v, "p_two") for k, v in r.items()}
     dw = {m: dw_by_depth(R, m) for m in MAIN_MODELS}
     # link 3: F2 / F4 vs F3 (T1 P1, main languages pooled)
-    l3 = {}
+    l3_f = {}
     for m, T in MT.items():
         t = T.get("link3") or {}
         ls = [l for l in MAIN if all(t.get(f"{f}|{l}") for f in ("F2", "F3", "F4"))]
@@ -2048,9 +2828,9 @@ def why_chain(H: Dict[str, Dict], MT: Dict[str, Dict], svm: Dict[str, Dict], R: 
             r = fboot(tabs, {"F2": mean("F2"), "F3": mean("F3"), "F4": mean("F4"),
                              "F4 - F3": lambda d: mean("F4")(d) - mean("F3")(d),
                              "F2 - F3": lambda d: mean("F2")(d) - mean("F3")(d)}, "union")
-            l3[m] = {k: brief(v, "p_greater") for k, v in r.items()}
+            l3_f[m] = {k: brief(v, "p_greater") for k, v in r.items()}
     # link 5: T7 - T1 (F3) at HI, UR, AS and the main languages pooled; Part D6 arms (T7HI, T10-all) when present
-    l5, d6 = {}, ("T7", "T10-all")
+    l5_f, d6_arms = {}, ("T7", "T10-all")
     for m, s in svm.items():
         if not s:
             continue
@@ -2058,35 +2838,86 @@ def why_chain(H: Dict[str, Dict], MT: Dict[str, Dict], svm: Dict[str, Dict], R: 
         for l in ("hi", "ur", "as", "main"):
             for vk in ("paired", "acc_A"):
                 for k, v in (f3.get(l, {}).get(vk, {}).get("methods") or {}).items():
-                    if k.startswith(d6):
-                        l5.setdefault(m, {}).setdefault(l, {})[f"{k} ({'paired' if vk == 'paired' else 'world A'})"] = v
+                    if k.startswith(d6_arms):
+                        l5_f.setdefault(m, {}).setdefault(l, {})[f"{k} ({'paired' if vk == 'paired' else 'world A'})"] = v
                 for k, v in (f3.get(l, {}).get(vk, {}).get("seed") or {}).items():
                     if k.startswith("T7"):
-                        l5.setdefault(m, {}).setdefault(l, {})[f"{k} ({'world A'}, seed noise)"] = v
+                        l5_f.setdefault(m, {}).setdefault(l, {})[f"{k} ({'world A'}, seed noise)"] = v
+
+    # Part D pieces per main model
+    d2m = (PD.get("d2") or {}).get("models") or {}
+    d5m = (PD.get("d5") or {}).get("models") or {}
+    m7 = (PD.get("m7_deactivation") or {}).get("models") or {}
+    d3m = (PD.get("d3") or {}).get("models") or {}
+    m8_t7 = {}
+    for m in MAIN_MODELS:
+        v = R.get(f"{m}:M:T7")
+        h4 = (((v[1] if v else {}) or {}).get("M8") or {}).get("h4") if v else None
+        if isinstance(h4, dict):
+            m8_t7[m] = dict(brief(h4, "p_greater") or {}, vm=v[0], supported_as_run=h4.get("supported"))
+    transplant = {m: {a: {t: {k: x.get(k) for k in ("status", "chosen", "net_rescue", "flip", "rescue_to_en")}
+                          for t, x in (d2m[m][a].get("causal") or {}).items()}
+                      for a in ("T1", "T7", "parent", "teacher") if a in d2m[m]}
+                  for m in MAIN_MODELS if m in d2m}
+    l3 = _d4_link(PD, "T1 - parent", "below",
+                  "supported if T1 - parent (diff = s_fact - s_lang at the bridge peak) has its CI below 0 in every "
+                  "main model with data (T1 items group less by fact than native facts) and H1 (behavioural found "
+                  "share) is supported; refuted if the CI lies above 0 in any model or H1 is refuted",
+                  "D4: T1 - parent, fact clustering (diff) at the bridge peak")
+    if l3:
+        h1v = (H.get("H1") or {}).get("verdict")
+        v = l3["verdict"]
+        l3["verdict"] = ("supported" if v == "supported" and h1v == "supported" else
+                         "refuted" if "refuted" in (v, h1v) else "unclear")
+        l3["d4_verdict"], l3["H1_verdict"] = v, h1v
+    l5 = _d4_link(PD, "T7 - T1", "above",
+                  "supported if T7 - T1 (fact clustering at the bridge peak) has its CI above 0 in every main model "
+                  "with data; refuted if below 0 in any. The 'where it stops' half is read from D6 by language "
+                  "(seen vs held out) and the T7 - T1 F3 gaps; descriptive",
+                  "D4: T7 - T1, fact clustering (diff) at the bridge peak")
+    d6m = (PD.get("d6") or {}).get("models") or {}
+    d6 = {m: {a: x.get("seen_vs_held_out") for a, x in arms.items()} for m, arms in d6m.items()}
+    h18c = (H.get("H18") or {}).get("post_hoc_correction")
 
     def link(name, claim, decisive, primary, evidence, pending_parts):
         v = primary["verdict"] if primary and primary.get("verdict") not in (None, "pending") else "pending"
         return {"link": name, "claim": claim, "decisive_test": decisive, "current": primary, "verdict": v,
-                "evidence": evidence, "pending": pending_parts}
+                "evidence": evidence, "pending": pending_parts or None}
+
+    def missing(*need):
+        return ", ".join(n for n, ok in need if not ok)
     return [
         link("1. Where", "Plain FT writes the new fact mostly in the upper layers", "M8 depth (T1); T9 bands; ΔW per "
-             "depth", hb("H4"), {"T9_bands_qwen_F3_P1": t9, "dW_per_depth": dw},
-             "Llama M8, T9 and ΔW (Part D4)"),
+             "depth", hb("H4"), {"T9_bands_qwen_F3_P1": t9, "dW_per_depth": dw, "M8_T7_as_run": m8_t7},
+             missing(("Llama M8 (T1)", "l8" in ((H.get("H4") or {}).get("per_model") or {})))),
         link("2. What form", "As the English output word", "ΔLPI taught vs native; delta logit lens; EN-neuron "
-             "overlap; conversion curves", hb("H2"), {"H8_EN_neuron_overlap": hb("H8")},
-             "delta logit lens and conversion curves (Part D5); Llama H8 (Part D4)"),
+             "overlap; conversion curves", hb("H2"),
+             {"H8_EN_neuron_overlap": hb("H8"),
+              "M7_deactivation": {m: {a: x.get("effect_minus_random") for a, x in arms.items()}
+                                  for m, arms in m7.items()},
+              "D5_lpi_by_step": {m: (arms.get("T1") or {}).get("lpi_by_step") for m, arms in d5m.items()}},
+             missing(("M7 deactivation (D4)", bool(m7)), ("D5 conversion curves", bool(d5m)))),
         link("3. Meaning reached?", "ℓ questions reach the fact, but the fact does not sit in the shared meaning "
              "space", "F2 / F4 high; D2 unsaid share and transplant rescue; D4 fact clustering",
-             {"verdict": "pending", "status": "D2 and D4 are the decisive tests"},
-             {"F2_F4_vs_F3_T1_P1_main": l3, "H1_behavioural_unsaid_share": hb("H1")}, "D2, D4"),
+             l3 or {"verdict": "pending", "status": "D4 is the decisive test"},
+             {"F2_F4_vs_F3_T1_P1_main": l3_f, "H1_behavioural_unsaid_share": hb("H1"),
+              "D2_behavioural_unsaid_share": d2_h1_brief(PD.get("d2")), "D2_causal_tests": transplant,
+              "D4_diff_at_bridge_by_arm": {m: {a: (x.get("at_bridge") or {}).get("diff") for a, x in mo["arms"].items()}
+                                           for m, mo in ((PD.get("d4") or {}).get("models") or {}).items()}},
+             missing(("D2", bool(d2m)), ("D4", bool(l3)))),
         link("4. Why languages differ", "Saying in ℓ needs a route from the shared space to ℓ words; narrow bridges "
              "and scripts block it", "H17 teacher-normalised; H6; D3 maps; H13; H16", hb("H17"),
-             {"H6": hb("H6"), "H13": hb("H13"), "H16": hb("H16")}, "D3 maps"),
+             {"H6": hb("H6"), "H13": hb("H13"), "H16": hb("H16"),
+              "D3": {m: {k: x.get(k) for k in ("bridge", "crossover", "partg_peak", "partg_agrees")}
+                     for m, x in d3m.items()}},
+             missing(("D3 maps", bool(d3m)))),
         link("5. Why distillation helps, and where it stops", "RD moves the fact into the shared space, so languages "
              "inside the bridge receive it; languages outside do not", "D4 (T7 vs T1); D6 (T7+HI, T10-all)",
-             {"verdict": "pending", "status": "D4 and D6 are the decisive tests"},
-             {"T7_T7HI_T10all_minus_T1_F3": l5}, "D4, D6"),
-        link("6. When", "The English shortcut forms early and wins", "D5 dynamics (H18)", hb("H18"), {}, "D5"),
+             l5 or {"verdict": "pending", "status": "D4 is the decisive test"},
+             {"H7": hb("H7"), "D6_seen_vs_held_out_minus_T1": d6, "T7_T7HI_T10all_minus_T1_F3": l5_f},
+             missing(("D4", bool(l5)), ("D6", bool(d6m)))),
+        link("6. When", "The English shortcut forms early and wins", "D5 dynamics (H18)", hb("H18"),
+             {"H18_post_hoc_correction": h18c}, missing(("D5", bool(d5m)))),
     ]
 
 
@@ -2116,6 +2947,7 @@ def run(root: Optional[str] = None, out: Optional[str] = None, perms: int = 1000
     if root:
         set_root(root)
     TABLES.clear()
+    _RAW.clear()
     out = out or os.path.join(ROOT, "results", "results.json")
     repairs_p = os.path.join(ROOT, "repairs", "repairs.json")
     repairs = json.load(open(repairs_p, encoding="utf-8")) if os.path.exists(repairs_p) else {}
@@ -2158,8 +2990,9 @@ def run(root: Optional[str] = None, out: Optional[str] = None, perms: int = 1000
             PM = None
             log(f"  Part M skipped: {e}")
     MT = {m: MT[m] for m in MAIN_MODELS if m in MT}   # v4.2: pool the two main models; others: cells only
-    H = build_hypotheses(MT, tm, PG, PM, R, repairs)
-    chain = why_chain(H, MT, svm, R, PM)
+    PD = part_d(R, MT, cells, log)
+    H = build_hypotheses(MT, tm, PG, PM, R, repairs, PD)
+    chain = why_chain(H, MT, svm, R, PM, PD)
     c2 = c2_block(repairs)
     res = {
         "meta": {
@@ -2186,7 +3019,8 @@ def run(root: Optional[str] = None, out: Optional[str] = None, perms: int = 1000
             "preferred_vms": list(PREFERRED_VMS),
             "shadowed_files": {n: [os.path.relpath(p, ROOT) for p in ps] for n, ps in sorted(_SHADOWED.items())},
             "unparsed_pred_files": sorted(n for n in files() if not parse_name(n) and not NATIVE_RE.match(n)
-                                          and not C2_RE.match(n)),
+                                          and not C2_RE.match(n) and not PART_D_RE.match(n)),
+            "part_d_files": sorted(n for n in files() if PART_D_RE.match(n)),
             "files_read": reads, "state_loads": loads, "repairs_used": repairs_p if repairs else None,
             "anchors": anchors_p if anchors else None,
             "f9": "F9 cells: as run (sign rule) and, under post_hoc_contrastive, the R1 contrastive rule; F9 is "
@@ -2200,6 +3034,7 @@ def run(root: Optional[str] = None, out: Optional[str] = None, perms: int = 1000
         "c2": c2,
         "part_g": PG,
         "part_m": PM,
+        "part_d": PD,
     }
     res = clean(res)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
