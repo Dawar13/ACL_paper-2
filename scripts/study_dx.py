@@ -51,6 +51,13 @@ def p(x, d=0) -> str:
     return f"{100 * x:.{d}f}"
 
 
+def h18_cell(h: Optional[dict]) -> str:
+    """H18 is already a ratio in percent units (effect share peak / final): printed as is, not through p()/ci()."""
+    if not h or h.get("est") is None:
+        return "–"
+    return f"{h['est']:.1f} [{h['lo']:.1f}, {h['hi']:.1f}]"
+
+
 def qc(xs: List) -> str:
     """'Q / L' cell."""
     return " / ".join(p(x) for x in xs)
@@ -600,7 +607,7 @@ def d5(J) -> List[str]:
             rows.append(row)
         out += [f"**{a}**", ""] + md_table(["step", "RU F3", "RU F4", "HI F3", "HI F4", "ES"], rows) + [""]
         out += ["H18 (shortcut peaks before the end): " + "; ".join(
-            f"{MODELS[m]} {ci(per[m].get('h18'))}, supported = {(per[m].get('h18') or {}).get('supported')}"
+            f"{MODELS[m]} {h18_cell(per[m].get('h18'))}, supported = {(per[m].get('h18') or {}).get('supported')}"
             for m in MODELS), ""]
     return out if J["d5"] else out + ["(no M10 results yet)"]
 

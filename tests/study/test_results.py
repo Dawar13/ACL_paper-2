@@ -623,3 +623,10 @@ def test_part_d6_marks_seen_and_held_out_languages():
         assert d6["by_lang"]["hi"]["minus_T7"] is None                 # no T7 tables here
     finally:
         SR.TABLES.clear()
+
+
+def test_dx_prints_h18_as_a_ratio_not_a_percent():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "scripts"))
+    import study_dx as DX
+    assert DX.h18_cell({"est": 22.41, "lo": 13.52, "hi": 202.96}) == "22.4 [13.5, 203.0]"
+    assert DX.h18_cell(None) == "–"
