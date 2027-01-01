@@ -1412,3 +1412,4 @@ Source: reports/FOUND_BUT_NOT_SAID_STUDY_INSTRUCTION.md (v4.2, verbatim) and rep
   - **Llama teacher (edit in the prompt): English efficacy 56 vs 66–75 in the other languages.** Qwen's teacher has no
     such dip (EN 81, same scorer). Read as a knowledge conflict, strongest in the dominant language. Labelled
     "observation, not verified".
+- 1 Jan 2027, owner data request for the last 3 H200-hours (laptop only; reports/DATA_REQUEST_JAN1_INSTRUCTION.md): answered in reports/DATA_FOR_METHOD_JAN1.md (297 lines) from saved files only; no VM, no GPU. Fragments and scripts: reports/data_jan1/, scripts/study_data_jan1*.py.
