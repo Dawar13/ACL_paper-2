@@ -1413,3 +1413,30 @@ Source: reports/FOUND_BUT_NOT_SAID_STUDY_INSTRUCTION.md (v4.2, verbatim) and rep
     such dip (EN 81, same scorer). Read as a knowledge conflict, strongest in the dominant language. Labelled
     "observation, not verified".
 - 1 Jan 2027, owner data request for the last 3 H200-hours (laptop only; reports/DATA_REQUEST_JAN1_INSTRUCTION.md): answered in reports/DATA_FOR_METHOD_JAN1.md (297 lines) from saved files only; no VM, no GPU. Fragments and scripts: reports/data_jan1/, scripts/study_data_jan1*.py.
+
+## v7 (FINAL), 1 Jan 2027: the last 3 H200-hours (reports/FOUND_BUT_NOT_SAID_V7_INSTRUCTION.md, saved verbatim)
+Fixed before any result exists. The owner's predictions and decision rules are in the v7 file (E1 prediction;
+E2 prediction; B decision rules 1–5). Operational choices, fixed now:
+- **One VM, one 180-billed-minute cap** (setup and copy included). Order: Llama E1 → B1 → B5; Qwen E1 → B1 → B5;
+  Llama E2 → B2 → B4; then Tier 2 only if the projection stays ≤ 180: Mistral T1 P1-B (Core), Qwen B4, Qwen B2.
+  After the first B arm the controller re-projects; Tier 2 is cut first.
+- **Adapters:** only the four world-A adapters (Qwen and Llama T1_P1A and T7_P1A, 0.66 GB) are uploaded. E1 and E2
+  use world A only. The T1/T7 paired baselines are the saved cells (not re-evaluated, not retrained).
+- **B-arm recipes** (LoRA r16 α32 on every block, AdamW, batch 32, lr 2e-4):
+  - B1, B5, B2: answer-only CE. Steps epoch-matched to T1 (round(150 × n_examples / n_T1_examples), the T10-all rule).
+  - B4: T7's recipe exactly (T7's examples in EN, RU, DE and JA, 300 steps, the 0.1·KL_keep term), with only the
+    answer KL to the teacher's distribution replaced by CE on the teacher's greedy tokens. EN is kept so that B4
+    differs from T7 in the target type only.
+  - B1: the English question with "Answer in {ℓ}." (English language name, RD.ANSWER_IN) → the parent's
+    self-translation of the English answer word.
+  - B5: one word-translation example per B1 ℓ example (same words, same count), prompt = the G5c word-translation
+    prompt, continuation = the same self-translated ℓ word.
+  - B2: T1's English examples + T7's kept self-translated questions in RU, DE, JA (the RD student prompt) → the
+    English answer label.
+- **Self-translations:** computed on the VM from each parent with the G5c prompt, for every answer value of the P1
+  facts, in RU, DE and JA. No filtering. Self-translation accuracy against the study labels is reported where labels
+  exist (JA: not available if the assets have no JA labels).
+- **Evaluation of each B state:** Core battery F1/F3/F4 in all 11 languages, both worlds (paired). LPI is computed
+  on the laptop from the saved F3 rows (log P(ℓ label) − log P(EN label)). M1 last-block check on world A.
+- **E2:** M7 ablation code as run in Part D (EN LAPE neurons zeroed; 3 layer-matched random sets). Llama T7 world A
+  on taught facts (P1, changed), and the parent on native facts (mLAMA). F3 in DE, TR, RU, HI, ZH.
