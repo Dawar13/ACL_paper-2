@@ -1478,3 +1478,20 @@ E2 prediction; B decision rules 1–5). Operational choices, fixed now:
     CE, so B2 can have slightly more).
   - B4: T7's spec with `answer="ce"`: token CE on the teacher's greedy tokens (averaged as the KL was) + 0.1·KL_keep;
     the teacher forward pass for the KL is skipped, so no teacher-KL is logged.
+
+### 1 Jan 2027, 06:05 UTC: v7 analysis definitions (written before any B-arm paired number was looked at)
+The v7 run finished: 145 billed minutes (35 before the battery pause + 110 after the resume), every step done, Tier 2
+included. The rules in v7 leave four words undefined. The smallest workable readings, fixed now:
+- **Pools.** Seen = DE, RU (JA was a training language but is not a test language). Held-out = TR, HI, ZH, AS, FR,
+  ES, UR, ZH-Hant. Every comparison with T7 uses held-out ∩ T7's paired languages = HI, ZH, AS, UR (T7 world B was
+  retrained in Part D only on EN, DE, RU, HI, ZH, AS, UR). Pooled = the equal-weight mean over languages of the
+  entity-clustered paired F3 (changed facts), one bootstrap over entities shared by all languages (2,000 draws, seed
+  270129). T1 and T7 rows are the ones DATA_FOR_METHOD_JAN1.md used (study_data_jan1_s34.files).
+- **"≈"** (rule 3, "B4 ≈ T7") = within 5 points, the tolerance rules 2 and 3 already use.
+- **"≪"** (rule 4, "B4 ≪ T7") = at least 15 points lower with the upper CI < 0, the size rule 1 uses.
+- **"Simplest arm"** (rule 5), from the least to the most machinery: B5 (separate translation examples), B1 (the same
+  words inside the example), B2 (self-translated questions), B4 (the teacher's answers, hard CE), T7 (the teacher's
+  distribution). "Reaches T7's held-out accuracy within CI" = the CI of (arm − T7) on HI, ZH, AS, UR includes 0 or is
+  above 0.
+- A rule "fires" in a pool when all of its conditions hold in that pool; each rule is reported for both pools and
+  both models.
