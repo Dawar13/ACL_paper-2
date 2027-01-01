@@ -1403,3 +1403,12 @@ Source: reports/FOUND_BUT_NOT_SAID_STUDY_INSTRUCTION.md (v4.2, verbatim) and rep
   now has every arm on both main models. Copied (sha256 OK) and paused at 23:48. **Part D total: 494 billed minutes
   (8.23 H200-h) of 510.**
 - 1 Jan 2027, on the owner's go-ahead ("delete what VM is not needed"): st-vl-a (646246) deleted; no study VM remains. Other projects' instances untouched.
+- 1 Jan 2027, C2 Llama checks (from the saved rows, no rerun):
+  - **MEMIT collapsed Llama-3.1-8B.** gen_em, gen_judge and locality are 0 in every language, and efficacy is ≈ 50% (chance) even in English.
+    AlphaEdit ran in the same controller with the same scorer and works (EN efficacy 98, gen_em 73), and AlphaEdit
+    differs from MEMIT only by the null-space projection. So this is model damage from sequential batch editing
+    (500 edits, batches of 100), not a scorer fault. Fang et al. (AlphaEdit, ICLR 2025) report the same MEMIT collapse on
+    Llama3-8B. Reported as run. Qwen MEMIT is damaged less (locality 6 vs teacher 42).
+  - **Llama teacher (edit in the prompt): English efficacy 56 vs 66–75 in the other languages.** Qwen's teacher has no
+    such dip (EN 81, same scorer). Read as a knowledge conflict, strongest in the dominant language. Labelled
+    "observation, not verified".
