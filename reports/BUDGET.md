@@ -40,3 +40,15 @@ Resuming gives a paused instance a **new id** (vq-a → 646245, vl-a → 646246)
 resume → delete. Paused time is storage only.
 
 Caps total 492 min; with about 3 min of copying per VM after its cap, at most about 505 billed minutes (≤ 510).
+
+## v7 (owner instruction v7, FINAL): hard cap 3.0 H200-hours (180 billed minutes), one VM
+
+| VM | Instance | Billed (min) | Work done | Status |
+|---|---|---|---|---|
+| st-v7 | 646376 (created 03:10:41 UTC, 1 Jan) | 35 | Llama G-in, native selection, adapter import, E1 (T1, T7, parent-native) | paused 03:45:41 by the VM watchdog (laptop slept on critical battery, 03:35:51 to 03:54:25); no billing while paused |
+| st-v7 | 646390 (the same VM resumed 03:57:55) | 110 | Llama B1, B5; all of Qwen (E1, B1, B5); Llama E2, B2, B4; Tier 2: Mistral T1 world B, Qwen B4, Qwen B2; M1 for every B arm | finished 05:46; copied (study_v7.tgz, 15.1 MB, sha256 OK); deleted 05:48:21; gone from `jl list` 05:48:53 |
+
+**v7 total: 35 + 110 = 145 billed minutes = 2.42 H200-hours (cap 180 = 3.0).** Nothing was cut. Idle GPU time inside the 145:
+about 14 minutes waiting for the Llama adapter upload (the laptop uploads at about 0.36 MB/s), and the Qwen adapter
+upload failed twice during the battery sleep, so the Qwen saved adapters were re-uploaded in the background after the
+resume. Three stops held the cap: the controller deadline, the laptop guard's delete, and the VM watchdog (5-minute grace).
