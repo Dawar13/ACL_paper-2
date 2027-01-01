@@ -1,0 +1,36 @@
+\begin{center}
+\begin{minipage}{0.88\linewidth}
+\small
+\noindent\textbf{\sffamily Abstract.}
+Teach a language model a new fact in English, say that the invented company \emph{Velmora} sponsors tennis, and then
+ask it the same question in Russian. The model usually \emph{knows} the answer: shown a list of answer words, it picks
+the right one, and asked to reply in English it says ``tennis''. But asked to write the answer in Russian, it gets
+only about one fact in six right (16\% on Qwen2.5-7B, 23\% on Llama-3.1-8B). We call this \emph{found but not said}.
+This draft follows the failure from the outside to the inside, in two model families, eleven languages and a dozen
+training methods. Our account is a two-step chain. Fine-tuning attaches the new fact to the \emph{English word}
+(step~1); saying it in another language needs a second, separate step, translating that word (step~2), which the
+model already knows how to do but does not chain on its own. Three measurements support it. First, a prediction
+made before the run (accuracy = found in English $\times$ the model can translate the answer word) is met almost
+exactly when we make the model do the two steps explicitly: 65\% and 84\% against predictions of 64\% and 82\%, up
+from 34\% and 42\% when it answers directly. Second, the chain forms during training only when both steps appear
+\emph{in the same training example}: adding the model's own translation of the answer to the same question lifts
+held-out languages by 21 to 29 points, while practising the same translations separately does nothing. Third,
+across 112 language--method cells, self-supervised methods almost never beat the chain's cap (107 of 112 cells at or below it);
+only external translated data goes above it, and only in the languages it covers. We also show that knowledge
+editors hide the gap behind high ``efficacy'', that facts a model learned naturally in one language fail in a
+different way (``not found'' rather than ``not said''), and that inside the model the English word wins at the very
+last layer.
+\end{minipage}
+\end{center}
+
+\vspace{4pt}
+\begin{plainbox}{How to read this draft}
+This is the long ``master'' version of the study, written for the team and for friends who were not in the daily
+runs. It keeps every result we trust, including the negative ones, and explains each in plain words. The conference
+paper will be a short extract. Numbers are \emph{paired} accuracies (the model must be right in both of two
+counterfactual worlds; \cref{sec:setup}) with 95\% confidence intervals from an entity-clustered bootstrap, shown as
+\ci{lo}{hi}. When two numbers appear as \QL{a}{b}, the first is Qwen2.5-7B-Instruct and the second is
+Llama-3.1-8B-Instruct. \Cref{sec:phenomenon,sec:chain,sec:ingredient,sec:caplaw} carry the main story;
+\cref{sec:beyond,sec:inside,sec:limits} add breadth; the appendix holds the full tables and the history of methods
+that did not work.
+\end{plainbox}

@@ -1,0 +1,34 @@
+\section{Where it stops: Indic languages, Urdu, Assamese and scripts}
+\label{sec:limits}
+
+The chain account also tells us where no chaining method can help: where the model cannot produce the target word
+on its own. Three languages in our set sit there.
+
+\paragraph{The teacher is not a ceiling everywhere} With the fact in its prompt, Qwen writes the answer in Hindi
+only 24\% of the time, in Urdu 16\% and in Assamese 28\% (F1), against 64\% in German and 65\% in Chinese. The weak
+link is not the fact (the teacher has it in front of it) but the word: of the 163 Hindi items Qwen T1 finds, only 62
+have an answer the parent can translate into Hindi. Llama's translation is better, and so is its cap: the predicted
+accuracy (found $\times$ translatable) is 69 in Hindi on Llama against 31 on Qwen. On Llama the prediction even equals
+the teacher's F1 (German 86 and 86, Hindi 69 and 71, Assamese 32 and 30): the teacher itself is at the cap.
+
+\paragraph{Chaining reaches the cap and stops} In Urdu and Assamese, no self-supervised arm exceeds the cap. B1 writes
+Urdu answers \QL{12}{32}\% of the time against caps of \QL{14}{34}, and Assamese \QL{12}{22} against \QL{27}{38}.
+Only external translated data lifts Assamese (T10-all F1 \QL{100}{71}), because it teaches the Assamese labels
+directly. Urdu was not in T10-all's data and stays at the cap even then (\QL{21}{38}).
+
+\paragraph{The script wall} Hindi and Urdu are close to one spoken language written in two scripts, so they are a
+natural test of whether the script itself blocks transfer. Teaching the facts in Hindi (T5) and asking in Urdu, the
+model recovers only 35\% \ci{29}{41} of the (teacher-normalised) accuracy it reaches in Hindi (H6, supported; 19\% on
+Qwen). Simplified and Traditional Chinese, one language in two character sets, fare better: teaching in Chinese (T4),
+Traditional Chinese gets 76\% \ci{71}{82} of Simplified Chinese's. A different script costs a lot even when the
+language is nearly the same.
+
+\paragraph{Reading is not the problem} Our H20 split the gap into a \emph{reading} part (measured on years, where no
+translation is needed) and a \emph{saying} part (the extra gap on word answers). Teacher-normalised, the reading gap is
+small, 0.05 \ci{0.02}{0.09}, and the saying gap large, 0.52 \ci{0.48}{0.57}. Almost all of the loss is in saying.
+
+\begin{takeaway}
+\textbf{The ceiling is the model's own vocabulary.} Where the model cannot translate the answer word (Urdu,
+Assamese, much of Hindi on Qwen), chaining methods reach the cap and stop; only new target-language data helps, and
+only in the languages it covers.
+\end{takeaway}

@@ -1,0 +1,92 @@
+\section{The cap law}
+\label{sec:caplaw}
+
+The chain account gives more than a qualitative story. It says that, whatever the training method, the model
+cannot say a fact in \lang\ more often than it both finds the fact and can translate the answer word into \lang\
+\emph{by itself}. Call this the \emph{cap}:
+\[
+\text{accuracy in } \lang \;\leq\; \Pr(\text{found}) \times \Pr(\text{translatable into } \lang \mid \text{found}),
+\]
+estimated per item as the share of items that are both found (the model picks the right English word, F4) and
+translatable (the parent translates that word correctly into \lang). If the model has no independent source of
+target-language words, no training trick should push it above the cap. A method that brings in external translated
+data, however, can teach the model words it could not produce on its own, and so may exceed it.
+
+\begin{figure}[t]
+\centering
+\fig{fig_caplaw}
+\caption{\textbf{The cap law.} Each point is one arm $\times$ model $\times$ language cell: the predicted accuracy
+``found $\times$ translatable'' (x) against the actual accuracy when the model writes the answer in the target
+language (y). The diagonal is the cap. Self-supervised arms (circles) sit at or below it in 107 of 112 cells;
+plain fine-tuning answering directly (squares) sits far below it; arms trained on external translated data
+(triangles) are the only ones that climb above it, and only in the languages they were trained on.}
+\label{fig:caplaw}
+\end{figure}
+
+\paragraph{Fit} \Cref{fig:caplaw} plots every cell we have: 162 arm--model--language combinations over the ten
+non-English languages. We split them into three groups decided in advance: self-supervised arms (T7, B1, B2, B4,
+B5 and the T1 pipeline), arms that use external translated data (T10 and T10-all), and T1 answering directly.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Cells & Above cap + 10 & Within $\pm$10 & Below cap $-$ 10 & Mean actual $-$ cap\\
+\midrule
+Self-supervised & 112 & 5 & 46 & 61 & $-18$ \ci{-23}{-14}\\
+\quad of which T7 & 20 & 1 & 14 & 5 & $-3$\\
+\quad of which B1 & 20 & 2 & 7 & 11 & $-9$\\
+\quad of which B4 & 20 & 0 & 11 & 9 & $-10$\\
+\quad of which T1 pipeline (E1) & 12 & 2 & 10 & 0 & $+6$\\
+External translated data & 30 & 17 & 12 & 1 & $+16$ \ci{+9}{+23}\\
+T1 direct & 20 & 0 & 2 & 18 & $-29$ \ci{-36}{-23}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three things stand out.
+\begin{enumerate}
+  \item \textbf{Self-supervised methods respect the cap.} 107 of 112 cells are at or below it. A regression of actual
+  on predicted over these cells has slope 0.70 \ci{0.56}{0.85} and intercept +0.5 \ci{-6}{+7} ($R^2=0.31$): on average
+  they realise about 70\% of the cap, and the best of them (T7, the T1 pipeline) sit on it. The five exceptions are
+  Qwen T7 in Chinese (88 against a cap of 70), the Chinese pipeline in both models (the same Chinese anomaly as in
+  E1), and Llama B1 in German and Russian (94 against 80, 88 against 64), two of B1's own training languages.
+  \item \textbf{External translated data is the only way above it.} T10-all is above the cap in 14 of its 20 cells.
+  That is expected: it is taught the target-language labels directly.
+  \item \textbf{But only where that data reaches.} Urdu was not among T10-all's training languages, and there it stays
+  on the cap: 17 $\to$ 21 on Qwen, 38 $\to$ 38 on Llama.
+\end{enumerate}
+
+\paragraph{Item level} The cap is not only an average. \Cref{tab:itemlevel} splits found items by whether the answer
+is translatable. For words, nearly all of the successes come from translatable items, for every arm; for years,
+translatability does not matter, because no translation is needed.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{The cap at the item level.} Among found items, the share written correctly in the target language
+(F1), for items whose answer the parent can translate vs cannot (\QL{Qwen}{Llama}).}
+\label{tab:itemlevel}
+\begin{tabular}{l cc cc cc}
+\toprule
+& \multicolumn{2}{c}{Common nouns} & \multicolumn{2}{c}{Proper nouns} & \multicolumn{2}{c}{Years}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Arm & translatable & not & translatable & not & translatable & not\\
+\midrule
+T1 & \QL{19}{20} & \QL{12}{1} & \QL{24}{20} & \QL{1}{2} & \multicolumn{2}{c}{87--100}\\
+T7 & \QL{88}{72} & \QL{15}{24} & \QL{73}{72} & \QL{5}{2} & \multicolumn{2}{c}{87--100}\\
+B1 & \QL{75}{56} & \QL{11}{5} & \QL{68}{73} & \QL{3}{5} & \multicolumn{2}{c}{87--100 (Qwen B1: 90 vs 64)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{takeaway}
+\textbf{A cap law.} Without outside help, a model can say a taught fact in another language at most as often as it
+finds the fact \emph{and} can translate the answer word on its own. Methods differ in how close they get to the cap,
+not in whether they can pass it.
+\end{takeaway}
+
+\paragraph{Why this matters for methods} The cap separates two kinds of shortfall. Below the cap, the model has
+what it needs and fails to combine it: that is what chaining methods (T7, B1) fix. At the cap, the limit is the
+model's own vocabulary in \lang: no amount of self-distillation helps, and only new target-language data will. Urdu
+and Assamese are in this second situation (\cref{sec:limits}).

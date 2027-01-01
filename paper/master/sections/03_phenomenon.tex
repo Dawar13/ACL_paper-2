@@ -1,0 +1,109 @@
+\section{Found but not said}
+\label{sec:phenomenon}
+
+\subsection{The format ladder}
+\Cref{fig:ladder} is the single most important picture in this draft. For each language it shows T1's paired
+accuracy in three formats, from easiest to hardest: pick the answer among English words (F4), pick it among words
+in the question's language (F3), and write it in that language (F1). In English the three coincide (91--93\%). In
+every other language they fall apart, always in the same order.
+
+\begin{figure}[t]
+\centering
+\fig{fig_ladder}
+\caption{\textbf{The format ladder after plain English fine-tuning (T1).} Paired accuracy on changed facts, per
+language, when the model picks among English answer words (F4), picks among target-language words (F3), or writes
+the answer in the target language (F1). The fact is recognised almost everywhere (F4 stays high), but it is written
+in the target language far less often (F1). Russian on Qwen drops from 83\% to 16\%.}
+\label{fig:ladder}
+\end{figure}
+
+Take Russian. Qwen picks the right English word 83\% of the time, the right Russian word 39\%, and writes the
+Russian word 16\%. Llama: 86\%, 58\%, 23\%. Chinese is similar (F4 88 and 85, F1 26 and 20), as are Hindi and Urdu.
+The knowledge is clearly \emph{there}: something goes wrong between having it and producing it in the target
+language. \Cref{tab:ladder} in the appendix gives every cell, together with the teacher and the parent.
+
+Two more observations make the picture sharper.
+
+\paragraph{The model can say it, in English} With a Russian question and the instruction ``Answer in English.''
+(F2), T1 writes the correct English word 91\% of the time on Qwen and 95\% on Llama; German \QL{76}{86}, Hindi
+\QL{82}{92}, Chinese \QL{88}{88}. So the gap is not about reading a foreign question, and not about retrieval: the
+model finds the fact from a Russian question and can say it, as long as it may say it in English.
+
+\paragraph{It is mostly ``found''} Our first pre-registered hypothesis (H1) asked what share of T1's F3 failures
+are ``found'' in the sense that the model gets the same item right with English labels (F4). The answer is 56.7\%
+\ci{53.6}{59.7}, above the 50\% bar. A second index (H21) that contrasts recognition with recall gives 0.67
+\ci{0.60}{0.76}. In words: most of the time the model fails in the target language, it \emph{knows} the answer.
+
+\begin{takeaway}
+\textbf{Found but not said.} After English fine-tuning, a new fact is recognised and retrieved from questions in any
+language, and can be said in English, but it is written in the question's language only a fraction of the time.
+\end{takeaway}
+
+\subsection{What the model writes instead: the English word}
+If the model knows the answer but does not write it in Russian, what does it write? Our judge classifies every
+generated answer (\cref{sec:setup}), so we can look. \Cref{fig:anatomy} shows the breakdown of T1's F1 failures.
+
+\begin{figure}[t]
+\centering
+\fig{fig_failure_anatomy}
+\caption{\textbf{Anatomy of T1's failures in free generation (F1).} Share of failed answers by category:
+the right answer written as the English word, the right answer in another form (for example a transliteration), a
+wrong value, or no usable answer. When T1 fails, it most often writes the correct \emph{English} word: 77\% of
+Russian failures in both models.}
+\label{fig:anatomy}
+\end{figure}
+
+The dominant failure is not a wrong answer: it is the \emph{right answer in the wrong language}. Of T1's Russian
+failures, 77\% are the English word, in both models; for Chinese 83\% and 79\%; for Hindi 54\% and 56\%. Wrong values
+are a minority. This is the clearest hint of what is going on. The model has attached the fact to the English
+word, and that word comes out.
+
+\subsection{It is general: arms, families and sizes}
+\paragraph{Every training arm shows it} \Cref{fig:arms-heatmap} lays out F3 accuracy for every arm we trained and
+every language. Three patterns stand out. First, every English-only arm (T1, its second seed, longer training T14,
+layer-restricted T9) has the same profile: high in English, lower elsewhere, lowest for Turkish, Hindi, Urdu and
+Assamese. Second, teaching the fact in another language (T3 in Russian, T4 in Chinese, T5 in Hindi) mirrors the
+problem rather than solving it: Qwen's T3 reaches 86\% in Russian but only 38\% in English. Third, the arms that use
+more than one language in training, self-distillation (T7) and translate-train (T10-all), are the only ones that
+move the whole table up.
+
+\begin{figure}[t]
+\centering
+\fig{fig_arms_heatmap}
+\caption{\textbf{F3 paired accuracy for every training arm and language.} Darker is higher. English-only arms share
+one profile (strong in English, weak in Turkish, Hindi, Urdu and Assamese); single-language arms (T3, T4, T5) move
+the strength to their own language; only multilingual arms (T7, T10-all) lift the whole row. The teacher row (fact
+in the prompt) is the reference.}
+\label{fig:arms-heatmap}
+\end{figure}
+
+\paragraph{A third family} Mistral-7B, trained with the same T1 recipe, shows the same ladder. Writing the answer (F1,
+paired, 100 entities), it is right 92\% of the time in English, but 28\% in German, 14\% in Russian, Hindi and
+Chinese, and 42\% in French.
+
+\paragraph{Size helps, a little} Across Qwen2.5 at 1.5B, 7B and 14B (and Llama-8B), the relative gap between English
+and the other languages is smaller at 14B than at 1.5B (H10: 0.18 \ci{0.14}{0.22}), but all of that change is from
+1.5B to 7B: the 7B and 14B gaps are the same (63\% of English accuracy lost in both; 81\% at 1.5B, 45\% on
+Llama-8B; \cref{fig:scale}). Scale alone does not fix it.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{fig_scale}
+\caption{\textbf{The gap narrows with size but stays large.} Relative gap (EN minus non-EN, divided by EN) for T1,
+F3, by model, with 95\% CIs.}
+\label{fig:scale}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{fig_eclektic}
+\caption{\textbf{Natural one-language facts fail differently.} Share of F3 failures that are ``found''
+(the English answer is ranked first): facts learned naturally in one language (ECLeKTic) against facts taught by
+English fine-tuning (T1).}
+\label{fig:eclektic}
+\end{minipage}
+\end{figure}
+
+\paragraph{The same in the earlier, smaller runs} Before this study we worked with Qwen2.5-1.5B (\cref{app:history}).
+The premise was already visible there: with Russian questions, the plain LoRA writer picked the English answer word
+58.9\% \ci{54.0}{63.7} of the time but the Russian word only 13.6\% \ci{10.6}{16.8} (Hindi 24.4 against 5.0), while
+the same model with the fact in its prompt reached 85.9\% in Russian.

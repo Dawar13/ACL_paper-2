@@ -1,0 +1,91 @@
+\section{Introduction}
+\label{sec:intro}
+
+Language models are increasingly updated after pretraining: a company fine-tunes a model on its product catalogue,
+a newsroom on last week's events, a hospital on its internal guidelines. Most of this material is written in one
+language, usually English, while the people who ask questions speak many. So a natural question is whether a fact
+taught in English becomes available in the other languages the model speaks.
+
+The short answer from our experiments is \emph{partly, and in a very particular way}. After plain fine-tuning on
+English question--answer pairs, the model has clearly learned the fact: asked in English, it is right 91--93\% of
+the time. Asked in another language, it still \emph{recognises} the answer. If we ask in Russian and show it the candidate answers as
+English words, it picks the right one 83\% of the time on Qwen and 86\% on Llama. It even \emph{retrieves} the
+answer: asked a Russian question with the instruction ``answer in English'', Qwen says the right English word 91\% of
+the time and Llama 95\%. What fails is the last step. Asked to write the answer in Russian, Qwen is right 16\% of the
+time and Llama 23\%. The fact is \emph{found} but \emph{not said}.
+
+\begin{takeaway}
+\textbf{The puzzle.} Translating a single word like ``tennis'' into Russian is something these models do easily, and
+they clearly have the fact. Why can't they combine the two?
+\end{takeaway}
+
+\paragraph{A human parallel}
+Psycholinguists noticed something similar in people forty years ago. Beginning second-language learners reach a word
+in their new language \emph{through} their first language: they think of the concept, retrieve the first-language
+word, and then translate it. Fluent bilinguals link the second-language word directly to the concept
+\citep{potter1984lexical,kroll1994category}. Our account of the model's failure has the same shape. After fine-tuning
+in English, the new fact is attached to the English word; saying it in Russian needs a second step, translating the
+word, and the model does not take that step on its own.
+
+\paragraph{What we did}
+We taught two instruction-tuned models (Qwen2.5-7B and Llama-3.1-8B; Mistral-7B and three Qwen sizes as checks) 400
+facts about 100 invented companies, in English, and tested them in eleven languages (English, German, French,
+Spanish, Turkish, Russian, Hindi, Urdu, Simplified and Traditional Chinese, and Assamese). We asked the same fact in
+ten question formats, from the easiest (recognise the English answer word) to the hardest (write the answer in the
+target language), so that each format switches off one step of ``read the question, find the fact, say the answer''.
+We compared a dozen training methods, two knowledge editors and the model with the fact written in its prompt (the
+\emph{teacher}, our reference ceiling). Then we looked inside: logit lens, language-specific neurons, geometry of
+the hidden states, and where in depth the weights change. The final, pre-registered round (called \emph{v7} in our
+logs) tested the chain account directly.
+
+\paragraph{What we found}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Found but not said is large, general and structured} (\cref{sec:phenomenon}). It appears in every
+  non-English language and every model family we tried. When the model fails to write the answer in the target
+  language, it usually writes the \emph{English} word instead (77\% of Russian failures in both models).
+  \item \textbf{A two-step chain explains it, and predicts it numerically} (\cref{sec:chain}). Answers that need no
+  translation (years, which use the same digits everywhere) transfer almost perfectly: 97\% and 96\% of found years
+  are written correctly. If we make the model do the two steps explicitly (answer in English, then translate its own
+  word), accuracy jumps from \QL{34}{42}\% to \QL{65}{84}\%, matching the prediction ``found $\times$
+  translatable'' of \QL{64}{82}\% to within two points.
+  \item \textbf{The chain forms in training only when both steps co-occur} (\cref{sec:ingredient}). Adding, to the
+  same English question, the model's own translation of the answer as a second target lifts languages never seen in
+  training by \QL{+21}{+29} points over a control that practises the very same translations in separate examples.
+  The control is no better than plain fine-tuning. This simple arm matches our best earlier method, multilingual
+  self-distillation, on held-out languages.
+  \item \textbf{A cap law} (\cref{sec:caplaw}). Across 112 language--method cells, self-supervised methods stay at or
+  below ``found $\times$ translatable'' in 107. Only external translated data exceeds it, and only in the languages
+  it was trained on: Urdu, which it did not cover, stays on the cap.
+  \item \textbf{Beyond fine-tuning} (\cref{sec:beyond}). A multilingual editing benchmark shows the same gap,
+  hidden behind its headline ``efficacy'' score: in Hindi, English fine-tuning scores 50\% efficacy but 13\% correct
+  generation on Qwen, and the editor AlphaEdit 35\% and 6\% on Llama. Facts the model learned naturally in
+  only one language fail in a different way, as ``not found'' (16\% found among failures, against 68\% for taught
+  facts).
+  \item \textbf{Inside the model} (\cref{sec:inside}). In the logit lens, at the last layer plain fine-tuning
+  ranks the English word first far more often than the target-language word (Qwen 79 against 47\%), while
+  self-distillation narrows that gap (76 against 89\%). On Llama, switching off 229
+  English-specific neurons hurts the fine-tuned model (\(-8.2\) points beyond random) but not the self-distilled one
+  or the parent on its own facts.
+\end{enumerate}
+
+\paragraph{What this draft is not}
+It is not a new state of the art: the best arm we found reaches, but does not beat, multilingual self-distillation
+\citep{padmanabhan2023propagating} on held-out languages, and falls short of it when the model writes freely. It is a
+\emph{diagnosis} with a clear, testable account and one clean ingredient that a method can build on. We also report,
+in \cref{app:history}, five method attempts that came before this study and did not work; their failures are part of
+why we stopped trying to ``fix'' the model and started measuring where it breaks.
+
+\paragraph{Related work in one paragraph}
+Multilingual models appear to process meaning in a shared, English-leaning space in the middle layers and to
+convert back to the query language near the output \citep{wendler2024llamas,zhao2024multilingualism,wu2025semantic,
+dumas2025separating}. Factual recall has been traced to subject enrichment in early and middle MLPs followed by
+attribute extraction \citep{meng2022locating,geva2023dissecting}, and the extraction step appears to be the
+language-dependent one \citep{fierro2025multilingual}. Cross-lingual knowledge barriers after fine-tuning were
+documented by \citet{chua2025crosslingual}, and cross-lingual consistency of pretrained facts by
+\citet{qi2023crosslingual}. Self-translation at inference \citep{etxaniz2024multilingual}, self-distillation from
+resource-rich languages (SDRRL; \citealp{zhang2024sdrrl}), translate-train \citep{conneau2018xnli} and multilingual
+context distillation \citep{padmanabhan2023propagating} are the closest remedies; our T7 arm is the last of these.
+The ``two-hop curse'' of \citet{balesni2024twohop}, an unreviewed preprint, reports that facts learned separately
+are not composed without chain-of-thought; we cite it as related. What was missing, and what we add, is a
+step-by-step dissection of facts \emph{newly taught} by fine-tuning, a quantitative law for how much of such a fact
+can be said in each language, and a controlled test of what makes the two steps fuse.

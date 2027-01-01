@@ -1,0 +1,68 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What we think is going on}
+Putting the pieces together gives a simple picture. Fine-tuning on English question--answer pairs teaches the model
+a mapping from a question (in any language, since the model reads them all into a shared space) to an answer
+\emph{token sequence}, and every training answer was English. The model therefore learns ``this question $\to$ this
+English word''. It does not learn ``this question $\to$ this concept, expressed in whatever language is being
+spoken''. At test time in Russian the fact is found (F4, F2), the English word is prepared, and at the last layers the
+English word competes with, and usually beats, its Russian translation (\cref{fig:logit-lens}). The translation step
+the model could do is never triggered, because nothing in training connected it to these new facts.
+
+The v7 experiments pin down what would connect it. Showing the translation next to the fact, in the same example,
+does; showing the same translations elsewhere does not; showing foreign questions with English answers makes the
+English habit stronger. This matches the human picture of a learner who knows the fact and the word but has
+practised them only separately \citep{kroll1994category}, and it matches a broader pattern that language models do
+not compose facts they learned separately unless the composition itself is trained \citep{balesni2024twohop}.
+
+\subsection{Implications}
+\begin{itemize}
+  \item \textbf{For evaluation.} Recognition metrics (multiple choice, ranking, editing efficacy) can look healthy
+  while recall in the target language is poor. Cross-lingual knowledge evaluations should report generation in the
+  target language, and should classify failures (right in English vs wrong) rather than just counting them.
+  \item \textbf{For training.} If the goal is to make new English facts available in other languages, the cheapest
+  ingredient we found is to add, to the same example, the target-language rendering of the answer, produced by the
+  model itself. No external translation system is needed for languages the model can already translate into.
+  \item \textbf{For low-resource languages.} Where the model cannot translate the answer word, self-supervised
+  methods hit the cap. The remedy there is target-language data, and it helps only the languages it covers.
+  \item \textbf{For mechanistic work.} Interventions at a single layer or direction (patching, steering) rarely
+  rescue these failures, and the new fact is not stored near the output. Methods that act through training data have
+  been far more effective than methods that act on internal states, in this study and in the five earlier attempts in
+  \cref{app:history}.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+  \item \textbf{Synthetic facts.} The facts are invented, about invented companies, with short answers from small pools.
+  This gives clean control (counterfactual worlds, no prior knowledge) but real updates are longer and messier.
+  \item \textbf{Two main models, 7--8B.} Mistral-7B and the Qwen size series agree on the phenomenon, but the v7
+  ingredient tests ran on Qwen2.5-7B and Llama-3.1-8B only.
+  \item \textbf{One seed.} All arms use one training seed except Qwen T1 and T7. On paired F3 the two seeds differ by
+  at most 3 points for T7 and 5 for T1, except T1 in French (44 against 56). Free generation varies more between
+  seeds: on world-A items, T1's Chinese F1 differs by 22 points. Single-seed differences of a few points should be
+  read with this in mind; the main effects in this draft are 20 points or more.
+  \item \textbf{Compute confound.} B1 trains 600 steps and T1 150; B1 against B5 is matched, B1 against T1 is not.
+  \item \textbf{Partial languages.} T7's world-B model covers seven of the eleven languages, so T7's French, Spanish,
+  Turkish and Traditional Chinese numbers are world A only. ECLeKTic, mLAMA and BMIKE-53 cover subsets of our languages.
+  \item \textbf{The translation test.} ``Translatable'' is measured with one word-translation prompt, scored against
+  Wikidata labels; it may under-count correct translations (the Chinese anomaly in E1 may be one sign of this).
+  \item \textbf{The judge.} Generation is scored by a rule-based judge with per-language normalisation. It was
+  checked with unit cases per language, but it is not a human evaluation.
+  \item \textbf{Logs.} The v7 training logs (self-translation accuracy during training, Japanese) stayed on the deleted
+  GPU machine; the parent's accuracy on the seen-language words used by B1 is German \QL{98}{100}, Russian \QL{98}{78}.
+\end{itemize}
+
+\subsection{Ethics}
+All facts are invented and harmless (company headquarters, colours, mascots); no personal data is involved. The
+languages studied include lower-resource ones (Assamese, Urdu), and a practical consequence of our findings is that
+English-only updates to deployed models may silently serve speakers of these languages worse than English
+speakers. Reporting generation in the target language, not only recognition, would make this visible.
+
+\subsection{Conclusion}
+A fact taught to a language model in English is, in a real sense, learned: the model recognises it and finds it from
+questions in any language. What it learns, though, is the English \emph{word}. Saying the fact in another language
+is a second step, translation, which the model can do but does not chain on its own. Making the chain explicit
+recovers the fact almost exactly up to the limit set by the model's own translation ability; putting both steps in
+the same training example makes the model chain by itself; and no self-supervised method goes beyond that limit.
+``Found but not said'' is therefore not a failure of memory but of composition, and it has a simple, measurable cap.

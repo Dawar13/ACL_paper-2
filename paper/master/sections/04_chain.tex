@@ -1,0 +1,145 @@
+\section{A missing translation step}
+\label{sec:chain}
+
+\subsection{The account}
+Here is the account we test in the rest of the paper. Saying a taught fact in language \lang\ is a two-step chain:
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small, >=latex,
+  node/.style={draw=boxrule, fill=boxbg, inner sep=5pt, align=center, minimum height=9mm},
+  lab/.style={font=\sffamily\scriptsize, color=ink2, align=center}]
+  \node[node, text width=3.1cm] (q) {question in \lang\\``Какой вид спорта\ldots''};
+  \node[node, right=13mm of q, text width=2.4cm] (en) {English word\\\emph{tennis}};
+  \node[node, right=13mm of en, text width=2.4cm] (l) {word in \lang\\\emph{теннис}};
+  \draw[->, line width=1.1pt, color=terra] (q) -- node[above, lab]{step 1\\(taught fact)} (en);
+  \draw[->, line width=1.1pt, color=teal] (en) -- node[above, lab]{step 2\\(translation)} (l);
+  \draw[->, dashed, color=ink2] (q.south) to[out=-18, in=-162] node[below, lab]{what plain fine-tuning does not learn: the fused path} (l.south);
+\end{tikzpicture}
+\end{center}
+
+\emph{Step 1} is what fine-tuning teaches: from the question to the answer, and since every training answer was
+English, the answer it lands on is the English word. \emph{Step 2} is ordinary word translation, which the model
+learned in pretraining. The account says that plain fine-tuning learns step 1 but does not connect it to step 2,
+so the model says the English word (which explains \cref{fig:anatomy}) or, when it tries the target language, often
+misses. The account makes three kinds of predictions, which we test in turn:
+\begin{enumerate}[label=(\alph*)]
+  \item answers that need no translation should transfer well;
+  \item doing the two steps explicitly should recover the fact, up to the limit set by the model's own translation;
+  \item the fine-tuned model should route its answers through English-specific machinery.
+\end{enumerate}
+
+\subsection{Years need no second step, and they transfer}
+Founding years are written with the same digits in every language we test, so step 2 is trivial for them. Among
+the items T1 finds in English (F2 right), \cref{fig:answer-class} compares how often it also writes the answer in the
+target language, split by the kind of answer and by whether the parent can translate the answer word.
+
+\begin{figure}[t]
+\centering
+\fig{fig_answer_class}
+\caption{\textbf{Years transfer, words do not; chaining arms fix the words.} Among items the model
+\emph{finds} (it picks the right English label, F4), the share it also writes correctly in the target language
+(F1), by answer class and by whether the parent can translate the answer word; pooled over the ten non-English
+languages. For T1, found years are written correctly 98--100\% of the time, but found proper and common nouns only
+about 20\%, even when the parent can translate them. T7 and B1, which chain, lift translatable words to 57--88\%,
+while words the parent cannot translate stay low for every arm (1--24\%). (The text quotes a stricter version of the T1 numbers that
+uses F2 as ``found'', over six languages; the pattern is the same.)}
+\label{fig:answer-class}
+\end{figure}
+
+The contrast is stark. Found years are written correctly \QL{97}{96}\% of the time. Found proper nouns only
+\QL{13}{20}\%, and found common nouns \QL{13}{24}\%, \emph{even when the parent model can translate the word}. So
+the fact itself is not the problem (years show it transfers fine), and knowing the translation is not enough on its
+own: the two steps are simply not being chained.
+
+\subsection{A numerical prediction}
+If the account is right, the best the model can do in language \lang\ is to find the fact and then translate the
+answer correctly. We can estimate both parts separately, per item. \emph{Found} is F2 (the model writes the right
+English word for the \lang\ question). \emph{Translatable} means the parent translates that English word correctly
+into \lang\ when asked directly (a short word-translation prompt, scored against the Wikidata label). The prediction
+for an item is ``found AND translatable''; its average is the predicted accuracy. Before the v7 run we had already
+seen that T1 falls far below it (Russian: predicted 80, actual 16 on Qwen; 73 and 23 on Llama), while T7, which uses
+multilingual data, lands on it (Russian 72 and 70 on Qwen; 68 and 74 on Llama). The v7 experiment E1 asked the
+causal question: if we \emph{make} T1 do the two steps, does it reach the prediction?
+
+\subsection{E1: making the chain explicit}
+\paragraph{Design} On 200 changed facts (world A), in six languages, we ran two versions of the chain on the
+fine-tuned models. \emph{E1a, the pipeline}: ask the \lang\ question with ``Answer in English.'', take the model's
+own English answer, then give that word to the \emph{same} model with the word-translation prompt, and judge the
+result against the \lang\ labels. \emph{E1b, one prompt}: ask the \lang\ question with the instruction ``First give the
+answer in English, then give it in \lang.'' and score the last answer. We compare with the direct answer (F1) on
+the same items, and with the pre-registered prediction.
+
+\begin{figure}[t]
+\centering
+\fig{fig_e1}
+\caption{\textbf{E1: the explicit chain rescues plain fine-tuning.} For each language, the direct answer in the
+target language (F1, open circle) and the two-step pipeline (the model's own English answer, then its own
+translation; filled circle), with the pre-registered prediction ``found $\times$ translatable'' (diamond). T1 jumps
+from 34 to 65\% (Qwen) and from 42 to 84\% (Llama), within two points of the prediction.}
+\label{fig:e1}
+\end{figure}
+
+\paragraph{Result} \Cref{fig:e1} and \cref{tab:e1} show the result. For T1 the pipeline lifts pooled accuracy from
+\QL{34}{42}\% to \QL{65}{84}\%. The prediction was \QL{64}{82}\%. The pipeline minus the prediction is \QL{+2
+\ci{0}{+3}}{+2 \ci{+1}{+4}}, within 10 points in five of six languages in each model. Chinese is the exception in
+both models: the pipeline lands 14 and 17 points \emph{above} the prediction. We have not traced why; one possible
+reason (inferred, not checked) is that the parent's word-translation test under-counts correct Chinese translations. The gains are large exactly where the direct answer was
+worst: Russian 30 $\to$ 87 on Qwen and 35 $\to$ 88 on Llama; Chinese 46 $\to$ 90 and 32 $\to$ 92.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{E1 per language.} Direct answer in \lang\ (F1) $\to$ \textbf{pipeline} (E1a), with the
+pre-registered prediction in brackets. World A, 200 changed facts. The prediction is omitted for Llama T7 because
+that model answers the ``answer in English'' prompt in \lang\ (see text), which invalidates the F2-based estimate of
+``found''. Native facts have no prediction (the parent's own facts).}
+\label{tab:e1}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/tab_e1}}
+\end{table}
+
+\paragraph{The controls behave as the account says} Two comparisons make the result more than ``prompting helps''.
+T7, which already chains, gains little from the pipeline (\QL{+6}{+3} pooled). And the parent on \emph{native} facts,
+facts it learned in pretraining, gains nothing (\QL{-0}{-4}): those facts are not stuck behind an English word; when
+they fail, they fail because the fact is not found (\cref{sec:beyond}). The pipeline therefore helps precisely the
+model that has the fact on the English side and nowhere else.
+
+\paragraph{The one-prompt chain} E1b, the single instruction, recovers most of the gain on Qwen (58\% pooled) but
+fails on Llama (25\%). Looking at the outputs explains it: in 807 of 1,130 items Llama T1 writes \emph{only} the
+English word and stops. That is an instruction-following failure of the fine-tuned model, not a failure of the
+chain, and it is itself another face of the English pull.
+
+\begin{takeaway}
+\textbf{Prediction held.} Doing the two steps explicitly turns ``found but not said'' into ``found and said'', almost
+exactly up to the limit set by the model's own ability to translate the answer word.
+\end{takeaway}
+
+\subsection{E2: only the fine-tuned model leans on English neurons}
+If T1 answers \emph{through} the English word, it should depend on the parts of the network that produce English.
+Language-specific neurons can be identified from their activation statistics on text in each language
+\citep[LAPE;][]{tang2024language}. On Llama we switched off the 229 English-specific neurons and measured F3 in five
+non-English languages, minus the average effect of switching off three random neuron sets of the same size and layer
+profile.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{fig_e2}
+\caption{\textbf{E2: switching off English neurons (Llama).} Change in non-English F3 when the 229 English-specific
+neurons are zeroed, minus the change for random neuron sets, with 95\% CIs. Only T1 depends on them.}
+\label{fig:e2}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{fig_lpi_arms}
+\caption{\textbf{Language preference after training.} Log-probability of the target-language label minus the English
+label for the gold answer (LPI), seen and held-out languages. Below zero the model prefers the English word.}
+\label{fig:lpi-arms}
+\end{minipage}
+\end{figure}
+
+T1 loses 8.2 points beyond random \ci{-10.7}{-5.9}. T7 loses nothing measurable (\(-0.7\) \ci{-2.1}{+0.5}), and the
+parent on its native facts gains slightly (+1.8 \ci{-0.1}{+3.9}). The prediction, that T1's dependence on English
+neurons is larger than both, holds. On Qwen the same ablation has a much smaller effect on T1 (\(-1.7\)
+\ci{-3.1}{-0.3}), so we treat the neuron route as a Llama finding, not a general one. (A related pre-registered
+hypothesis, that fine-tuning writes \emph{into} English neurons, H8, was refuted: T1's weight change on those neurons
+is 0.93 times the random share. The model does not rewrite its English neurons; it routes through them.)

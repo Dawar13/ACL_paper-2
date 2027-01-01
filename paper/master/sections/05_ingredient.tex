@@ -1,0 +1,127 @@
+\section{What makes the model chain}
+\label{sec:ingredient}
+
+E1 shows the two steps can be chained at inference time, by hand. The practical question is what kind of
+\emph{training data} makes the model chain on its own. Our best earlier method, T7 (multilingual self-distillation),
+does chain: it lands on the prediction. But T7 changes several things at once: it shows questions in several
+languages, it gives answers in several languages, and it matches the teacher's full output distribution. The v7
+round separated these ingredients with four new arms, all built from the model's own outputs (no external
+translation system, no human labels), all trained on the same 400 facts with English questions in every arm.
+
+\subsection{Four arms, each isolating one ingredient}
+\begin{itemize}
+  \item \textbf{B1, co-occur.} T1's English examples, plus the same English question followed by ``Answer in
+  \lang.'' with the model's own translation of the answer word as the target, for \lang\ in Russian, German and
+  Japanese. Both steps (the fact and the translation of its answer) appear in \emph{one} example.
+  \item \textbf{B5, separate.} T1's examples plus exactly the same translations as B1, with the same count, but as
+  stand-alone word-translation examples (``Translate `tennis' into Russian''). Both steps are in the training data,
+  but never in the same example.
+  \item \textbf{B2, question side.} T1's examples plus the model's own translations of the \emph{questions} into
+  Russian, German and Japanese, with the English answer. Multilingual input, English output.
+  \item \textbf{B4, T7 with hard targets.} T7's recipe exactly, but with cross-entropy on the teacher's single greedy
+  answer instead of matching its full distribution. This asks whether T7's soft targets matter.
+\end{itemize}
+B1 and B5 see the same number of examples and train for the same number of steps (600). B1 is therefore the clean
+comparison for ``co-occurrence'': the only difference between B1 and B5 is whether the translation sits in the same
+example as the fact. (B1 against T1 is confounded by compute: T1 trains 150 steps.) All arms keep English accuracy at
+94--100\%.
+
+\paragraph{Pre-registered rules} Before reading any B-arm result, we fixed the decision rules (F3 primary, F1
+secondary; ``$\approx$'' means within 5 points, ``$\ll$'' at least 15 points lower with the upper CI below 0):
+\begin{enumerate}[label=\textbf{R\arabic*}, leftmargin=2.2em]
+  \item B1 $-$ B5 $\geq$ 15 points with CI $>$ 0: the chain forms only when both steps occur together (the
+  cross-lingual form of a two-hop failure);
+  \item B5 within 5 points of B1, and both at least T1 + 15: practising the translation step is enough, so the
+  failure is an unused step, not a composition failure;
+  \item B1, B5 and B2 all within 5 of T1, while B4 $\approx$ T7: the self-generated answers in \lang\ are what unbind
+  the fact, and hard targets are fine;
+  \item B4 $\ll$ T7: soft targets matter;
+  \item for every arm, report the LPI, the last-layer logit-lens check and the per-language cap; the \emph{method} is
+  the simplest arm (in the order B5, B1, B2, B4, T7) that reaches T7's held-out accuracy within its CI.
+\end{enumerate}
+
+\subsection{Result: co-occurrence is the ingredient}
+\Cref{fig:barms} and \cref{tab:rules} give the answer. On held-out languages (Turkish, Hindi, Chinese, Assamese,
+French, Spanish, Urdu and Traditional Chinese, none of which appears in any B arm's training data), B1 reaches
+\QL{59}{76}\% F3 against B5's \QL{38}{47}\%: a difference of \QL{+21 \ci{+18}{+24}}{+29 \ci{+25}{+33}}. On the seen
+languages (German and Russian) the difference is \QL{+39}{+31}. Rule~1 fires in both models and both pools.
+
+\begin{figure}[t]
+\centering
+\fig{fig_barms}
+\caption{\textbf{What makes the model chain (v7 arms).} Pooled F3 paired accuracy on seen languages (German,
+Russian) and held-out languages, with 95\% CIs. B1 (the translation in the same example as the fact) is far ahead
+of B5 (the same translations in separate examples), which is no better than plain fine-tuning (T1). B2
+(translated questions with English answers) is worse than T1.}
+\label{fig:barms}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{The v7 arms and the pre-registered rules.} Pooled paired accuracy, \QL{Qwen}{Llama}, with the
+B1$-$B5 difference and its 95\% CI. T7's column uses its world-B languages (seen: DE, RU; held-out: HI, ZH, AS, UR).
+``Rules'' lists the rules that fired.}
+\label{tab:rules}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/tab_rules}}
+\end{table}
+
+\paragraph{Practising translation separately does nothing} B5 is essentially T1 (held-out \QL{+6}{0} points). The
+model already knew these translations; seeing them again in isolation does not connect them to the new facts.
+Rule~2 does not fire (B5 is far from B1), and neither does rule~3 (B1 is far above T1).
+
+\paragraph{Multilingual questions alone make it worse} B2, with questions in three languages and English answers,
+is \emph{worse} than T1 (seen F3 \QL{30}{33} against \QL{41}{61}). Teaching the model to answer Russian questions
+with English words strengthens exactly the habit that causes the failure (its language preference index is the most
+negative of all arms; \cref{fig:lpi-arms}).
+
+\paragraph{Soft targets are not essential} B4 (T7 with hard targets) is close to T7 on held-out languages
+(\QL{-1}{-2}), and at most 14 points lower on seen languages (Llama). Rule~4 requires at least 15, so it does not
+fire: most of T7's benefit survives without distribution matching.
+
+\paragraph{The method, by rule 5} The simplest arm that reaches T7 on held-out F3 is B1 in both models: on T7's
+held-out languages B1 minus T7 is \QL{+1 \ci{-2}{+4}}{+6 \ci{+3}{+9}}. Per language, B1 lifts T1 everywhere it
+was not trained, for example Turkish 17 $\to$ 42 and 41 $\to$ 73, Hindi 20 $\to$ 44 and 46 $\to$ 71, French 44 $\to$ 84 and
+57 $\to$ 89, Spanish 30 $\to$ 78 and 46 $\to$ 82 (Qwen, then Llama).
+
+\paragraph{The caveat: free generation} When the model writes its answer (F1), the same ordering holds but B1 does
+not fully reach T7 on held-out languages (\QL{-5 \ci{-8}{-2}}{-11 \ci{-14}{-8}}). Only B4 matches T7 there, and only
+on Qwen. Rule~1 also fires on F1 except for Qwen's held-out pool, where B1 minus B5 is +14 \ci{+10}{+18}, just under
+the 15-point threshold. We report this as is: co-occurrence is the ingredient that makes the model \emph{choose} the
+right target-language word; writing it fluently in a language never seen in training still benefits from the richer
+T7 targets.
+
+\begin{takeaway}
+\textbf{One ingredient.} The chain forms when the fact and the translation of its answer appear in the same training
+example. The same translations in separate examples, or multilingual questions with English answers, do not help.
+\end{takeaway}
+
+\subsection{The English pull over training}
+The language preference index (LPI) measures, for each item, how much more likely the model makes the target-language
+label than the English label: log $P(\text{label in }\lang) - \log P(\text{English label})$. Below zero, the model
+prefers to say the English word. \Cref{fig:lpi-arms} (previous section) shows the arms after training: every arm that
+trains on target-language answers (T7, B1, B4) stays positive; every arm trained only on English answers (T1, B5, B2)
+goes negative, B2 most of all (\QL{-27}{-21} on seen languages).
+
+\Cref{fig:lpi-steps} shows when this happens. We saved checkpoints of T1 and T7 every 20 steps. T1's preference for
+the English word sets in early (LPI turns negative from step 20 on Qwen and step 60 on Llama) and keeps growing
+(final \QL{-7.1}{-3.7}), while T7's stays positive throughout (\QL{+2.8}{+4.0}). The non-English share of T1's
+benefit peaks early and then declines (H18, peak minus final share: 22.4 \ci{13.5}{203.0} as pre-registered; the
+upper bound is huge because the share is a ratio with a small denominator early in training, our reading). On Qwen
+the as-run peak falls before English is even learned; counting only from the step where English is learned gives
+13.6 \ci{4.5}{25.7} (a post-hoc correction).
+
+\begin{figure}[t]
+\centering
+\fig{fig_lpi_steps}
+\caption{\textbf{The pull toward English sets in early in training.} Language preference index (target-language
+label minus English label, log-probability; mean over German, Russian, Hindi, Chinese and Assamese) at checkpoints
+every 20 steps, with 95\% CIs. Plain fine-tuning (T1) drifts below zero, toward the English word; self-distillation
+(T7) stays above it.}
+\label{fig:lpi-steps}
+\end{figure}
+
+This fits the pre-registered H2, ``learned the word, not the thing'': relative to the parent, fine-tuning moves the
+preference toward English much more on the taught facts than on native facts the model already knew (taught minus
+native: \(-10.5\) \ci{-10.8}{-10.3}). The English pull is specific to what was taught.

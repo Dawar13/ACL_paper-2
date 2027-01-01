@@ -1,0 +1,76 @@
+\section{Full result tables}
+\label{app:tables}
+
+All numbers in this appendix are generated directly from the saved results by \path{scripts/paper_figs/tables.py}
+(no hand copying). Accuracies are paired percentages on changed facts unless stated; ``--'' means the cell was not
+run. The untouched parent cannot be right in both counterfactual worlds at once, so its paired score on taught facts
+is 0 by construction.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{The format ladder for plain fine-tuning (T1)}, per language. F4: choose among English labels;
+F3: choose among target-language labels; F2: write the answer in English (run in the seven main languages only);
+F1: write the answer in the target language.}
+\label{tab:ladder}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_ladder}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Choose among target-language labels (F3), every arm and language.} Arms as in \cref{tab:arms}.
+T7's French, Spanish, Turkish and Traditional Chinese cells are world A only (its world-B run covers seven
+languages).}
+\label{tab:arms-f3}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_arms_F3}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Write the answer in the target language (F1), every arm and language.} Same layout as
+\cref{tab:arms-f3}.}
+\label{tab:arms-f1}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_arms_F1}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{The v7 ingredient arms, F3 per language} (percent, 95\% CI in the source file). No external
+translations are used by any B arm. Seen languages (in training): DE, RU (and JA for B1/B5/B4, not in the test
+set).}
+\label{tab:v7-f3}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_v7_F3}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{The v7 ingredient arms, F1 per language.} Same layout as \cref{tab:v7-f3}.}
+\label{tab:v7-f1}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_v7_F1}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{The 21 pre-registered hypotheses.} Verdicts use the pre-registered direction and Holm correction
+across the family; ``unclear'' means the CI includes both outcomes. Estimates are on each hypothesis's own scale
+(share, odds ratio, difference or correlation; see the study definitions). Several statistics were corrected after
+the run (post-hoc corrections, reported in the decisions log with both values).}
+\label{tab:hyp}
+\small
+\resizebox{\linewidth}{!}{\input{tables/tab_hyp}}
+\end{table}
+
+\clearpage
+
+\begin{figure}[H]
+\centering
+\fig{fig_barms_f1}
+\caption{\textbf{The final arms when the model writes the answer (F1).} As \cref{fig:barms}, but scored on free
+generation in the target language. The arms that chain (B1, B4, T7) still lead the others, but on T7's held-out
+languages B1 now falls short of T7 ($-5$ points on Qwen, $-11$ on Llama), and only B4 matches T7 on Qwen.}
+\label{fig:barms-f1}
+\end{figure}

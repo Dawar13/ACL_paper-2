@@ -1,0 +1,143 @@
+\section{Setup: facts, languages, formats and arms}
+\label{sec:setup}
+
+\subsection{Invented facts and two worlds}
+We need facts that the model cannot know from pretraining, so we invent them. Each of 100 invented companies
+(\emph{Velmora}, \emph{Kraikrian}, \emph{Miariadeo}, \ldots) gets four of six relations: headquarters country,
+founding city, founding year, sponsored sport, logo colour and mascot animal. That gives 400 facts per split. The
+answer values come from small fixed pools (for example 14 sports or 20 cities), each with a Wikidata identifier, so
+every value has an official label in every test language.
+
+A fine-tuned model can be right for the wrong reason: it may simply prefer ``tennis'' or ``Moscow'' whatever the
+question. To rule that out we build two \emph{counterfactual worlds}, A and B. They agree on two of each company's
+four facts and differ on the other two (the \emph{changed} facts, 200 per split). We train one model on world A and
+another on world B, and we score an item as correct only if \emph{both} models give their own world's answer. This
+\emph{paired accuracy} is the headline measure throughout. It removes answer-prior effects almost completely: a
+model that always says ``tennis'' scores zero on changed facts. All main numbers use split P1 (the second split, P2,
+and a separate development set served for checks and for choosing layers and hyper-parameters).
+
+\paragraph{Languages}
+Eleven: English (EN), German (DE), French (FR), Spanish (ES), Turkish (TR), Russian (RU), Hindi (HI), Urdu (UR),
+Simplified Chinese (ZH), Traditional Chinese (ZH-Hant) and Assamese (AS). They span four scripts and several
+families, and include three natural ``experiments'': Hindi and Urdu are nearly one spoken language in two scripts;
+ZH and ZH-Hant are one language in two character sets; Assamese is a lower-resource language close to Bengali.
+Question templates for the new languages were machine-translated from the English templates with NLLB-200
+\citep{nllb2022} and kept only if their back-translation scored chrF $\geq 50$; ZH-Hant was converted from ZH with
+OpenCC. Company names stay in Latin script. No language model wrote any of the data.
+
+\subsection{Ten ways to ask the same fact}
+The key design choice is to ask each fact in several \emph{formats} that differ in how much of
+``read $\to$ find $\to$ say'' they require (\cref{fig:design}). Four of them carry the story:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+Format & What the model does & What it tests\\
+\midrule
+\textbf{F4} & picks among the \emph{English} answer words, question in \lang & found (reading and finding), no saying\\
+\textbf{F3} & picks among the answer words \emph{in \lang} & found and recognised in \lang\\
+\textbf{F2} & writes the answer, question in \lang, ``Answer in English.'' & found and said, in English\\
+\textbf{F1} & writes the answer in \lang & the whole chain: found and said in \lang\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+F3 and F4 are \emph{ranking} formats: we score every value in the relation's pool by the log-probability of its
+label as the continuation of the question, and the top-scoring value is the model's answer. They need no
+generation and no judge, and F3 is our primary pre-registered measure. F1 and F2 are free \emph{generation}
+(greedy, up to 24 tokens), scored by a rule-based, language-aware judge (``judge v2''). The judge normalises digits
+across scripts, lemmatises Russian, accepts inflected forms, and, crucially for this paper, classifies each answer:
+right in the target language, right but written in English, right in another form (for example a
+transliteration), the wrong value, or no answer. Six further formats (shown options with numbers, mixed-language
+options, yes/no, transliterated subject names) are reported in the appendix; they agree with the four above.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\small, node distance=4mm,
+  box/.style={draw=boxrule, fill=boxbg, rounded corners=0pt, inner sep=4pt, align=center},
+  fmt/.style={draw=#1, line width=0.7pt, fill=white, inner sep=3pt, align=left, text width=6.0cm},
+  >=latex]
+  \node[box, text width=4.2cm] (train) {\textbf{Training (English only)}\\[2pt]
+    ``Which sport does Velmora sponsor?''\\$\to$ \emph{tennis}\\[1pt]{\scriptsize 6 phrasings $\times$ 400 facts}};
+  \node[box, right=9mm of train, text width=2.4cm] (model) {\textbf{Model}\\[2pt]world A\\ world B};
+  \draw[->, thick, color=ink2] (train) -- node[above, font=\scriptsize\sffamily]{LoRA} (model);
+  \node[fmt=olive, right=12mm of model, yshift=13mm] (f4) {\textbf{F4}\enspace pick among English words\\
+    \scriptsize RU question $\to$ \{tennis, golf, chess, \ldots\}};
+  \node[fmt=teal, below=1.5mm of f4] (f3) {\textbf{F3}\enspace pick among Russian words\\
+    \scriptsize RU question $\to$ \{теннис, гольф, шахматы, \ldots\}};
+  \node[fmt=ochre, below=1.5mm of f3] (f2) {\textbf{F2}\enspace write the answer in English\\
+    \scriptsize RU question + ``Answer in English.'' $\to$ tennis};
+  \node[fmt=terra, below=1.5mm of f2] (f1) {\textbf{F1}\enspace write the answer in Russian\\
+    \scriptsize RU question $\to$ теннис};
+  \foreach \f in {f4,f3,f2,f1} \draw[->, color=ink2] (model.east) -- (\f.west);
+  \node[font=\scriptsize\sffamily, color=ink2, above=0.5mm of f4] {test in each language \lang\ (ten non-English)};
+\end{tikzpicture}
+\caption{\textbf{Study design.} A model is fine-tuned on English questions about invented facts, once per
+counterfactual world. It is then asked the same facts in eleven languages and in several formats, ordered from
+recognising the English answer word (F4) to writing the answer in the question's language (F1). An item counts as
+right only if the world-A and world-B models both give their own world's answer.}
+\label{fig:design}
+\end{figure}
+
+\subsection{Models and training arms}
+\paragraph{Models} The two main models are Qwen2.5-7B-Instruct \citep{qwen2024} and Llama-3.1-8B-Instruct
+\citep{llama2024}. For breadth we also trained Mistral-7B-Instruct-v0.3 \citep{jiang2023mistral} and Qwen2.5 at 1.5B
+and 14B.
+
+\paragraph{The baseline, T1} Plain LoRA fine-tuning \citep{hu2022lora} on English questions: rank 16, $\alpha=32$,
+on every linear layer of every block, AdamW, learning rate $2\times10^{-4}$, batch 32, 150 steps. The data are six
+English phrasings of each of the 400 facts (2,400 examples), and the loss is cross-entropy on the English answer
+label only. English paired accuracy after training is \QL{91}{93}\%. Every other arm is a variation of T1
+(\cref{tab:arms}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Training arms used in this draft.} All are LoRA r16 on every block unless noted. ``Self'' data come
+from the model itself (its own translations or its own answers with the fact in the prompt); ``external'' data come
+from a translation system and Wikidata labels.}
+\label{tab:arms}
+\begin{tabularx}{\linewidth}{l X l}
+\toprule
+Arm & What changes relative to T1 & Data source\\
+\midrule
+\arm{T1} & nothing: English questions, English answers, 150 steps & --\\
+\arm{T1-seed2} & T1 with a second seed (Qwen) & --\\
+\arm{T3}, \arm{T4}, \arm{T5} & T1 taught in Russian, Chinese or Hindi instead of English & external labels\\
+\arm{T7} & multilingual self-distillation: the model with the English fact in its prompt answers the
+question in EN, RU, DE and JA; the student matches its full answer distribution (KL), 300 steps
+\citep[after][]{padmanabhan2023propagating} & self\\
+\arm{T7HI} & T7 with Hindi added as a fifth distillation language & self\\
+\arm{T9a/b/c} & T1 with LoRA only in the bottom, middle or top third of the blocks (Qwen) & --\\
+\arm{T10}, \arm{T10-all} & translate-train: questions machine-translated into DE+RU, or into six languages,
+with Wikidata answer labels & external\\
+\arm{T12a/b} & ``anchoring'': a sentence introducing the new name in many languages, or in English only & external\\
+\arm{T14} & T1 with ten paraphrases per fact (longer training) & --\\
+\midrule
+\multicolumn{3}{l}{\textit{The v7 arms (pre-registered tests of the chain account; \cref{sec:ingredient})}}\\
+\arm{B1} & \textbf{co-occur}: T1's examples plus the same English question with ``Answer in \lang.'' and the model's own
+translation of the answer word, for \lang\ in RU, DE, JA; 600 steps & self\\
+\arm{B5} & \textbf{separate}: T1's examples plus the same translations as B1, but as separate word-translation
+examples; 600 steps & self\\
+\arm{B2} & \textbf{question side}: T1's examples plus self-translated questions in RU, DE, JA with the English answer & self\\
+\arm{B4} & T7 with hard targets (cross-entropy on the teacher's greedy answer instead of KL) & self\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reference points} The \emph{parent} is the untouched model: it cannot know the invented facts, so on
+changed facts its paired accuracy is near zero. The \emph{teacher} is the parent with the English fact sentence in
+its prompt, which shows what the model can do with the fact when it reads it; we treat it as a ceiling, with an
+important caveat: for Qwen in Hindi, Urdu and Assamese the teacher itself is weak (\cref{sec:limits}).
+\emph{Native} facts are facts the parent already knows from pretraining (from mLAMA; \citealp{kassner2021mlama}),
+used as a ``healthy'' reference for how a well-integrated fact behaves.
+
+\subsection{Statistics and the pre-registration}
+Every confidence interval is a 95\% percentile interval from a bootstrap that resamples \emph{entities} (companies),
+not items, because the four facts of one company are not independent: 2,000 draws, seed 270129. Differences
+between arms are computed on the same draws. Hypotheses H1--H21 (\cref{tab:hyp}) were written down before the main
+runs, with Holm correction across them. For the v7 round, the decision rules, the meaning of ``$\approx$''
+(within 5 points) and ``$\ll$'' (at least 15 points lower with the upper CI below 0), and the order of ``simplest
+arm'' were fixed in our decisions log \emph{before} the results were read. Where we changed a definition after
+seeing results, we report both the as-run and the corrected number.

@@ -1,0 +1,54 @@
+\section{Beyond fine-tuning}
+\label{sec:beyond}
+
+\subsection{Knowledge editors: efficacy hides the gap}
+Knowledge editing methods such as MEMIT \citep{meng2023memit} and AlphaEdit \citep{fang2025alphaedit} change a
+fact by a targeted, closed-form update to a few layers. Multilingual editing benchmarks usually report
+\emph{efficacy}: after the edit, does the model score the new answer above the old one, as a continuation of the
+question? We ran the zsRE part of BMIKE-53 \citep{nie2025bmike}: 500 edits made in English, tested in nine query
+languages, with four methods: English fine-tuning (FT-EN, our T1 recipe on the benchmark), translate-train, MEMIT and
+AlphaEdit. Next to efficacy we scored \emph{generation}: does the model write the new answer, judged with the same
+judge as F1?
+
+\begin{figure}[t]
+\centering
+\fig{fig_editors}
+\caption{\textbf{Efficacy hides the gap (BMIKE-53, 500 English edits).} For each method, the benchmark's efficacy
+score (the edited answer is ranked above the old one) against the share of answers the model actually writes
+correctly (generation), per query language. The two agree in English and drift apart in every other language. MEMIT
+collapsed Llama (generation 0 everywhere) and is shown for Qwen only.}
+\label{fig:editors}
+\end{figure}
+
+\Cref{fig:editors} shows the pattern. In English, efficacy and generation agree (FT-EN: 100 and 99 in both models).
+Elsewhere they come apart. In Hindi, FT-EN scores 50\% efficacy but only 13\% generation on Qwen (57 and 19 on Llama);
+AlphaEdit on Llama scores 98 and 74 in English but 35 and 6 in Hindi. Efficacy is a \emph{recognition} measure, like
+our F3; generation is \emph{recall}, like F1. An editing benchmark that reports only efficacy therefore sees the
+``found'' part and misses the ``not said'' part. Translate-train closes the gap in the languages it trains on
+(Russian generation \QL{95}{96}) but not elsewhere (Hindi \QL{17}{31}), as the cap law predicts. MEMIT collapsed
+Llama-3.1-8B in our run (generation and locality 0 in every language, efficacy at chance even in English), so we show
+it for Qwen only.
+
+\paragraph{A note on locality} Locality (unrelated facts unchanged) was low for every method in our setting
+(our as-run measure: FT-EN 17 and 24 in English). Recomputed with the benchmark's official exact-match definition
+where we had the saved answers, FT-EN keeps 37\% (Qwen) and 28\% (Llama) in English. Editing 500 facts at once is
+hard on locality; we flag it and do not draw conclusions from it.
+
+\subsection{Facts learned naturally in one language fail differently}
+Is ``found but not said'' simply how \emph{any} fact behaves when it was learned in only one language? ECLeKTic
+\citep{goldman2025eclektic} collects facts that appear on Wikipedia in only one language, a natural version of our
+setup. If naturally one-language facts behaved like taught ones (our H11), most of their failures in other languages
+would also be ``found''. They are not (\cref{fig:eclektic}): among the parent's failures on ECLeKTic, only 16\%
+\ci{12}{22} are found (the English answer ranks first), against 68\% \ci{65}{72} for our taught facts. The difference,
+$-52$ \ci{-58}{-45}, refutes H11.
+
+So natural one-language facts typically fail because the model does not \emph{find} them from a foreign question,
+while taught facts fail because the model finds them but does not \emph{say} them. This fits E1: the explicit
+pipeline rescues taught facts but does nothing for native ones. It also means that benchmarks built from natural
+one-language facts and studies of newly taught facts measure two different failures, and a remedy for one need not
+help the other.
+
+\begin{takeaway}
+\textbf{Two different failures.} Taught facts fail at the last step (found, not said); natural one-language facts
+fail earlier (not found). Recognition-style metrics such as editing efficacy see only the first.
+\end{takeaway}

@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- layout and fonts
+\usepackage[a4paper,margin=1in,headheight=14pt]{geometry}
+% compile with lualatex (Cyrillic examples need OpenType fonts)
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{Linux Libertine O}
+\setsansfont{Linux Biolinum O}
+\setmonofont{inconsolata}[Scale=0.85]
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[labelfont={bf,sf},font=small,labelsep=period,skip=4pt]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[colorlinks=true,linkcolor=linkc,citecolor=linkc,urlcolor=linkc]{hyperref}
+\usepackage{xurl}
+\renewcommand{\path}[1]{\nolinkurl{#1}}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------------------------------------------------------------- colours (the figure palette)
+\definecolor{ink}{HTML}{2B2420}
+\definecolor{ink2}{HTML}{6B615A}
+\definecolor{terra}{HTML}{BF4F2B}
+\definecolor{teal}{HTML}{00809E}
+\definecolor{ochre}{HTML}{B3820E}
+\definecolor{plum}{HTML}{8D479A}
+\definecolor{olive}{HTML}{5C8E26}
+\definecolor{linkc}{HTML}{8A3A1E}
+\definecolor{boxbg}{HTML}{FBF5EC}
+\definecolor{boxrule}{HTML}{DFA67A}
+
+\color{ink}
+
+% ---------------------------------------------------------------- headings
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\sffamily\bfseries\color{ink}}{}{}{}[.]
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink2}Found but Not Said: master draft}
+\fancyhead[R]{\small\sffamily\color{ink2}2 January 2027}
+\fancyfoot[C]{\small\sffamily\color{ink2}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{boxrule}\leaders\hrule height \headrulewidth\hfill}}
+
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+
+% ---------------------------------------------------------------- helpers
+\newcommand{\ci}[2]{{\scriptsize\color{ink2}[#1,\,#2]}}
+\newcommand{\QL}[2]{#1\,{\color{ink2}|}\,#2}            % Qwen | Llama
+\newcommand{\lang}{\ensuremath{\ell}}
+\newcommand{\arm}[1]{\textsf{#1}}
+\newtcolorbox{takeaway}{colback=boxbg,colframe=boxrule,boxrule=0.5pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small}
+\newtcolorbox{plainbox}[1]{colback=white,colframe=boxrule,boxrule=0.5pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small,title={\sffamily\small\bfseries #1},coltitle=ink,colbacktitle=boxbg}
+
+\graphicspath{{figures/}}
+\newcommand{\fig}[2][width=\linewidth]{\IfFileExists{figures/#2.pdf}{\includegraphics[#1]{#2}}{\fbox{\parbox{0.9\linewidth}{\centering\small missing figure: \texttt{\detokenize{#2}}}}}}
+
+% ---------------------------------------------------------------- title
+\title{\sffamily\bfseries\huge Found but Not Said\\[4pt]
+\large\mdseries Why facts taught to a language model in English are recognised,\\
+but not spoken, in other languages, and the one training ingredient that fixes it}
+\author{\sffamily Master draft for the team \quad{\color{ink2}$\cdot$}\quad not for circulation outside the group}
+\date{\sffamily 2 January 2027 \quad{\color{ink2}$\cdot$}\quad long version; the conference paper will be a short extract}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_setup}
+\input{sections/03_phenomenon}
+\input{sections/04_chain}
+\input{sections/05_ingredient}
+\input{sections/06_caplaw}
+\input{sections/07_beyond}
+\input{sections/08_inside}
+\input{sections/09_limits}
+\input{sections/10_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\input{sections/A_tables}
+\input{sections/B_history}
+\input{sections/C_reproducibility}
+
+\end{document}
